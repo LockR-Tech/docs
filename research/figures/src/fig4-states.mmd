@@ -1,0 +1,36 @@
+stateDiagram-v2
+    direction LR
+    state "Order (drone delivery)" as O {
+        direction LR
+        [*] --> AWAITING_DISPATCH
+        AWAITING_DISPATCH --> CANCELED: cancelled or failed
+        AWAITING_DISPATCH --> STORING: lid closed, PIN issued
+        STORING --> COMPLETED: receiver opens the box
+        STORING --> EXPIRED: overdue + 72 h
+        EXPIRED --> COMPLETED: handed over at the counter
+    }
+    state "Delivery stage" as S {
+        direction LR
+        [*] --> PICKUP_ASSIGNED
+        PICKUP_ASSIGNED --> PICKED_UP
+        PICKED_UP --> ACCEPTED
+        ACCEPTED --> LAUNCHING
+        LAUNCHING --> DEPARTED
+        DEPARTED --> EN_ROUTE
+        EN_ROUTE --> APPROACHING
+        APPROACHING --> ARRIVED
+        ARRIVED --> READY_FOR_PICKUP
+    }
+    state "Drone" as D {
+        direction LR
+        [*] --> IDLE
+        IDLE --> RESERVED: assigned, battery > 20 %
+        RESERVED --> IN_FLIGHT: launch
+        IN_FLIGHT --> IDLE: parcel deposited
+        RESERVED --> IDLE: cancelled before launch
+        IDLE --> CHARGING
+        CHARGING --> IDLE
+        IN_FLIGHT --> FAULT: failed flight
+        FAULT --> MAINTENANCE
+        MAINTENANCE --> IDLE
+    }

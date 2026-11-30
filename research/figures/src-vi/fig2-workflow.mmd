@@ -1,0 +1,25 @@
+flowchart TB
+    subgraph R1["Đặt đơn và lấy hàng"]
+        direction LR
+        A([Khách đặt<br/>giao bằng drone]) --> B["Thanh toán SePay VietQR,<br/>webhook PAID (C4)"]
+        B --> C["Kỹ thuật viên gần nhất<br/>đang trực đến lấy kiện"]
+        C --> D["Kỹ thuật viên gán drone IDLE,<br/>pin trên 20 %"]
+        D --> E["Kiểm danh mục xếp hàng,<br/>cất cánh"]
+    end
+    subgraph R2["Bay và mở nắp"]
+        direction LR
+        F["Telemetry<br/>MAVLink sang MQTT (C3)"] --> G{"Thấy ArUco<br/>của tủ đích?"}
+        G -- chưa --> F
+        G -- thấy --> H["Backend kiểm nhiệm vụ,<br/>đơn, marker, chữ ký"]
+        H --> I["Lệnh MỞ nắp: commandId,<br/>expiresAt (C1)"]
+        I --> J{"SUCCESS kèm<br/>xác nhận<br/>phần cứng? (C2)"}
+        J -- không --> K["Không thả,<br/>báo kỹ thuật viên"]
+    end
+    subgraph R3["Thả hàng và nhận hàng"]
+        direction LR
+        L["LID_OPENED + lệnh thả,<br/>servo thả kiện"] --> M["Lệnh ĐÓNG nắp,<br/>đơn STORING"]
+        M --> N["Gửi PIN<br/>cho người nhận"]
+        N --> O([Người nhận mở ô bằng<br/>PIN hoặc token Bluetooth C5])
+    end
+    R1 --> R2
+    R2 -- "đã xác nhận mở" --> R3

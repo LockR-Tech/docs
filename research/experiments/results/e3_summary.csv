@@ -1,0 +1,4 @@
+scenario,produced,received,duplicates,delivery_ratio,lat_mean_ms,lat_p95_ms,lat_max_ms,interval_mean_s,interval_p95_s,interval_max_s
+N1 normal,298,298,0,1.0,1.9,3.89,7.95,1.009,1.017,1.032
+N2 unstable network,297,284,0,0.9562,189.46,298.91,390.27,1.055,1.194,3.068
+N3 broker outages,150,50,0,0.3333,1.74,4.06,4.44,3.065,12.11,13.078

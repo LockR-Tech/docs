@@ -1,0 +1,25 @@
+flowchart TB
+    subgraph R1["Order and pickup"]
+        direction LR
+        A([Customer books<br/>a drone delivery]) --> B["SePay VietQR payment,<br/>webhook PAID (C4)"]
+        B --> C["Nearest technician on shift<br/>collects the parcel"]
+        C --> D["Technician assigns an IDLE<br/>drone, battery above 20 %"]
+        D --> E["Loading checklist,<br/>launch"]
+    end
+    subgraph R2["Flight and lid opening"]
+        direction LR
+        F["Telemetry<br/>MAVLink to MQTT (C3)"] --> G{"Target ArUco<br/>marker seen?"}
+        G -- no --> F
+        G -- yes --> H["Back end checks mission,<br/>order, marker, signature"]
+        H --> I["OPEN lid: commandId,<br/>expiresAt (C1)"]
+        I --> J{"SUCCESS with<br/>hardware<br/>confirmation? (C2)"}
+        J -- no --> K["No release,<br/>technician informed"]
+    end
+    subgraph R3["Release and collection"]
+        direction LR
+        L["LID_OPENED + release order,<br/>servo drops the parcel"] --> M["CLOSE lid,<br/>order STORING"]
+        M --> N["PIN sent<br/>to the receiver"]
+        N --> O([Receiver opens the box by<br/>PIN or Bluetooth token C5])
+    end
+    R1 --> R2
+    R2 -- "confirmed open" --> R3

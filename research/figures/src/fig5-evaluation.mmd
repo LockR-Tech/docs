@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph R1[" "]
+        direction LR
+        P(["Problem seen in logs,<br/>tests or design"]) --> Q["Literature and standards:<br/>candidate solutions"]
+        Q --> R["Select and implement<br/>in DDSLMS"]
+        R --> T["Define scenarios, metrics,<br/>runs and criteria (4.5)"]
+    end
+    subgraph R2[" "]
+        direction LR
+        U["Laboratory run: product code,<br/>simulated GPIO, autopilot, services"] --> W["Raw CSV + manifest<br/>(commit, versions, hashes)"]
+        V["Field record: CAB-TU01<br/>and production logs"] --> W
+        W --> X{"Criterion<br/>met?"}
+        X -- yes --> Y["Keep the solution"]
+        X -- no --> Z["Report the failure case,<br/>propose and test a fix"]
+        Z --> W
+        Y --> A(["Answer RQ1–RQ3"])
+        Z --> A
+    end
+    R1 --> R2

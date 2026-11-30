@@ -1,0 +1,39 @@
+scenario,event,outage_s,recovery_s
+N2 connection cut,1,0,2.07
+N2 connection cut,2,0,1.89
+N2 connection cut,3,0,1.86
+N2 connection cut,4,0,2.43
+N2 connection cut,5,0,2.29
+N2 connection cut,6,0,2.24
+N2 connection cut,7,0,1.95
+N2 connection cut,8,0,2.1
+N3 broker outage 10 s,1,10,1.61
+N3 broker outage 10 s,2,10,1.11
+N3 broker outage 10 s,3,10,1.12
+N3 broker outage 10 s,4,10,1.11
+N3 broker outage 10 s,5,10,1.08
+N3 broker outage 10 s,6,10,1.16
+N3 broker outage 10 s,7,10,1.13
+N3 broker outage 10 s,8,10,1.13
+N3 broker outage 10 s,9,10,1.1
+N3 broker outage 10 s,10,10,2.08
+N4 autopilot loss: detection,1,10,5.07
+N4 autopilot loss: recovery,1,10,2.13
+N4 autopilot loss: detection,2,10,5.03
+N4 autopilot loss: recovery,2,10,1.07
+N4 autopilot loss: detection,3,10,5.05
+N4 autopilot loss: recovery,3,10,2.12
+N4 autopilot loss: detection,4,10,5.09
+N4 autopilot loss: recovery,4,10,2.16
+N4 autopilot loss: detection,5,10,5.09
+N4 autopilot loss: recovery,5,10,1.15
+N5 bridge restart,1,,2.6
+N5 bridge restart,2,,2.47
+N5 bridge restart,3,,2.37
+N5 bridge restart,4,,2.43
+N5 bridge restart,5,,2.58
+N5 bridge restart,6,,2.57
+N5 bridge restart,7,,2.38
+N5 bridge restart,8,,2.3
+N5 bridge restart,9,,2.55
+N5 bridge restart,10,,2.47

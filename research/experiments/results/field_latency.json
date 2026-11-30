@@ -1,0 +1,15 @@
+{
+ "status_to_notification": {
+  "n": 417,
+  "p50_s": 0.005,
+  "p95_s": 0.039,
+  "max_s": 0.16
+ },
+ "relay_to_result": {
+  "n": 81,
+  "p50_s": 0.202,
+  "p95_s": 0.467,
+  "max_s": 0.858
+ },
+ "relay_events": 113
+}
