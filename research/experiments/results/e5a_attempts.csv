@@ -1,0 +1,3201 @@
+scenario,run,accepted,code,verify_ms,allowed_per_run,opened_in_run
+A1 valid token,1,1,ACCEPTED,0.3533,1,1
+A1 valid token,2,1,ACCEPTED,0.1815,1,1
+A1 valid token,3,1,ACCEPTED,0.2317,1,1
+A1 valid token,4,1,ACCEPTED,0.2031,1,1
+A1 valid token,5,1,ACCEPTED,0.1804,1,1
+A1 valid token,6,1,ACCEPTED,0.1449,1,1
+A1 valid token,7,1,ACCEPTED,0.1624,1,1
+A1 valid token,8,1,ACCEPTED,0.1538,1,1
+A1 valid token,9,1,ACCEPTED,0.1531,1,1
+A1 valid token,10,1,ACCEPTED,0.2192,1,1
+A1 valid token,11,1,ACCEPTED,0.1352,1,1
+A1 valid token,12,1,ACCEPTED,0.1552,1,1
+A1 valid token,13,1,ACCEPTED,0.1373,1,1
+A1 valid token,14,1,ACCEPTED,0.1399,1,1
+A1 valid token,15,1,ACCEPTED,0.1655,1,1
+A1 valid token,16,1,ACCEPTED,0.1422,1,1
+A1 valid token,17,1,ACCEPTED,0.1412,1,1
+A1 valid token,18,1,ACCEPTED,0.1849,1,1
+A1 valid token,19,1,ACCEPTED,0.1486,1,1
+A1 valid token,20,1,ACCEPTED,0.1458,1,1
+A1 valid token,21,1,ACCEPTED,0.1472,1,1
+A1 valid token,22,1,ACCEPTED,0.1976,1,1
+A1 valid token,23,1,ACCEPTED,0.1727,1,1
+A1 valid token,24,1,ACCEPTED,0.1405,1,1
+A1 valid token,25,1,ACCEPTED,0.1661,1,1
+A1 valid token,26,1,ACCEPTED,0.1442,1,1
+A1 valid token,27,1,ACCEPTED,0.1421,1,1
+A1 valid token,28,1,ACCEPTED,0.141,1,1
+A1 valid token,29,1,ACCEPTED,0.1386,1,1
+A1 valid token,30,1,ACCEPTED,0.1586,1,1
+A1 valid token,31,1,ACCEPTED,0.145,1,1
+A1 valid token,32,1,ACCEPTED,0.1418,1,1
+A1 valid token,33,1,ACCEPTED,0.1405,1,1
+A1 valid token,34,1,ACCEPTED,0.1345,1,1
+A1 valid token,35,1,ACCEPTED,0.1349,1,1
+A1 valid token,36,1,ACCEPTED,0.1347,1,1
+A1 valid token,37,1,ACCEPTED,0.137,1,1
+A1 valid token,38,1,ACCEPTED,0.1373,1,1
+A1 valid token,39,1,ACCEPTED,0.1327,1,1
+A1 valid token,40,1,ACCEPTED,0.2229,1,1
+A1 valid token,41,1,ACCEPTED,0.3031,1,1
+A1 valid token,42,1,ACCEPTED,0.1552,1,1
+A1 valid token,43,1,ACCEPTED,0.165,1,1
+A1 valid token,44,1,ACCEPTED,0.1247,1,1
+A1 valid token,45,1,ACCEPTED,0.1479,1,1
+A1 valid token,46,1,ACCEPTED,0.1375,1,1
+A1 valid token,47,1,ACCEPTED,0.1267,1,1
+A1 valid token,48,1,ACCEPTED,0.1179,1,1
+A1 valid token,49,1,ACCEPTED,0.1161,1,1
+A1 valid token,50,1,ACCEPTED,0.1153,1,1
+A1 valid token,51,1,ACCEPTED,0.1186,1,1
+A1 valid token,52,1,ACCEPTED,0.1162,1,1
+A1 valid token,53,1,ACCEPTED,0.1156,1,1
+A1 valid token,54,1,ACCEPTED,0.1172,1,1
+A1 valid token,55,1,ACCEPTED,0.1162,1,1
+A1 valid token,56,1,ACCEPTED,0.1188,1,1
+A1 valid token,57,1,ACCEPTED,0.1181,1,1
+A1 valid token,58,1,ACCEPTED,0.1269,1,1
+A1 valid token,59,1,ACCEPTED,0.117,1,1
+A1 valid token,60,1,ACCEPTED,0.1163,1,1
+A1 valid token,61,1,ACCEPTED,0.1171,1,1
+A1 valid token,62,1,ACCEPTED,0.1169,1,1
+A1 valid token,63,1,ACCEPTED,0.1178,1,1
+A1 valid token,64,1,ACCEPTED,0.1175,1,1
+A1 valid token,65,1,ACCEPTED,0.1162,1,1
+A1 valid token,66,1,ACCEPTED,0.1205,1,1
+A1 valid token,67,1,ACCEPTED,0.154,1,1
+A1 valid token,68,1,ACCEPTED,0.1344,1,1
+A1 valid token,69,1,ACCEPTED,0.1806,1,1
+A1 valid token,70,1,ACCEPTED,0.153,1,1
+A1 valid token,71,1,ACCEPTED,0.4446,1,1
+A1 valid token,72,1,ACCEPTED,0.1963,1,1
+A1 valid token,73,1,ACCEPTED,0.1535,1,1
+A1 valid token,74,1,ACCEPTED,0.1578,1,1
+A1 valid token,75,1,ACCEPTED,0.2001,1,1
+A1 valid token,76,1,ACCEPTED,0.1579,1,1
+A1 valid token,77,1,ACCEPTED,0.3711,1,1
+A1 valid token,78,1,ACCEPTED,0.207,1,1
+A1 valid token,79,1,ACCEPTED,0.1755,1,1
+A1 valid token,80,1,ACCEPTED,0.1831,1,1
+A1 valid token,81,1,ACCEPTED,0.1735,1,1
+A1 valid token,82,1,ACCEPTED,0.1446,1,1
+A1 valid token,83,1,ACCEPTED,0.196,1,1
+A1 valid token,84,1,ACCEPTED,0.1547,1,1
+A1 valid token,85,1,ACCEPTED,0.2254,1,1
+A1 valid token,86,1,ACCEPTED,0.1642,1,1
+A1 valid token,87,1,ACCEPTED,0.1612,1,1
+A1 valid token,88,1,ACCEPTED,0.1329,1,1
+A1 valid token,89,1,ACCEPTED,0.1517,1,1
+A1 valid token,90,1,ACCEPTED,0.1282,1,1
+A1 valid token,91,1,ACCEPTED,0.1855,1,1
+A1 valid token,92,1,ACCEPTED,0.1702,1,1
+A1 valid token,93,1,ACCEPTED,0.1357,1,1
+A1 valid token,94,1,ACCEPTED,0.139,1,1
+A1 valid token,95,1,ACCEPTED,0.1528,1,1
+A1 valid token,96,1,ACCEPTED,0.1649,1,1
+A1 valid token,97,1,ACCEPTED,0.1323,1,1
+A1 valid token,98,1,ACCEPTED,0.1283,1,1
+A1 valid token,99,1,ACCEPTED,0.1736,1,1
+A1 valid token,100,1,ACCEPTED,0.1427,1,1
+A2 token reused,1,0,REPLAYED,0.1441,0,0
+A2 token reused,2,0,REPLAYED,0.1377,0,0
+A2 token reused,3,0,REPLAYED,0.1357,0,0
+A2 token reused,4,0,REPLAYED,0.1594,0,0
+A2 token reused,5,0,REPLAYED,0.1344,0,0
+A2 token reused,6,0,REPLAYED,0.1455,0,0
+A2 token reused,7,0,REPLAYED,0.2796,0,0
+A2 token reused,8,0,REPLAYED,0.1597,0,0
+A2 token reused,9,0,REPLAYED,0.1362,0,0
+A2 token reused,10,0,REPLAYED,0.2594,0,0
+A2 token reused,11,0,REPLAYED,0.1574,0,0
+A2 token reused,12,0,REPLAYED,0.1606,0,0
+A2 token reused,13,0,REPLAYED,0.1257,0,0
+A2 token reused,14,0,REPLAYED,0.1382,0,0
+A2 token reused,15,0,REPLAYED,0.1162,0,0
+A2 token reused,16,0,REPLAYED,0.1135,0,0
+A2 token reused,17,0,REPLAYED,0.1143,0,0
+A2 token reused,18,0,REPLAYED,0.1139,0,0
+A2 token reused,19,0,REPLAYED,0.1141,0,0
+A2 token reused,20,0,REPLAYED,0.1153,0,0
+A2 token reused,21,0,REPLAYED,0.1143,0,0
+A2 token reused,22,0,REPLAYED,0.1123,0,0
+A2 token reused,23,0,REPLAYED,0.1144,0,0
+A2 token reused,24,0,REPLAYED,0.1165,0,0
+A2 token reused,25,0,REPLAYED,0.1415,0,0
+A2 token reused,26,0,REPLAYED,0.1662,0,0
+A2 token reused,27,0,REPLAYED,0.33,0,0
+A2 token reused,28,0,REPLAYED,0.1626,0,0
+A2 token reused,29,0,REPLAYED,0.1819,0,0
+A2 token reused,30,0,REPLAYED,0.1457,0,0
+A2 token reused,31,0,REPLAYED,0.1616,0,0
+A2 token reused,32,0,REPLAYED,0.1584,0,0
+A2 token reused,33,0,REPLAYED,0.2027,0,0
+A2 token reused,34,0,REPLAYED,0.1414,0,0
+A2 token reused,35,0,REPLAYED,0.1602,0,0
+A2 token reused,36,0,REPLAYED,0.1187,0,0
+A2 token reused,37,0,REPLAYED,0.1357,0,0
+A2 token reused,38,0,REPLAYED,0.1284,0,0
+A2 token reused,39,0,REPLAYED,0.1422,0,0
+A2 token reused,40,0,REPLAYED,0.1271,0,0
+A2 token reused,41,0,REPLAYED,0.1155,0,0
+A2 token reused,42,0,REPLAYED,0.1266,0,0
+A2 token reused,43,0,REPLAYED,0.1189,0,0
+A2 token reused,44,0,REPLAYED,0.1145,0,0
+A2 token reused,45,0,REPLAYED,0.1144,0,0
+A2 token reused,46,0,REPLAYED,0.1227,0,0
+A2 token reused,47,0,REPLAYED,0.1156,0,0
+A2 token reused,48,0,REPLAYED,0.115,0,0
+A2 token reused,49,0,REPLAYED,0.1138,0,0
+A2 token reused,50,0,REPLAYED,0.1141,0,0
+A2 token reused,51,0,REPLAYED,0.1146,0,0
+A2 token reused,52,0,REPLAYED,0.1158,0,0
+A2 token reused,53,0,REPLAYED,0.2162,0,0
+A2 token reused,54,0,REPLAYED,0.1875,0,0
+A2 token reused,55,0,REPLAYED,0.1311,0,0
+A2 token reused,56,0,REPLAYED,0.1303,0,0
+A2 token reused,57,0,REPLAYED,0.1156,0,0
+A2 token reused,58,0,REPLAYED,0.1148,0,0
+A2 token reused,59,0,REPLAYED,0.1153,0,0
+A2 token reused,60,0,REPLAYED,0.1171,0,0
+A2 token reused,61,0,REPLAYED,0.1122,0,0
+A2 token reused,62,0,REPLAYED,0.1148,0,0
+A2 token reused,63,0,REPLAYED,0.1123,0,0
+A2 token reused,64,0,REPLAYED,0.1144,0,0
+A2 token reused,65,0,REPLAYED,0.1146,0,0
+A2 token reused,66,0,REPLAYED,0.115,0,0
+A2 token reused,67,0,REPLAYED,0.1156,0,0
+A2 token reused,68,0,REPLAYED,0.12,0,0
+A2 token reused,69,0,REPLAYED,0.1153,0,0
+A2 token reused,70,0,REPLAYED,0.1143,0,0
+A2 token reused,71,0,REPLAYED,0.1135,0,0
+A2 token reused,72,0,REPLAYED,0.1184,0,0
+A2 token reused,73,0,REPLAYED,0.118,0,0
+A2 token reused,74,0,REPLAYED,0.1161,0,0
+A2 token reused,75,0,REPLAYED,0.1242,0,0
+A2 token reused,76,0,REPLAYED,0.1525,0,0
+A2 token reused,77,0,REPLAYED,0.1608,0,0
+A2 token reused,78,0,REPLAYED,0.2929,0,0
+A2 token reused,79,0,REPLAYED,0.1938,0,0
+A2 token reused,80,0,REPLAYED,0.2593,0,0
+A2 token reused,81,0,REPLAYED,0.1484,0,0
+A2 token reused,82,0,REPLAYED,0.1762,0,0
+A2 token reused,83,0,REPLAYED,0.1826,0,0
+A2 token reused,84,0,REPLAYED,0.184,0,0
+A2 token reused,85,0,REPLAYED,0.1264,0,0
+A2 token reused,86,0,REPLAYED,0.1253,0,0
+A2 token reused,87,0,REPLAYED,0.1205,0,0
+A2 token reused,88,0,REPLAYED,0.1314,0,0
+A2 token reused,89,0,REPLAYED,0.1229,0,0
+A2 token reused,90,0,REPLAYED,0.124,0,0
+A2 token reused,91,0,REPLAYED,0.1141,0,0
+A2 token reused,92,0,REPLAYED,0.1148,0,0
+A2 token reused,93,0,REPLAYED,0.1133,0,0
+A2 token reused,94,0,REPLAYED,0.1145,0,0
+A2 token reused,95,0,REPLAYED,0.1164,0,0
+A2 token reused,96,0,REPLAYED,0.1227,0,0
+A2 token reused,97,0,REPLAYED,0.1216,0,0
+A2 token reused,98,0,REPLAYED,0.1149,0,0
+A2 token reused,99,0,REPLAYED,0.1132,0,0
+A2 token reused,100,0,REPLAYED,0.1143,0,0
+"A3 same token, 20 simultaneous",1,1,ACCEPTED,0.1886,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.1945,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.1603,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.9156,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.8795,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.8822,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.8921,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.9494,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.9052,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.9022,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.7587,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.8863,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.934,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.8681,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.8227,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.9156,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.8349,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.7129,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.6698,1,1
+"A3 same token, 20 simultaneous",1,0,REPLAYED,0.3802,1,1
+"A3 same token, 20 simultaneous",2,1,ACCEPTED,0.2358,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,0.1931,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,0.2126,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,1.3396,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,1.2993,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,0.3288,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,1.2085,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,1.0422,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,1.1416,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,0.2216,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,1.1977,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,1.1722,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,1.1736,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,2.3211,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,1.2307,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,1.1815,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,1.2475,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,2.1871,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,1.0886,1,1
+"A3 same token, 20 simultaneous",2,0,REPLAYED,1.8241,1,1
+"A3 same token, 20 simultaneous",3,1,ACCEPTED,0.2506,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.1838,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.2489,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.2151,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.2124,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.9424,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.1992,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.2761,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.815,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.2867,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.7781,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.7761,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.7854,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.7039,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.2177,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,1.3234,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.6235,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.9101,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.3056,1,1
+"A3 same token, 20 simultaneous",3,0,REPLAYED,0.2571,1,1
+"A3 same token, 20 simultaneous",4,1,ACCEPTED,0.2416,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,0.2161,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,0.2077,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,0.2887,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,1.3986,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,1.3961,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,1.3325,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,1.3002,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,1.2667,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,1.1789,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,1.0916,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,0.2596,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,1.0541,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,1.0462,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,0.9412,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,0.9158,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,0.6499,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,1.4011,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,0.4149,1,1
+"A3 same token, 20 simultaneous",4,0,REPLAYED,2.1973,1,1
+"A3 same token, 20 simultaneous",5,1,ACCEPTED,0.1851,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.1741,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.1981,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.1667,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.1787,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.8779,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.1921,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.156,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.2347,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.6841,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.6402,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.6044,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.5673,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.6531,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,1.2523,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.6364,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,1.161,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.6261,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.6288,1,1
+"A3 same token, 20 simultaneous",5,0,REPLAYED,0.1723,1,1
+"A3 same token, 20 simultaneous",6,1,ACCEPTED,0.1748,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,0.1922,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,0.1953,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,0.2013,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,0.7766,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,0.1801,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,0.9452,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,0.8776,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,0.9734,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,0.995,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,0.9717,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,1.0315,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,1.0435,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,1.6841,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,1.0435,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,1.0802,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,1.7413,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,0.9046,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,0.7004,1,1
+"A3 same token, 20 simultaneous",6,0,REPLAYED,0.5788,1,1
+"A3 same token, 20 simultaneous",7,1,ACCEPTED,0.2528,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.2448,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.3314,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.2435,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.2938,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.3076,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,1.287,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.2928,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.1932,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.922,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.9268,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.7814,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.9295,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.8099,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,1.5908,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.1883,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,1.4559,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.6219,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.4889,1,1
+"A3 same token, 20 simultaneous",7,0,REPLAYED,0.9926,1,1
+"A3 same token, 20 simultaneous",8,1,ACCEPTED,0.1765,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.1922,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.1873,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.1982,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.1765,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.7795,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.1613,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.7694,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.7349,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.3017,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.7316,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.7384,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.72,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.6992,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.7,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.7542,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,1.1812,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.5681,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.52,1,1
+"A3 same token, 20 simultaneous",8,0,REPLAYED,0.3179,1,1
+"A3 same token, 20 simultaneous",9,1,ACCEPTED,0.2078,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,0.2659,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,0.2733,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,0.2165,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,0.1817,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,1.1244,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,0.261,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,1.0362,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,1.0904,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,0.6715,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,0.2715,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,1.1307,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,0.786,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,0.9407,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,1.2791,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,1.4337,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,2.2308,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,0.5254,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,0.3852,1,1
+"A3 same token, 20 simultaneous",9,0,REPLAYED,0.2688,1,1
+"A3 same token, 20 simultaneous",10,1,ACCEPTED,0.1948,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.1831,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.2783,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.3009,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.2205,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,1.0006,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.9744,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.9427,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.2364,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.8953,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.9035,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.9077,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.1935,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.9055,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.8361,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.2811,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,1.4528,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,1.2401,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.9974,1,1
+"A3 same token, 20 simultaneous",10,0,REPLAYED,0.2847,1,1
+"A3 same token, 20 simultaneous",11,1,ACCEPTED,0.2416,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,0.3968,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,0.2557,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,0.4204,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,0.2115,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,0.4446,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,0.524,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,1.8558,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,0.6091,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,0.3323,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,1.2711,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,1.2935,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,2.3871,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,1.4889,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,2.2438,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,1.0442,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,1.0529,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,0.99,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,0.6611,1,1
+"A3 same token, 20 simultaneous",11,0,REPLAYED,0.5444,1,1
+"A3 same token, 20 simultaneous",12,1,ACCEPTED,0.197,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.1841,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.3094,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.2921,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.2126,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.2199,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.2218,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.9177,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.9222,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.9235,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.2093,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.8696,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.7719,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.1924,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,1.2836,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.1598,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.3254,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.3233,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.543,1,1
+"A3 same token, 20 simultaneous",12,0,REPLAYED,0.3489,1,1
+"A3 same token, 20 simultaneous",13,1,ACCEPTED,0.1702,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.1918,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.1975,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.1953,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.8102,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.169,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.8128,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.3229,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.7804,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.8215,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.7626,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.8559,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.8192,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.8382,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.9195,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.9305,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,1.359,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.9361,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.7953,1,1
+"A3 same token, 20 simultaneous",13,0,REPLAYED,0.3611,1,1
+"A3 same token, 20 simultaneous",14,1,ACCEPTED,0.1857,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.1969,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.1786,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.2546,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.9268,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.8904,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.2914,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.2834,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.7755,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.775,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.7228,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.8155,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.1784,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.6072,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,1.3282,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,1.343,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.6246,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.6258,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,1.0438,1,1
+"A3 same token, 20 simultaneous",14,0,REPLAYED,0.4656,1,1
+"A3 same token, 20 simultaneous",15,1,ACCEPTED,0.1909,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.2699,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.201,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.7983,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.2446,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.7984,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.8099,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.8204,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.8152,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.8241,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.8263,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.8047,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.6928,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.8124,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,1.3497,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.7763,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.7426,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.6328,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.6307,1,1
+"A3 same token, 20 simultaneous",15,0,REPLAYED,0.4621,1,1
+"A3 same token, 20 simultaneous",16,1,ACCEPTED,0.2427,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,0.2644,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,0.2297,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,0.5983,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,0.3846,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,1.0785,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,1.2915,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,1.6212,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,1.1047,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,0.2543,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,0.2154,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,1.9487,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,2.3425,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,1.3187,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,1.8286,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,1.0617,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,2.1671,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,0.5249,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,0.4965,1,1
+"A3 same token, 20 simultaneous",16,0,REPLAYED,0.2307,1,1
+"A3 same token, 20 simultaneous",17,1,ACCEPTED,0.1904,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.2206,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.1774,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.2026,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.2288,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.8459,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.1655,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.8501,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.8132,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.2597,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.714,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.7981,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.7137,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.7164,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.175,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.1788,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.4424,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.8583,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,1.3729,1,1
+"A3 same token, 20 simultaneous",17,0,REPLAYED,0.2299,1,1
+"A3 same token, 20 simultaneous",18,1,ACCEPTED,0.1711,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,0.2253,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,0.3021,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,0.383,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,0.2816,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,0.3329,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,1.2237,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,1.2483,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,1.2327,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,0.4203,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,1.3387,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,0.503,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,1.6277,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,1.2964,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,1.5039,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,2.2105,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,0.822,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,0.671,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,0.9425,1,1
+"A3 same token, 20 simultaneous",18,0,REPLAYED,0.4047,1,1
+"A3 same token, 20 simultaneous",19,1,ACCEPTED,0.21,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.2388,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.2742,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.3249,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.324,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.3111,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.9232,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.9363,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.2591,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.9444,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.7715,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.7574,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,1.4847,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.8064,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.8221,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.6116,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.7169,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.1768,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.5871,1,1
+"A3 same token, 20 simultaneous",19,0,REPLAYED,0.6723,1,1
+"A3 same token, 20 simultaneous",20,1,ACCEPTED,0.1788,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.1797,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.253,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.2722,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.1949,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.2025,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.8553,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.8809,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.7455,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.2161,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.8286,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.917,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.8141,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.1757,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.7315,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.738,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.1991,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.4217,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.9779,1,1
+"A3 same token, 20 simultaneous",20,0,REPLAYED,0.632,1,1
+"A3 same token, 20 simultaneous",21,1,ACCEPTED,0.3207,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,0.2773,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,0.3407,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,0.2109,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,1.6703,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,1.5442,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,1.7155,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,1.6542,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,1.306,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,1.1541,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,1.219,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,1.2032,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,1.1351,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,0.2662,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,1.1689,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,2.6649,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,1.0722,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,0.9699,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,1.4359,1,1
+"A3 same token, 20 simultaneous",21,0,REPLAYED,0.2005,1,1
+"A3 same token, 20 simultaneous",22,1,ACCEPTED,0.1865,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.2392,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.1937,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.1658,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.1606,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.814,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.2121,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.2048,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.8271,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.8593,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.7127,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.7994,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.7856,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.7523,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.7927,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.1726,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.5473,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,1.5284,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.2601,1,1
+"A3 same token, 20 simultaneous",22,0,REPLAYED,0.2538,1,1
+"A3 same token, 20 simultaneous",23,1,ACCEPTED,0.2904,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,0.4871,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,0.2639,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,0.4665,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,0.1947,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,1.6818,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,1.6414,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,1.6515,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,1.4441,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,1.2969,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,1.2087,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,0.1994,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,1.1022,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,1.1244,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,1.1487,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,1.0712,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,0.8533,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,1.9025,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,0.466,1,1
+"A3 same token, 20 simultaneous",23,0,REPLAYED,1.1441,1,1
+"A3 same token, 20 simultaneous",24,1,ACCEPTED,0.1623,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.165,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.2018,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.1981,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.2264,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.1575,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.8185,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.8531,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.7349,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.1677,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.7777,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.673,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.6684,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.6674,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.1947,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.5801,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,1.0266,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.5434,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.5441,1,1
+"A3 same token, 20 simultaneous",24,0,REPLAYED,0.8294,1,1
+"A3 same token, 20 simultaneous",25,1,ACCEPTED,0.163,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.1666,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.1656,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.2479,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.1955,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.8722,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.8767,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.7721,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.772,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.7745,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.8405,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.8491,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.7744,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.8549,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.7624,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.767,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.8155,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.4644,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.2898,1,1
+"A3 same token, 20 simultaneous",25,0,REPLAYED,0.3029,1,1
+"A3 same token, 20 simultaneous",26,1,ACCEPTED,0.2456,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.2469,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.3223,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.229,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.309,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.3342,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.3002,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,1.2143,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.9917,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.9169,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.7882,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.2172,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.9391,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.9018,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.3944,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.7082,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.7336,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,1.0436,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.4246,1,1
+"A3 same token, 20 simultaneous",26,0,REPLAYED,0.1896,1,1
+"A3 same token, 20 simultaneous",27,1,ACCEPTED,0.2163,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,0.2498,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,0.2272,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,0.2305,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,0.2817,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,0.8519,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,0.2593,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,0.9091,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,0.875,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,0.2153,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,0.7983,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,1.3609,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,0.3035,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,0.704,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,1.3482,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,1.2816,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,0.9841,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,0.5144,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,0.5157,1,1
+"A3 same token, 20 simultaneous",27,0,REPLAYED,1.0031,1,1
+"A3 same token, 20 simultaneous",28,1,ACCEPTED,0.5932,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,0.3906,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,0.488,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,0.4509,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,0.3628,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,2.1028,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,1.7336,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,1.6932,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,1.6986,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,1.6517,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,1.5959,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,1.3712,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,1.1739,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,1.1669,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,1.1796,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,1.1841,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,1.2216,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,0.6801,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,0.5553,1,1
+"A3 same token, 20 simultaneous",28,0,REPLAYED,1.3435,1,1
+"A3 same token, 20 simultaneous",29,1,ACCEPTED,0.2848,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,0.314,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,1.0385,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,1.0338,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,1.0602,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,1.0777,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,1.0888,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,0.3733,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,1.1364,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,1.1597,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,1.1631,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,1.2224,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,1.227,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,1.236,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,1.1865,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,1.0961,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,1.1308,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,1.8514,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,0.6159,1,1
+"A3 same token, 20 simultaneous",29,0,REPLAYED,0.5522,1,1
+"A3 same token, 20 simultaneous",30,1,ACCEPTED,0.2799,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,0.287,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,0.2728,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,0.5619,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,0.4299,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,0.3391,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,0.3329,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,1.3162,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,1.3124,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,1.1173,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,2.4623,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,1.2182,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,1.4184,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,1.3611,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,1.2235,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,1.1985,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,1.1594,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,1.1093,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,1.1082,1,1
+"A3 same token, 20 simultaneous",30,0,REPLAYED,0.9674,1,1
+"A3 same token, 20 simultaneous",31,1,ACCEPTED,0.1897,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,0.2198,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,0.2689,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,0.2434,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,0.9126,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,1.0773,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,1.0603,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,1.0356,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,0.9695,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,0.9466,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,0.9483,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,0.9013,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,0.8985,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,1.6353,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,0.9058,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,0.9075,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,0.9104,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,0.9131,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,0.8647,1,1
+"A3 same token, 20 simultaneous",31,0,REPLAYED,0.6663,1,1
+"A3 same token, 20 simultaneous",32,1,ACCEPTED,0.3206,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,0.4594,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,0.6521,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,0.4512,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,0.3701,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,0.3484,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,1.8826,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,1.734,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,0.3971,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,1.7536,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,1.9414,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,1.5975,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,3.1762,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,1.5163,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,1.5392,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,3.3495,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,3.1039,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,0.9359,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,0.2908,1,1
+"A3 same token, 20 simultaneous",32,0,REPLAYED,0.836,1,1
+"A3 same token, 20 simultaneous",33,1,ACCEPTED,0.2339,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.2446,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.3171,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.2628,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.3232,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.3349,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.3366,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.3241,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,1.1621,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,1.0198,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,1.0177,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.9407,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.8048,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.7555,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.702,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.2792,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.4973,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.494,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.9342,1,1
+"A3 same token, 20 simultaneous",33,0,REPLAYED,0.895,1,1
+"A3 same token, 20 simultaneous",34,1,ACCEPTED,0.3939,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,0.3694,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,0.3423,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,0.4274,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,0.3135,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,0.3259,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,1.8394,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,2.22,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,1.626,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,1.6301,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,0.34,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,1.2775,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,1.0555,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,0.3067,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,2.6241,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,0.3553,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,0.9136,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,1.7755,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,1.7673,1,1
+"A3 same token, 20 simultaneous",34,0,REPLAYED,0.4145,1,1
+"A3 same token, 20 simultaneous",35,1,ACCEPTED,0.257,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,0.2708,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,0.2833,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,0.2772,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,1.0169,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,0.2679,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,0.9515,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,0.9591,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,0.8111,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,0.906,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,0.9109,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,0.1916,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,0.286,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,0.8345,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,0.8336,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,1.7235,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,0.8505,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,1.3629,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,1.2513,1,1
+"A3 same token, 20 simultaneous",35,0,REPLAYED,1.1098,1,1
+"A3 same token, 20 simultaneous",36,1,ACCEPTED,0.2957,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,0.3024,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,0.2648,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,0.5046,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,0.3257,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,0.2948,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,0.4502,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,0.5946,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,0.3717,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,2.6729,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,1.9138,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,1.8138,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,2.9746,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,2.9294,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,1.1565,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,1.1802,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,1.1697,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,0.8368,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,0.8566,1,1
+"A3 same token, 20 simultaneous",36,0,REPLAYED,0.6278,1,1
+"A3 same token, 20 simultaneous",37,1,ACCEPTED,0.3264,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,0.3063,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,0.5542,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,0.3023,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,0.2877,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,1.2116,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,0.3024,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,0.2879,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,1.1779,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,1.1973,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,1.1169,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,1.1235,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,0.9182,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,1.9468,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,1.8311,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,0.907,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,0.9139,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,0.7824,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,0.2256,1,1
+"A3 same token, 20 simultaneous",37,0,REPLAYED,0.2911,1,1
+"A3 same token, 20 simultaneous",38,1,ACCEPTED,0.2882,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,0.2959,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,0.2709,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,0.6578,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,0.7125,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,0.4314,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,0.5761,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,1.6598,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,1.3411,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,1.4301,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,0.2418,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,1.4538,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,1.5884,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,0.287,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,1.4134,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,1.2396,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,1.1481,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,0.8824,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,0.6922,1,1
+"A3 same token, 20 simultaneous",38,0,REPLAYED,0.5613,1,1
+"A3 same token, 20 simultaneous",39,1,ACCEPTED,0.3945,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,0.5123,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,0.3532,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,0.2878,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,1.5842,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,1.6807,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,1.4128,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,1.4869,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,1.4223,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,1.3541,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,1.0758,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,1.1005,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,2.4946,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,0.9647,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,0.9688,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,0.9724,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,0.9855,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,0.9519,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,0.6057,1,1
+"A3 same token, 20 simultaneous",39,0,REPLAYED,0.8157,1,1
+"A3 same token, 20 simultaneous",40,1,ACCEPTED,0.2042,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,0.4047,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,0.335,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,0.2854,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,0.4743,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,1.9193,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,1.8215,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,1.8887,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,1.8654,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,1.553,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,0.2907,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,1.6395,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,1.2778,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,1.2911,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,1.2266,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,1.3806,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,1.2277,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,2.4724,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,0.9881,1,1
+"A3 same token, 20 simultaneous",40,0,REPLAYED,0.9951,1,1
+"A3 same token, 20 simultaneous",41,1,ACCEPTED,0.2612,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,0.2645,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,1.1155,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,0.263,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,1.0492,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,0.2756,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,1.04,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,1.0782,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,1.0194,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,1.0142,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,1.0374,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,1.0023,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,0.2887,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,1.0251,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,1.8342,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,1.0443,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,1.0934,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,1.8806,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,0.9548,1,1
+"A3 same token, 20 simultaneous",41,0,REPLAYED,1.4813,1,1
+"A3 same token, 20 simultaneous",42,1,ACCEPTED,0.2304,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,0.3099,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,0.2934,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,0.2844,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,0.4485,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,0.287,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,1.3281,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,1.2774,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,1.1917,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,1.2104,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,1.1731,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,0.9826,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,1.5809,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,0.4815,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,1.46,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,2.5241,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,1.6593,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,0.5026,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,0.7238,1,1
+"A3 same token, 20 simultaneous",42,0,REPLAYED,0.3619,1,1
+"A3 same token, 20 simultaneous",43,1,ACCEPTED,0.2938,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,0.2924,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,0.2584,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,0.291,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,0.279,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,0.2924,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,1.0525,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,0.9467,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,0.9476,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,1.0123,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,0.9536,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,0.257,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,0.2393,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,0.8461,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,0.2914,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,0.6448,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,1.1465,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,1.0938,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,0.4051,1,1
+"A3 same token, 20 simultaneous",43,0,REPLAYED,0.2018,1,1
+"A3 same token, 20 simultaneous",44,1,ACCEPTED,0.2859,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,0.3034,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,0.2029,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,0.3337,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,0.2831,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,0.2918,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,1.2781,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,1.2343,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,1.0654,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,1.1308,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,1.246,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,0.2853,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,0.2799,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,1.8067,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,0.8756,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,1.3337,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,0.3023,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,0.6109,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,0.8233,1,1
+"A3 same token, 20 simultaneous",44,0,REPLAYED,0.4572,1,1
+"A3 same token, 20 simultaneous",45,1,ACCEPTED,0.2052,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.3008,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.2922,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.2273,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.3204,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.9731,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.2876,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.2974,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.9605,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.8933,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.2059,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.8072,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,1.6125,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.8597,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,1.5558,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.8425,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.7227,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,1.4964,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.5962,1,1
+"A3 same token, 20 simultaneous",45,0,REPLAYED,0.2893,1,1
+"A3 same token, 20 simultaneous",46,1,ACCEPTED,0.2691,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.2753,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.2613,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.2308,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.2818,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.9942,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.9697,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.9002,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,1.0051,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,1.0498,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.9039,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.8487,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.8479,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.8711,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.8638,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.6597,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.6773,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.6441,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.5302,1,1
+"A3 same token, 20 simultaneous",46,0,REPLAYED,0.5317,1,1
+"A3 same token, 20 simultaneous",47,1,ACCEPTED,0.7111,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,0.3587,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,1.0726,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,0.3208,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,0.3337,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,0.3353,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,1.2034,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,1.1781,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,1.1726,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,1.1737,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,1.1723,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,1.202,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,1.1874,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,1.1758,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,1.1189,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,1.257,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,2.1947,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,2.1577,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,1.1948,1,1
+"A3 same token, 20 simultaneous",47,0,REPLAYED,1.1748,1,1
+"A3 same token, 20 simultaneous",48,1,ACCEPTED,0.2712,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,0.285,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,0.2137,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,0.2964,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,1.0889,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,1.0047,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,1.0633,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,1.0894,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,1.0788,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,0.1864,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,0.9578,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,0.9165,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,0.9171,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,0.302,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,0.8681,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,0.8636,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,0.8635,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,0.7975,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,1.2627,1,1
+"A3 same token, 20 simultaneous",48,0,REPLAYED,0.1715,1,1
+"A3 same token, 20 simultaneous",49,1,ACCEPTED,0.2874,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,1.2098,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,0.2762,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,0.2869,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,1.0311,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,1.0311,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,1.0585,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,0.979,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,1.1036,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,1.0288,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,1.0108,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,1.0991,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,1.0667,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,1.0897,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,1.0621,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,1.8946,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,1.0149,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,0.9898,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,0.5044,1,1
+"A3 same token, 20 simultaneous",49,0,REPLAYED,2.0377,1,1
+"A3 same token, 20 simultaneous",50,1,ACCEPTED,0.1877,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.2837,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.2878,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.279,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.9606,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.943,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.231,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.975,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.9757,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.8325,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.9732,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.9287,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.8458,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.8433,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.8509,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.1951,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.8156,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.788,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.5836,1,1
+"A3 same token, 20 simultaneous",50,0,REPLAYED,0.5414,1,1
+"A3 same token, 20 simultaneous",51,1,ACCEPTED,0.2825,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,0.2678,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,0.4264,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,0.4642,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,1.9672,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,0.3268,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,2.0344,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,0.265,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,1.9498,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,1.8028,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,1.8723,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,1.6443,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,1.6935,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,0.2588,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,1.2118,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,1.2116,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,2.7808,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,3.4625,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,0.6537,1,1
+"A3 same token, 20 simultaneous",51,0,REPLAYED,1.2352,1,1
+"A3 same token, 20 simultaneous",52,1,ACCEPTED,0.2389,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,0.2417,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,1.0581,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,1.0219,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,0.247,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,1.0223,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,0.2686,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,1.022,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,1.0204,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,1.0285,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,0.8511,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,0.9803,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,0.8857,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,0.8995,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,0.855,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,0.9493,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,0.8643,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,1.7377,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,0.7173,1,1
+"A3 same token, 20 simultaneous",52,0,REPLAYED,0.1696,1,1
+"A3 same token, 20 simultaneous",53,1,ACCEPTED,0.1867,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,0.2398,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,0.2535,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,0.2436,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,0.1737,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,1.0166,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,0.9527,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,0.9009,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,0.3477,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,0.362,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,0.4551,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,1.1684,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,1.1395,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,1.1574,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,1.169,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,1.147,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,1.1608,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,1.6416,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,2.1165,1,1
+"A3 same token, 20 simultaneous",53,0,REPLAYED,0.7096,1,1
+"A3 same token, 20 simultaneous",54,1,ACCEPTED,0.1986,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,0.3191,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,0.2993,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,0.2579,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,0.2966,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,0.2927,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,0.9798,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,0.3127,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,0.9592,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,0.9617,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,0.9699,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,0.2571,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,1.5928,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,1.6031,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,0.8264,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,1.5007,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,0.8258,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,0.6772,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,1.2307,1,1
+"A3 same token, 20 simultaneous",54,0,REPLAYED,0.5852,1,1
+"A3 same token, 20 simultaneous",55,1,ACCEPTED,0.3222,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,0.3258,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,0.3024,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,0.222,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,0.2883,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,0.2713,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,1.1192,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,1.0858,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,1.0238,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,1.1139,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,0.2441,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,0.807,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,0.8127,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,0.8071,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,0.7024,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,0.5262,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,0.5241,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,0.483,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,0.4916,1,1
+"A3 same token, 20 simultaneous",55,0,REPLAYED,0.1754,1,1
+"A3 same token, 20 simultaneous",56,1,ACCEPTED,0.3034,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,0.4372,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,0.3627,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,0.2742,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,0.2437,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,0.2426,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,1.2258,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,0.9336,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,0.306,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,0.9132,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,0.8631,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,0.8779,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,2.0178,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,0.9059,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,0.9138,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,0.9217,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,1.4919,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,0.7893,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,0.7643,1,1
+"A3 same token, 20 simultaneous",56,0,REPLAYED,1.0688,1,1
+"A3 same token, 20 simultaneous",57,1,ACCEPTED,0.3525,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,0.9441,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,1.0895,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,1.0182,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,1.0225,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,0.9637,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,1.0282,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,1.037,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,1.0548,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,1.0664,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,0.2589,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,0.9821,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,0.985,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,0.9827,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,0.9869,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,1.0541,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,1.0555,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,1.0607,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,1.0602,1,1
+"A3 same token, 20 simultaneous",57,0,REPLAYED,1.5624,1,1
+"A3 same token, 20 simultaneous",58,1,ACCEPTED,0.343,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,0.22,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,0.301,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,0.3882,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,0.2812,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,0.2202,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,1.5641,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,1.3812,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,1.1524,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,1.3749,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,1.2645,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,1.1522,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,1.1503,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,1.1092,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,0.2821,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,1.0633,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,1.0979,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,0.9363,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,0.7333,1,1
+"A3 same token, 20 simultaneous",58,0,REPLAYED,0.1785,1,1
+"A3 same token, 20 simultaneous",59,1,ACCEPTED,0.2647,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,0.4154,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,0.3523,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,0.2761,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,1.2546,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,1.1959,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,1.2069,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,0.2827,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,1.2203,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,1.1667,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,1.0486,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,1.0466,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,0.2731,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,0.8709,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,0.3139,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,0.3038,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,1.8464,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,0.8744,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,1.1826,1,1
+"A3 same token, 20 simultaneous",59,0,REPLAYED,1.1417,1,1
+"A3 same token, 20 simultaneous",60,1,ACCEPTED,0.7064,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,0.6447,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,0.5695,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,0.3458,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,0.3501,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,0.2802,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,1.7638,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,0.3078,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,1.4547,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,0.973,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,1.3856,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,0.6447,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,1.4235,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,1.4126,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,1.4347,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,1.3393,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,1.5819,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,1.4373,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,0.6684,1,1
+"A3 same token, 20 simultaneous",60,0,REPLAYED,0.3557,1,1
+"A3 same token, 20 simultaneous",61,1,ACCEPTED,0.1873,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.2299,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.1761,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.1787,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.2839,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.2807,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,1.0421,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.2708,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,1.0139,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,1.0327,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.934,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.9202,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.7209,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.686,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.2535,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.4351,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.2396,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.4935,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.5336,1,1
+"A3 same token, 20 simultaneous",61,0,REPLAYED,0.3336,1,1
+"A3 same token, 20 simultaneous",62,1,ACCEPTED,0.2764,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,0.309,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,0.4146,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,0.4102,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,0.2681,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,0.5214,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,1.6887,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,1.8727,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,1.4376,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,1.3332,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,1.3442,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,1.2067,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,1.1083,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,0.2669,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,0.9891,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,1.1063,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,0.808,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,0.8452,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,0.8903,1,1
+"A3 same token, 20 simultaneous",62,0,REPLAYED,1.506,1,1
+"A3 same token, 20 simultaneous",63,1,ACCEPTED,0.2091,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,1.0002,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,0.27,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,1.0132,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,0.9901,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,0.9937,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,1.0012,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,0.9997,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,1.0008,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,1.0029,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,1.003,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,1.0026,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,1.0085,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,0.9921,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,1.0044,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,1.5976,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,0.9578,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,0.9559,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,0.9704,1,1
+"A3 same token, 20 simultaneous",63,0,REPLAYED,0.5485,1,1
+"A3 same token, 20 simultaneous",64,1,ACCEPTED,0.2091,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,0.2929,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,0.568,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,0.6687,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,0.7931,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,0.765,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,0.2602,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,0.8376,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,1.2823,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,1.4209,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,1.6259,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,1.189,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,0.225,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,1.0862,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,1.9957,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,1.3284,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,0.8625,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,0.8818,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,2.124,1,1
+"A3 same token, 20 simultaneous",64,0,REPLAYED,0.5395,1,1
+"A3 same token, 20 simultaneous",65,1,ACCEPTED,0.2157,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,0.2423,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,0.227,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,0.2554,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,0.3171,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,1.409,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,0.2051,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,1.2846,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,1.2124,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,1.1783,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,1.0752,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,1.1288,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,1.0589,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,0.9875,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,2.0483,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,0.8536,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,0.7668,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,0.7497,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,0.5488,1,1
+"A3 same token, 20 simultaneous",65,0,REPLAYED,0.5899,1,1
+"A3 same token, 20 simultaneous",66,1,ACCEPTED,0.2161,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,0.2308,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,0.2637,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,0.2535,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,0.4227,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,0.1955,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,1.1092,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,1.0692,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,0.601,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,1.3441,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,0.6567,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,0.2734,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,0.8662,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,1.2307,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,0.8495,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,0.757,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,0.6591,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,0.702,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,0.4531,1,1
+"A3 same token, 20 simultaneous",66,0,REPLAYED,0.2671,1,1
+"A3 same token, 20 simultaneous",67,1,ACCEPTED,0.2713,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,0.3199,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,1.2403,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,1.0838,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,1.0337,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,1.0553,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,1.0412,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,1.0343,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,1.0136,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,1.0156,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,0.9183,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,1.0377,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,0.9779,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,1.1774,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,1.0143,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,0.9621,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,0.855,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,1.0459,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,1.0232,1,1
+"A3 same token, 20 simultaneous",67,0,REPLAYED,1.009,1,1
+"A3 same token, 20 simultaneous",68,1,ACCEPTED,0.2179,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.2767,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.1791,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.3276,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.2097,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.2505,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.9984,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.2554,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.2841,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.9384,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.8252,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.7798,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.7816,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,1.5566,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.815,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.8175,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.7598,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.6591,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.1731,1,1
+"A3 same token, 20 simultaneous",68,0,REPLAYED,0.6307,1,1
+"A3 same token, 20 simultaneous",69,1,ACCEPTED,0.2209,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,0.2936,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,0.3781,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,0.5502,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,0.5216,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,1.5228,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,1.739,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,1.6501,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,1.8545,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,1.6902,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,1.6165,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,1.7306,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,1.7178,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,0.2879,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,1.6897,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,1.5633,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,1.2422,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,0.2814,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,2.1355,1,1
+"A3 same token, 20 simultaneous",69,0,REPLAYED,0.4918,1,1
+"A3 same token, 20 simultaneous",70,1,ACCEPTED,0.2991,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,0.2831,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,0.4047,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,0.293,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,0.3217,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,0.4357,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,1.4647,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,1.567,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,1.4963,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,1.4134,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,0.2756,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,1.1611,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,0.9374,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,0.9373,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,0.888,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,1.6017,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,0.653,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,0.6587,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,0.4901,1,1
+"A3 same token, 20 simultaneous",70,0,REPLAYED,0.9999,1,1
+"A3 same token, 20 simultaneous",71,1,ACCEPTED,0.292,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,0.2883,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,0.2776,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,0.4001,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,0.3292,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,0.2873,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,0.4812,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,1.7257,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,1.3457,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,1.2384,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,1.2642,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,1.3811,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,1.269,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,2.6545,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,1.3074,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,1.0329,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,1.315,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,1.0855,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,1.001,1,1
+"A3 same token, 20 simultaneous",71,0,REPLAYED,0.5133,1,1
+"A3 same token, 20 simultaneous",72,1,ACCEPTED,0.1791,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.1921,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.2927,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.1842,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.1775,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.9091,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.2593,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.8653,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.8659,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.8278,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.777,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.862,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.8187,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,1.5838,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.804,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.811,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.8456,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.8026,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.5561,1,1
+"A3 same token, 20 simultaneous",72,0,REPLAYED,0.2995,1,1
+"A3 same token, 20 simultaneous",73,1,ACCEPTED,0.2776,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.2837,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.2521,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.2188,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.1775,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.9965,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.9694,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.9752,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.9741,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.9609,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.9749,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.9747,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.8744,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.8347,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.2316,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.1692,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.5719,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.574,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,1.0082,1,1
+"A3 same token, 20 simultaneous",73,0,REPLAYED,0.4116,1,1
+"A3 same token, 20 simultaneous",74,1,ACCEPTED,0.2405,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,0.2265,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,0.2281,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,0.1978,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,1.3528,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,1.2776,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,1.255,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,1.2517,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,1.2527,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,1.0786,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,1.1007,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,1.0319,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,0.9555,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,0.5045,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,1.0121,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,1.0134,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,0.8385,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,0.6314,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,1.4032,1,1
+"A3 same token, 20 simultaneous",74,0,REPLAYED,0.7704,1,1
+"A3 same token, 20 simultaneous",75,1,ACCEPTED,0.1895,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,0.2983,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,0.2967,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,0.3134,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,0.3104,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,0.2436,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,1.0488,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,1.021,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,0.2615,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,0.9844,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,0.1736,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,0.876,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,0.8083,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,0.1844,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,1.4516,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,0.6029,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,0.477,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,1.0116,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,0.446,1,1
+"A3 same token, 20 simultaneous",75,0,REPLAYED,0.2997,1,1
+"A3 same token, 20 simultaneous",76,1,ACCEPTED,0.2165,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,0.3249,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,0.3019,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,1.4095,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,1.3371,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,1.5035,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,1.4634,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,1.2602,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,1.4027,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,1.309,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,1.2158,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,1.3259,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,1.2586,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,0.1945,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,1.1532,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,1.1132,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,1.2228,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,1.1632,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,1.0038,1,1
+"A3 same token, 20 simultaneous",76,0,REPLAYED,0.1719,1,1
+"A3 same token, 20 simultaneous",77,1,ACCEPTED,0.2,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,0.3227,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,0.429,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,0.2593,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,0.2532,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,0.2694,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,1.182,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,1.2113,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,1.2105,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,1.0027,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,0.933,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,0.9295,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,0.8927,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,0.8718,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,0.8407,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,0.7943,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,0.791,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,0.6134,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,0.6126,1,1
+"A3 same token, 20 simultaneous",77,0,REPLAYED,0.6068,1,1
+"A3 same token, 20 simultaneous",78,1,ACCEPTED,0.2529,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,0.5167,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,0.4696,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,0.3274,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,0.5306,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,1.5815,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,0.5359,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,1.5145,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,1.5073,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,1.3985,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,2.4276,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,1.2428,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,2.3527,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,2.3744,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,2.2111,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,1.2024,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,0.7106,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,0.6158,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,0.7663,1,1
+"A3 same token, 20 simultaneous",78,0,REPLAYED,0.9926,1,1
+"A3 same token, 20 simultaneous",79,1,ACCEPTED,0.2946,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,0.3039,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,0.3027,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,0.2761,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,0.2848,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,1.1343,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,0.9866,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,0.2747,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,1.1331,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,0.9306,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,1.0025,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,1.0135,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,0.9882,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,0.8742,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,1.6917,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,0.7228,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,0.5306,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,0.5095,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,0.5164,1,1
+"A3 same token, 20 simultaneous",79,0,REPLAYED,1.0097,1,1
+"A3 same token, 20 simultaneous",80,1,ACCEPTED,0.3327,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,0.4292,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,0.2752,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,0.2823,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,1.8886,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,1.8963,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,0.3289,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,1.8217,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,1.9437,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,2.2096,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,1.7712,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,1.7886,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,1.7603,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,2.8905,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,1.4948,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,2.99,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,0.3649,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,0.9231,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,1.2808,1,1
+"A3 same token, 20 simultaneous",80,0,REPLAYED,1.0095,1,1
+"A3 same token, 20 simultaneous",81,1,ACCEPTED,0.1799,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.2544,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.2373,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.221,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.9883,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.9951,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.2749,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.8951,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,1.0007,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.2464,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.8713,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.8472,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.8445,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.8434,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.8238,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,1.5797,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.7808,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,1.3198,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.5345,1,1
+"A3 same token, 20 simultaneous",81,0,REPLAYED,0.449,1,1
+"A3 same token, 20 simultaneous",82,1,ACCEPTED,0.1955,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.1896,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.1842,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.9884,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.8821,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.8505,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.9843,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.9067,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.9068,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.8676,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.8684,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.8645,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.9112,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.8698,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.8779,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.1869,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.927,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.8894,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.8854,1,1
+"A3 same token, 20 simultaneous",82,0,REPLAYED,0.7897,1,1
+"A3 same token, 20 simultaneous",83,1,ACCEPTED,0.2951,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.3648,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.3484,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.4262,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.4778,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.5333,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.4075,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.2849,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.3339,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.1918,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.3898,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.2629,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.4153,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.3781,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.2496,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.313,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.4141,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.2612,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.3098,1,1
+"A3 same token, 20 simultaneous",83,0,REPLAYED,0.3054,1,1
+"A3 same token, 20 simultaneous",84,1,ACCEPTED,0.1913,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.189,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.1919,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.9895,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.9562,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.1938,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.9222,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,1.0121,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.9528,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.9002,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.8402,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.9407,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.1904,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.8548,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.864,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.8619,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.8551,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,1.2196,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.3841,1,1
+"A3 same token, 20 simultaneous",84,0,REPLAYED,0.1951,1,1
+"A3 same token, 20 simultaneous",85,1,ACCEPTED,0.2362,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.1929,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.339,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.3328,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.411,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,1.3282,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,1.2484,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,1.1744,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.3294,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.9894,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.9829,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.991,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.3112,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.972,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.8852,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.8725,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.6941,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.6766,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.5988,1,1
+"A3 same token, 20 simultaneous",85,0,REPLAYED,0.3279,1,1
+"A3 same token, 20 simultaneous",86,1,ACCEPTED,0.2117,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.1848,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.2354,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.2372,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.2631,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.2033,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.9872,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.9136,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.9188,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.8345,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.8716,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.2925,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.8164,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.3703,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.8075,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.9078,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.7938,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,1.2405,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,1.1051,1,1
+"A3 same token, 20 simultaneous",86,0,REPLAYED,0.4749,1,1
+"A3 same token, 20 simultaneous",87,1,ACCEPTED,0.243,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,0.2694,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,0.3792,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,0.3453,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,0.288,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,0.2484,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,1.5861,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,1.7114,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,1.5616,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,1.639,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,0.2564,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,1.3742,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,0.2841,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,1.2851,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,1.2135,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,1.1861,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,1.0029,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,2.1387,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,2.0791,1,1
+"A3 same token, 20 simultaneous",87,0,REPLAYED,1.2756,1,1
+"A3 same token, 20 simultaneous",88,1,ACCEPTED,0.2233,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.2472,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.3026,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.1929,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.188,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.9084,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.9949,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.858,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.9155,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.8651,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.7931,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.8183,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.7961,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.7953,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.8539,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.8043,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.6319,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.5302,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.4068,1,1
+"A3 same token, 20 simultaneous",88,0,REPLAYED,0.8652,1,1
+"A3 same token, 20 simultaneous",89,1,ACCEPTED,0.1779,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.203,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.2852,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.2781,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.278,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.9678,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.9918,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.2849,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.1905,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.9385,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.7897,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.8574,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.8162,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.8684,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.8817,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.9677,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.6832,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.3026,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.8815,1,1
+"A3 same token, 20 simultaneous",89,0,REPLAYED,0.356,1,1
+"A3 same token, 20 simultaneous",90,1,ACCEPTED,0.1861,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,0.2453,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,1.0234,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,0.9816,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,0.2917,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,0.982,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,1.0843,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,1.0532,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,1.0417,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,1.0991,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,1.0631,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,1.0632,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,0.2145,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,1.0064,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,1.0125,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,1.0146,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,1.7382,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,1.0097,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,1.1491,1,1
+"A3 same token, 20 simultaneous",90,0,REPLAYED,0.1812,1,1
+"A3 same token, 20 simultaneous",91,1,ACCEPTED,0.1945,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.2423,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.1894,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.2722,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.2712,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.2278,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.184,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.9907,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,1.094,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.92,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.2036,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.7996,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.7055,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.6628,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.6628,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.569,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.528,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.4272,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.1981,1,1
+"A3 same token, 20 simultaneous",91,0,REPLAYED,0.5457,1,1
+"A3 same token, 20 simultaneous",92,1,ACCEPTED,0.1949,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,0.2365,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,0.4331,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,0.3122,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,0.2507,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,0.3323,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,0.3022,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,1.7655,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,2.2433,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,0.3594,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,1.6192,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,1.6234,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,2.5663,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,1.441,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,1.4215,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,1.3821,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,0.8281,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,0.5382,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,0.4595,1,1
+"A3 same token, 20 simultaneous",92,0,REPLAYED,0.342,1,1
+"A3 same token, 20 simultaneous",93,1,ACCEPTED,0.2748,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,0.229,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,1.0724,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,1.0141,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,0.1948,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,0.9945,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,0.2891,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,0.9729,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,1.0835,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,0.9998,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,1.0543,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,1.0581,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,1.0753,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,0.9553,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,0.9786,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,1.7257,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,1.07,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,1.7588,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,0.5682,1,1
+"A3 same token, 20 simultaneous",93,0,REPLAYED,0.5606,1,1
+"A3 same token, 20 simultaneous",94,1,ACCEPTED,0.4045,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,0.3448,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,0.2613,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,1.0927,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,2.3775,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,2.2817,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,0.2805,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,2.2497,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,0.3132,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,1.9644,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,2.1231,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,2.0733,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,3.0337,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,1.8987,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,1.7931,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,1.8191,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,0.9599,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,0.8973,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,0.6834,1,1
+"A3 same token, 20 simultaneous",94,0,REPLAYED,0.3707,1,1
+"A3 same token, 20 simultaneous",95,1,ACCEPTED,0.2856,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,0.2576,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,0.2042,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,0.2437,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,0.9972,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,0.9533,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,0.275,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,0.9934,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,1.0118,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,1.0104,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,1.0009,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,0.1987,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,0.8387,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,0.721,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,0.8601,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,1.5897,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,0.7683,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,0.5071,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,0.4543,1,1
+"A3 same token, 20 simultaneous",95,0,REPLAYED,1.3748,1,1
+"A3 same token, 20 simultaneous",96,1,ACCEPTED,0.274,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,0.2009,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,0.2021,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,0.9963,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,0.1884,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,0.1786,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,0.962,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,0.964,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,0.2712,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,0.9172,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,1.0088,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,0.9541,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,0.8542,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,0.8515,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,1.541,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,0.1994,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,1.4445,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,0.4887,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,0.4865,1,1
+"A3 same token, 20 simultaneous",96,0,REPLAYED,1.8196,1,1
+"A3 same token, 20 simultaneous",97,1,ACCEPTED,0.253,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,0.2704,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,0.267,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,0.4823,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,0.22,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,0.3542,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,0.2768,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,1.3851,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,1.2784,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,0.2515,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,0.2572,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,1.101,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,0.4142,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,0.9462,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,1.9483,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,0.5146,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,0.5139,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,0.4557,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,0.3197,1,1
+"A3 same token, 20 simultaneous",97,0,REPLAYED,0.3842,1,1
+"A3 same token, 20 simultaneous",98,1,ACCEPTED,0.3109,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.2701,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.3299,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.2957,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.1979,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.2835,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,1.0102,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,1.0201,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.899,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.9248,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.8509,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.7487,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.2992,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.2914,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.6717,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.7872,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.7324,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.6252,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,1.0943,1,1
+"A3 same token, 20 simultaneous",98,0,REPLAYED,0.5354,1,1
+"A3 same token, 20 simultaneous",99,1,ACCEPTED,0.2142,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,0.3012,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,0.242,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,0.2234,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,0.2096,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,0.2022,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,1.2742,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,0.3372,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,1.1623,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,1.1528,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,1.0539,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,1.0373,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,2.1079,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,0.3675,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,1.9126,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,0.7638,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,0.7043,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,0.5271,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,1.2268,1,1
+"A3 same token, 20 simultaneous",99,0,REPLAYED,0.4648,1,1
+"A3 same token, 20 simultaneous",100,1,ACCEPTED,0.26,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.2306,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.2318,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.2784,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.183,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.1787,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.1948,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.9494,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.8831,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.9637,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.9481,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.6127,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.6646,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.5732,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.2499,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.5194,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.4804,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.4869,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.5153,1,1
+"A3 same token, 20 simultaneous",100,0,REPLAYED,0.4622,1,1
+A4 expired token,1,0,EXPIRED,0.283,0,0
+A4 expired token,2,0,EXPIRED,0.1343,0,0
+A4 expired token,3,0,EXPIRED,0.1801,0,0
+A4 expired token,4,0,EXPIRED,0.1293,0,0
+A4 expired token,5,0,EXPIRED,0.1662,0,0
+A4 expired token,6,0,EXPIRED,0.1408,0,0
+A4 expired token,7,0,EXPIRED,0.2275,0,0
+A4 expired token,8,0,EXPIRED,0.1969,0,0
+A4 expired token,9,0,EXPIRED,0.1454,0,0
+A4 expired token,10,0,EXPIRED,0.1407,0,0
+A4 expired token,11,0,EXPIRED,0.1517,0,0
+A4 expired token,12,0,EXPIRED,0.2424,0,0
+A4 expired token,13,0,EXPIRED,0.2453,0,0
+A4 expired token,14,0,EXPIRED,0.6376,0,0
+A4 expired token,15,0,EXPIRED,0.186,0,0
+A4 expired token,16,0,EXPIRED,0.1532,0,0
+A4 expired token,17,0,EXPIRED,0.2147,0,0
+A4 expired token,18,0,EXPIRED,0.1754,0,0
+A4 expired token,19,0,EXPIRED,0.1492,0,0
+A4 expired token,20,0,EXPIRED,0.3063,0,0
+A4 expired token,21,0,EXPIRED,0.162,0,0
+A4 expired token,22,0,EXPIRED,0.1758,0,0
+A4 expired token,23,0,EXPIRED,0.3032,0,0
+A4 expired token,24,0,EXPIRED,0.1684,0,0
+A4 expired token,25,0,EXPIRED,0.1876,0,0
+A4 expired token,26,0,EXPIRED,0.1632,0,0
+A4 expired token,27,0,EXPIRED,0.21,0,0
+A4 expired token,28,0,EXPIRED,0.1992,0,0
+A4 expired token,29,0,EXPIRED,0.1642,0,0
+A4 expired token,30,0,EXPIRED,0.1649,0,0
+A4 expired token,31,0,EXPIRED,0.19,0,0
+A4 expired token,32,0,EXPIRED,0.1581,0,0
+A4 expired token,33,0,EXPIRED,0.1637,0,0
+A4 expired token,34,0,EXPIRED,0.1688,0,0
+A4 expired token,35,0,EXPIRED,0.1559,0,0
+A4 expired token,36,0,EXPIRED,0.1537,0,0
+A4 expired token,37,0,EXPIRED,0.2059,0,0
+A4 expired token,38,0,EXPIRED,0.1493,0,0
+A4 expired token,39,0,EXPIRED,0.1865,0,0
+A4 expired token,40,0,EXPIRED,0.1636,0,0
+A4 expired token,41,0,EXPIRED,0.1443,0,0
+A4 expired token,42,0,EXPIRED,0.146,0,0
+A4 expired token,43,0,EXPIRED,0.1431,0,0
+A4 expired token,44,0,EXPIRED,0.1445,0,0
+A4 expired token,45,0,EXPIRED,0.1442,0,0
+A4 expired token,46,0,EXPIRED,0.149,0,0
+A4 expired token,47,0,EXPIRED,0.1499,0,0
+A4 expired token,48,0,EXPIRED,0.1412,0,0
+A4 expired token,49,0,EXPIRED,0.1403,0,0
+A4 expired token,50,0,EXPIRED,0.1547,0,0
+A4 expired token,51,0,EXPIRED,0.139,0,0
+A4 expired token,52,0,EXPIRED,0.1419,0,0
+A4 expired token,53,0,EXPIRED,0.141,0,0
+A4 expired token,54,0,EXPIRED,0.141,0,0
+A4 expired token,55,0,EXPIRED,0.1434,0,0
+A4 expired token,56,0,EXPIRED,0.137,0,0
+A4 expired token,57,0,EXPIRED,0.1397,0,0
+A4 expired token,58,0,EXPIRED,0.1393,0,0
+A4 expired token,59,0,EXPIRED,0.137,0,0
+A4 expired token,60,0,EXPIRED,0.1586,0,0
+A4 expired token,61,0,EXPIRED,0.1329,0,0
+A4 expired token,62,0,EXPIRED,0.1289,0,0
+A4 expired token,63,0,EXPIRED,0.1291,0,0
+A4 expired token,64,0,EXPIRED,0.158,0,0
+A4 expired token,65,0,EXPIRED,0.172,0,0
+A4 expired token,66,0,EXPIRED,0.13,0,0
+A4 expired token,67,0,EXPIRED,0.1734,0,0
+A4 expired token,68,0,EXPIRED,0.144,0,0
+A4 expired token,69,0,EXPIRED,0.1409,0,0
+A4 expired token,70,0,EXPIRED,0.3027,0,0
+A4 expired token,71,0,EXPIRED,0.2382,0,0
+A4 expired token,72,0,EXPIRED,0.2159,0,0
+A4 expired token,73,0,EXPIRED,0.3453,0,0
+A4 expired token,74,0,EXPIRED,0.2698,0,0
+A4 expired token,75,0,EXPIRED,0.2349,0,0
+A4 expired token,76,0,EXPIRED,0.3654,0,0
+A4 expired token,77,0,EXPIRED,0.3096,0,0
+A4 expired token,78,0,EXPIRED,0.1737,0,0
+A4 expired token,79,0,EXPIRED,0.1925,0,0
+A4 expired token,80,0,EXPIRED,0.2036,0,0
+A4 expired token,81,0,EXPIRED,0.2361,0,0
+A4 expired token,82,0,EXPIRED,0.1871,0,0
+A4 expired token,83,0,EXPIRED,0.1627,0,0
+A4 expired token,84,0,EXPIRED,0.1879,0,0
+A4 expired token,85,0,EXPIRED,0.2009,0,0
+A4 expired token,86,0,EXPIRED,0.1881,0,0
+A4 expired token,87,0,EXPIRED,0.1684,0,0
+A4 expired token,88,0,EXPIRED,0.1835,0,0
+A4 expired token,89,0,EXPIRED,0.1567,0,0
+A4 expired token,90,0,EXPIRED,0.1515,0,0
+A4 expired token,91,0,EXPIRED,0.17,0,0
+A4 expired token,92,0,EXPIRED,0.1414,0,0
+A4 expired token,93,0,EXPIRED,0.158,0,0
+A4 expired token,94,0,EXPIRED,0.1423,0,0
+A4 expired token,95,0,EXPIRED,0.1407,0,0
+A4 expired token,96,0,EXPIRED,0.1516,0,0
+A4 expired token,97,0,EXPIRED,0.1393,0,0
+A4 expired token,98,0,EXPIRED,0.1388,0,0
+A4 expired token,99,0,EXPIRED,0.139,0,0
+A4 expired token,100,0,EXPIRED,0.1402,0,0
+A5 lifetime over 600 s,1,0,BAD_EXPIRY,0.1425,0,0
+A5 lifetime over 600 s,2,0,BAD_EXPIRY,0.1713,0,0
+A5 lifetime over 600 s,3,0,BAD_EXPIRY,0.1578,0,0
+A5 lifetime over 600 s,4,0,BAD_EXPIRY,0.1413,0,0
+A5 lifetime over 600 s,5,0,BAD_EXPIRY,0.1361,0,0
+A5 lifetime over 600 s,6,0,BAD_EXPIRY,0.1354,0,0
+A5 lifetime over 600 s,7,0,BAD_EXPIRY,0.1346,0,0
+A5 lifetime over 600 s,8,0,BAD_EXPIRY,0.1533,0,0
+A5 lifetime over 600 s,9,0,BAD_EXPIRY,0.1356,0,0
+A5 lifetime over 600 s,10,0,BAD_EXPIRY,0.1426,0,0
+A5 lifetime over 600 s,11,0,BAD_EXPIRY,0.1543,0,0
+A5 lifetime over 600 s,12,0,BAD_EXPIRY,0.1293,0,0
+A5 lifetime over 600 s,13,0,BAD_EXPIRY,0.1289,0,0
+A5 lifetime over 600 s,14,0,BAD_EXPIRY,0.1584,0,0
+A5 lifetime over 600 s,15,0,BAD_EXPIRY,0.1678,0,0
+A5 lifetime over 600 s,16,0,BAD_EXPIRY,0.1376,0,0
+A5 lifetime over 600 s,17,0,BAD_EXPIRY,0.1331,0,0
+A5 lifetime over 600 s,18,0,BAD_EXPIRY,0.1305,0,0
+A5 lifetime over 600 s,19,0,BAD_EXPIRY,0.1332,0,0
+A5 lifetime over 600 s,20,0,BAD_EXPIRY,0.1323,0,0
+A5 lifetime over 600 s,21,0,BAD_EXPIRY,0.1581,0,0
+A5 lifetime over 600 s,22,0,BAD_EXPIRY,0.1618,0,0
+A5 lifetime over 600 s,23,0,BAD_EXPIRY,0.1307,0,0
+A5 lifetime over 600 s,24,0,BAD_EXPIRY,0.1648,0,0
+A5 lifetime over 600 s,25,0,BAD_EXPIRY,0.142,0,0
+A5 lifetime over 600 s,26,0,BAD_EXPIRY,0.1359,0,0
+A5 lifetime over 600 s,27,0,BAD_EXPIRY,0.1648,0,0
+A5 lifetime over 600 s,28,0,BAD_EXPIRY,0.1429,0,0
+A5 lifetime over 600 s,29,0,BAD_EXPIRY,0.141,0,0
+A5 lifetime over 600 s,30,0,BAD_EXPIRY,0.133,0,0
+A5 lifetime over 600 s,31,0,BAD_EXPIRY,0.1326,0,0
+A5 lifetime over 600 s,32,0,BAD_EXPIRY,0.3453,0,0
+A5 lifetime over 600 s,33,0,BAD_EXPIRY,0.1438,0,0
+A5 lifetime over 600 s,34,0,BAD_EXPIRY,0.3357,0,0
+A5 lifetime over 600 s,35,0,BAD_EXPIRY,0.1552,0,0
+A5 lifetime over 600 s,36,0,BAD_EXPIRY,0.1323,0,0
+A5 lifetime over 600 s,37,0,BAD_EXPIRY,0.1403,0,0
+A5 lifetime over 600 s,38,0,BAD_EXPIRY,0.1292,0,0
+A5 lifetime over 600 s,39,0,BAD_EXPIRY,0.1405,0,0
+A5 lifetime over 600 s,40,0,BAD_EXPIRY,0.1452,0,0
+A5 lifetime over 600 s,41,0,BAD_EXPIRY,0.1625,0,0
+A5 lifetime over 600 s,42,0,BAD_EXPIRY,0.1624,0,0
+A5 lifetime over 600 s,43,0,BAD_EXPIRY,0.2111,0,0
+A5 lifetime over 600 s,44,0,BAD_EXPIRY,0.1832,0,0
+A5 lifetime over 600 s,45,0,BAD_EXPIRY,0.4193,0,0
+A5 lifetime over 600 s,46,0,BAD_EXPIRY,0.1596,0,0
+A5 lifetime over 600 s,47,0,BAD_EXPIRY,0.2142,0,0
+A5 lifetime over 600 s,48,0,BAD_EXPIRY,0.1877,0,0
+A5 lifetime over 600 s,49,0,BAD_EXPIRY,0.1925,0,0
+A5 lifetime over 600 s,50,0,BAD_EXPIRY,0.1707,0,0
+A5 lifetime over 600 s,51,0,BAD_EXPIRY,0.2602,0,0
+A5 lifetime over 600 s,52,0,BAD_EXPIRY,0.167,0,0
+A5 lifetime over 600 s,53,0,BAD_EXPIRY,0.2475,0,0
+A5 lifetime over 600 s,54,0,BAD_EXPIRY,0.1617,0,0
+A5 lifetime over 600 s,55,0,BAD_EXPIRY,0.2048,0,0
+A5 lifetime over 600 s,56,0,BAD_EXPIRY,0.1663,0,0
+A5 lifetime over 600 s,57,0,BAD_EXPIRY,0.1954,0,0
+A5 lifetime over 600 s,58,0,BAD_EXPIRY,0.3784,0,0
+A5 lifetime over 600 s,59,0,BAD_EXPIRY,0.1457,0,0
+A5 lifetime over 600 s,60,0,BAD_EXPIRY,0.1504,0,0
+A5 lifetime over 600 s,61,0,BAD_EXPIRY,0.1611,0,0
+A5 lifetime over 600 s,62,0,BAD_EXPIRY,0.1562,0,0
+A5 lifetime over 600 s,63,0,BAD_EXPIRY,0.1576,0,0
+A5 lifetime over 600 s,64,0,BAD_EXPIRY,0.182,0,0
+A5 lifetime over 600 s,65,0,BAD_EXPIRY,0.1478,0,0
+A5 lifetime over 600 s,66,0,BAD_EXPIRY,0.1461,0,0
+A5 lifetime over 600 s,67,0,BAD_EXPIRY,0.1912,0,0
+A5 lifetime over 600 s,68,0,BAD_EXPIRY,0.1382,0,0
+A5 lifetime over 600 s,69,0,BAD_EXPIRY,0.1369,0,0
+A5 lifetime over 600 s,70,0,BAD_EXPIRY,0.1507,0,0
+A5 lifetime over 600 s,71,0,BAD_EXPIRY,0.1754,0,0
+A5 lifetime over 600 s,72,0,BAD_EXPIRY,0.1375,0,0
+A5 lifetime over 600 s,73,0,BAD_EXPIRY,0.1355,0,0
+A5 lifetime over 600 s,74,0,BAD_EXPIRY,0.1374,0,0
+A5 lifetime over 600 s,75,0,BAD_EXPIRY,0.129,0,0
+A5 lifetime over 600 s,76,0,BAD_EXPIRY,0.1506,0,0
+A5 lifetime over 600 s,77,0,BAD_EXPIRY,0.1303,0,0
+A5 lifetime over 600 s,78,0,BAD_EXPIRY,0.1309,0,0
+A5 lifetime over 600 s,79,0,BAD_EXPIRY,0.1569,0,0
+A5 lifetime over 600 s,80,0,BAD_EXPIRY,0.1304,0,0
+A5 lifetime over 600 s,81,0,BAD_EXPIRY,0.1757,0,0
+A5 lifetime over 600 s,82,0,BAD_EXPIRY,0.1397,0,0
+A5 lifetime over 600 s,83,0,BAD_EXPIRY,0.1393,0,0
+A5 lifetime over 600 s,84,0,BAD_EXPIRY,0.1588,0,0
+A5 lifetime over 600 s,85,0,BAD_EXPIRY,0.1522,0,0
+A5 lifetime over 600 s,86,0,BAD_EXPIRY,0.1232,0,0
+A5 lifetime over 600 s,87,0,BAD_EXPIRY,0.1256,0,0
+A5 lifetime over 600 s,88,0,BAD_EXPIRY,0.1251,0,0
+A5 lifetime over 600 s,89,0,BAD_EXPIRY,0.1325,0,0
+A5 lifetime over 600 s,90,0,BAD_EXPIRY,0.165,0,0
+A5 lifetime over 600 s,91,0,BAD_EXPIRY,0.1312,0,0
+A5 lifetime over 600 s,92,0,BAD_EXPIRY,0.3633,0,0
+A5 lifetime over 600 s,93,0,BAD_EXPIRY,0.1466,0,0
+A5 lifetime over 600 s,94,0,BAD_EXPIRY,0.1364,0,0
+A5 lifetime over 600 s,95,0,BAD_EXPIRY,0.1558,0,0
+A5 lifetime over 600 s,96,0,BAD_EXPIRY,0.1317,0,0
+A5 lifetime over 600 s,97,0,BAD_EXPIRY,0.1773,0,0
+A5 lifetime over 600 s,98,0,BAD_EXPIRY,0.1851,0,0
+A5 lifetime over 600 s,99,0,BAD_EXPIRY,0.1362,0,0
+A5 lifetime over 600 s,100,0,BAD_EXPIRY,0.1284,0,0
+A6 token of another locker,1,0,WRONG_LOCKER,0.1355,0,0
+A6 token of another locker,2,0,WRONG_LOCKER,0.1521,0,0
+A6 token of another locker,3,0,WRONG_LOCKER,0.1227,0,0
+A6 token of another locker,4,0,WRONG_LOCKER,0.1496,0,0
+A6 token of another locker,5,0,WRONG_LOCKER,0.1387,0,0
+A6 token of another locker,6,0,WRONG_LOCKER,0.117,0,0
+A6 token of another locker,7,0,WRONG_LOCKER,0.2046,0,0
+A6 token of another locker,8,0,WRONG_LOCKER,0.2634,0,0
+A6 token of another locker,9,0,WRONG_LOCKER,0.2503,0,0
+A6 token of another locker,10,0,WRONG_LOCKER,0.4384,0,0
+A6 token of another locker,11,0,WRONG_LOCKER,0.2855,0,0
+A6 token of another locker,12,0,WRONG_LOCKER,0.2936,0,0
+A6 token of another locker,13,0,WRONG_LOCKER,0.2711,0,0
+A6 token of another locker,14,0,WRONG_LOCKER,0.159,0,0
+A6 token of another locker,15,0,WRONG_LOCKER,0.1918,0,0
+A6 token of another locker,16,0,WRONG_LOCKER,0.1495,0,0
+A6 token of another locker,17,0,WRONG_LOCKER,0.1807,0,0
+A6 token of another locker,18,0,WRONG_LOCKER,0.1879,0,0
+A6 token of another locker,19,0,WRONG_LOCKER,0.1864,0,0
+A6 token of another locker,20,0,WRONG_LOCKER,0.1449,0,0
+A6 token of another locker,21,0,WRONG_LOCKER,0.1479,0,0
+A6 token of another locker,22,0,WRONG_LOCKER,0.1462,0,0
+A6 token of another locker,23,0,WRONG_LOCKER,0.1659,0,0
+A6 token of another locker,24,0,WRONG_LOCKER,0.1396,0,0
+A6 token of another locker,25,0,WRONG_LOCKER,0.1446,0,0
+A6 token of another locker,26,0,WRONG_LOCKER,0.1363,0,0
+A6 token of another locker,27,0,WRONG_LOCKER,0.1334,0,0
+A6 token of another locker,28,0,WRONG_LOCKER,0.1352,0,0
+A6 token of another locker,29,0,WRONG_LOCKER,0.1347,0,0
+A6 token of another locker,30,0,WRONG_LOCKER,0.1572,0,0
+A6 token of another locker,31,0,WRONG_LOCKER,0.1532,0,0
+A6 token of another locker,32,0,WRONG_LOCKER,0.1482,0,0
+A6 token of another locker,33,0,WRONG_LOCKER,0.1666,0,0
+A6 token of another locker,34,0,WRONG_LOCKER,0.1355,0,0
+A6 token of another locker,35,0,WRONG_LOCKER,0.1311,0,0
+A6 token of another locker,36,0,WRONG_LOCKER,0.1418,0,0
+A6 token of another locker,37,0,WRONG_LOCKER,0.1278,0,0
+A6 token of another locker,38,0,WRONG_LOCKER,0.1212,0,0
+A6 token of another locker,39,0,WRONG_LOCKER,0.1519,0,0
+A6 token of another locker,40,0,WRONG_LOCKER,0.1459,0,0
+A6 token of another locker,41,0,WRONG_LOCKER,0.1288,0,0
+A6 token of another locker,42,0,WRONG_LOCKER,0.1293,0,0
+A6 token of another locker,43,0,WRONG_LOCKER,0.1318,0,0
+A6 token of another locker,44,0,WRONG_LOCKER,0.1662,0,0
+A6 token of another locker,45,0,WRONG_LOCKER,0.1647,0,0
+A6 token of another locker,46,0,WRONG_LOCKER,0.1533,0,0
+A6 token of another locker,47,0,WRONG_LOCKER,0.1369,0,0
+A6 token of another locker,48,0,WRONG_LOCKER,0.1427,0,0
+A6 token of another locker,49,0,WRONG_LOCKER,0.1414,0,0
+A6 token of another locker,50,0,WRONG_LOCKER,0.1376,0,0
+A6 token of another locker,51,0,WRONG_LOCKER,0.1334,0,0
+A6 token of another locker,52,0,WRONG_LOCKER,0.1322,0,0
+A6 token of another locker,53,0,WRONG_LOCKER,0.139,0,0
+A6 token of another locker,54,0,WRONG_LOCKER,0.1762,0,0
+A6 token of another locker,55,0,WRONG_LOCKER,0.1346,0,0
+A6 token of another locker,56,0,WRONG_LOCKER,0.2607,0,0
+A6 token of another locker,57,0,WRONG_LOCKER,0.1444,0,0
+A6 token of another locker,58,0,WRONG_LOCKER,0.1361,0,0
+A6 token of another locker,59,0,WRONG_LOCKER,0.1744,0,0
+A6 token of another locker,60,0,WRONG_LOCKER,0.1634,0,0
+A6 token of another locker,61,0,WRONG_LOCKER,0.1391,0,0
+A6 token of another locker,62,0,WRONG_LOCKER,0.1697,0,0
+A6 token of another locker,63,0,WRONG_LOCKER,0.3772,0,0
+A6 token of another locker,64,0,WRONG_LOCKER,0.191,0,0
+A6 token of another locker,65,0,WRONG_LOCKER,0.229,0,0
+A6 token of another locker,66,0,WRONG_LOCKER,0.2434,0,0
+A6 token of another locker,67,0,WRONG_LOCKER,0.2345,0,0
+A6 token of another locker,68,0,WRONG_LOCKER,0.2034,0,0
+A6 token of another locker,69,0,WRONG_LOCKER,0.2346,0,0
+A6 token of another locker,70,0,WRONG_LOCKER,0.2268,0,0
+A6 token of another locker,71,0,WRONG_LOCKER,0.3003,0,0
+A6 token of another locker,72,0,WRONG_LOCKER,0.2489,0,0
+A6 token of another locker,73,0,WRONG_LOCKER,0.208,0,0
+A6 token of another locker,74,0,WRONG_LOCKER,0.2977,0,0
+A6 token of another locker,75,0,WRONG_LOCKER,0.169,0,0
+A6 token of another locker,76,0,WRONG_LOCKER,0.2039,0,0
+A6 token of another locker,77,0,WRONG_LOCKER,0.1813,0,0
+A6 token of another locker,78,0,WRONG_LOCKER,0.242,0,0
+A6 token of another locker,79,0,WRONG_LOCKER,0.1829,0,0
+A6 token of another locker,80,0,WRONG_LOCKER,0.282,0,0
+A6 token of another locker,81,0,WRONG_LOCKER,0.1909,0,0
+A6 token of another locker,82,0,WRONG_LOCKER,0.1896,0,0
+A6 token of another locker,83,0,WRONG_LOCKER,0.2223,0,0
+A6 token of another locker,84,0,WRONG_LOCKER,0.2131,0,0
+A6 token of another locker,85,0,WRONG_LOCKER,0.184,0,0
+A6 token of another locker,86,0,WRONG_LOCKER,0.1829,0,0
+A6 token of another locker,87,0,WRONG_LOCKER,0.2195,0,0
+A6 token of another locker,88,0,WRONG_LOCKER,0.1961,0,0
+A6 token of another locker,89,0,WRONG_LOCKER,0.2369,0,0
+A6 token of another locker,90,0,WRONG_LOCKER,0.3183,0,0
+A6 token of another locker,91,0,WRONG_LOCKER,0.1784,0,0
+A6 token of another locker,92,0,WRONG_LOCKER,0.1961,0,0
+A6 token of another locker,93,0,WRONG_LOCKER,0.2019,0,0
+A6 token of another locker,94,0,WRONG_LOCKER,0.288,0,0
+A6 token of another locker,95,0,WRONG_LOCKER,0.2305,0,0
+A6 token of another locker,96,0,WRONG_LOCKER,0.2209,0,0
+A6 token of another locker,97,0,WRONG_LOCKER,0.1738,0,0
+A6 token of another locker,98,0,WRONG_LOCKER,0.1252,0,0
+A6 token of another locker,99,0,WRONG_LOCKER,0.1531,0,0
+A6 token of another locker,100,0,WRONG_LOCKER,0.1363,0,0
+A7 signed with another key,1,0,BAD_SIGNATURE,0.1726,0,0
+A7 signed with another key,2,0,BAD_SIGNATURE,0.1571,0,0
+A7 signed with another key,3,0,BAD_SIGNATURE,0.1471,0,0
+A7 signed with another key,4,0,BAD_SIGNATURE,0.1336,0,0
+A7 signed with another key,5,0,BAD_SIGNATURE,0.1604,0,0
+A7 signed with another key,6,0,BAD_SIGNATURE,0.1366,0,0
+A7 signed with another key,7,0,BAD_SIGNATURE,0.1554,0,0
+A7 signed with another key,8,0,BAD_SIGNATURE,0.1681,0,0
+A7 signed with another key,9,0,BAD_SIGNATURE,0.2245,0,0
+A7 signed with another key,10,0,BAD_SIGNATURE,0.1473,0,0
+A7 signed with another key,11,0,BAD_SIGNATURE,0.141,0,0
+A7 signed with another key,12,0,BAD_SIGNATURE,0.1609,0,0
+A7 signed with another key,13,0,BAD_SIGNATURE,0.133,0,0
+A7 signed with another key,14,0,BAD_SIGNATURE,0.1342,0,0
+A7 signed with another key,15,0,BAD_SIGNATURE,0.1581,0,0
+A7 signed with another key,16,0,BAD_SIGNATURE,0.1305,0,0
+A7 signed with another key,17,0,BAD_SIGNATURE,0.1605,0,0
+A7 signed with another key,18,0,BAD_SIGNATURE,0.1694,0,0
+A7 signed with another key,19,0,BAD_SIGNATURE,0.1279,0,0
+A7 signed with another key,20,0,BAD_SIGNATURE,0.1589,0,0
+A7 signed with another key,21,0,BAD_SIGNATURE,0.1368,0,0
+A7 signed with another key,22,0,BAD_SIGNATURE,0.1668,0,0
+A7 signed with another key,23,0,BAD_SIGNATURE,0.1557,0,0
+A7 signed with another key,24,0,BAD_SIGNATURE,0.1423,0,0
+A7 signed with another key,25,0,BAD_SIGNATURE,0.1352,0,0
+A7 signed with another key,26,0,BAD_SIGNATURE,0.1315,0,0
+A7 signed with another key,27,0,BAD_SIGNATURE,0.152,0,0
+A7 signed with another key,28,0,BAD_SIGNATURE,0.1392,0,0
+A7 signed with another key,29,0,BAD_SIGNATURE,0.1618,0,0
+A7 signed with another key,30,0,BAD_SIGNATURE,0.1283,0,0
+A7 signed with another key,31,0,BAD_SIGNATURE,0.1508,0,0
+A7 signed with another key,32,0,BAD_SIGNATURE,0.1314,0,0
+A7 signed with another key,33,0,BAD_SIGNATURE,0.1363,0,0
+A7 signed with another key,34,0,BAD_SIGNATURE,0.1375,0,0
+A7 signed with another key,35,0,BAD_SIGNATURE,0.3189,0,0
+A7 signed with another key,36,0,BAD_SIGNATURE,0.2611,0,0
+A7 signed with another key,37,0,BAD_SIGNATURE,0.5104,0,0
+A7 signed with another key,38,0,BAD_SIGNATURE,0.2453,0,0
+A7 signed with another key,39,0,BAD_SIGNATURE,0.213,0,0
+A7 signed with another key,40,0,BAD_SIGNATURE,0.2283,0,0
+A7 signed with another key,41,0,BAD_SIGNATURE,0.1524,0,0
+A7 signed with another key,42,0,BAD_SIGNATURE,0.1802,0,0
+A7 signed with another key,43,0,BAD_SIGNATURE,0.1611,0,0
+A7 signed with another key,44,0,BAD_SIGNATURE,0.1678,0,0
+A7 signed with another key,45,0,BAD_SIGNATURE,0.2086,0,0
+A7 signed with another key,46,0,BAD_SIGNATURE,0.1866,0,0
+A7 signed with another key,47,0,BAD_SIGNATURE,0.1687,0,0
+A7 signed with another key,48,0,BAD_SIGNATURE,0.1479,0,0
+A7 signed with another key,49,0,BAD_SIGNATURE,0.1625,0,0
+A7 signed with another key,50,0,BAD_SIGNATURE,0.2007,0,0
+A7 signed with another key,51,0,BAD_SIGNATURE,0.1451,0,0
+A7 signed with another key,52,0,BAD_SIGNATURE,0.1491,0,0
+A7 signed with another key,53,0,BAD_SIGNATURE,0.1366,0,0
+A7 signed with another key,54,0,BAD_SIGNATURE,0.1776,0,0
+A7 signed with another key,55,0,BAD_SIGNATURE,0.1679,0,0
+A7 signed with another key,56,0,BAD_SIGNATURE,0.1483,0,0
+A7 signed with another key,57,0,BAD_SIGNATURE,0.1445,0,0
+A7 signed with another key,58,0,BAD_SIGNATURE,0.142,0,0
+A7 signed with another key,59,0,BAD_SIGNATURE,0.1438,0,0
+A7 signed with another key,60,0,BAD_SIGNATURE,0.1384,0,0
+A7 signed with another key,61,0,BAD_SIGNATURE,0.1336,0,0
+A7 signed with another key,62,0,BAD_SIGNATURE,0.1322,0,0
+A7 signed with another key,63,0,BAD_SIGNATURE,0.1337,0,0
+A7 signed with another key,64,0,BAD_SIGNATURE,0.16,0,0
+A7 signed with another key,65,0,BAD_SIGNATURE,0.1542,0,0
+A7 signed with another key,66,0,BAD_SIGNATURE,0.1415,0,0
+A7 signed with another key,67,0,BAD_SIGNATURE,0.1429,0,0
+A7 signed with another key,68,0,BAD_SIGNATURE,0.133,0,0
+A7 signed with another key,69,0,BAD_SIGNATURE,0.1548,0,0
+A7 signed with another key,70,0,BAD_SIGNATURE,0.1248,0,0
+A7 signed with another key,71,0,BAD_SIGNATURE,0.1348,0,0
+A7 signed with another key,72,0,BAD_SIGNATURE,0.1278,0,0
+A7 signed with another key,73,0,BAD_SIGNATURE,0.162,0,0
+A7 signed with another key,74,0,BAD_SIGNATURE,0.1455,0,0
+A7 signed with another key,75,0,BAD_SIGNATURE,0.1422,0,0
+A7 signed with another key,76,0,BAD_SIGNATURE,0.1538,0,0
+A7 signed with another key,77,0,BAD_SIGNATURE,0.2631,0,0
+A7 signed with another key,78,0,BAD_SIGNATURE,0.1452,0,0
+A7 signed with another key,79,0,BAD_SIGNATURE,0.1375,0,0
+A7 signed with another key,80,0,BAD_SIGNATURE,0.1456,0,0
+A7 signed with another key,81,0,BAD_SIGNATURE,0.1562,0,0
+A7 signed with another key,82,0,BAD_SIGNATURE,0.1391,0,0
+A7 signed with another key,83,0,BAD_SIGNATURE,0.1711,0,0
+A7 signed with another key,84,0,BAD_SIGNATURE,0.1387,0,0
+A7 signed with another key,85,0,BAD_SIGNATURE,0.1464,0,0
+A7 signed with another key,86,0,BAD_SIGNATURE,0.1662,0,0
+A7 signed with another key,87,0,BAD_SIGNATURE,0.1577,0,0
+A7 signed with another key,88,0,BAD_SIGNATURE,0.154,0,0
+A7 signed with another key,89,0,BAD_SIGNATURE,0.1242,0,0
+A7 signed with another key,90,0,BAD_SIGNATURE,0.1219,0,0
+A7 signed with another key,91,0,BAD_SIGNATURE,0.1205,0,0
+A7 signed with another key,92,0,BAD_SIGNATURE,0.1206,0,0
+A7 signed with another key,93,0,BAD_SIGNATURE,0.12,0,0
+A7 signed with another key,94,0,BAD_SIGNATURE,0.1219,0,0
+A7 signed with another key,95,0,BAD_SIGNATURE,0.1196,0,0
+A7 signed with another key,96,0,BAD_SIGNATURE,0.1237,0,0
+A7 signed with another key,97,0,BAD_SIGNATURE,0.1183,0,0
+A7 signed with another key,98,0,BAD_SIGNATURE,0.1176,0,0
+A7 signed with another key,99,0,BAD_SIGNATURE,0.1187,0,0
+A7 signed with another key,100,0,BAD_SIGNATURE,0.1196,0,0
+A8 one bit changed,1,0,BAD_SIGNATURE,0.1276,0,0
+A8 one bit changed,2,0,BAD_SIGNATURE,0.1561,0,0
+A8 one bit changed,3,0,BAD_SIGNATURE,0.1355,0,0
+A8 one bit changed,4,0,BAD_SIGNATURE,0.1564,0,0
+A8 one bit changed,5,0,BAD_SIGNATURE,0.2852,0,0
+A8 one bit changed,6,0,BAD_SIGNATURE,0.2604,0,0
+A8 one bit changed,7,0,BAD_SIGNATURE,0.4949,0,0
+A8 one bit changed,8,0,BAD_SIGNATURE,0.1857,0,0
+A8 one bit changed,9,0,BAD_SIGNATURE,0.1701,0,0
+A8 one bit changed,10,0,BAD_SIGNATURE,0.1527,0,0
+A8 one bit changed,11,0,BAD_SIGNATURE,0.3402,0,0
+A8 one bit changed,12,0,BAD_SIGNATURE,0.1757,0,0
+A8 one bit changed,13,0,BAD_SIGNATURE,0.2204,0,0
+A8 one bit changed,14,0,BAD_VERSION,0.0183,0,0
+A8 one bit changed,15,0,BAD_SIGNATURE,0.1742,0,0
+A8 one bit changed,16,0,BAD_SIGNATURE,0.2658,0,0
+A8 one bit changed,17,0,BAD_SIGNATURE,0.2148,0,0
+A8 one bit changed,18,0,BAD_SIGNATURE,0.1938,0,0
+A8 one bit changed,19,0,BAD_SIGNATURE,0.1726,0,0
+A8 one bit changed,20,0,BAD_SIGNATURE,0.31,0,0
+A8 one bit changed,21,0,BAD_SIGNATURE,0.166,0,0
+A8 one bit changed,22,0,BAD_SIGNATURE,0.2265,0,0
+A8 one bit changed,23,0,BAD_SIGNATURE,0.1638,0,0
+A8 one bit changed,24,0,BAD_SIGNATURE,0.1696,0,0
+A8 one bit changed,25,0,BAD_SIGNATURE,0.1668,0,0
+A8 one bit changed,26,0,BAD_SIGNATURE,0.1769,0,0
+A8 one bit changed,27,0,BAD_SIGNATURE,0.1597,0,0
+A8 one bit changed,28,0,BAD_SIGNATURE,0.1534,0,0
+A8 one bit changed,29,0,BAD_SIGNATURE,0.1476,0,0
+A8 one bit changed,30,0,BAD_SIGNATURE,0.1404,0,0
+A8 one bit changed,31,0,BAD_SIGNATURE,0.1442,0,0
+A8 one bit changed,32,0,BAD_SIGNATURE,0.1381,0,0
+A8 one bit changed,33,0,BAD_SIGNATURE,0.1482,0,0
+A8 one bit changed,34,0,BAD_SIGNATURE,0.145,0,0
+A8 one bit changed,35,0,BAD_SIGNATURE,0.1516,0,0
+A8 one bit changed,36,0,BAD_SIGNATURE,0.1405,0,0
+A8 one bit changed,37,0,BAD_SIGNATURE,0.2095,0,0
+A8 one bit changed,38,0,BAD_SIGNATURE,0.1575,0,0
+A8 one bit changed,39,0,BAD_SIGNATURE,0.1643,0,0
+A8 one bit changed,40,0,BAD_SIGNATURE,0.1397,0,0
+A8 one bit changed,41,0,BAD_SIGNATURE,0.136,0,0
+A8 one bit changed,42,0,BAD_SIGNATURE,0.1619,0,0
+A8 one bit changed,43,0,BAD_SIGNATURE,0.1344,0,0
+A8 one bit changed,44,0,BAD_SIGNATURE,0.1539,0,0
+A8 one bit changed,45,0,BAD_SIGNATURE,0.132,0,0
+A8 one bit changed,46,0,BAD_SIGNATURE,0.1281,0,0
+A8 one bit changed,47,0,BAD_SIGNATURE,0.1327,0,0
+A8 one bit changed,48,0,BAD_SIGNATURE,0.1644,0,0
+A8 one bit changed,49,0,BAD_SIGNATURE,0.158,0,0
+A8 one bit changed,50,0,BAD_SIGNATURE,0.1388,0,0
+A8 one bit changed,51,0,BAD_SIGNATURE,0.1322,0,0
+A8 one bit changed,52,0,BAD_SIGNATURE,0.1337,0,0
+A8 one bit changed,53,0,BAD_SIGNATURE,0.1582,0,0
+A8 one bit changed,54,0,BAD_SIGNATURE,0.1283,0,0
+A8 one bit changed,55,0,BAD_SIGNATURE,0.1363,0,0
+A8 one bit changed,56,0,BAD_SIGNATURE,0.1303,0,0
+A8 one bit changed,57,0,BAD_SIGNATURE,0.143,0,0
+A8 one bit changed,58,0,BAD_SIGNATURE,0.1367,0,0
+A8 one bit changed,59,0,BAD_SIGNATURE,0.173,0,0
+A8 one bit changed,60,0,BAD_SIGNATURE,0.1435,0,0
+A8 one bit changed,61,0,BAD_SIGNATURE,0.1418,0,0
+A8 one bit changed,62,0,BAD_SIGNATURE,0.1383,0,0
+A8 one bit changed,63,0,BAD_SIGNATURE,0.1375,0,0
+A8 one bit changed,64,0,BAD_SIGNATURE,0.1278,0,0
+A8 one bit changed,65,0,BAD_SIGNATURE,0.0093,0,0
+A8 one bit changed,66,0,BAD_SIGNATURE,0.1519,0,0
+A8 one bit changed,67,0,BAD_SIGNATURE,0.1335,0,0
+A8 one bit changed,68,0,BAD_SIGNATURE,0.1307,0,0
+A8 one bit changed,69,0,BAD_SIGNATURE,0.1395,0,0
+A8 one bit changed,70,0,BAD_SIGNATURE,0.1472,0,0
+A8 one bit changed,71,0,BAD_SIGNATURE,0.2235,0,0
+A8 one bit changed,72,0,BAD_SIGNATURE,0.158,0,0
+A8 one bit changed,73,0,BAD_SIGNATURE,0.2974,0,0
+A8 one bit changed,74,0,BAD_VERSION,0.0168,0,0
+A8 one bit changed,75,0,BAD_SIGNATURE,0.3065,0,0
+A8 one bit changed,76,0,BAD_SIGNATURE,0.3026,0,0
+A8 one bit changed,77,0,BAD_SIGNATURE,0.4094,0,0
+A8 one bit changed,78,0,BAD_SIGNATURE,0.3819,0,0
+A8 one bit changed,79,0,BAD_SIGNATURE,0.1551,0,0
+A8 one bit changed,80,0,BAD_SIGNATURE,0.1555,0,0
+A8 one bit changed,81,0,BAD_SIGNATURE,0.2342,0,0
+A8 one bit changed,82,0,BAD_SIGNATURE,0.1878,0,0
+A8 one bit changed,83,0,BAD_SIGNATURE,0.2822,0,0
+A8 one bit changed,84,0,BAD_SIGNATURE,0.1747,0,0
+A8 one bit changed,85,0,BAD_SIGNATURE,0.152,0,0
+A8 one bit changed,86,0,BAD_SIGNATURE,0.1392,0,0
+A8 one bit changed,87,0,BAD_SIGNATURE,0.166,0,0
+A8 one bit changed,88,0,BAD_SIGNATURE,0.148,0,0
+A8 one bit changed,89,0,BAD_SIGNATURE,0.1651,0,0
+A8 one bit changed,90,0,BAD_SIGNATURE,0.1515,0,0
+A8 one bit changed,91,0,BAD_SIGNATURE,0.1737,0,0
+A8 one bit changed,92,0,BAD_SIGNATURE,0.1485,0,0
+A8 one bit changed,93,0,BAD_SIGNATURE,0.1402,0,0
+A8 one bit changed,94,0,BAD_SIGNATURE,0.1412,0,0
+A8 one bit changed,95,0,BAD_SIGNATURE,0.1536,0,0
+A8 one bit changed,96,0,BAD_SIGNATURE,0.1787,0,0
+A8 one bit changed,97,0,BAD_SIGNATURE,0.1575,0,0
+A8 one bit changed,98,0,BAD_SIGNATURE,0.1404,0,0
+A8 one bit changed,99,0,BAD_SIGNATURE,0.1382,0,0
+A8 one bit changed,100,0,BAD_SIGNATURE,0.1451,0,0
+A9 box number rewritten,1,0,BAD_SIGNATURE,0.2483,0,0
+A9 box number rewritten,2,0,BAD_SIGNATURE,0.1512,0,0
+A9 box number rewritten,3,0,BAD_SIGNATURE,0.1464,0,0
+A9 box number rewritten,4,0,BAD_SIGNATURE,0.1505,0,0
+A9 box number rewritten,5,0,BAD_SIGNATURE,0.1546,0,0
+A9 box number rewritten,6,0,BAD_SIGNATURE,0.1866,0,0
+A9 box number rewritten,7,0,BAD_SIGNATURE,0.1576,0,0
+A9 box number rewritten,8,0,BAD_SIGNATURE,0.1568,0,0
+A9 box number rewritten,9,0,BAD_SIGNATURE,0.1569,0,0
+A9 box number rewritten,10,0,BAD_SIGNATURE,0.1538,0,0
+A9 box number rewritten,11,0,BAD_SIGNATURE,0.1771,0,0
+A9 box number rewritten,12,0,BAD_SIGNATURE,0.1596,0,0
+A9 box number rewritten,13,0,BAD_SIGNATURE,0.1587,0,0
+A9 box number rewritten,14,0,BAD_SIGNATURE,0.1475,0,0
+A9 box number rewritten,15,0,BAD_SIGNATURE,0.1494,0,0
+A9 box number rewritten,16,0,BAD_SIGNATURE,0.1636,0,0
+A9 box number rewritten,17,0,BAD_SIGNATURE,0.1408,0,0
+A9 box number rewritten,18,0,BAD_SIGNATURE,0.1383,0,0
+A9 box number rewritten,19,0,BAD_SIGNATURE,0.1379,0,0
+A9 box number rewritten,20,0,BAD_SIGNATURE,0.1428,0,0
+A9 box number rewritten,21,0,BAD_SIGNATURE,0.1596,0,0
+A9 box number rewritten,22,0,BAD_SIGNATURE,0.1342,0,0
+A9 box number rewritten,23,0,BAD_SIGNATURE,0.1375,0,0
+A9 box number rewritten,24,0,BAD_SIGNATURE,0.1452,0,0
+A9 box number rewritten,25,0,BAD_SIGNATURE,0.134,0,0
+A9 box number rewritten,26,0,BAD_SIGNATURE,0.1346,0,0
+A9 box number rewritten,27,0,BAD_SIGNATURE,0.1356,0,0
+A9 box number rewritten,28,0,BAD_SIGNATURE,0.1453,0,0
+A9 box number rewritten,29,0,BAD_SIGNATURE,0.1645,0,0
+A9 box number rewritten,30,0,BAD_SIGNATURE,0.1316,0,0
+A9 box number rewritten,31,0,BAD_SIGNATURE,0.1466,0,0
+A9 box number rewritten,32,0,BAD_SIGNATURE,0.1609,0,0
+A9 box number rewritten,33,0,BAD_SIGNATURE,0.1332,0,0
+A9 box number rewritten,34,0,BAD_SIGNATURE,0.31,0,0
+A9 box number rewritten,35,0,BAD_SIGNATURE,0.2828,0,0
+A9 box number rewritten,36,0,BAD_SIGNATURE,0.1567,0,0
+A9 box number rewritten,37,0,BAD_SIGNATURE,0.314,0,0
+A9 box number rewritten,38,0,BAD_SIGNATURE,0.1892,0,0
+A9 box number rewritten,39,0,BAD_SIGNATURE,0.1941,0,0
+A9 box number rewritten,40,0,BAD_SIGNATURE,0.2196,0,0
+A9 box number rewritten,41,0,BAD_SIGNATURE,0.1564,0,0
+A9 box number rewritten,42,0,BAD_SIGNATURE,0.265,0,0
+A9 box number rewritten,43,0,BAD_SIGNATURE,0.1498,0,0
+A9 box number rewritten,44,0,BAD_SIGNATURE,0.1917,0,0
+A9 box number rewritten,45,0,BAD_SIGNATURE,0.3339,0,0
+A9 box number rewritten,46,0,BAD_SIGNATURE,0.2129,0,0
+A9 box number rewritten,47,0,BAD_SIGNATURE,0.1932,0,0
+A9 box number rewritten,48,0,BAD_SIGNATURE,0.1531,0,0
+A9 box number rewritten,49,0,BAD_SIGNATURE,0.1765,0,0
+A9 box number rewritten,50,0,BAD_SIGNATURE,0.1968,0,0
+A9 box number rewritten,51,0,BAD_SIGNATURE,0.1556,0,0
+A9 box number rewritten,52,0,BAD_SIGNATURE,0.177,0,0
+A9 box number rewritten,53,0,BAD_SIGNATURE,0.2096,0,0
+A9 box number rewritten,54,0,BAD_SIGNATURE,0.144,0,0
+A9 box number rewritten,55,0,BAD_SIGNATURE,0.1894,0,0
+A9 box number rewritten,56,0,BAD_SIGNATURE,0.1608,0,0
+A9 box number rewritten,57,0,BAD_SIGNATURE,0.1446,0,0
+A9 box number rewritten,58,0,BAD_SIGNATURE,0.2146,0,0
+A9 box number rewritten,59,0,BAD_SIGNATURE,0.141,0,0
+A9 box number rewritten,60,0,BAD_SIGNATURE,0.1301,0,0
+A9 box number rewritten,61,0,BAD_SIGNATURE,0.1674,0,0
+A9 box number rewritten,62,0,BAD_SIGNATURE,0.4171,0,0
+A9 box number rewritten,63,0,BAD_SIGNATURE,0.2462,0,0
+A9 box number rewritten,64,0,BAD_SIGNATURE,0.2381,0,0
+A9 box number rewritten,65,0,BAD_SIGNATURE,0.2543,0,0
+A9 box number rewritten,66,0,BAD_SIGNATURE,0.2879,0,0
+A9 box number rewritten,67,0,BAD_SIGNATURE,0.1474,0,0
+A9 box number rewritten,68,0,BAD_SIGNATURE,0.1388,0,0
+A9 box number rewritten,69,0,BAD_SIGNATURE,0.1383,0,0
+A9 box number rewritten,70,0,BAD_SIGNATURE,0.1626,0,0
+A9 box number rewritten,71,0,BAD_SIGNATURE,0.1699,0,0
+A9 box number rewritten,72,0,BAD_SIGNATURE,0.1849,0,0
+A9 box number rewritten,73,0,BAD_SIGNATURE,0.1411,0,0
+A9 box number rewritten,74,0,BAD_SIGNATURE,0.1516,0,0
+A9 box number rewritten,75,0,BAD_SIGNATURE,0.1379,0,0
+A9 box number rewritten,76,0,BAD_SIGNATURE,0.1443,0,0
+A9 box number rewritten,77,0,BAD_SIGNATURE,0.1569,0,0
+A9 box number rewritten,78,0,BAD_SIGNATURE,0.1609,0,0
+A9 box number rewritten,79,0,BAD_SIGNATURE,0.1304,0,0
+A9 box number rewritten,80,0,BAD_SIGNATURE,0.1417,0,0
+A9 box number rewritten,81,0,BAD_SIGNATURE,0.1358,0,0
+A9 box number rewritten,82,0,BAD_SIGNATURE,0.1259,0,0
+A9 box number rewritten,83,0,BAD_SIGNATURE,0.128,0,0
+A9 box number rewritten,84,0,BAD_SIGNATURE,0.1348,0,0
+A9 box number rewritten,85,0,BAD_SIGNATURE,0.1516,0,0
+A9 box number rewritten,86,0,BAD_SIGNATURE,0.1206,0,0
+A9 box number rewritten,87,0,BAD_SIGNATURE,0.163,0,0
+A9 box number rewritten,88,0,BAD_SIGNATURE,0.1278,0,0
+A9 box number rewritten,89,0,BAD_SIGNATURE,0.1367,0,0
+A9 box number rewritten,90,0,BAD_SIGNATURE,0.1589,0,0
+A9 box number rewritten,91,0,BAD_SIGNATURE,0.1253,0,0
+A9 box number rewritten,92,0,BAD_SIGNATURE,0.1726,0,0
+A9 box number rewritten,93,0,BAD_SIGNATURE,0.1445,0,0
+A9 box number rewritten,94,0,BAD_SIGNATURE,0.1537,0,0
+A9 box number rewritten,95,0,BAD_SIGNATURE,0.1665,0,0
+A9 box number rewritten,96,0,BAD_SIGNATURE,0.1562,0,0
+A9 box number rewritten,97,0,BAD_SIGNATURE,0.1402,0,0
+A9 box number rewritten,98,0,BAD_SIGNATURE,0.258,0,0
+A9 box number rewritten,99,0,BAD_SIGNATURE,0.3703,0,0
+A9 box number rewritten,100,0,BAD_SIGNATURE,0.1814,0,0
+A10 random 91 bytes,1,0,BAD_VERSION,0.1619,0,0
+A10 random 91 bytes,2,0,BAD_VERSION,0.0043,0,0
+A10 random 91 bytes,3,0,BAD_VERSION,0.0031,0,0
+A10 random 91 bytes,4,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,5,0,BAD_VERSION,0.0022,0,0
+A10 random 91 bytes,6,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,7,0,BAD_VERSION,0.0025,0,0
+A10 random 91 bytes,8,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,9,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,10,0,BAD_VERSION,0.0025,0,0
+A10 random 91 bytes,11,0,BAD_VERSION,0.0025,0,0
+A10 random 91 bytes,12,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,13,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,14,0,BAD_VERSION,0.0022,0,0
+A10 random 91 bytes,15,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,16,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,17,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,18,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,19,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,20,0,BAD_VERSION,0.0025,0,0
+A10 random 91 bytes,21,0,BAD_VERSION,0.0025,0,0
+A10 random 91 bytes,22,0,BAD_VERSION,0.0025,0,0
+A10 random 91 bytes,23,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,24,0,BAD_VERSION,0.0022,0,0
+A10 random 91 bytes,25,0,BAD_VERSION,0.0025,0,0
+A10 random 91 bytes,26,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,27,0,BAD_VERSION,0.0022,0,0
+A10 random 91 bytes,28,0,BAD_VERSION,0.0022,0,0
+A10 random 91 bytes,29,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,30,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,31,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,32,0,BAD_VERSION,0.0022,0,0
+A10 random 91 bytes,33,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,34,0,BAD_VERSION,0.0022,0,0
+A10 random 91 bytes,35,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,36,0,BAD_VERSION,0.0025,0,0
+A10 random 91 bytes,37,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,38,0,BAD_VERSION,0.0022,0,0
+A10 random 91 bytes,39,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,40,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,41,0,BAD_VERSION,0.0022,0,0
+A10 random 91 bytes,42,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,43,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,44,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,45,0,BAD_VERSION,0.0022,0,0
+A10 random 91 bytes,46,0,BAD_VERSION,0.0022,0,0
+A10 random 91 bytes,47,0,BAD_VERSION,0.0022,0,0
+A10 random 91 bytes,48,0,BAD_VERSION,0.0025,0,0
+A10 random 91 bytes,49,0,BAD_VERSION,0.0025,0,0
+A10 random 91 bytes,50,0,BAD_VERSION,0.0053,0,0
+A10 random 91 bytes,51,0,BAD_VERSION,0.0028,0,0
+A10 random 91 bytes,52,0,BAD_VERSION,0.0031,0,0
+A10 random 91 bytes,53,0,BAD_VERSION,0.0026,0,0
+A10 random 91 bytes,54,0,BAD_VERSION,0.0028,0,0
+A10 random 91 bytes,55,0,BAD_VERSION,0.0026,0,0
+A10 random 91 bytes,56,0,BAD_VERSION,0.0026,0,0
+A10 random 91 bytes,57,0,BAD_VERSION,0.0025,0,0
+A10 random 91 bytes,58,0,BAD_VERSION,0.0077,0,0
+A10 random 91 bytes,59,0,BAD_VERSION,0.003,0,0
+A10 random 91 bytes,60,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,61,0,BAD_VERSION,0.0026,0,0
+A10 random 91 bytes,62,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,63,0,BAD_VERSION,0.0048,0,0
+A10 random 91 bytes,64,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,65,0,BAD_VERSION,0.0022,0,0
+A10 random 91 bytes,66,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,67,0,BAD_VERSION,0.0022,0,0
+A10 random 91 bytes,68,0,BAD_VERSION,0.0026,0,0
+A10 random 91 bytes,69,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,70,0,BAD_VERSION,0.0185,0,0
+A10 random 91 bytes,71,0,BAD_VERSION,0.0028,0,0
+A10 random 91 bytes,72,0,BAD_VERSION,0.0028,0,0
+A10 random 91 bytes,73,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,74,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,75,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,76,0,BAD_VERSION,0.0028,0,0
+A10 random 91 bytes,77,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,78,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,79,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,80,0,BAD_VERSION,0.003,0,0
+A10 random 91 bytes,81,0,BAD_VERSION,0.0045,0,0
+A10 random 91 bytes,82,0,BAD_VERSION,0.0025,0,0
+A10 random 91 bytes,83,0,BAD_VERSION,0.0028,0,0
+A10 random 91 bytes,84,0,BAD_VERSION,0.0025,0,0
+A10 random 91 bytes,85,0,BAD_VERSION,0.0027,0,0
+A10 random 91 bytes,86,0,BAD_VERSION,0.0039,0,0
+A10 random 91 bytes,87,0,BAD_VERSION,0.0026,0,0
+A10 random 91 bytes,88,0,BAD_VERSION,0.0026,0,0
+A10 random 91 bytes,89,0,BAD_VERSION,0.0028,0,0
+A10 random 91 bytes,90,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,91,0,BAD_VERSION,0.0028,0,0
+A10 random 91 bytes,92,0,BAD_VERSION,0.0028,0,0
+A10 random 91 bytes,93,0,BAD_VERSION,0.0028,0,0
+A10 random 91 bytes,94,0,BAD_VERSION,0.0025,0,0
+A10 random 91 bytes,95,0,BAD_VERSION,0.0027,0,0
+A10 random 91 bytes,96,0,BAD_VERSION,0.0026,0,0
+A10 random 91 bytes,97,0,BAD_VERSION,0.0028,0,0
+A10 random 91 bytes,98,0,BAD_VERSION,0.0024,0,0
+A10 random 91 bytes,99,0,BAD_VERSION,0.0023,0,0
+A10 random 91 bytes,100,0,BAD_VERSION,0.0024,0,0
+A11 wrong length,1,0,BAD_FORMAT,0.0095,0,0
+A11 wrong length,2,0,BAD_FORMAT,0.0064,0,0
+A11 wrong length,3,0,BAD_FORMAT,0.0029,0,0
+A11 wrong length,4,0,BAD_FORMAT,0.0024,0,0
+A11 wrong length,5,0,BAD_FORMAT,0.0022,0,0
+A11 wrong length,6,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,7,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,8,0,BAD_FORMAT,0.0021,0,0
+A11 wrong length,9,0,BAD_FORMAT,0.0021,0,0
+A11 wrong length,10,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,11,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,12,0,BAD_FORMAT,0.0021,0,0
+A11 wrong length,13,0,BAD_FORMAT,0.0021,0,0
+A11 wrong length,14,0,BAD_FORMAT,0.0021,0,0
+A11 wrong length,15,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,16,0,BAD_FORMAT,0.0021,0,0
+A11 wrong length,17,0,BAD_FORMAT,0.0021,0,0
+A11 wrong length,18,0,BAD_FORMAT,0.0021,0,0
+A11 wrong length,19,0,BAD_FORMAT,0.0024,0,0
+A11 wrong length,20,0,BAD_FORMAT,0.0023,0,0
+A11 wrong length,21,0,BAD_FORMAT,0.0019,0,0
+A11 wrong length,22,0,BAD_FORMAT,0.0025,0,0
+A11 wrong length,23,0,BAD_FORMAT,0.0019,0,0
+A11 wrong length,24,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,25,0,BAD_FORMAT,0.0019,0,0
+A11 wrong length,26,0,BAD_FORMAT,0.0024,0,0
+A11 wrong length,27,0,BAD_FORMAT,0.0053,0,0
+A11 wrong length,28,0,BAD_FORMAT,0.0023,0,0
+A11 wrong length,29,0,BAD_FORMAT,0.0021,0,0
+A11 wrong length,30,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,31,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,32,0,BAD_FORMAT,0.0024,0,0
+A11 wrong length,33,0,BAD_FORMAT,0.0022,0,0
+A11 wrong length,34,0,BAD_FORMAT,0.0018,0,0
+A11 wrong length,35,0,BAD_FORMAT,0.0018,0,0
+A11 wrong length,36,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,37,0,BAD_FORMAT,0.0018,0,0
+A11 wrong length,38,0,BAD_FORMAT,0.0018,0,0
+A11 wrong length,39,0,BAD_FORMAT,0.0018,0,0
+A11 wrong length,40,0,BAD_FORMAT,0.0025,0,0
+A11 wrong length,41,0,BAD_FORMAT,0.0019,0,0
+A11 wrong length,42,0,BAD_FORMAT,0.0019,0,0
+A11 wrong length,43,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,44,0,BAD_FORMAT,0.0029,0,0
+A11 wrong length,45,0,BAD_FORMAT,0.0031,0,0
+A11 wrong length,46,0,BAD_FORMAT,0.0038,0,0
+A11 wrong length,47,0,BAD_FORMAT,0.0029,0,0
+A11 wrong length,48,0,BAD_FORMAT,0.0028,0,0
+A11 wrong length,49,0,BAD_FORMAT,0.0023,0,0
+A11 wrong length,50,0,BAD_FORMAT,0.0026,0,0
+A11 wrong length,51,0,BAD_FORMAT,0.0026,0,0
+A11 wrong length,52,0,BAD_FORMAT,0.0033,0,0
+A11 wrong length,53,0,BAD_FORMAT,0.0022,0,0
+A11 wrong length,54,0,BAD_FORMAT,0.0026,0,0
+A11 wrong length,55,0,BAD_FORMAT,0.0026,0,0
+A11 wrong length,56,0,BAD_FORMAT,0.0046,0,0
+A11 wrong length,57,0,BAD_FORMAT,0.0033,0,0
+A11 wrong length,58,0,BAD_FORMAT,0.0036,0,0
+A11 wrong length,59,0,BAD_FORMAT,0.0032,0,0
+A11 wrong length,60,0,BAD_FORMAT,0.0032,0,0
+A11 wrong length,61,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,62,0,BAD_FORMAT,0.0022,0,0
+A11 wrong length,63,0,BAD_FORMAT,0.0022,0,0
+A11 wrong length,64,0,BAD_FORMAT,0.0026,0,0
+A11 wrong length,65,0,BAD_FORMAT,0.0019,0,0
+A11 wrong length,66,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,67,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,68,0,BAD_FORMAT,0.0023,0,0
+A11 wrong length,69,0,BAD_FORMAT,0.0019,0,0
+A11 wrong length,70,0,BAD_FORMAT,0.0018,0,0
+A11 wrong length,71,0,BAD_FORMAT,0.0037,0,0
+A11 wrong length,72,0,BAD_FORMAT,0.004,0,0
+A11 wrong length,73,0,BAD_FORMAT,0.0032,0,0
+A11 wrong length,74,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,75,0,BAD_FORMAT,0.0025,0,0
+A11 wrong length,76,0,BAD_FORMAT,0.0018,0,0
+A11 wrong length,77,0,BAD_FORMAT,0.0018,0,0
+A11 wrong length,78,0,BAD_FORMAT,0.0019,0,0
+A11 wrong length,79,0,BAD_FORMAT,0.0049,0,0
+A11 wrong length,80,0,BAD_FORMAT,0.0018,0,0
+A11 wrong length,81,0,BAD_FORMAT,0.0021,0,0
+A11 wrong length,82,0,BAD_FORMAT,0.0017,0,0
+A11 wrong length,83,0,BAD_FORMAT,0.0019,0,0
+A11 wrong length,84,0,BAD_FORMAT,0.0019,0,0
+A11 wrong length,85,0,BAD_FORMAT,0.0018,0,0
+A11 wrong length,86,0,BAD_FORMAT,0.0017,0,0
+A11 wrong length,87,0,BAD_FORMAT,0.0018,0,0
+A11 wrong length,88,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,89,0,BAD_FORMAT,0.0022,0,0
+A11 wrong length,90,0,BAD_FORMAT,0.0064,0,0
+A11 wrong length,91,0,BAD_FORMAT,0.0022,0,0
+A11 wrong length,92,0,BAD_FORMAT,0.0018,0,0
+A11 wrong length,93,0,BAD_FORMAT,0.0017,0,0
+A11 wrong length,94,0,BAD_FORMAT,0.0024,0,0
+A11 wrong length,95,0,BAD_FORMAT,0.002,0,0
+A11 wrong length,96,0,BAD_FORMAT,0.0019,0,0
+A11 wrong length,97,0,BAD_FORMAT,0.0018,0,0
+A11 wrong length,98,0,BAD_FORMAT,0.0018,0,0
+A11 wrong length,99,0,BAD_FORMAT,0.0019,0,0
+A11 wrong length,100,0,BAD_FORMAT,0.002,0,0
+"A12 reused after restart, in lifetime",1,1,ACCEPTED,0.159,0,1
+"A12 reused after restart, in lifetime",2,1,ACCEPTED,0.141,0,1
+"A12 reused after restart, in lifetime",3,1,ACCEPTED,0.1286,0,1
+"A12 reused after restart, in lifetime",4,1,ACCEPTED,0.155,0,1
+"A12 reused after restart, in lifetime",5,1,ACCEPTED,0.1341,0,1
+"A12 reused after restart, in lifetime",6,1,ACCEPTED,0.1388,0,1
+"A12 reused after restart, in lifetime",7,1,ACCEPTED,0.133,0,1
+"A12 reused after restart, in lifetime",8,1,ACCEPTED,0.1557,0,1
+"A12 reused after restart, in lifetime",9,1,ACCEPTED,0.264,0,1
+"A12 reused after restart, in lifetime",10,1,ACCEPTED,0.1364,0,1
+"A12 reused after restart, in lifetime",11,1,ACCEPTED,0.1553,0,1
+"A12 reused after restart, in lifetime",12,1,ACCEPTED,0.1185,0,1
+"A12 reused after restart, in lifetime",13,1,ACCEPTED,0.1318,0,1
+"A12 reused after restart, in lifetime",14,1,ACCEPTED,0.1548,0,1
+"A12 reused after restart, in lifetime",15,1,ACCEPTED,0.1279,0,1
+"A12 reused after restart, in lifetime",16,1,ACCEPTED,0.1295,0,1
+"A12 reused after restart, in lifetime",17,1,ACCEPTED,0.1298,0,1
+"A12 reused after restart, in lifetime",18,1,ACCEPTED,0.1524,0,1
+"A12 reused after restart, in lifetime",19,1,ACCEPTED,0.1347,0,1
+"A12 reused after restart, in lifetime",20,1,ACCEPTED,0.1561,0,1
+"A12 reused after restart, in lifetime",21,1,ACCEPTED,0.1305,0,1
+"A12 reused after restart, in lifetime",22,1,ACCEPTED,0.1353,0,1
+"A12 reused after restart, in lifetime",23,1,ACCEPTED,0.1233,0,1
+"A12 reused after restart, in lifetime",24,1,ACCEPTED,0.126,0,1
+"A12 reused after restart, in lifetime",25,1,ACCEPTED,0.1387,0,1
+"A12 reused after restart, in lifetime",26,1,ACCEPTED,0.1286,0,1
+"A12 reused after restart, in lifetime",27,1,ACCEPTED,0.1305,0,1
+"A12 reused after restart, in lifetime",28,1,ACCEPTED,0.1239,0,1
+"A12 reused after restart, in lifetime",29,1,ACCEPTED,0.1184,0,1
+"A12 reused after restart, in lifetime",30,1,ACCEPTED,0.1208,0,1
+"A12 reused after restart, in lifetime",31,1,ACCEPTED,0.1294,0,1
+"A12 reused after restart, in lifetime",32,1,ACCEPTED,0.1192,0,1
+"A12 reused after restart, in lifetime",33,1,ACCEPTED,0.1225,0,1
+"A12 reused after restart, in lifetime",34,1,ACCEPTED,0.1233,0,1
+"A12 reused after restart, in lifetime",35,1,ACCEPTED,0.1213,0,1
+"A12 reused after restart, in lifetime",36,1,ACCEPTED,0.1412,0,1
+"A12 reused after restart, in lifetime",37,1,ACCEPTED,0.2704,0,1
+"A12 reused after restart, in lifetime",38,1,ACCEPTED,0.3002,0,1
+"A12 reused after restart, in lifetime",39,1,ACCEPTED,0.1989,0,1
+"A12 reused after restart, in lifetime",40,1,ACCEPTED,0.3326,0,1
+"A12 reused after restart, in lifetime",41,1,ACCEPTED,0.1388,0,1
+"A12 reused after restart, in lifetime",42,1,ACCEPTED,0.2035,0,1
+"A12 reused after restart, in lifetime",43,1,ACCEPTED,0.158,0,1
+"A12 reused after restart, in lifetime",44,1,ACCEPTED,0.1588,0,1
+"A12 reused after restart, in lifetime",45,1,ACCEPTED,0.1883,0,1
+"A12 reused after restart, in lifetime",46,1,ACCEPTED,0.2262,0,1
+"A12 reused after restart, in lifetime",47,1,ACCEPTED,0.2066,0,1
+"A12 reused after restart, in lifetime",48,1,ACCEPTED,0.1617,0,1
+"A12 reused after restart, in lifetime",49,1,ACCEPTED,0.2057,0,1
+"A12 reused after restart, in lifetime",50,1,ACCEPTED,0.1672,0,1
+"A12 reused after restart, in lifetime",51,1,ACCEPTED,0.1423,0,1
+"A12 reused after restart, in lifetime",52,1,ACCEPTED,0.139,0,1
+"A12 reused after restart, in lifetime",53,1,ACCEPTED,0.1304,0,1
+"A12 reused after restart, in lifetime",54,1,ACCEPTED,0.1365,0,1
+"A12 reused after restart, in lifetime",55,1,ACCEPTED,0.1252,0,1
+"A12 reused after restart, in lifetime",56,1,ACCEPTED,0.1378,0,1
+"A12 reused after restart, in lifetime",57,1,ACCEPTED,0.1269,0,1
+"A12 reused after restart, in lifetime",58,1,ACCEPTED,0.1202,0,1
+"A12 reused after restart, in lifetime",59,1,ACCEPTED,0.1158,0,1
+"A12 reused after restart, in lifetime",60,1,ACCEPTED,0.1149,0,1
+"A12 reused after restart, in lifetime",61,1,ACCEPTED,0.1171,0,1
+"A12 reused after restart, in lifetime",62,1,ACCEPTED,0.1216,0,1
+"A12 reused after restart, in lifetime",63,1,ACCEPTED,0.1182,0,1
+"A12 reused after restart, in lifetime",64,1,ACCEPTED,0.119,0,1
+"A12 reused after restart, in lifetime",65,1,ACCEPTED,0.1175,0,1
+"A12 reused after restart, in lifetime",66,1,ACCEPTED,0.1178,0,1
+"A12 reused after restart, in lifetime",67,1,ACCEPTED,0.1203,0,1
+"A12 reused after restart, in lifetime",68,1,ACCEPTED,0.1192,0,1
+"A12 reused after restart, in lifetime",69,1,ACCEPTED,0.1202,0,1
+"A12 reused after restart, in lifetime",70,1,ACCEPTED,0.1185,0,1
+"A12 reused after restart, in lifetime",71,1,ACCEPTED,0.1176,0,1
+"A12 reused after restart, in lifetime",72,1,ACCEPTED,0.1134,0,1
+"A12 reused after restart, in lifetime",73,1,ACCEPTED,0.1178,0,1
+"A12 reused after restart, in lifetime",74,1,ACCEPTED,0.1151,0,1
+"A12 reused after restart, in lifetime",75,1,ACCEPTED,0.1151,0,1
+"A12 reused after restart, in lifetime",76,1,ACCEPTED,0.1185,0,1
+"A12 reused after restart, in lifetime",77,1,ACCEPTED,0.1609,0,1
+"A12 reused after restart, in lifetime",78,1,ACCEPTED,0.6017,0,1
+"A12 reused after restart, in lifetime",79,1,ACCEPTED,0.2684,0,1
+"A12 reused after restart, in lifetime",80,1,ACCEPTED,0.2288,0,1
+"A12 reused after restart, in lifetime",81,1,ACCEPTED,0.1496,0,1
+"A12 reused after restart, in lifetime",82,1,ACCEPTED,0.168,0,1
+"A12 reused after restart, in lifetime",83,1,ACCEPTED,0.1958,0,1
+"A12 reused after restart, in lifetime",84,1,ACCEPTED,0.1492,0,1
+"A12 reused after restart, in lifetime",85,1,ACCEPTED,0.1432,0,1
+"A12 reused after restart, in lifetime",86,1,ACCEPTED,0.1369,0,1
+"A12 reused after restart, in lifetime",87,1,ACCEPTED,0.1329,0,1
+"A12 reused after restart, in lifetime",88,1,ACCEPTED,0.1712,0,1
+"A12 reused after restart, in lifetime",89,1,ACCEPTED,0.1877,0,1
+"A12 reused after restart, in lifetime",90,1,ACCEPTED,0.1265,0,1
+"A12 reused after restart, in lifetime",91,1,ACCEPTED,0.1573,0,1
+"A12 reused after restart, in lifetime",92,1,ACCEPTED,0.126,0,1
+"A12 reused after restart, in lifetime",93,1,ACCEPTED,0.1202,0,1
+"A12 reused after restart, in lifetime",94,1,ACCEPTED,0.1272,0,1
+"A12 reused after restart, in lifetime",95,1,ACCEPTED,0.1272,0,1
+"A12 reused after restart, in lifetime",96,1,ACCEPTED,0.1403,0,1
+"A12 reused after restart, in lifetime",97,1,ACCEPTED,0.1369,0,1
+"A12 reused after restart, in lifetime",98,1,ACCEPTED,0.1636,0,1
+"A12 reused after restart, in lifetime",99,1,ACCEPTED,0.1226,0,1
+"A12 reused after restart, in lifetime",100,1,ACCEPTED,0.1161,0,1
+"A13 reused after restart, expired",1,0,EXPIRED,0.1208,0,0
+"A13 reused after restart, expired",2,0,EXPIRED,0.1134,0,0
+"A13 reused after restart, expired",3,0,EXPIRED,0.133,0,0
+"A13 reused after restart, expired",4,0,EXPIRED,0.1304,0,0
+"A13 reused after restart, expired",5,0,EXPIRED,0.2576,0,0
+"A13 reused after restart, expired",6,0,EXPIRED,0.1401,0,0
+"A13 reused after restart, expired",7,0,EXPIRED,0.2874,0,0
+"A13 reused after restart, expired",8,0,EXPIRED,0.1453,0,0
+"A13 reused after restart, expired",9,0,EXPIRED,0.1405,0,0
+"A13 reused after restart, expired",10,0,EXPIRED,0.1328,0,0
+"A13 reused after restart, expired",11,0,EXPIRED,0.1374,0,0
+"A13 reused after restart, expired",12,0,EXPIRED,0.1399,0,0
+"A13 reused after restart, expired",13,0,EXPIRED,0.1543,0,0
+"A13 reused after restart, expired",14,0,EXPIRED,0.1373,0,0
+"A13 reused after restart, expired",15,0,EXPIRED,0.1283,0,0
+"A13 reused after restart, expired",16,0,EXPIRED,0.1234,0,0
+"A13 reused after restart, expired",17,0,EXPIRED,0.1367,0,0
+"A13 reused after restart, expired",18,0,EXPIRED,0.1499,0,0
+"A13 reused after restart, expired",19,0,EXPIRED,0.4174,0,0
+"A13 reused after restart, expired",20,0,EXPIRED,0.1668,0,0
+"A13 reused after restart, expired",21,0,EXPIRED,0.1935,0,0
+"A13 reused after restart, expired",22,0,EXPIRED,0.1738,0,0
+"A13 reused after restart, expired",23,0,EXPIRED,0.3751,0,0
+"A13 reused after restart, expired",24,0,EXPIRED,0.1527,0,0
+"A13 reused after restart, expired",25,0,EXPIRED,0.1928,0,0
+"A13 reused after restart, expired",26,0,EXPIRED,0.2212,0,0
+"A13 reused after restart, expired",27,0,EXPIRED,0.2425,0,0
+"A13 reused after restart, expired",28,0,EXPIRED,0.1539,0,0
+"A13 reused after restart, expired",29,0,EXPIRED,0.1828,0,0
+"A13 reused after restart, expired",30,0,EXPIRED,0.1375,0,0
+"A13 reused after restart, expired",31,0,EXPIRED,0.1219,0,0
+"A13 reused after restart, expired",32,0,EXPIRED,0.1315,0,0
+"A13 reused after restart, expired",33,0,EXPIRED,0.1296,0,0
+"A13 reused after restart, expired",34,0,EXPIRED,0.1244,0,0
+"A13 reused after restart, expired",35,0,EXPIRED,0.1295,0,0
+"A13 reused after restart, expired",36,0,EXPIRED,0.1186,0,0
+"A13 reused after restart, expired",37,0,EXPIRED,0.1516,0,0
+"A13 reused after restart, expired",38,0,EXPIRED,0.1141,0,0
+"A13 reused after restart, expired",39,0,EXPIRED,0.1123,0,0
+"A13 reused after restart, expired",40,0,EXPIRED,0.1126,0,0
+"A13 reused after restart, expired",41,0,EXPIRED,0.1152,0,0
+"A13 reused after restart, expired",42,0,EXPIRED,0.1131,0,0
+"A13 reused after restart, expired",43,0,EXPIRED,0.1139,0,0
+"A13 reused after restart, expired",44,0,EXPIRED,0.1123,0,0
+"A13 reused after restart, expired",45,0,EXPIRED,0.1141,0,0
+"A13 reused after restart, expired",46,0,EXPIRED,0.1128,0,0
+"A13 reused after restart, expired",47,0,EXPIRED,0.1145,0,0
+"A13 reused after restart, expired",48,0,EXPIRED,0.1144,0,0
+"A13 reused after restart, expired",49,0,EXPIRED,0.1213,0,0
+"A13 reused after restart, expired",50,0,EXPIRED,0.1133,0,0
+"A13 reused after restart, expired",51,0,EXPIRED,0.1134,0,0
+"A13 reused after restart, expired",52,0,EXPIRED,0.1123,0,0
+"A13 reused after restart, expired",53,0,EXPIRED,0.1136,0,0
+"A13 reused after restart, expired",54,0,EXPIRED,0.1118,0,0
+"A13 reused after restart, expired",55,0,EXPIRED,0.1108,0,0
+"A13 reused after restart, expired",56,0,EXPIRED,0.113,0,0
+"A13 reused after restart, expired",57,0,EXPIRED,0.1115,0,0
+"A13 reused after restart, expired",58,0,EXPIRED,0.114,0,0
+"A13 reused after restart, expired",59,0,EXPIRED,0.1137,0,0
+"A13 reused after restart, expired",60,0,EXPIRED,0.1145,0,0
+"A13 reused after restart, expired",61,0,EXPIRED,0.1129,0,0
+"A13 reused after restart, expired",62,0,EXPIRED,0.112,0,0
+"A13 reused after restart, expired",63,0,EXPIRED,0.1425,0,0
+"A13 reused after restart, expired",64,0,EXPIRED,0.149,0,0
+"A13 reused after restart, expired",65,0,EXPIRED,0.2764,0,0
+"A13 reused after restart, expired",66,0,EXPIRED,0.1695,0,0
+"A13 reused after restart, expired",67,0,EXPIRED,0.354,0,0
+"A13 reused after restart, expired",68,0,EXPIRED,0.2634,0,0
+"A13 reused after restart, expired",69,0,EXPIRED,0.181,0,0
+"A13 reused after restart, expired",70,0,EXPIRED,0.1738,0,0
+"A13 reused after restart, expired",71,0,EXPIRED,0.1498,0,0
+"A13 reused after restart, expired",72,0,EXPIRED,0.2157,0,0
+"A13 reused after restart, expired",73,0,EXPIRED,0.1517,0,0
+"A13 reused after restart, expired",74,0,EXPIRED,0.2922,0,0
+"A13 reused after restart, expired",75,0,EXPIRED,0.1596,0,0
+"A13 reused after restart, expired",76,0,EXPIRED,0.1196,0,0
+"A13 reused after restart, expired",77,0,EXPIRED,0.1127,0,0
+"A13 reused after restart, expired",78,0,EXPIRED,0.119,0,0
+"A13 reused after restart, expired",79,0,EXPIRED,0.1146,0,0
+"A13 reused after restart, expired",80,0,EXPIRED,0.1132,0,0
+"A13 reused after restart, expired",81,0,EXPIRED,0.1114,0,0
+"A13 reused after restart, expired",82,0,EXPIRED,0.1136,0,0
+"A13 reused after restart, expired",83,0,EXPIRED,0.1124,0,0
+"A13 reused after restart, expired",84,0,EXPIRED,0.1139,0,0
+"A13 reused after restart, expired",85,0,EXPIRED,0.1137,0,0
+"A13 reused after restart, expired",86,0,EXPIRED,0.1126,0,0
+"A13 reused after restart, expired",87,0,EXPIRED,0.1136,0,0
+"A13 reused after restart, expired",88,0,EXPIRED,0.114,0,0
+"A13 reused after restart, expired",89,0,EXPIRED,0.1127,0,0
+"A13 reused after restart, expired",90,0,EXPIRED,0.1132,0,0
+"A13 reused after restart, expired",91,0,EXPIRED,0.1112,0,0
+"A13 reused after restart, expired",92,0,EXPIRED,0.1115,0,0
+"A13 reused after restart, expired",93,0,EXPIRED,0.1138,0,0
+"A13 reused after restart, expired",94,0,EXPIRED,0.114,0,0
+"A13 reused after restart, expired",95,0,EXPIRED,0.114,0,0
+"A13 reused after restart, expired",96,0,EXPIRED,0.1136,0,0
+"A13 reused after restart, expired",97,0,EXPIRED,0.1156,0,0
+"A13 reused after restart, expired",98,0,EXPIRED,0.1126,0,0
+"A13 reused after restart, expired",99,0,EXPIRED,0.1141,0,0
+"A13 reused after restart, expired",100,0,EXPIRED,0.1142,0,0

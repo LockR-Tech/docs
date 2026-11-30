@@ -1,0 +1,27 @@
+{
+  "experiment": "e1",
+  "finished_utc": "2026-11-30T03:12:51+00:00",
+  "duration_s": 1967.5,
+  "iot_commit": "9eb7098",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+  "source_sha256_16": {
+    "analysis.py": "f38d82e45035480b",
+    "api_latency.py": "8d6bac075885b43e",
+    "build_report.py": "f66a14f43d07dea2",
+    "cabinet_rig.py": "4bc51099a6370ba6",
+    "common.py": "6198b6836dc06ac8",
+    "docx_kit.py": "600a75d040007349",
+    "e1_duplicate_command.py": "0f6aac61ae7533e8",
+    "e2_release_sync.py": "5e22f86d20768202",
+    "e3_telemetry.py": "7494c68abe8652fb",
+    "e5_ble_token.py": "2e0271c1bcafb047",
+    "field_analysis.py": "cdcf88bb4575ea78",
+    "mini_broker.py": "b7ba5183d44036a0",
+    "report_refs.py": "9aeb80658a373cb0"
+  },
+  "runs_per_cell": 30,
+  "broker": "mini_broker.py (loopback, QoS 1)",
+  "lid": "400 steps at 4000 steps/s on simulated GPIO"
+}

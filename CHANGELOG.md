@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-11-30
 
+- STATUS § 2 SEC-10 (mới, đã vá), § 5, flow-2 F2.07, research/: khoá ô chống dò mã chạy lại và giới hạn theo nơi gọi ([backend #159](https://github.com/LockR-Tech/backend/pull/159)); báo cáo Research Component Anh + Việt và các thí nghiệm C1, C4, C5. Không đổi checklist.
 - research/ (mới), STATUS § 5: Research Component — bằng chứng thách thức C2, C3 (script + dữ liệu thô), số đo một phần N1/N2/N3/N6, hình và nhật ký đọc tài liệu. Báo cáo hoàn chỉnh chưa công khai. Không đổi checklist.
 - flow-4 § 4 + F4-G11, cau-hinh-dich-vu-ngoai § 11b, STATUS § 1/§ 5: bộ tài liệu chuẩn 47 tài liệu, công cụ nạp `sync_knowledge.py`, lọc vai trò trước khi so khoảng cách ([backend #158](https://github.com/LockR-Tech/backend/pull/158), [frontend #125](https://github.com/LockR-Tech/frontend/pull/125)).
 - flow-3 F3-G16, STATUS § 5: mọi chỉ đường / bản đồ mở ngay trong app và web admin, không nhảy sang Google Maps ([mobile #151](https://github.com/LockR-Tech/mobile/pull/151), [frontend #124](https://github.com/LockR-Tech/frontend/pull/124)).

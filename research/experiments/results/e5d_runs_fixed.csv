@@ -1,0 +1,301 @@
+scenario,run,wrong_codes_sent,looked_up,stopped,other_address_served
+K1 kiosk 20 wrong codes in a row,1,20,5,1,1
+K1 kiosk 20 wrong codes in a row,2,20,5,1,1
+K1 kiosk 20 wrong codes in a row,3,20,5,1,1
+K1 kiosk 20 wrong codes in a row,4,20,5,1,1
+K1 kiosk 20 wrong codes in a row,5,20,5,1,1
+K1 kiosk 20 wrong codes in a row,6,20,5,1,1
+K1 kiosk 20 wrong codes in a row,7,20,5,1,1
+K1 kiosk 20 wrong codes in a row,8,20,5,1,1
+K1 kiosk 20 wrong codes in a row,9,20,5,1,1
+K1 kiosk 20 wrong codes in a row,10,20,5,1,1
+K1 kiosk 20 wrong codes in a row,11,20,5,1,1
+K1 kiosk 20 wrong codes in a row,12,20,5,1,1
+K1 kiosk 20 wrong codes in a row,13,20,5,1,1
+K1 kiosk 20 wrong codes in a row,14,20,5,1,1
+K1 kiosk 20 wrong codes in a row,15,20,5,1,1
+K1 kiosk 20 wrong codes in a row,16,20,5,1,1
+K1 kiosk 20 wrong codes in a row,17,20,5,1,1
+K1 kiosk 20 wrong codes in a row,18,20,5,1,1
+K1 kiosk 20 wrong codes in a row,19,20,5,1,1
+K1 kiosk 20 wrong codes in a row,20,20,5,1,1
+K1 kiosk 20 wrong codes in a row,21,20,5,1,1
+K1 kiosk 20 wrong codes in a row,22,20,5,1,1
+K1 kiosk 20 wrong codes in a row,23,20,5,1,1
+K1 kiosk 20 wrong codes in a row,24,20,5,1,1
+K1 kiosk 20 wrong codes in a row,25,20,5,1,1
+K1 kiosk 20 wrong codes in a row,26,20,5,1,1
+K1 kiosk 20 wrong codes in a row,27,20,5,1,1
+K1 kiosk 20 wrong codes in a row,28,20,5,1,1
+K1 kiosk 20 wrong codes in a row,29,20,5,1,1
+K1 kiosk 20 wrong codes in a row,30,20,5,1,1
+K1 kiosk 20 wrong codes in a row,31,20,5,1,1
+K1 kiosk 20 wrong codes in a row,32,20,5,1,1
+K1 kiosk 20 wrong codes in a row,33,20,5,1,1
+K1 kiosk 20 wrong codes in a row,34,20,5,1,1
+K1 kiosk 20 wrong codes in a row,35,20,5,1,1
+K1 kiosk 20 wrong codes in a row,36,20,5,1,1
+K1 kiosk 20 wrong codes in a row,37,20,5,1,1
+K1 kiosk 20 wrong codes in a row,38,20,5,1,1
+K1 kiosk 20 wrong codes in a row,39,20,5,1,1
+K1 kiosk 20 wrong codes in a row,40,20,5,1,1
+K1 kiosk 20 wrong codes in a row,41,20,5,1,1
+K1 kiosk 20 wrong codes in a row,42,20,5,1,1
+K1 kiosk 20 wrong codes in a row,43,20,5,1,1
+K1 kiosk 20 wrong codes in a row,44,20,5,1,1
+K1 kiosk 20 wrong codes in a row,45,20,5,1,1
+K1 kiosk 20 wrong codes in a row,46,20,5,1,1
+K1 kiosk 20 wrong codes in a row,47,20,5,1,1
+K1 kiosk 20 wrong codes in a row,48,20,5,1,1
+K1 kiosk 20 wrong codes in a row,49,20,5,1,1
+K1 kiosk 20 wrong codes in a row,50,20,5,1,1
+K1 kiosk 20 wrong codes in a row,51,20,5,1,1
+K1 kiosk 20 wrong codes in a row,52,20,5,1,1
+K1 kiosk 20 wrong codes in a row,53,20,5,1,1
+K1 kiosk 20 wrong codes in a row,54,20,5,1,1
+K1 kiosk 20 wrong codes in a row,55,20,5,1,1
+K1 kiosk 20 wrong codes in a row,56,20,5,1,1
+K1 kiosk 20 wrong codes in a row,57,20,5,1,1
+K1 kiosk 20 wrong codes in a row,58,20,5,1,1
+K1 kiosk 20 wrong codes in a row,59,20,5,1,1
+K1 kiosk 20 wrong codes in a row,60,20,5,1,1
+K1 kiosk 20 wrong codes in a row,61,20,5,1,1
+K1 kiosk 20 wrong codes in a row,62,20,5,1,1
+K1 kiosk 20 wrong codes in a row,63,20,5,1,1
+K1 kiosk 20 wrong codes in a row,64,20,5,1,1
+K1 kiosk 20 wrong codes in a row,65,20,5,1,1
+K1 kiosk 20 wrong codes in a row,66,20,5,1,1
+K1 kiosk 20 wrong codes in a row,67,20,5,1,1
+K1 kiosk 20 wrong codes in a row,68,20,5,1,1
+K1 kiosk 20 wrong codes in a row,69,20,5,1,1
+K1 kiosk 20 wrong codes in a row,70,20,5,1,1
+K1 kiosk 20 wrong codes in a row,71,20,5,1,1
+K1 kiosk 20 wrong codes in a row,72,20,5,1,1
+K1 kiosk 20 wrong codes in a row,73,20,5,1,1
+K1 kiosk 20 wrong codes in a row,74,20,5,1,1
+K1 kiosk 20 wrong codes in a row,75,20,5,1,1
+K1 kiosk 20 wrong codes in a row,76,20,5,1,1
+K1 kiosk 20 wrong codes in a row,77,20,5,1,1
+K1 kiosk 20 wrong codes in a row,78,20,5,1,1
+K1 kiosk 20 wrong codes in a row,79,20,5,1,1
+K1 kiosk 20 wrong codes in a row,80,20,5,1,1
+K1 kiosk 20 wrong codes in a row,81,20,5,1,1
+K1 kiosk 20 wrong codes in a row,82,20,5,1,1
+K1 kiosk 20 wrong codes in a row,83,20,5,1,1
+K1 kiosk 20 wrong codes in a row,84,20,5,1,1
+K1 kiosk 20 wrong codes in a row,85,20,5,1,1
+K1 kiosk 20 wrong codes in a row,86,20,5,1,1
+K1 kiosk 20 wrong codes in a row,87,20,5,1,1
+K1 kiosk 20 wrong codes in a row,88,20,5,1,1
+K1 kiosk 20 wrong codes in a row,89,20,5,1,1
+K1 kiosk 20 wrong codes in a row,90,20,5,1,1
+K1 kiosk 20 wrong codes in a row,91,20,5,1,1
+K1 kiosk 20 wrong codes in a row,92,20,5,1,1
+K1 kiosk 20 wrong codes in a row,93,20,5,1,1
+K1 kiosk 20 wrong codes in a row,94,20,5,1,1
+K1 kiosk 20 wrong codes in a row,95,20,5,1,1
+K1 kiosk 20 wrong codes in a row,96,20,5,1,1
+K1 kiosk 20 wrong codes in a row,97,20,5,1,1
+K1 kiosk 20 wrong codes in a row,98,20,5,1,1
+K1 kiosk 20 wrong codes in a row,99,20,5,1,1
+K1 kiosk 20 wrong codes in a row,100,20,5,1,1
+K2 another box number after each code,1,20,5,1,1
+K2 another box number after each code,2,20,5,1,1
+K2 another box number after each code,3,20,5,1,1
+K2 another box number after each code,4,20,5,1,1
+K2 another box number after each code,5,20,5,1,1
+K2 another box number after each code,6,20,5,1,1
+K2 another box number after each code,7,20,5,1,1
+K2 another box number after each code,8,20,5,1,1
+K2 another box number after each code,9,20,5,1,1
+K2 another box number after each code,10,20,5,1,1
+K2 another box number after each code,11,20,5,1,1
+K2 another box number after each code,12,20,5,1,1
+K2 another box number after each code,13,20,5,1,1
+K2 another box number after each code,14,20,5,1,1
+K2 another box number after each code,15,20,5,1,1
+K2 another box number after each code,16,20,5,1,1
+K2 another box number after each code,17,20,5,1,1
+K2 another box number after each code,18,20,5,1,1
+K2 another box number after each code,19,20,5,1,1
+K2 another box number after each code,20,20,5,1,1
+K2 another box number after each code,21,20,5,1,1
+K2 another box number after each code,22,20,5,1,1
+K2 another box number after each code,23,20,5,1,1
+K2 another box number after each code,24,20,5,1,1
+K2 another box number after each code,25,20,5,1,1
+K2 another box number after each code,26,20,5,1,1
+K2 another box number after each code,27,20,5,1,1
+K2 another box number after each code,28,20,5,1,1
+K2 another box number after each code,29,20,5,1,1
+K2 another box number after each code,30,20,5,1,1
+K2 another box number after each code,31,20,5,1,1
+K2 another box number after each code,32,20,5,1,1
+K2 another box number after each code,33,20,5,1,1
+K2 another box number after each code,34,20,5,1,1
+K2 another box number after each code,35,20,5,1,1
+K2 another box number after each code,36,20,5,1,1
+K2 another box number after each code,37,20,5,1,1
+K2 another box number after each code,38,20,5,1,1
+K2 another box number after each code,39,20,5,1,1
+K2 another box number after each code,40,20,5,1,1
+K2 another box number after each code,41,20,5,1,1
+K2 another box number after each code,42,20,5,1,1
+K2 another box number after each code,43,20,5,1,1
+K2 another box number after each code,44,20,5,1,1
+K2 another box number after each code,45,20,5,1,1
+K2 another box number after each code,46,20,5,1,1
+K2 another box number after each code,47,20,5,1,1
+K2 another box number after each code,48,20,5,1,1
+K2 another box number after each code,49,20,5,1,1
+K2 another box number after each code,50,20,5,1,1
+K2 another box number after each code,51,20,5,1,1
+K2 another box number after each code,52,20,5,1,1
+K2 another box number after each code,53,20,5,1,1
+K2 another box number after each code,54,20,5,1,1
+K2 another box number after each code,55,20,5,1,1
+K2 another box number after each code,56,20,5,1,1
+K2 another box number after each code,57,20,5,1,1
+K2 another box number after each code,58,20,5,1,1
+K2 another box number after each code,59,20,5,1,1
+K2 another box number after each code,60,20,5,1,1
+K2 another box number after each code,61,20,5,1,1
+K2 another box number after each code,62,20,5,1,1
+K2 another box number after each code,63,20,5,1,1
+K2 another box number after each code,64,20,5,1,1
+K2 another box number after each code,65,20,5,1,1
+K2 another box number after each code,66,20,5,1,1
+K2 another box number after each code,67,20,5,1,1
+K2 another box number after each code,68,20,5,1,1
+K2 another box number after each code,69,20,5,1,1
+K2 another box number after each code,70,20,5,1,1
+K2 another box number after each code,71,20,5,1,1
+K2 another box number after each code,72,20,5,1,1
+K2 another box number after each code,73,20,5,1,1
+K2 another box number after each code,74,20,5,1,1
+K2 another box number after each code,75,20,5,1,1
+K2 another box number after each code,76,20,5,1,1
+K2 another box number after each code,77,20,5,1,1
+K2 another box number after each code,78,20,5,1,1
+K2 another box number after each code,79,20,5,1,1
+K2 another box number after each code,80,20,5,1,1
+K2 another box number after each code,81,20,5,1,1
+K2 another box number after each code,82,20,5,1,1
+K2 another box number after each code,83,20,5,1,1
+K2 another box number after each code,84,20,5,1,1
+K2 another box number after each code,85,20,5,1,1
+K2 another box number after each code,86,20,5,1,1
+K2 another box number after each code,87,20,5,1,1
+K2 another box number after each code,88,20,5,1,1
+K2 another box number after each code,89,20,5,1,1
+K2 another box number after each code,90,20,5,1,1
+K2 another box number after each code,91,20,5,1,1
+K2 another box number after each code,92,20,5,1,1
+K2 another box number after each code,93,20,5,1,1
+K2 another box number after each code,94,20,5,1,1
+K2 another box number after each code,95,20,5,1,1
+K2 another box number after each code,96,20,5,1,1
+K2 another box number after each code,97,20,5,1,1
+K2 another box number after each code,98,20,5,1,1
+K2 another box number after each code,99,20,5,1,1
+K2 another box number after each code,100,20,5,1,1
+K3 20 wrong codes at the same time,1,20,5,1,1
+K3 20 wrong codes at the same time,2,20,5,1,1
+K3 20 wrong codes at the same time,3,20,5,1,1
+K3 20 wrong codes at the same time,4,20,5,1,1
+K3 20 wrong codes at the same time,5,20,5,1,1
+K3 20 wrong codes at the same time,6,20,5,1,1
+K3 20 wrong codes at the same time,7,20,5,1,1
+K3 20 wrong codes at the same time,8,20,5,1,1
+K3 20 wrong codes at the same time,9,20,5,1,1
+K3 20 wrong codes at the same time,10,20,5,1,1
+K3 20 wrong codes at the same time,11,20,5,1,1
+K3 20 wrong codes at the same time,12,20,5,1,1
+K3 20 wrong codes at the same time,13,20,5,1,1
+K3 20 wrong codes at the same time,14,20,5,1,1
+K3 20 wrong codes at the same time,15,20,5,1,1
+K3 20 wrong codes at the same time,16,20,5,1,1
+K3 20 wrong codes at the same time,17,20,5,1,1
+K3 20 wrong codes at the same time,18,20,5,1,1
+K3 20 wrong codes at the same time,19,20,5,1,1
+K3 20 wrong codes at the same time,20,20,5,1,1
+K3 20 wrong codes at the same time,21,20,5,1,1
+K3 20 wrong codes at the same time,22,20,5,1,1
+K3 20 wrong codes at the same time,23,20,5,1,1
+K3 20 wrong codes at the same time,24,20,5,1,1
+K3 20 wrong codes at the same time,25,20,5,1,1
+K3 20 wrong codes at the same time,26,20,5,1,1
+K3 20 wrong codes at the same time,27,20,5,1,1
+K3 20 wrong codes at the same time,28,20,5,1,1
+K3 20 wrong codes at the same time,29,20,5,1,1
+K3 20 wrong codes at the same time,30,20,5,1,1
+K3 20 wrong codes at the same time,31,20,5,1,1
+K3 20 wrong codes at the same time,32,20,5,1,1
+K3 20 wrong codes at the same time,33,20,5,1,1
+K3 20 wrong codes at the same time,34,20,5,1,1
+K3 20 wrong codes at the same time,35,20,5,1,1
+K3 20 wrong codes at the same time,36,20,5,1,1
+K3 20 wrong codes at the same time,37,20,5,1,1
+K3 20 wrong codes at the same time,38,20,5,1,1
+K3 20 wrong codes at the same time,39,20,5,1,1
+K3 20 wrong codes at the same time,40,20,5,1,1
+K3 20 wrong codes at the same time,41,20,5,1,1
+K3 20 wrong codes at the same time,42,20,5,1,1
+K3 20 wrong codes at the same time,43,20,5,1,1
+K3 20 wrong codes at the same time,44,20,5,1,1
+K3 20 wrong codes at the same time,45,20,5,1,1
+K3 20 wrong codes at the same time,46,20,5,1,1
+K3 20 wrong codes at the same time,47,20,5,1,1
+K3 20 wrong codes at the same time,48,20,5,1,1
+K3 20 wrong codes at the same time,49,20,5,1,1
+K3 20 wrong codes at the same time,50,20,5,1,1
+K3 20 wrong codes at the same time,51,20,5,1,1
+K3 20 wrong codes at the same time,52,20,5,1,1
+K3 20 wrong codes at the same time,53,20,5,1,1
+K3 20 wrong codes at the same time,54,20,5,1,1
+K3 20 wrong codes at the same time,55,20,5,1,1
+K3 20 wrong codes at the same time,56,20,5,1,1
+K3 20 wrong codes at the same time,57,20,5,1,1
+K3 20 wrong codes at the same time,58,20,5,1,1
+K3 20 wrong codes at the same time,59,20,5,1,1
+K3 20 wrong codes at the same time,60,20,5,1,1
+K3 20 wrong codes at the same time,61,20,5,1,1
+K3 20 wrong codes at the same time,62,20,5,1,1
+K3 20 wrong codes at the same time,63,20,5,1,1
+K3 20 wrong codes at the same time,64,20,5,1,1
+K3 20 wrong codes at the same time,65,20,5,1,1
+K3 20 wrong codes at the same time,66,20,5,1,1
+K3 20 wrong codes at the same time,67,20,5,1,1
+K3 20 wrong codes at the same time,68,20,5,1,1
+K3 20 wrong codes at the same time,69,20,5,1,1
+K3 20 wrong codes at the same time,70,20,5,1,1
+K3 20 wrong codes at the same time,71,20,5,1,1
+K3 20 wrong codes at the same time,72,20,5,1,1
+K3 20 wrong codes at the same time,73,20,5,1,1
+K3 20 wrong codes at the same time,74,20,5,1,1
+K3 20 wrong codes at the same time,75,20,5,1,1
+K3 20 wrong codes at the same time,76,20,5,1,1
+K3 20 wrong codes at the same time,77,20,5,1,1
+K3 20 wrong codes at the same time,78,20,5,1,1
+K3 20 wrong codes at the same time,79,20,5,1,1
+K3 20 wrong codes at the same time,80,20,5,1,1
+K3 20 wrong codes at the same time,81,20,5,1,1
+K3 20 wrong codes at the same time,82,20,5,1,1
+K3 20 wrong codes at the same time,83,20,5,1,1
+K3 20 wrong codes at the same time,84,20,5,1,1
+K3 20 wrong codes at the same time,85,20,5,1,1
+K3 20 wrong codes at the same time,86,20,5,1,1
+K3 20 wrong codes at the same time,87,20,5,1,1
+K3 20 wrong codes at the same time,88,20,5,1,1
+K3 20 wrong codes at the same time,89,20,5,1,1
+K3 20 wrong codes at the same time,90,20,5,1,1
+K3 20 wrong codes at the same time,91,20,5,1,1
+K3 20 wrong codes at the same time,92,20,5,1,1
+K3 20 wrong codes at the same time,93,20,5,1,1
+K3 20 wrong codes at the same time,94,20,5,1,1
+K3 20 wrong codes at the same time,95,20,5,1,1
+K3 20 wrong codes at the same time,96,20,5,1,1
+K3 20 wrong codes at the same time,97,20,5,1,1
+K3 20 wrong codes at the same time,98,20,5,1,1
+K3 20 wrong codes at the same time,99,20,5,1,1
+K3 20 wrong codes at the same time,100,20,5,1,1

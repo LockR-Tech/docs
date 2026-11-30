@@ -1,0 +1,28 @@
+{
+  "experiment": "e5a_fixed",
+  "finished_utc": "2026-11-30T04:51:41+00:00",
+  "duration_s": 4.6,
+  "iot_commit": "9eb7098",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+  "source_sha256_16": {
+    "analysis.py": "c8cbe23b936aac1e",
+    "api_latency.py": "8d6bac075885b43e",
+    "availability_probe.py": "5b83a91020df13de",
+    "build_report.py": "8519d2ecfb5353bd",
+    "cabinet_rig.py": "5193f4688d198f3c",
+    "candidate_fix.py": "53edb24caf7fcefc",
+    "common.py": "6198b6836dc06ac8",
+    "docx_kit.py": "600a75d040007349",
+    "e1_duplicate_command.py": "d3caf779ef18ed0e",
+    "e2_release_sync.py": "5e22f86d20768202",
+    "e3_telemetry.py": "7494c68abe8652fb",
+    "e5_ble_token.py": "9db9639ae6021438",
+    "field_analysis.py": "cdcf88bb4575ea78",
+    "field_latency.py": "65529837c6651ea3",
+    "mini_broker.py": "b7ba5183d44036a0",
+    "report_refs.py": "9aeb80658a373cb0"
+  },
+  "runs_per_scenario": 100
+}
