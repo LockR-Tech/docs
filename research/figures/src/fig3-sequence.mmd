@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    participant D as Drone Pi 5
+    participant B as order-service
+    participant M as MQTT broker
+    participant C as Cabinet Pi
+    participant L as Lid motor (TB6600)
+    D->>B: MARKER_DETECTED (signed, messageId, timestamp)
+    Note over B: check signature, age, replay,<br/>mission, order, locker, marker
+    B->>M: command/open {commandId, lid, expiresAt} QoS 1
+    M->>C: deliver (at least once)
+    alt commandId already seen
+        C-->>B: cached result, duplicate = true (motor not run)
+    else expired
+        C-->>B: FAILED COMMAND_EXPIRED (motor not run)
+    else lid already open
+        C-->>B: SUCCESS alreadyInPosition (motor not run)
+    else new command
+        C-->>B: ACCEPTED (MOVING)
+        C->>L: step pulses, 36 revolutions
+        L-->>C: end of travel
+        C-->>B: SUCCESS OPEN, lidConfirmation
+    end
+    alt lidConfirmation is LIMIT_SWITCH or STEP_COUNT
+        B->>D: LID_OPENED + parcelRelease (signed)
+        D->>D: servo opens the latch once, holds, locks
+        D->>B: DROP_PHASE_COMPLETED (releasedAt)
+        B->>C: command/close {commandId, lid}
+        C-->>B: SUCCESS CLOSED
+    else no hardware confirmation
+        Note over B: LID_UNVERIFIED, no release order is sent
+    end

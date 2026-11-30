@@ -1,0 +1,36 @@
+stateDiagram-v2
+    direction LR
+    state "Đơn hàng (giao bằng drone)" as O {
+        direction LR
+        [*] --> AWAITING_DISPATCH
+        AWAITING_DISPATCH --> CANCELED: huỷ hoặc thất bại
+        AWAITING_DISPATCH --> STORING: nắp đã đóng, cấp PIN
+        STORING --> COMPLETED: người nhận mở ô
+        STORING --> EXPIRED: quá hạn + 72 giờ
+        EXPIRED --> COMPLETED: trao tại quầy
+    }
+    state "Chặng giao" as S {
+        direction LR
+        [*] --> PICKUP_ASSIGNED
+        PICKUP_ASSIGNED --> PICKED_UP
+        PICKED_UP --> ACCEPTED
+        ACCEPTED --> LAUNCHING
+        LAUNCHING --> DEPARTED
+        DEPARTED --> EN_ROUTE
+        EN_ROUTE --> APPROACHING
+        APPROACHING --> ARRIVED
+        ARRIVED --> READY_FOR_PICKUP
+    }
+    state "Drone" as D {
+        direction LR
+        [*] --> IDLE
+        IDLE --> RESERVED: được gán, pin > 20 %
+        RESERVED --> IN_FLIGHT: cất cánh
+        IN_FLIGHT --> IDLE: đã thả kiện
+        RESERVED --> IDLE: huỷ trước khi bay
+        IDLE --> CHARGING
+        CHARGING --> IDLE
+        IN_FLIGHT --> FAULT: bay thất bại
+        FAULT --> MAINTENANCE
+        MAINTENANCE --> IDLE
+    }

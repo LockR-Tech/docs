@@ -1,0 +1,10 @@
+# Python 3.12. Laboratory runs need paho-mqtt, pymavlink, cryptography, python-dotenv, pyserial, requests (the same
+# libraries the product uses); analysis.py needs numpy and matplotlib.
+paho-mqtt==2.1.0
+pymavlink==2.4.50
+cryptography==50.0.2
+python-dotenv
+pyserial
+requests
+numpy==2.5.5
+matplotlib==3.11.2

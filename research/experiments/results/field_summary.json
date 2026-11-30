@@ -1,0 +1,36 @@
+{
+  "sessions": 29,
+  "before_2026_11_04": {
+    "READY_FOR_PICKUP": 3,
+    "LID_OPEN_FAILED": 3
+  },
+  "before_opened_without_confirmation": 3,
+  "before_request_to_opened_s": [
+    0.72,
+    0.52,
+    0.56
+  ],
+  "from_2026_11_04": 23,
+  "from_2026_11_04_completed": 23,
+  "confirmed_step_count": 23,
+  "order_correct": 23,
+  "already_open_answers": 3,
+  "full_travel_at_final_speed": {
+    "n": 15,
+    "median_s": 21.47,
+    "min_s": 20.79,
+    "max_s": 22.86
+  },
+  "request_to_accepted_s": {
+    "n": 20,
+    "median": 0.54,
+    "p95": 3.05,
+    "max": 4.36
+  },
+  "servo_sessions": 8,
+  "opened_to_servo_s": {
+    "min": 1.45,
+    "median": 1.94,
+    "max": 2.28
+  }
+}

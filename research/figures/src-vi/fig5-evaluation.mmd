@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph R1[" "]
+        direction LR
+        P(["Vấn đề thấy trong log,<br/>kiểm thử hoặc thiết kế"]) --> Q["Tài liệu và tiêu chuẩn:<br/>các giải pháp có thể dùng"]
+        Q --> R["Chọn và hiện thực<br/>trong DDSLMS"]
+        R --> T["Định nghĩa kịch bản, chỉ số,<br/>số lần chạy, tiêu chí (4.5)"]
+    end
+    subgraph R2[" "]
+        direction LR
+        U["Chạy phòng thí nghiệm: code sản phẩm,<br/>GPIO, autopilot, dịch vụ mô phỏng"] --> W["CSV thô + manifest<br/>(commit, phiên bản, mã băm)"]
+        V["Hồ sơ thực địa: CAB-TU01<br/>và log production"] --> W
+        W --> X{"Đạt<br/>tiêu chí?"}
+        X -- có --> Y["Giữ giải pháp"]
+        X -- không --> Z["Báo cáo ca lỗi,<br/>đề xuất và thử bản sửa"]
+        Z --> W
+        Y --> A(["Trả lời RQ1–RQ3"])
+        Z --> A
+    end
+    R1 --> R2
