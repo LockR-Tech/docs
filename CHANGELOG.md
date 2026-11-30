@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-11-30
+
+- STATUS § 5, cau-hinh-dich-vu-ngoai § 11c, controller-wiring-guide § 4.5, pi-lockr-tu01: OTP số điện thoại trên kiosk lỗi vì mở ở `localhost`, chuyển sang `127.0.0.1` ([iot #53](https://github.com/LockR-Tech/iot/pull/53), F2-G09).
+
 ## 2026-11-28
 
 - handoff (WF-04): báo cáo kết quả test lần 1 luồng bảo trì drone và tủ trên thiết bị thật OPPO CPH2473 + production (41/44 Passed, 3 Failed: `WF04-026`, `WF04-027`, `WF04-041`; 8 lỗi `BUG-WF04-01`..`08` gồm 2 blocker nhánh Drone FAIL & phân quyền chéo `locker-technician/reports`).

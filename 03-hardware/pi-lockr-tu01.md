@@ -14,7 +14,7 @@
 | Chế độ | **GPIO** (`HARDWARE_BACKEND=gpio`, `LID_ENABLED=true`) — chưa nối dây tủ nên 7 cửa báo mở, nắp `UNKNOWN` |
 | `main.py` | `System is READY`, MQTT TLS `broker.hivemq.com:8883`, discovery `slaveId 1, 7 ngăn`, API `:8000`. **Chưa phục vụ tủ nào** (`NOT CONFIGURED`, không đặt `LOCKER_ID`) — chờ nối dây xong rồi gán vào tủ `CAB-TU01` |
 | Tủ trên production | **`CAB-TU01`** "Tủ thật TU01 (7 ô)", id **7**, store 1, `MAINTENANCE`, tạo 2026-10-01. Ô 1–2 `DRONE`, ô 3 `XL`, ô 4–7 `STANDARD` (boxId 38–44) theo bố cục CAB-PROD trong `CellType.java`. Chưa gán Pi |
-| Kiosk | Chromium toàn màn hình `http://localhost:3002/` trên màn Waveshare (lắp 2026-09-30), từ 2026-10-01 trỏ vào tủ thật **`CAB-TU01`** (id 7). Cảm ứng + bàn phím ảo trong trang chạy được mọi màn hình. Tủ còn `MAINTENANCE` và chưa gán Pi nên kiosk hiện "0 Trống / 7 ô", mở tủ chưa chạy |
+| Kiosk | Chromium toàn màn hình `http://localhost:3002/` (từ [iot #53](https://github.com/LockR-Tech/iot/pull/53) trang tự chuyển sang `http://127.0.0.1:3002/` — Firebase không gửi OTP số điện thoại từ `localhost`) trên màn Waveshare (lắp 2026-09-30), từ 2026-10-01 trỏ vào tủ thật **`CAB-TU01`** (id 7). Cảm ứng + bàn phím ảo trong trang chạy được mọi màn hình. Tủ còn `MAINTENANCE` và chưa gán Pi nên kiosk hiện "0 Trống / 7 ô", mở tủ chưa chạy |
 | Khởi động | lên mạng sau ~25 giây; kiosk hiện sau ~1,5 phút |
 | Hệ điều hành | khoẻ, cập nhật được bằng `apt` bình thường |
 
