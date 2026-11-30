@@ -308,6 +308,14 @@ Lấy ở SePay Dashboard → Ngân hàng → Tài khoản liên kết. Có đ�
 có ảnh VietQR và response trả thêm `bankTransfer {bankBin, accountNo, accountName, amount, transferContent}`:
 `amount` làm tròn tới đồng, `transferContent` = `referenceId` (trùng `addInfo` của ảnh QR, để webhook
 khớp đúng giao dịch). App dùng `bankTransfer` để mở app ngân hàng điền sẵn STK, số tiền, nội dung qua `https://dl.vietqr.io/pay?app=<appId>&am=<số tiền>&tn=<nội dung>&ba=<STK>@<mã NH viết thường>&bn=<tên TK>&url=<trang trả về>` (danh sách app: `api.vietqr.io/v2/{android|ios}-app-deeplinks`). Thiếu `url` thì VietQR chuyển thẳng sang app với intent trống (app mở ra không có gì); app có `autofill = 1` mới tự điền, app khác dùng cách quét mã VietQR đã lưu (F3-G15).
+
+**Giới hạn của link mở app ngân hàng** (kiểm 30/11/2026, F2-G04):
+
+- Chỉ 5 app có `autofill = 1`: VietinBank, BIDV, OCB, ACB, MB.
+- `tn` chỉ gồm chữ không dấu, số, khoảng trắng ([Casso](https://open.casso.vn/api-deeplink)). App bỏ dấu gạch và, khi quá 25 ký tự, chỉ giữ `PAY<số đơn>` (`bankAppTransferNote`); webhook khớp theo `PAY` + số đơn.
+- Vượt giới hạn 5–10 lượt/phút mỗi nguồn (tài liệu và điều khoản ghi khác nhau) thì app ngân hàng vẫn mở nhưng **không** tự điền.
+- [Điều khoản](https://dl.vietqr.io/term) cấm mở `dl.vietqr.io/pay` bằng script, bot, trình duyệt tự động và cấm trích link đã ký ⇒ chỉ thử tay trên điện thoại thật.
+
 **Cấu hình nghiệp vụ:** `app.payment.enabled-methods` mặc định `SEPAY`, chỉ nhận `CASH`, `WALLET`,
 `SEPAY` (lưu giá trị khác ⇒ 400 `SETTING_INVALID`); giá trị cũ còn `VNPAY`/`MOMO` thì khi đọc bỏ hai mục
 đó. Giá trị admin đã lưu trước đây **không tự đổi** ⇒ sau deploy vào web admin → Cấu hình nghiệp vụ →
