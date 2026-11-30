@@ -310,7 +310,7 @@ WantedBy=multi-user.target
 
    ```bash
    #!/bin/bash
-   URL="http://localhost:3002/"
+   URL="http://127.0.0.1:3002/"   # không dùng localhost: Firebase từ chối gửi OTP số điện thoại
    LABWC_PID=$(pgrep -u "$(id -u)" -x -n labwc)
    systemctl is-system-running --wait >/dev/null 2>&1
    for i in $(seq 1 150); do curl -s -o /dev/null -m 2 "$URL" && break; sleep 2; done

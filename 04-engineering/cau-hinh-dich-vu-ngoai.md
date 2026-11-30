@@ -422,6 +422,12 @@ hợp lệ (mã giả thì báo `CAPTCHA_CHECK_FAILED`, khác). Cách xử lý: 
 cho **Phone authentication** (Audit), cho phép reCAPTCHA Enterprise API — SDK tự chuyển sang Enterprise, không
 sửa code.
 
+**Nguyên nhân trên kiosk (30/11):** trang mở ở `http://localhost:3002`. Firebase không cho dùng `localhost` làm domain
+cho phone auth ([tài liệu](https://firebase.google.com/docs/auth/web/phone-auth)), kể cả khi đã nằm trong Authorized
+domains. Thử số thật cùng máy: `localhost` bị từ chối, `127.0.0.1` nhận được mã. Từ [iot #53](https://github.com/LockR-Tech/iot/pull/53) bản build kiosk
+tự chuyển sang `127.0.0.1`, lỗi reCAPTCHA hiện kèm mã. **Số thử không dùng để kiểm lỗi này được** — server bỏ qua bước
+xác minh với số thử. Giữ `127.0.0.1` trong Authorized domains.
+
 Đăng nhập Facebook đang ẩn (`FeatureFlags.facebookLoginEnabled = false`), không cần cấu hình.
 
 **Kiểm tra:** bản Android ký bằng khoá đã khai SHA → Đăng nhập → SĐT → nhận OTP 6 số → vào app; lần đầu
