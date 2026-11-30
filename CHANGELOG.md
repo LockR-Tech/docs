@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-11-30
 
+- flow-4 § 4 + F4-G11, cau-hinh-dich-vu-ngoai § 11b, STATUS § 1/§ 5: bộ tài liệu chuẩn 47 tài liệu, công cụ nạp `sync_knowledge.py`, lọc vai trò trước khi so khoảng cách ([backend #158](https://github.com/LockR-Tech/backend/pull/158), [frontend #125](https://github.com/LockR-Tech/frontend/pull/125)).
 - flow-3 F3-G16, STATUS § 5: mọi chỉ đường / bản đồ mở ngay trong app và web admin, không nhảy sang Google Maps ([mobile #151](https://github.com/LockR-Tech/mobile/pull/151), [frontend #124](https://github.com/LockR-Tech/frontend/pull/124)).
 - business-settings § 3, STATUS § 5: trang Cấu hình nghiệp vụ lọc nhanh theo mục ([frontend #123](https://github.com/LockR-Tech/frontend/pull/123), F3-G14).
 - ble-open-contract § 7, STATUS § 5: quét tem QR dán trên ô bằng nút quét ở trang chủ để mở ô của đơn ([mobile #150](https://github.com/LockR-Tech/mobile/pull/150), [frontend #122](https://github.com/LockR-Tech/frontend/pull/122), F3-G11).
