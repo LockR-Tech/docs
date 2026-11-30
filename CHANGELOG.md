@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-11-30
 
+- flow-1 § 3.2 bước 8, § 3.3 bước 11, gap F1-G15 / F1-G16 / F1-G17 (mới), STATUS § 3: checklist lấy hàng tại nhà (cân + ảnh, phụ phí trả bằng QR, bớt hàng cân lại, không đồng ý ⇒ đóng đơn hoàn đủ, chữ ký, điểm bất thường), kiểm hàng ở trạm (ảnh nạp, lưu ý vận hành, cân lệch chặn phóng tới khi admin duyệt), nhật ký hiện mã đơn, kế hoạch camera drone qua Cloudflare Tunnel.
 - STATUS § 2 SEC-11 (mới, đã vá), § 5, mqtt-contract § 2.2, ble-open-contract § 3, research/: webhook trùng cùng lúc chỉ ghi nhận một lần ([backend #160](https://github.com/LockR-Tech/backend/pull/160)); lệnh nắp / cửa và mã Bluetooth nhớ qua khởi động lại ([iot #55](https://github.com/LockR-Tech/iot/pull/55)); báo cáo Research cập nhật theo code đã sửa, sửa câu cũ trong bản tiếng Việt. Không đổi checklist.
 - flow-3 F3-G15 (bổ sung), STATUS § 5: trang gửi hàng bằng drone cùng kiểu Thuê tủ, icon drone thay icon máy bay ở app / web / kiosk, hướng dẫn trang Bảo trì khớp kế hoạch định kỳ mới ([mobile #152](https://github.com/LockR-Tech/mobile/pull/152), [frontend #127](https://github.com/LockR-Tech/frontend/pull/127), [iot #54](https://github.com/LockR-Tech/iot/pull/54)).
 - research/: thêm hướng dẫn R3' và hướng dẫn tổng quan tài liệu của GVHD, hướng dẫn và mẫu báo cáo Research Component của SEP490.
