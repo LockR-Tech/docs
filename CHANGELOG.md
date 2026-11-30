@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-11-30
 
+- business-settings § 3, STATUS § 5: trang Cấu hình nghiệp vụ lọc nhanh theo mục ([frontend #123](https://github.com/LockR-Tech/frontend/pull/123), F3-G14).
 - ble-open-contract § 7, STATUS § 5: quét tem QR dán trên ô bằng nút quét ở trang chủ để mở ô của đơn ([mobile #150](https://github.com/LockR-Tech/mobile/pull/150), [frontend #122](https://github.com/LockR-Tech/frontend/pull/122), F3-G11).
 - STATUS § 5, cau-hinh-dich-vu-ngoai § 10: nội dung chuyển khoản gửi sang app ngân hàng bỏ ký tự đặc biệt, danh sách app tự điền và điều khoản `dl.vietqr.io` ([mobile #148](https://github.com/LockR-Tech/mobile/pull/148), F2-G04).
 - STATUS § 5, cau-hinh-dich-vu-ngoai § 11c, controller-wiring-guide § 4.5, pi-lockr-tu01: OTP số điện thoại trên kiosk lỗi vì mở ở `localhost`, chuyển sang `127.0.0.1` ([iot #53](https://github.com/LockR-Tech/iot/pull/53), F2-G09).
