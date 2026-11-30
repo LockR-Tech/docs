@@ -14,9 +14,9 @@ Nạp tài liệu nội bộ (hướng dẫn sử dụng, quy trình vận hành
 
 | # | Hạng mục | Bằng chứng | Verdict | Còn thiếu |
 |---|---|---|---|---|
-| F4.01 | Nạp tài liệu (PDF/DOCX/MD) | `POST /api/admin/knowledge/documents` (multipart, ≤ 20 MB, MD/TXT/HTML/PDF/DOCX) `AS/controller/KnowledgeAdminController.java:36`; đọc tài liệu `AS/knowledge/DocumentParser.java:72` (DOCX bằng zip + StAX, tắt DTD `:167`); seed `backend/scripts/seed-knowledge.sh` | **DONE** | — |
+| F4.01 | Nạp tài liệu (PDF/DOCX/MD) | `POST /api/admin/knowledge/documents` (multipart, ≤ 20 MB, MD/TXT/HTML/PDF/DOCX) `AS/controller/KnowledgeAdminController.java:36`; đọc tài liệu `AS/knowledge/DocumentParser.java:72` (DOCX bằng zip + StAX, tắt DTD `:167`); nạp cả bộ `backend/scripts/sync_knowledge.py` | **DONE** | — |
 | F4.02 | Chia đoạn + embedding + vector store | Đoạn ~2000 ký tự, chồng lấn 200 `AS/knowledge/TextChunker.java:13-14`; job nền PENDING → INDEXING → READY/FAILED `AS/knowledge/KnowledgeIndexer.java:51`; Voyage `voyage-4` 1024 chiều `AS/provider/VoyageEmbeddingProvider.java:64,94`; `vector(1024)` + HNSW cosine `assistant-service/src/main/resources/db/migration/V1__assistant_schema.sql:37,42`; container `pgvector/pgvector:pg16` `backend/docker-compose.yml:390-391` | **DONE** | — |
-| F4.03 | Truy xuất + LLM trả lời có trích nguồn | Top-k theo cosine `AS/knowledge/ChunkRepository.java:41`; Claude, mỗi đoạn một document block bật Citations `AS/provider/ClaudeAnswerGenerator.java:99,122`; stop_reason refusal ⇒ từ chối lịch sự `:80` | **DONE** | — |
+| F4.03 | Truy xuất + LLM trả lời có trích nguồn | Top-k theo cosine, **lọc vai trò trước rồi so khoảng cách chính xác** (F4-G11 — để HNSW chạy trước thì nó chỉ trả ~40 đoạn gần nhất rồi mới lọc, kho nhiều tài liệu nội bộ là khách mất kết quả) `AS/knowledge/ChunkRepository.java:41`; Claude, mỗi đoạn một document block bật Citations `AS/provider/ClaudeAnswerGenerator.java:99,122`; stop_reason refusal ⇒ từ chối lịch sự `:80` | **DONE** | — |
 | F4.04 | API hỏi đáp qua gateway | `POST /api/assistant/ask` `AS/controller/AssistantController.java:27`; route `backend/api-gateway/src/main/resources/application.yml:79` (`/api/assistant/**` cần JWT, `/api/admin/knowledge/**` chỉ ADMIN) | **DONE** | — |
 | F4.05 | Giao diện hỏi đáp (mobile/web) | App: route `/assistant`, `/assistant/history` `mobile/lib/core/routing/app_router.dart:104-105`; màn hỏi đáp `mobile/lib/features/assistant/presentation/pages/assistant_chat_page.dart:18`, nguồn trích dẫn `…/widgets/assistant_sources.dart:9`; lối vào "Trợ giúp" `mobile/lib/features/profile/presentation/pages/profile_page.dart:447`, nút trên trang KTV tủ/KTV drone; request hỏi chờ riêng 120 s | **DONE** | Web admin chỉ xem lại hội thoại, không có ô hỏi |
 | F4.06 | ADMIN quản lý kho tài liệu | API `AS/controller/KnowledgeAdminController.java`; web `/admin/knowledge` `frontend/fe/src/routes/routes-config.tsx:371`, trang `frontend/fe/src/pages/Admin/knowledge/index.tsx:33` (tài liệu, hội thoại, đánh giá), API slice `frontend/fe/src/stores/apis/admin/knowledge.ts`; xem nội dung tài liệu — file gốc `GET …/documents/{id}/file` và các đoạn đã đánh chỉ mục `GET …/documents/{id}/chunks` (backend #50), giao diện `frontend/fe/src/pages/Admin/knowledge/DocumentDetailSheet.tsx` (frontend #35); cấu hình trợ lý là tab `assistant` ở `/admin/settings` | **DONE** | — |
@@ -47,21 +47,26 @@ Thiếu `ANTHROPIC_API_KEY`/`EMBEDDING_API_KEY` ⇒ service vẫn khởi động
 
 Tìm kiếm dùng mọi đoạn đang có, không lọc theo trạng thái tài liệu: đánh chỉ mục lại thay đoạn trong một transaction nên tài liệu đang chờ/đang đánh chỉ mục lại (hoặc lỗi khi đánh lại) vẫn trả lời bằng đoạn cũ.
 
-## 4. Tài liệu nạp ban đầu (`backend/scripts/seed-knowledge.sh`)
+## 4. Bộ tài liệu chuẩn (`backend/scripts/knowledge/manifest.json`)
 
-**Hạn mức Voyage:** tài khoản chưa gắn phương thức thanh toán chỉ được 3 request + 10K token/phút; từ backend #68 bộ nhúng chia lô theo số ký tự và chờ rồi thử lại khi 429 nên tài liệu dài vẫn nạp được (chậm). Gắn phương thức thanh toán ở dashboard Voyage để bỏ giới hạn.
+Danh sách, vai trò được đọc và nguồn của từng tài liệu nằm ở `manifest.json` (47 tài liệu từ F4-G11); nạp bằng `backend/scripts/sync_knowledge.py` (thay `seed-knowledge.sh`): `check` kiểm bộ tài liệu, `build --out` xuất ra file, `sync` liệt kê khác biệt với máy chủ, `sync --apply` nạp thật (bản mới READY rồi mới gỡ bản cũ, tài liệu không đổi giữ nguyên, tài liệu ngoài danh sách không đụng), `--eval` thay bộ câu đánh giá và chấm luôn. Đăng nhập admin + 2FA ngay lúc chạy, không lưu. Nội dung repo anh em đọc từ `origin/main`.
 
-**Nạp lại 2026-10-13** trên production (11 tài liệu): bản mới của hướng dẫn khách hàng (đăng nhập SĐT, chỉ chuyển khoản VietQR/SePay + mở app ngân hàng, chia sẻ mã lấy hàng, yêu cầu hoàn tiền), tài liệu luồng L1–L4, quy trình KTV, phát hành; thêm tài liệu tóm tắt luồng nghiệp vụ. Tài liệu không đổi nội dung bị máy chủ chặn trùng (`DOCUMENT_DUPLICATE`) và giữ nguyên. Bộ đánh giá thay bằng `eval-cases.json` mới.
-
-| Tài liệu | Vai trò được đọc | Nguồn |
+| Nhóm | Vai trò được đọc | Nguồn |
 |---|---|---|
-| Hướng dẫn sử dụng Lock.R cho khách hàng | Tất cả | `backend/scripts/knowledge/huong-dan-khach-hang.md` — viết theo hành vi đã code của L2 (gửi hàng, thuê ô, thanh toán, báo hỏng) |
-| Chính sách quyền riêng tư · Hướng dẫn xóa dữ liệu người dùng | Tất cả | `legal/privacy-policy.html`, `legal/data-deletion.html` |
-| Điều khoản dịch vụ | Tất cả | `mobile/assets/markdown/terms_of_service.md` |
-| Quy trình vận hành và bảo trì tủ cho kỹ thuật viên | LOCKER_TECHNICIAN · ADMIN | `backend/scripts/knowledge/huong-dan-ktv-tu.md` |
-| Tóm tắt các luồng nghiệp vụ Lock.R (từng bước ai làm gì) | LOCKER_TECHNICIAN · DRONE_TECHNICIAN · ADMIN | `docs/01-overview/tom-tat-luong-nghiep-vu.md` |
-| Các luồng nghiệp vụ L1–L4 | LOCKER_TECHNICIAN · DRONE_TECHNICIAN · ADMIN | `docs/02-flows/*.md` |
-| Quy trình phát hành và triển khai | ADMIN | `docs/04-engineering/release-deploy.md` |
+| Hướng dẫn khách theo chủ đề: tổng quan, tài khoản, thuê & gửi, nhận hàng & mở ô, kiosk, drone, VietQR, hoàn tiền, điểm & ưu đãi, trạng thái & thông báo, báo sự cố, lỗi thường gặp, hỏi đáp | Tất cả | `backend/scripts/knowledge/*.md` |
+| Bảng giá và thời hạn đang áp dụng | Tất cả | **Sinh tự động** từ quy tắc công khai đang chạy (`GET /api/settings/{scope}/public`); công thức chép từ `OrderRules` |
+| Từng màn hình: app khách, kiosk, app KTV tủ, app KTV drone, 7 phần web admin | Theo vai trò | **Sinh tự động** từ bộ hướng dẫn trên màn hình (F3-G13) — nhóm mới chưa xếp tài liệu thì `check` báo lỗi |
+| Danh mục quy tắc nghiệp vụ | ADMIN | **Sinh tự động** từ `GET /api/admin/settings/{scope}` lúc nạp |
+| Chính sách quyền riêng tư · Xóa dữ liệu · Điều khoản | Tất cả | `legal/*.html`, `mobile/assets/markdown/terms_of_service.md` |
+| Quy trình KTV tủ · KTV drone · bảo trì, sự cố · xử lý tại hiện trường | KTV tương ứng · ADMIN | `backend/scripts/knowledge/*.md` |
+| Vận hành hằng ngày, hoàn tiền & đối soát, tủ & lắp đặt, drone & sự cố, báo cáo & khuyến mãi, cấu hình & kho tri thức | ADMIN | `backend/scripts/knowledge/*-admin.md` |
+| Tổng quan, kiến trúc, tóm tắt luồng, luồng L1–L4, phát hành | ADMIN | `docs/` |
+
+Tài liệu luồng L1–L4 và tóm tắt nghiệp vụ trước đây mở cho KTV, nay chỉ ADMIN: đó là tài liệu kỹ thuật (bằng chứng, gap), KTV đã có quy trình riêng.
+
+**Viết tài liệu:** mỗi mục `##` là một đoạn truy xuất — tiêu đề viết như câu người ta hỏi, tự đủ nghĩa, ≤ 2.000 ký tự. Số admin chỉnh được thì trỏ sang "Bảng giá và thời hạn đang áp dụng", không chép. **Khi nào nạp lại:** đổi giá / quy tắc, đổi màn hình (hướng dẫn F3-G13 đổi), đổi điều khoản, đổi quy trình.
+
+**Hạn mức Voyage:** tài khoản chưa gắn phương thức thanh toán chỉ được 3 request + 10K token/phút; bộ nhúng chia lô và chờ khi 429 (backend #68). Nạp cả bộ (~800 nghìn ký tự) mất khoảng 40–70 phút và dùng chung hạn mức với câu hỏi của người dùng ⇒ nạp lúc ít người. Gắn phương thức thanh toán ở dashboard Voyage để bỏ giới hạn.
 
 **Không nạp** FAQ của landing page (`frontend/landingPage/…/FAQSection.tsx`, `lockr/LockrFAQSection.tsx`): có gói giá (miễn phí 3 lượt/tháng, 499.000đ/tháng), cam kết bảo hiểm/đền bù và mô tả bảo mật không khớp sản phẩm thật — trợ lý sẽ nói sai với khách. Sửa nội dung FAQ trước nếu muốn nạp.
 
@@ -71,4 +76,5 @@ Tìm kiếm dùng mọi đoạn đang có, không lọc theo trạng thái tài 
 |---|---|---|---|
 | ~~F4-G01 → F4-G08~~ | Hạ tầng pgvector, `assistant-service`, nạp tài liệu, hỏi đáp, gateway, seed, trang Kho tri thức, màn hình trợ lý — **đã làm** (backend #23, frontend #16, mobile #21) | — | F4.01 → F4.07 |
 | ~~F4-G09~~ | **Đã làm 2026-10-07:** nạp khoá Anthropic + Voyage trên VM, seed 10 tài liệu + 27 câu, chạy bộ đánh giá: 27/27 ở ngưỡng 35 % (giữ nguyên — xem F4.08). Lưu ý vận hành: khoá Voyage chưa gắn thẻ ⇒ 3 request/phút, 10K token/phút (nạp nhiều tài liệu liền nhau sẽ lỗi 429 — đánh chỉ mục lại từng tài liệu, cách nhau ~1 phút); `seed-knowledge.sh` chạy trong Git Bash trên Windows làm hỏng dấu tiêu đề (curl nhận tham số qua code page ANSI) | — | F4.08 |
+| **F4-G11** | Kho tri thức đủ nội dung: 47 tài liệu theo vai trò, phần màn hình / bảng giá / danh mục quy tắc sinh tự động, 128 câu đánh giá, công cụ nạp `sync_knowledge.py`. **Còn lại:** chạy nạp trên production, chấm lại và chỉnh ngưỡng / số đoạn theo kết quả | `backend/scripts/knowledge`, `backend/scripts/sync_knowledge.py` | F4.01, F4.03, F4.08 |
 | **F4-G10** | Nội dung: sửa FAQ landing page cho khớp sản phẩm rồi nạp; cập nhật chính sách quyền riêng tư nêu việc câu hỏi — và dữ liệu đơn của người hỏi khi hỏi về đơn (F4.09) — được gửi tới Anthropic/Voyage (**phần chính sách đã viết** ở [mobile #121](https://github.com/LockR-Tech/mobile/pull/121) + [legal #2](https://github.com/LockR-Tech/legal/pull/2), PR mở; sau khi merge phải **nạp lại** 2 tài liệu Điều khoản + Chính sách vào kho tri thức; FAQ landing còn nguyên) | `frontend/landingPage/…`, `legal/privacy-policy.html` | — |

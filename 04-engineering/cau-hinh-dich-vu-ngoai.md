@@ -376,10 +376,11 @@ và Fable thì có, Haiku và Sonnet 4.5 trở xuống trả 400. Danh sách n�
 model lạ không có trong danh sách thì service tự bỏ `effort` đi nên vẫn chạy, chỉ là ở mức mặc định.
 
 4. `sudo docker compose up -d assistant-service`.
-5. Nạp bộ tài liệu mặc định từ máy có đủ các repo cạnh nhau:
-   `API_BASE_URL=https://<api> ADMIN_TOKEN=<access token ADMIN> backend/scripts/seed-knowledge.sh`.
-6. Chạy đánh giá truy xuất (chỉ tốn phí nhúng): `POST /api/admin/knowledge/eval`. `?generate=true` gọi
-   Claude cho từng câu — tốn phí, chỉ chạy khi cần.
+5. Nạp bộ tài liệu chuẩn từ máy có đủ các repo cạnh nhau: `python backend/scripts/sync_knowledge.py sync`
+   để xem khác biệt, thêm `--apply` để nạp (hỏi email, mật khẩu, mã 2FA admin lúc chạy; `API_BASE_URL` đổi máy chủ).
+   Chi tiết: [flow-4 § 4](../02-flows/flow-4-rag-assistant.md#4-bộ-tài-liệu-chuẩn-backendscriptsknowledgemanifestjson).
+6. Chạy đánh giá truy xuất (chỉ tốn phí nhúng): `sync_knowledge.py eval --replace`, hoặc `POST /api/admin/knowledge/eval`.
+   `?generate=true` gọi Claude cho từng câu — tốn phí, chỉ chạy khi cần.
 
 **Kiểm tra:** `GET /api/assistant/status` trả `{"enabled":true,"configured":true}`; danh sách
 `GET /api/admin/knowledge/documents` chuyển sang READY sau vài phút.
