@@ -51,6 +51,7 @@ Mọi phản hồi bọc `ApiResponse { success, code, message, data, errors }`.
 ## 3. Quy ước client
 
 - Admin web dựng giao diện hoàn toàn từ `SettingView` — không hardcode key; xác nhận danh sách thay đổi (cũ → mới) trước khi lưu.
+- Lọc nhanh theo mục ([frontend #123](https://github.com/LockR-Tech/frontend/pull/123)): mục lấy từ `group` của API; `?group=` trên URL là khoá của quy tắc đầu mục (tên mục đổi theo ngôn ngữ). Icon mục chỉ để trang trí, suy từ khoá; mục lạ dùng icon mặc định.
 - Mobile đọc `/api/settings/{scope}/public`, cache, và **giữ giá trị mặc định cũ khi API lỗi**. Giá hiển thị trên app chỉ để xem; server luôn tự tính tiền.
 
 ## 4. Quy tắc theo scope (tóm tắt)
