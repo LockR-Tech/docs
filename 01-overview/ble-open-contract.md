@@ -140,6 +140,8 @@ Trả lời giống `…/ble-test/…/token` (§ 2) thêm `orderId`, `action`.
 1. **Quét mã QR** dán trên tủ ⇒ mở từ xa qua `/api/iot/unlock` như cũ;
 2. **Dùng mã OTP** ⇒ app hiện mã để nhập ở kiosk (kiosk tự mở khi nhập đủ 6 số).
 
-Màn này có thêm nút "Thử lại Bluetooth" (xin mã mới, `nonce` mới). Bluetooth bị tắt thì có nút bật (Android) / hướng dẫn (iOS). Hộp chọn 3 cách mở cũ không còn ở bước đầu.
+Màn này có thêm nút "Thử lại Bluetooth" (xin mã mới, `nonce` mới). Bluetooth bị tắt thì có nút bật (Android) / hướng dẫn (iOS). Hộp chọn 3 cách mở cũ không còn ở bước đầu. Lỗi máy chủ (5xx) khi xin mã không ẩn cách quét QR.
+
+**Quét tem dán trên ô từ trang chủ** ([mobile #150](https://github.com/LockR-Tech/mobile/pull/150)): trang Quét mã QR đọc tem JSON `type = LOCKER_BOX` của web admin, tìm đơn của tài khoản theo `lockerId` + `boxId` (ô của đơn = `receiveBoxId ?: sendBoxId`), hỏi lại rồi mở từ xa — đơn của mình qua `/api/iot/unlock`, đơn người khác gửi tới qua `/api/iot/unlock-with-code`. Tem cố định, không chứa mã mở ô: server vẫn kiểm mã và điều kiện của đơn. Ô khác / không có đơn ⇒ báo rõ, không gửi lệnh mở.
 
 **Triển khai:** order-service và iot-service lên cùng lúc (iot-service hỏi `GET /internal/orders/{id}/ble-access`; order-service cũ ⇒ app nhận 503 `ORDER_LOOKUP_UNAVAILABLE`), Flyway iot-service V10 tạo `iot_schema.ble_order_tokens`; sau đó Pi (tự cập nhật trong 5 phút), cuối cùng app.
