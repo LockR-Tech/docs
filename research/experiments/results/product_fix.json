@@ -1,0 +1,18 @@
+{
+ "date": "30/11/2026",
+ "iot": "0a0893d",
+ "iot_measured": "49cf74b (same tree, branch commit)",
+ "backend_pin": "cd68147",
+ "backend_webhook": "3bdbe24",
+ "backend_webhook_measured": "62a0da2 (same tree, branch commit)",
+ "pull_requests": [
+  "backend #159",
+  "backend #160",
+  "iot #55"
+ ],
+ "unit_tests": {
+  "iot-service": "148 of 148",
+  "payment-service": "89 of 89",
+  "cabinet controller (python)": "202 of 202"
+ }
+}

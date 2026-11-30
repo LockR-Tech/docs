@@ -17,6 +17,7 @@ from report_refs import REFS, Cite
 
 S = json.loads((RESULTS / "summary.json").read_text(encoding="utf-8"))
 UNIT = json.loads((RESULTS / "unit_tests.json").read_text(encoding="utf-8"))
+FIXC = json.loads((RESULTS / "product_fix.json").read_text(encoding="utf-8"))
 FIXED_UNIT = UNIT["with candidate fix"]
 AFTER_UNIT = UNIT["product after the fix of the PIN rule (backend cd68147)"]
 PROD = json.loads((RESULTS / "prod_lockout.json").read_text(encoding="utf-8"))
@@ -80,7 +81,7 @@ for c, t in zip(rec.rows[0].cells, ("Ngày", "A*\nM, D", "Phụ trách", "Nội 
         delete(extra._element)
 first = ("30/11/2026", "A", "Nguyễn Quốc Bảo Huy",
          "Bản đầy đủ đầu tiên: mục 1–6 theo mẫu Research Component của SEP490 và hướng dẫn R3' của GVHD; kết quả phòng thí nghiệm của C1–C5 trên PostgreSQL 16, "
-         "hồ sơ thực địa CAB-TU01, các bản sửa thử nghiệm đo trên bản sao của code; bản sửa khoá PIN đưa vào sản phẩm ngày 30/11/2026 và đo lại. Bản dịch tiếng Việt của bản tiếng Anh cùng ngày.")
+         "hồ sơ thực địa CAB-TU01, các bản sửa đo trước trên bản sao của code, rồi đưa vào sản phẩm ngày 30/11/2026 và đo lại. Bản dịch tiếng Việt của bản tiếng Anh cùng ngày.")
 for c, t in zip(rec.rows[1].cells, first):
     r = c.paragraphs[0].add_run(t)
     r.font.size = Pt(8.5)
@@ -170,7 +171,7 @@ w.h3("1.6 Đóng góp dự kiến")
 w.bullets(["danh sách thách thức tích hợp có bằng chứng của một nguyên mẫu tủ–drone thật;",
            "thiết kế nhiều lớp cho lệnh nắp và quy tắc xác nhận trước khi thả kiện, tác dụng của từng lớp được đo bằng cách bỏ lần lượt;",
            "thí nghiệm chạy lại được kèm dữ liệu thô, gồm cả những trường hợp giải pháp đã hiện thực chưa đủ;",
-           "với mỗi trường hợp đó, một bản sửa thử nghiệm được đo bằng cùng thí nghiệm;",
+           "với mỗi trường hợp đó, một bản sửa được đo bằng cùng thí nghiệm rồi đưa vào sản phẩm;",
            "bài học kỹ thuật cho các hệ thống logistics IoT tương tự."])
 
 # ================================================================ 2
@@ -195,7 +196,7 @@ w.table("Ánh xạ vấn đề – giải pháp", ["ID", "Giải pháp có thể
 ], [1.0, 4.6, 4.6, 3.6, 1.6], bold_first=True, center=(4,))
 w.h3("2.4 Phương pháp nghiên cứu")
 w.para("Nghiên cứu kết hợp tổng quan tài liệu, nghiên cứu tình huống kỹ thuật DDSLMS, thiết kế và hiện thực, thí nghiệm có kiểm soát và phân tích so sánh. Chỉ so sánh theo ba cách: **loại bỏ từng lớp** (ablation: cùng code, bỏ một lớp bảo vệ, C1), "
-       "**đường cơ sở phản thực tế trên cùng lần chạy** (C2) và **bản sửa** (cùng kịch bản trên bản sao của code có thay đổi: C1, C4 và token của C5, chưa triển khai; với PIN của C5 là sản phẩm sau khi sửa ngày 30/11/2026). Hồ sơ thực địa chỉ mang tính mô tả; vì firmware và cài đặt thay đổi giữa các phiên nên không tuyên bố cải thiện trước/sau từ hồ sơ này.")
+       "**đường cơ sở phản thực tế trên cùng lần chạy** (C2) và **bản sửa** (cùng kịch bản trên sản phẩm sau các bản sửa ngày 30/11/2026). Hồ sơ thực địa chỉ mang tính mô tả; vì firmware và cài đặt thay đổi giữa các phiên nên không tuyên bố cải thiện trước/sau từ hồ sơ này.")
 w.table("Kế hoạch nghiên cứu", ["Mục", "Kế hoạch"], [
     ["Hướng tiếp cận", "So sánh bằng thí nghiệm trên code sản phẩm với GPIO, autopilot và dịch vụ ngoài mô phỏng, cộng với log thực địa của một tủ thật."],
     ["Dữ liệu", f"Do thí nghiệm tạo ra (CSV, `docs/research/experiments/results`); {F['sessions']} phiên nắp của CAB-TU01 từ log production (chỉ đọc, không có dữ liệu cá nhân). Chủ sở hữu: nhóm."],
@@ -209,7 +210,7 @@ w.table("Các hoạt động", ["Hoạt động", "Kết quả mong đợi", "T�
     ["Tổng quan tài liệu", "Công trình liên quan và so sánh giải pháp (mục 3)", "Xong; còn sáu bài phải đọc toàn văn (đánh dấu †)"],
     ["Phân tích vấn đề", "Danh sách thách thức tích hợp (Bảng 1 và 10)", "Xong"],
     ["Thiết kế và hiện thực giải pháp", "Giải pháp trong sản phẩm (mục 4.4)", "Xong cho C1–C5"],
-    ["Thử nghiệm", "Test case và dữ liệu thô", "Xong phòng thí nghiệm, bản sửa thử nghiệm và hồ sơ thực địa; dự kiến lặp lại vật lý trên CAB-TU01"],
+    ["Thử nghiệm", "Test case và dữ liệu thô", "Xong phòng thí nghiệm, các bản sửa (triển khai 30/11/2026) và hồ sơ thực địa; dự kiến lặp lại vật lý trên CAB-TU01"],
     ["Phân tích kết quả và viết báo cáo", "Bảng, biểu đồ, phát hiện", "Bản này; bản cuối nằm trong Report 7"],
 ], [4, 6, 6])
 
@@ -309,27 +310,27 @@ w.para("**C2 – thả sau khi có xác nhận** (`order-service/DroneLockerComm
        "Lệnh tới drone mang chữ ký HMAC-SHA256; tin không có hoặc sai chữ ký bị bỏ. Drone thả đúng một lần mỗi phiên: máy trạng thái bỏ qua LID_OPENED lặp.")
 w.para("**C3 – cầu nối MAVLink–MQTT** (`iot/drone-iot`). Bộ đọc chỉ-đọc trên máy tính đi kèm xin năm loại tin ở 2 Hz và gửi mỗi giây một tin JSON có chữ ký ở QoS 0. Giá trị cũ không được gửi lại sau khi mất mạng; mỗi nhóm mang tuổi và cờ `stale`, và `link.mavlink` thành `heartbeat_lost` sau 5 s im lặng. "
        "Tự nối lại (chờ 1–30 s), có trạng thái online/offline lưu trên broker và Last Will.")
-w.para("**C4 – xử lý webhook** (`payment-service/PaymentService.handleSepayWebhook`). So khoá API trong thời gian không đổi; tra mã giao dịch ngân hàng; mã đã biết thì trả kết quả đã lưu; nếu chưa, hoàn tất thanh toán và phát sự kiện, tất cả trong một giao dịch CSDL. Cột `reference_transaction_id` không có ràng buộc duy nhất.")
+w.para("**C4 – xử lý webhook** (`payment-service/PaymentService.handleSepayWebhook`). So khoá API trong thời gian không đổi; tra mã giao dịch ngân hàng; mã đã biết thì trả kết quả đã lưu; nếu chưa, hoàn tất thanh toán và phát sự kiện, tất cả trong một giao dịch CSDL. Cột `reference_transaction_id` không có ràng buộc duy nhất; từ 30/11/2026 các bản của cùng một giao dịch ngân hàng chờ nhau (bên dưới).")
 w.para("**C5 – kiểm soát mở ô.** _PIN_ (`iot-service/IotService.verifyAccess`): mỗi ô một bộ đếm trong CSDL; năm mã sai phải khoá ô 15 phút (BR-09). Mã được tra ở order-service qua Feign client có bộ ngắt mạch; lần tra thất bại không phải câu trả lời 4xx được coi là sự cố và không bị đếm. Bản đầu chỉ nhìn ngoại lệ ngoài cùng; bản triển khai ngày 30/11/2026 (backend `cd68147`) sửa chỗ này và thêm giới hạn theo nơi gọi (bên dưới). _Bluetooth_ "
-       "(`iot/services/ble_open_token.py`): token 91 byte gồm tủ, ô, người dùng, hạn (120 s) và nonce, ký Ed25519; tủ chỉ giữ khoá công khai, chạy ngoại tuyến và nhớ nonce đã dùng trong RAM tới khi hết hạn.")
-w.para("**Bản sửa thử nghiệm.** Chỗ nào thí nghiệm cho thấy lỗ hổng, một thay đổi được viết và đo trên bản sao của code (`candidate_fix.py`, `java/apply_candidate_fix.py`). **Chưa thay đổi nào nằm trong sản phẩm.**", after=3, keep=True)
-w.table("Các bản sửa đo trong phòng thí nghiệm", ["ID", "Lỗ hổng", "Thay đổi"], [
-    ["C1", "Mất bộ nhớ lệnh khi khởi động lại; cửa ô khách không kiểm mã lệnh", "Mã lệnh đã chạy được ghi ra file trước khi cơ cấu chạy; cửa ô khách dùng chung bộ nhớ này. Lệnh đã chạy trước khi khởi động lại không bao giờ chạy lần nữa; nếu không biết vị trí nắp thì trả FAILED, nên không kiện nào bị thả theo phỏng đoán."],
-    ["C4", "Tra và ghi không nguyên tử; sự kiện gửi trước commit", "Mỗi mã giao dịch ngân hàng một khoá CSDL suốt giao dịch (`pg_advisory_xact_lock`), chỉ mục duy nhất làm lớp chặn thứ hai, sự kiện phát sau commit."],
-    ["C5 PIN (trong sản phẩm từ 30/11/2026)", "Mã sai bị coi là sự cố; bộ đếm không nguyên tử; mã gõ ở kiosk không gắn với ô nào nên không đếm theo ô được", "Tìm câu trả lời 4xx trong cả chuỗi nguyên nhân; một câu lệnh nguyên tử vừa đếm vừa đặt khoá; giới hạn theo địa chỉ nơi gọi (cùng cấu hình admin: 5 mã sai rồi 15 phút) cho mọi lối vào nhận mã. Bản trong phòng thí nghiệm thì xếp tuần tự từng ô bằng khoá CSDL."],
+       "(`iot/services/ble_open_token.py`): token 91 byte gồm tủ, ô, người dùng, hạn (120 s) và nonce, ký Ed25519; tủ chỉ giữ khoá công khai, chạy ngoại tuyến và nhớ nonce đã dùng tới khi hết hạn (bản đầu trong RAM, từ 30/11/2026 trên đĩa).")
+w.para(f"**Các bản sửa.** Chỗ nào thí nghiệm cho thấy lỗ hổng, một thay đổi được viết và đo trước trên bản sao của code (`candidate_fix.py`, `java/apply_candidate_fix.py`), rồi đưa vào sản phẩm ngày {FIXC['date']} (iot `{FIXC['iot']}`, backend `{FIXC['backend_pin']}` và `{FIXC['backend_webhook']}`) và đo lại. Bảng mô tả bản đang chạy trong sản phẩm.", after=3, keep=True)
+w.table("Các bản sửa đưa vào sản phẩm ngày 30/11/2026", ["ID", "Lỗ hổng", "Thay đổi"], [
+    ["C1", "Mất bộ nhớ lệnh khi khởi động lại; cửa ô khách không kiểm mã lệnh", "Mã của lệnh nắp và lệnh cửa được ghi ra file trước khi cơ cấu chạy, kèm kết quả khi có. Lệnh nhận trước khi khởi động lại không bao giờ chạy lần nữa; nếu không biết vị trí nắp thì trả FAILED (POSITION_UNKNOWN), nên không kiện nào bị thả theo phỏng đoán. Không ghi được file thì bộ điều khiển vẫn nhớ trong RAM."],
+    ["C4", "Tra và ghi không nguyên tử; sự kiện gửi trước commit", "Mỗi mã giao dịch ngân hàng một khoá CSDL suốt giao dịch (`pg_advisory_xact_lock`) và sự kiện phát sau commit. Bản trong phòng thí nghiệm thêm chỉ mục duy nhất làm lớp chặn thứ hai; sản phẩm bỏ phần này để không có migration nào chạm vào các thanh toán đã có."],
+    ["C5 PIN", "Mã sai bị coi là sự cố; bộ đếm không nguyên tử; mã gõ ở kiosk không gắn với ô nào nên không đếm theo ô được", "Tìm câu trả lời 4xx trong cả chuỗi nguyên nhân; một câu lệnh nguyên tử vừa đếm vừa đặt khoá; giới hạn theo địa chỉ nơi gọi (cùng cấu hình admin: 5 mã sai rồi 15 phút) cho mọi lối vào nhận mã. Bản trong phòng thí nghiệm thì xếp tuần tự từng ô bằng khoá CSDL."],
     ["C5 token", "Quên token đã dùng khi khởi động lại", "Ghi nonce ra đĩa trước khi mở ô; không ghi được thì từ chối token."],
 ], [1.5, 4.6, 9.8], bold_first=True)
 w.h3("4.5 Thiết kế thí nghiệm")
 w.table("Thiết kế đánh giá", ["Mục", "Nội dung"], [
     ["Câu hỏi nghiên cứu", "RQ3 (với các phương án của RQ2)"],
-    ["Phương án (phiên bản, tham số)", f"Code sản phẩm: iot `{E1M['iot_commit']}`, backend `{JAVA['backend_commit']}`, sau khi sửa PIN `{JAVA['backend_commit_after']}`. C1: FULL, NO_ID, NO_POSITION, NO_EXPIRY, NONE. C2: thả khi có xác nhận; hẹn giờ = 1.2 × hành trình danh nghĩa. C4: hiện tại; chỉ mục duy nhất trên mã giao dịch; bản sửa thử nghiệm. C1 và token của C5: thêm bản sửa thử nghiệm ở mục 4.4; PIN của C5: trước và sau bản sửa trong sản phẩm."],
+    ["Phương án (phiên bản, tham số)", f"Code sản phẩm bản đầu: iot `{E1M['iot_commit']}`, backend `{JAVA['backend_commit']}`; sau khi sửa: iot `{FIXC['iot']}`, backend `{FIXC['backend_pin']}` (PIN) và `{FIXC['backend_webhook']}` (webhook). C1: FULL, NO_ID, NO_POSITION, NO_EXPIRY, NONE. C2: thả khi có xác nhận; hẹn giờ = 1.2 × hành trình danh nghĩa. C4: hiện tại; chỉ thêm chỉ mục duy nhất; sau khi sửa. C1 và C5: thêm phương án sau bản sửa ở mục 4.4."],
     ["Đường cơ sở", "C1: NONE (không chặn). C2: hẹn giờ. C4: hiện tại. C3, C5: tiêu chí rõ ràng bên dưới."],
     ["Chỉ số (tên, công thức, đơn vị)", "Lần chạy thừa = số lần chạy − số mong đợi; tỷ lệ đúng trình tự = lần đúng / số lần; tỷ lệ nhận = số thứ tự nhận được khác nhau / số đã tạo; độ trễ = lúc đến − `observedAt` (ms), trung bình và P95; thời gian phục hồi (s); bản ghi trùng = bản ghi hoàn tất − giao dịch ngân hàng; lần mở trái phép = lần mở − số cho phép; mã sai đã thử = mã sai chưa gặp khoá."],
     ["Dữ liệu hoặc kịch bản", "E1 tám kịch bản, E2 bảy, E3 năm, E4 chín, E5 mười ba + sáu + một + ba (Bảng 13–21). Kết quả mong đợi ghi trong từng bảng."],
     ["Tách tập tinh chỉnh / đánh giá", "Không tinh chỉnh tham số: dùng mặc định của sản phẩm. Kịch bản và hành vi mong đợi được viết thành code trước khi chạy; các lần gỡ lỗi 1–2 lượt đã được xem trước khi viết bảng này rồi bị ghi đè. Các tiêu chí dưới đây chưa được GVHD xác nhận trước khi chạy; nếu thay đổi, mọi thứ chạy lại được."],
     ["Môi trường (máy, phiên bản, số lần chạy)", f"Laptop Windows 11, Python {E1M['python']}, JDK 21; mạng loopback; GPIO, autopilot, order-service và RabbitMQ mô phỏng; {JAVA['database'].replace('local container', 'container trên máy')} cho E4 và E5b–E5d. 30 lần mỗi ô (E1, E2, E4), 100 (E5), 300 s hoặc 5–10 sự kiện (E3)."],
     ["Tiêu chí kết luận (gắn NFR)", "C1: 0 lần chạy thừa ở T1–T4, là các kịch bản trong hướng dẫn của GVHD (T5–T8 thêm vào và báo cáo riêng từng cái). C2: 0 lần thả sớm, 100 % đúng trình tự (hướng dẫn 5.2.2). C3 (đề xuất): tỷ lệ nhận ≥ 0.99 khi bình thường, khoảng cách ≤ 2 s, mọi lần mất đều phục hồi. C4: N4 và không giao dịch nào ghi hai lần (hướng dẫn 5.2.4). C5: N5, khoá sau 5 PIN sai, 100 % token dùng lại bị từ chối."],
-    ["Đe doạ tính hợp lệ và cách giảm", "Cơ cấu chấp hành mô phỏng: thêm hồ sơ thực địa CAB-TU01. Ở E2 backend được thay bằng relay: phần điều phối Java có unit test riêng. Broker chạy trong tiến trình thay cho Mosquitto, mạng loopback: số độ trễ chỉ mô tả phần mềm. Kết quả lần chạy đầu trên H2 (giữ ở `results/h2`) khác hẳn PostgreSQL và không dùng. Người viết bản sửa thử nghiệm cũng là người viết phép thử."],
+    ["Đe doạ tính hợp lệ và cách giảm", "Cơ cấu chấp hành mô phỏng: thêm hồ sơ thực địa CAB-TU01. Ở E2 backend được thay bằng relay: phần điều phối Java có unit test riêng. Broker chạy trong tiến trình thay cho Mosquitto, mạng loopback: số độ trễ chỉ mô tả phần mềm. Kết quả lần chạy đầu trên H2 (giữ ở `results/h2`) khác hẳn PostgreSQL và không dùng. Người viết các bản sửa cũng là người viết phép thử, và chúng được merge khi chưa có người thứ hai duyệt."],
 ], [3.6, 12.3], bold_first=True)
 w.h3("4.6 Phương pháp thu thập dữ liệu")
 w.para("Mỗi thí nghiệm ghi một dòng CSV cho mỗi lần chạy và một manifest gồm commit của repo sản phẩm, phiên bản thư viện và trình thông dịch, mã băm của mọi script; `run_all.sh` chạy lại tất cả. Ở E1–E5 mọi mốc thời gian đến từ một máy nên không cần đồng bộ đồng hồ. "
@@ -339,7 +340,7 @@ w.para("Mỗi thí nghiệm ghi một dòng CSV cho mỗi lần chạy và một
 w = writer(H["6"], w)
 w.h3("5.1 Giới thiệu")
 w.para("Các thí nghiệm đánh giá giải pháp ở mục 4.4 theo thiết kế ở mục 4.5; cách dựng mô tả trong từng phần. Thay đổi so với thiết kế: thêm hồ sơ thực địa vào E2; thêm phương án chỉ mục duy nhất vào E4 sau khi lần chạy đầu cho thấy trùng; thêm E5c sau khi đối chiếu với kiểm thử nghiệm thu ngày 25/11 thấy bản giả dùng trong E5b che mất đường đi bị lỗi của sản phẩm; "
-       "chạy lại E4 và E5b trên PostgreSQL 16; thêm bản sửa thử nghiệm cho mọi lỗ hổng tìm thấy; sau khi bản sửa PIN lên production ngày 30/11/2026, chạy lại E5b, E5c trên đó và thêm E5d (dò mã ở kiosk, nơi mã không gắn với ô).", after=3)
+       "chạy lại E4 và E5b trên PostgreSQL 16; viết bản sửa cho mọi lỗ hổng tìm thấy và, sau khi chúng lên production ngày 30/11/2026, chạy lại E1, E4 và E5a–E5c trên sản phẩm và thêm E5d (dò mã ở kiosk, nơi mã không gắn với ô).", after=3)
 w.para("Kết quả trình bày trước, diễn giải sau. Số đếm ghi đúng như quan sát; với 30 lần chạy, _0 trên 30_ vẫn cho phép tỷ lệ thật tới khoảng 11 % (cận trên Wilson 95 %), với 100 lần là khoảng 4 %.")
 w.h3("5.2 Các thí nghiệm")
 
@@ -349,7 +350,7 @@ w.para("**A. Vấn đề.** Lệnh nắp có thể đến hai lần, đến tr�
        "**C. Giải pháp.** Kiểm danh tính, hạn lệnh và trạng thái ngay tại tủ. **D. Hiện thực.** Mục 4.4, mã giả.", after=3)
 w.para("**E. Cách dựng.** `LockerService` và `LidController` của sản phẩm chạy trên chân giả ghi lại mọi xung bước; một client đóng vai backend gửi lệnh QoS 1 qua broker. Một lần chạy động cơ là một chuyển động có ít nhất một xung. Mỗi ô của Bảng 13 có 30 lần chạy.", keep=True)
 E1 = S["e1"]
-names = {"FULL": "Sản phẩm", "NO_ID": "Bỏ mã lệnh", "NO_POSITION": "Bỏ vị trí", "NO_EXPIRY": "Bỏ hạn lệnh", "NONE": "Không chặn", "FIXED": "Bản sửa thử"}
+names = {"FULL": "Sản phẩm", "NO_ID": "Bỏ mã lệnh", "NO_POSITION": "Bỏ vị trí", "NO_EXPIRY": "Bỏ hạn lệnh", "NONE": "Không chặn", "FIXED": "Sau khi sửa"}
 expect = {"T1": "1 lần chạy", "T2": "1", "T3": "0 (từ chối)", "T4": "1 (chỉ lần đầu)", "T5": "1", "T6": "1", "T7": "1", "T8": "1 xung relay"}
 rows = []
 for sc, v in E1.items():
@@ -374,10 +375,10 @@ core = S["e1_core"]
 w.para(f"**F. Kết quả.** Ở bốn kịch bản T1–T4 của hướng dẫn, sản phẩm nhận {sum(E1[k]['FULL']['received'] for k in E1 if k[:2] in ('T1', 'T2', 'T3', 'T4'))} lệnh và có {core['FULL']['runs_with_extra']} lần chạy thừa trong {core['FULL']['runs']} lượt; không có lớp chặn nào thì {core['NONE']['runs_with_extra']} trên {core['NONE']['runs']} lượt bị thừa. "
        f"Trong các kịch bản thêm, T5 ({E1['T5 resent after restart, position kept']['FULL']['runs_with_extra']}/30) và T7 ({t7['runs_with_extra']}/30) không có, T6 ({t6['runs_with_extra']}/{t6['runs']}) và T8 ({t8['runs_with_extra']}/{t8['runs']}) thất bại. "
        f"Câu trả lời cho một lệnh đơn đến sau {t1['p50_ms']} ms (trung vị; P95 {t1['p95_ms']} ms, có chương trình khác chạy trên laptop), câu từ chối lệnh quá hạn sau {t3['p50_ms']} ms (P95 {t3['p95_ms']} ms); ở T2 câu trả lời cuối phải đợi nắp chạy ({t2['p50_ms']} ms trên ray thu nhỏ). "
-       f"Với bản sửa thử, T6 lỗi {f6['runs_with_extra']}/{f6['runs']} và T8 lỗi {f8['runs_with_extra']}/{f8['runs']} lượt; các kịch bản khác giữ {sum(E1[k]['FIXED']['runs_with_extra'] for k in E1 if k[:2] not in ('T6', 'T8'))}, và câu trả lời cho một lệnh đơn mất {f1['p50_ms']} ms (trung vị, P95 {f1['p95_ms']} ms) vì lệnh được ghi ra đĩa trước.")
+       f"Sau khi sửa, T6 lỗi {f6['runs_with_extra']}/{f6['runs']} và T8 lỗi {f8['runs_with_extra']}/{f8['runs']} lượt; các kịch bản khác giữ {sum(E1[k]['FIXED']['runs_with_extra'] for k in E1 if k[:2] not in ('T6', 'T8'))}, và câu trả lời cho một lệnh đơn mất {f1['p50_ms']} ms (trung vị, P95 {f1['p95_ms']} ms) vì lệnh được ghi ra đĩa trước.")
 w.para("**G. Phân tích.** Tiêu chí (T1–T4) đạt. Việc bỏ từng lớp cho thấy mỗi lớp làm gì: bỏ kiểm vị trí thì T4 và T5 lỗi, bỏ hạn lệnh thì T3 và T7 lỗi; chỉ bỏ mã lệnh thì không kịch bản nào lỗi vì kiểm vị trí che đi, còn T2 khi bỏ kiểm vị trí vẫn đạt nhờ mã lệnh. Hai lớp hỗ trợ nhau. Còn hai giới hạn. "
        "_T6_: sau khởi động lại **và** mất vị trí, động cơ chạy thêm một lần nếu lệnh còn hạn; hạn lệnh chặn khoảng này (T7). _T8_: cửa ô khách không kiểm mã lệnh nên năm bản cho năm xung relay; khoá chỉ nhả thêm lần nữa, nhưng hành vi nên thống nhất. "
-       "Cả hai hết khi bộ nhớ sống qua khởi động lại; giá phải trả là một lần ghi file mỗi lệnh và, ở T6, một đơn phải do kỹ thuật viên xử lý thay vì tự thử lại.")
+       "Cả hai hết khi bộ nhớ sống qua khởi động lại, đã thêm vào sản phẩm ngày 30/11/2026; giá phải trả là hai lần ghi file mỗi lệnh và, ở T6, một đơn phải do kỹ thuật viên xử lý thay vì tự thử lại.")
 
 # ---- C2
 w.h4("5.2.2 Đồng bộ mở nắp và thả kiện (C2)")
@@ -421,9 +422,9 @@ w.para("**G. Phân tích.** Tiêu chí đạt trong điều kiện đã thử. C
 
 # ---- C4
 w.h4("5.2.4 Webhook thanh toán bị lặp (C4)")
-A, U, X = S["e4"]["as built"], S["e4"]["unique index"], S["e4"]["candidate fix"]
+A, U, X = S["e4"]["as built"], S["e4"]["unique index"], S["e4"]["after the fix"]
 w.para("**A. Vấn đề.** Một lần chuyển khoản phải được ghi một lần, dù được báo bao nhiêu lần. **B. Nguyên nhân gốc.** Nhà cung cấp có ghi việc gửi lại; việc tra và ghi không nguyên tử là giả thuyết, được W3 và W4 xác nhận. **C. Giải pháp.** Tra mã giao dịch ngân hàng; các phương án có chỉ mục duy nhất và xử lý tuần tự. **D. Hiện thực.** Mục 4.4.", after=3)
-w.para("**E. Cách dựng.** `PaymentService`, `SepayService` và repository JPA thật chạy trên PostgreSQL 16; order-service và RabbitMQ được thay bằng bản giả; đếm sự kiện hoàn tất. “Cùng lúc” là năm luồng được thả bởi một chốt. Phương án thứ nhất chỉ thêm chỉ mục duy nhất trên `reference_transaction_id`, phương án thứ hai là bản sửa thử nghiệm.", keep=True)
+w.para("**E. Cách dựng.** `PaymentService`, `SepayService` và repository JPA thật chạy trên PostgreSQL 16; order-service và RabbitMQ được thay bằng bản giả; đếm sự kiện hoàn tất. “Cùng lúc” là năm luồng được thả bởi một chốt. Phương án thứ nhất chỉ thêm chỉ mục duy nhất trên `reference_transaction_id`, phương án thứ hai là sản phẩm sau khi sửa (không có chỉ mục đó).", keep=True)
 rows = []
 for sc, v in sorted(A.items()):
     u, x = U[sc], X[sc]
@@ -436,7 +437,7 @@ def e4_shade(ri, ci, v):
     return OK if str(v).startswith("0/") else BAD
 
 
-w.table("E4 – xử lý webhook trên PostgreSQL 16: số lượt bị trùng (hiện tại, có chỉ mục duy nhất, có bản sửa thử)", ["Kịch bản", "Yêu cầu", "Giao dịch", "Tiền, hiện tại", "Tiền, chỉ mục", "Tiền, bản sửa", "Sự kiện, hiện tại", "Sự kiện, chỉ mục", "Sự kiện, bản sửa", "Trả lời lỗi"],
+w.table("E4 – xử lý webhook trên PostgreSQL 16: số lượt bị trùng (hiện tại, có chỉ mục duy nhất, sau khi sửa)", ["Kịch bản", "Yêu cầu", "Giao dịch", "Tiền, hiện tại", "Tiền, chỉ mục", "Tiền, sau sửa", "Sự kiện, hiện tại", "Sự kiện, chỉ mục", "Sự kiện, sau sửa", "Trả lời lỗi"],
         rows, [4.3, 1.4, 1.4, 1.3, 1.3, 1.3, 1.4, 1.4, 1.4, 1.9], size=8, shade=e4_shade, center=(1, 2, 3, 4, 5, 6, 7, 8, 9))
 w.figure(FIG / "fig8-e4-duplicates.png", "E4 – webhook phát lại bị ghi hơn một lần", 14.2)
 w3, w4 = A["W3 same webhook 5 times at once (record exists)"], A["W4 same webhook 5 times at once (no record yet)"]
@@ -444,11 +445,11 @@ u3, u4 = U["W3 same webhook 5 times at once (record exists)"], U["W4 same webhoo
 x3, x4 = X["W3 same webhook 5 times at once (record exists)"], X["W4 same webhook 5 times at once (no record yet)"]
 w.para(f"**F. Kết quả.** Phát lại lần lượt, gửi lại sau khi dịch vụ khởi động lại và 100 lần phát lại một webhook (N4) đều cho 0 trùng ở mọi phương án; sai khoá và không có mã đơn thì không ghi gì; hai lần chuyển khác nhau cho một đơn đều được ghi, đúng yêu cầu. "
        f"Các bản **cùng lúc** ở code hiện tại: khi đã có bản ghi thanh toán (W3), tiền bị ghi hai lần ở {w3['runs_dup_records']}/30 lượt và sự kiện hoàn tất gửi hơn một lần ở {w3['runs_dup_events']}/30; khi chưa có (W4) là {w4['runs_dup_records']}/30 và {w4['runs_dup_events']}/30, nhưng {w4['errors']} trên {w4['requests']} yêu cầu kết thúc bằng lỗi. "
-       f"Với chỉ mục duy nhất, không lượt nào ghi tiền hai lần ({u3['runs_dup_records']}/30 và {u4['runs_dup_records']}/30) và sự kiện vẫn lặp ở {u3['runs_dup_events']}/30 và {u4['runs_dup_events']}/30 lượt. Với bản sửa thử, tiền là {x3['runs_dup_records'] + x4['runs_dup_records']}/60 và sự kiện là {x3['runs_dup_events'] + x4['runs_dup_events']}/60, có {x3['errors'] + x4['errors']} trả lời lỗi. "
+       f"Với chỉ mục duy nhất, không lượt nào ghi tiền hai lần ({u3['runs_dup_records']}/30 và {u4['runs_dup_records']}/30) và sự kiện vẫn lặp ở {u3['runs_dup_events']}/30 và {u4['runs_dup_events']}/30 lượt. Sau khi sửa, tiền là {x3['runs_dup_records'] + x4['runs_dup_records']}/60 và sự kiện là {x3['runs_dup_events'] + x4['runs_dup_events']}/60, có {x3['errors'] + x4['errors']} trả lời lỗi. "
        f"Số đếm của các lượt cùng lúc phụ thuộc thời điểm luồng. Trên production, tới 30/11/2026 có 29 giao dịch ngân hàng SePay (không tính thanh toán giả lập và dữ liệu demo), không giao dịch nào ghi hai lần.")
 w.para("**G. Phân tích.** N4 như đã viết (phát lại) đạt; tiêu chí mạnh hơn “không giao dịch nào ghi hai lần” **không đạt khi đến cùng lúc**. Nguyên nhân: tra và ghi là hai bước riêng ở mức cô lập READ COMMITTED, đúng kiểu tranh chấp của cách kiểm-rồi-ghi. "
        "Triệu chứng thường gặp là sự kiện lặp, vì mọi bản cùng cập nhật một dòng và mỗi bản gửi sự kiện trước commit; bản ghi trùng cần một bản đến sau thấy bản đầu đã hoàn tất và tưởng đó là lần chuyển thứ hai. "
-       "Chỉ mục duy nhất bỏ được bản ghi trùng nhưng không bỏ được sự kiện lặp, và các bản thua nhận lỗi. Xử lý lần lượt các bản của cùng một giao dịch ngân hàng bỏ được cả ba mà không có lỗi, nên nhà cung cấp không phải gửi lại. "
+       "Chỉ mục duy nhất bỏ được bản ghi trùng nhưng không bỏ được sự kiện lặp, và các bản thua nhận lỗi. Xử lý lần lượt các bản của cùng một giao dịch ngân hàng bỏ được cả ba mà không có lỗi, nên nhà cung cấp không phải gửi lại; đây là bản đang chạy trong sản phẩm. "
        "Lần chạy đầu trên H2 cho bản ghi trùng ở 38 trên 60 lượt: CSDL khác cho kết quả khác, và tranh chấp phải đo trên đúng CSDL của sản phẩm.")
 
 # ---- C5
@@ -482,7 +483,7 @@ q6, b12 = QF["P6 twenty wrong PINs at the same instant"], BF["A12 reused after r
 a12 = B["A12 reused after restart, in lifetime"]
 p6 = Q["P6 twenty wrong PINs at the same instant"]
 tot_b = {k: sum(v[k] for s, v in B.items() if not s.startswith("A12")) for k in ("attempts", "unauthorised")}
-w.para(f"**F. Kết quả.** _Token:_ {tot_b['unauthorised']} lần mở trái phép trong {tot_b['attempts']} lượt của A1–A11 và A13, gồm cả 20 lượt đưa cùng một token cùng lúc. A12: sau khởi động lại khi token còn hạn, token được nhận lại ở {a12['unauthorised']}/{a12['runs']} lượt với code hiện tại và {b12['unauthorised']}/{b12['runs']} với bản sửa thử; "
+w.para(f"**F. Kết quả.** _Token:_ {tot_b['unauthorised']} lần mở trái phép trong {tot_b['attempts']} lượt của A1–A11 và A13, gồm cả 20 lượt đưa cùng một token cùng lúc. A12: sau khởi động lại khi token còn hạn, token được nhận lại ở {a12['unauthorised']}/{a12['runs']} lượt với code hiện tại và {b12['unauthorised']}/{b12['runs']} sau khi sửa; "
        f"khi đó kiểm một token hợp lệ mất {BF['A1 valid token']['p50_ms']} ms thay vì {B['A1 valid token']['p50_ms']} ms (trung vị, đĩa laptop). "
        f"_Riêng quy tắc PIN (E5b):_ khi lần lượt, 5 mã sai khoá ô ở {Q['P2 five wrong PINs']['runs_locked']}/100 lượt, mã đúng bị từ chối trong lúc khoá ({Q['P3 correct PIN during the lockout']['accepted']} lần mở) và được nhận sau đó. Với 20 mã sai cùng lúc, code hiện tại khoá ô ở {p6['runs_locked']}/100 đợt: {p6['errors']} trên {p6['attempts']} lượt kết thúc bằng lỗi CSDL, "
        f"số còn lại được trả lời là sai, nên cả {p6['tried_max']} mã đều được thử; sau khi sửa, {q6['tried_mean']:.0f} mã được trả lời là sai, mã thứ năm khoá ô và {q6['runs_locked']}/100 đợt bị khoá, không có lỗi. "
@@ -493,7 +494,7 @@ w.para(f"**F. Kết quả.** _Token:_ {tot_b['unauthorised']} lần mở trái p
 w.para("**G. Phân tích.** N5 đạt với việc dùng lại token khi bộ điều khiển đang chạy. Khoá PIN **không đạt ở bản đầu**: bộ ngắt mạch bọc câu trả lời 4xx của order-service trong `NoFallbackAvailableException`; `isOrderLookupUnavailable` chỉ nhìn ngoại lệ ngoài cùng, coi mọi mã sai là sự cố, không đếm và trả lời hệ thống đang bận. "
        "Quy tắc tự nó đúng khi lần lượt (E5b) nhưng không bao giờ được chạm tới, và bộ đếm được đọc rồi ghi không có khoá. Bản sửa triển khai ngày 30/11/2026 tìm trong cả chuỗi nguyên nhân, đếm bằng một câu lệnh nguyên tử và thêm giới hạn theo nơi gọi, vì mã gõ ở kiosk không gắn với ô nào; nó đạt N5 ở mọi kịch bản PIN trong phòng thí nghiệm và trên hệ thống đã triển khai. "
        "Giới hạn của nó: các nơi gọi dùng chung một địa chỉ thì dùng chung năm lần thử; giới hạn được giữ trong bộ nhớ của một instance iot-service; kẻ tấn công có nhiều địa chỉ vẫn có năm lần thử cho mỗi địa chỉ mỗi 15 phút. "
-       "Còn một lỗ hổng: token đã dùng được nhớ trong RAM nên khởi động lại trong 150 s mở lại cửa sổ cho một token bị bắt; bản sửa thử bỏ được nó trong phòng thí nghiệm và chưa triển khai. Phát hiện chỉ áp dụng cho các kịch bản đã thử; lớp vô tuyến chưa được khảo sát.")
+       "Lỗ hổng thứ hai, cũng đã sửa ngày 30/11/2026: token đã dùng được nhớ trong RAM nên khởi động lại trong 150 s mở lại cửa sổ cho một token bị bắt; nay token được ghi ra đĩa trước khi mở ô. Phát hiện chỉ áp dụng cho các kịch bản đã thử; lớp vô tuyến chưa được khảo sát.")
 
 # ---- 5.3
 w.h3("5.3 Đánh giá hiệu năng tổng thể")
@@ -507,21 +508,21 @@ w.table("Kết quả so với yêu cầu", ["Yêu cầu", "Mục tiêu (nguồn)
     ["Mở cửa sau PIN / nút Mở", "≤ 5 s ở 95 % của 50 lần (N2)", f"Chỉ chặng cuối: trung vị {L['relay_to_result']['p50_s']:.2f} s, P95 {L['relay_to_result']['p95_s']:.2f} s từ lúc relay chạy tới khi ghi kết quả (n = {L['relay_to_result']['n']}, thực địa); cả chuỗi: {TBM}, cần CAB-TU01", "Một phần: chặng cuối"],
     ["Xác nhận lệnh nắp", "≤ 5 s (đề xuất)", f"Trung vị {F['request_to_accepted_s']['median']} s, P95 {F['request_to_accepted_s']['p95']} s (n = {F['request_to_accepted_s']['n']}, thực địa)", "Đạt (thực địa)"],
     ["Nắp mở hết", "Chưa thống nhất mục tiêu", f"Trung vị {F['full_travel_at_final_speed']['median_s']} s (n = {F['full_travel_at_final_speed']['n']}, thực địa)", "Ghi nhận"],
-    ["Webhook lặp", "0 trên 100 lần phát lại (N4)", f"{g['dup_records']} trên 100; cùng lúc: tiền {w3['runs_dup_records'] + w4['runs_dup_records']}, sự kiện {w3['runs_dup_events'] + w4['runs_dup_events']} trên 60 lượt; bản sửa thử: {x3['runs_dup_records'] + x4['runs_dup_records']} và {x3['runs_dup_events'] + x4['runs_dup_events']}", "Đạt như đã viết; không đạt khi cùng lúc"],
-    ["Lệnh nắp lặp", "Không chạy lặp (đề xuất)", f"{core['FULL']['runs_with_extra']} trên {core['FULL']['runs']} lượt (T1–T4); bản sửa thử: T6 {f6['runs_with_extra']}/30, T8 {f8['runs_with_extra']}/30", "Đạt; còn T6 và T8"],
+    ["Webhook lặp", "0 trên 100 lần phát lại (N4)", f"{g['dup_records']} trên 100; cùng lúc: tiền {w3['runs_dup_records'] + w4['runs_dup_records']}, sự kiện {w3['runs_dup_events'] + w4['runs_dup_events']} trên 60 lượt ở bản đầu; sau khi sửa: {x3['runs_dup_records'] + x4['runs_dup_records']} và {x3['runs_dup_events'] + x4['runs_dup_events']}", "Đạt (sau khi sửa)"],
+    ["Lệnh nắp lặp", "Không chạy lặp (đề xuất)", f"{core['FULL']['runs_with_extra']} trên {core['FULL']['runs']} lượt (T1–T4); T6 và T8 sau khi sửa: {f6['runs_with_extra']}/30 và {f8['runs_with_extra']}/30", "Đạt (sau khi sửa)"],
     ["Khoá PIN", "Khoá sau 5 mã sai (N5)", f"Bản đầu {on['locked']}/{on['runs']} ô bị khoá qua client của sản phẩm; sau bản sửa ngày 30/11/2026 {fx['locked']}/{fx['runs']}, nơi gọi ở kiosk bị chặn sau 5 mã ở {d1_stop}/300 lượt; hệ thống đã triển khai: chặn ở mã thứ {PROD['stopped_at']}", "Đạt (sau khi sửa)"],
-    ["Dùng lại token Bluetooth", "100 % bị từ chối (N5)", f"{B['A2 token reused']['runs'] - B['A2 token reused']['unauthorised']}/100 bị từ chối; sau khởi động lại {a12['unauthorised']}/100 được nhận, bản sửa thử {b12['unauthorised']}/100", "Đạt; còn khởi động lại"],
+    ["Dùng lại token Bluetooth", "100 % bị từ chối (N5)", f"{B['A2 token reused']['runs'] - B['A2 token reused']['unauthorised']}/100 bị từ chối; sau khởi động lại {a12['unauthorised']}/100 được nhận ở bản đầu, {b12['unauthorised']}/100 sau khi sửa", "Đạt (sau khi sửa)"],
     ["Thả kiện sớm", "0 (đề xuất)", f"{T['premature']} trên {T['runs']} lượt; thực địa 0 trên {F['servo_sessions']} lần servo thả", "Đạt"],
 ], [3.3, 4.0, 5.7, 2.9], size=8.5, bold_first=True,
     shade=lambda ri, ci, v: None if ci != 3 else (BAD if v == "Không đạt" else OK if v.startswith("Đạt (") or v == "Đạt" else MID if v not in ("–", "Ghi nhận") else None))
 w.para("Các ngưỡng của đăng ký ban đầu (300 ms, 2 s, 3–5 s, 95 %) đã được thay bằng N1–N6 trong đăng ký v2.0; bảng nêu cả hai. Các tiêu chí đề xuất cần GVHD xác nhận.")
 w.h3("5.4 Tóm tắt phát hiện")
-w.bullets(["**Mục tiêu đạt:** C1 ở T1–T4, C2 ở mọi kịch bản, C3 với các lỗi đã thử, N4 với phát lại, N5 với dùng lại token, và N5 với khoá PIN sau khi sửa.",
-           "**Mục tiêu không đạt ở bản đầu:** khoá PIN của N5; mã sai không được đếm (E5c, khớp kiểm thử nghiệm thu 25/11). Đã sửa và triển khai ngày 30/11/2026, rồi kiểm trên hệ thống đã triển khai.",
-           f"**Tác dụng đo được của giải pháp đã triển khai:** các lớp chặn của C1 ({core['NONE']['runs_with_extra']} → {core['FULL']['runs_with_extra']} trên {core['FULL']['runs']} lượt có lần chạy thừa) xác nhận ở C2 ({T['timer_premature']} → {T['premature']} trên {T['runs']} lần thả sớm) và bản sửa khoá PIN (ô bị khoá sau bảy mã sai {on['locked']} → {fx['locked']} trên 100; số mã được tra mỗi lượt ở kiosk 20 → 5).",
-           f"**Tác dụng đo được của bản sửa thử nghiệm (chưa triển khai):** T6 {t6['runs_with_extra']} → {f6['runs_with_extra']} và T8 {t8['runs_with_extra']} → {f8['runs_with_extra']} trên 30 lượt; sự kiện hoàn tất lặp {w3['runs_dup_events'] + w4['runs_dup_events']} → {x3['runs_dup_events'] + x4['runs_dup_events']} và bản ghi trùng {w3['runs_dup_records'] + w4['runs_dup_records']} → {x3['runs_dup_records'] + x4['runs_dup_records']} trên 60 lượt; "
+w.bullets(["**Mục tiêu đạt:** C1 ở T1–T4, C2 ở mọi kịch bản, C3 với các lỗi đã thử, N4 với phát lại, N5 với dùng lại token; sau các bản sửa ngày 30/11/2026 đạt thêm T5–T8, webhook cùng lúc, dùng lại token sau khởi động lại và khoá PIN.",
+           "**Không đạt ở bản đầu:** khoá PIN của N5 (mã sai không được đếm, E5c, khớp kiểm thử nghiệm thu 25/11); webhook cùng lúc (W3, W4); T6, T8 và dùng lại token sau khởi động lại (A12). Tất cả đã sửa và triển khai ngày 30/11/2026; khoá PIN còn được kiểm trên hệ thống đã triển khai.",
+           f"**Tác dụng đo được của giải pháp đã triển khai:** các lớp chặn của C1 ({core['NONE']['runs_with_extra']} → {core['FULL']['runs_with_extra']} trên {core['FULL']['runs']} lượt có lần chạy thừa), xác nhận ở C2 ({T['timer_premature']} → {T['premature']} trên {T['runs']} lần thả sớm) và bản sửa khoá PIN (ô bị khoá sau bảy mã sai {on['locked']} → {fx['locked']} trên 100; số mã được tra mỗi lượt ở kiosk 20 → 5).",
+           f"**Tác dụng đo được của các bản sửa ngày 30/11/2026:** T6 {t6['runs_with_extra']} → {f6['runs_with_extra']} và T8 {t8['runs_with_extra']} → {f8['runs_with_extra']} trên 30 lượt; sự kiện hoàn tất lặp {w3['runs_dup_events'] + w4['runs_dup_events']} → {x3['runs_dup_events'] + x4['runs_dup_events']} và bản ghi trùng {w3['runs_dup_records'] + w4['runs_dup_records']} → {x3['runs_dup_records'] + x4['runs_dup_records']} trên 60 lượt; "
            f"token được nhận lại sau khởi động lại {a12['unauthorised']} → {b12['unauthorised']} trên 100.",
-           "**Chưa giải quyết trong sản phẩm cho tới khi áp dụng bản sửa:** T6 và T8, webhook cùng lúc (W3, W4), dùng lại token sau khởi động lại (A12). **Chưa có bản sửa:** nắp không có công tắc hành trình.",
+           "**Còn mở:** nắp không có công tắc hành trình; các bản sửa ngày 30/11/2026 chưa được chạy thử trên CAB-TU01.",
            "**Điều kiện:** cơ cấu chấp hành mô phỏng và mạng loopback trong phòng thí nghiệm; một tủ, một drone và không có chuyến bay mang kiện ở thực địa."])
 
 # ================================================================ 6
@@ -533,7 +534,7 @@ w.para("**RQ2 – giải pháp nào.** Giải pháp đã biết là đủ; công
        f"{cite('juluri2023')} chỉ chuyển sang động cơ được khi đi cùng hạn lệnh và trạng thái. Xác nhận theo chặng {cite('desai2026')} chuyển được sang nắp và servo, nhưng giá trị của nó bị giới hạn bởi cảm biến đứng sau. Lời khuyên của nhà cung cấp về mã giao dịch duy nhất {cite('sepay')} chưa được áp dụng; "
        "thí nghiệm cho thấy nó bỏ được bản ghi trùng nhưng không chặn được sự kiện lặp.")
 w.para("**RQ3 – hiệu quả đến đâu.** Trong điều kiện đã thử, các giải pháp đã hiện thực loại bỏ việc nắp chạy lặp vì lệnh gửi lại, trễ hoặc thừa, ngăn mọi lần thả sớm, giữ telemetry luôn mới qua các lần mất kết nối và chống được phát lại token. Chúng không giữ được khi hai yêu cầu chạy cùng một lúc (webhook, PIN), khi bộ nhớ đứng sau quyết định bị mất (khởi động lại), "
-       "hoặc khi một lớp khác thay đổi lỗi mà giải pháp dựa vào (khoá PIN). Mọi lỗ hổng đã thử sửa đều đóng được trong phòng thí nghiệm, nên giải pháp là phù hợp nhưng lần hiện thực đầu chưa đầy đủ; khoá PIN sau đó đã được sửa trong sản phẩm. Không so được với số liệu đã công bố: các công trình đã xem đo độ trễ mạng hoặc logistics mô phỏng, không đo cơ cấu chấp hành; độ trễ của chúng tôi là số loopback.")
+       "hoặc khi một lớp khác thay đổi lỗi mà giải pháp dựa vào (khoá PIN). Mọi lỗ hổng đã thử sửa đều đóng được trong phòng thí nghiệm, nên giải pháp là phù hợp nhưng lần hiện thực đầu chưa đầy đủ; các lỗ hổng sau đó đã được sửa trong sản phẩm. Không so được với số liệu đã công bố: các công trình đã xem đo độ trễ mạng hoặc logistics mô phỏng, không đo cơ cấu chấp hành; độ trễ của chúng tôi là số loopback.")
 w.h3("6.2 Bài học")
 w.bullets(["Khoá luỹ đẳng cần một nơi để sống: RAM đủ cho việc gửi lại, không đủ cho khởi động lại.",
            "Kiểm-rồi-làm an toàn khi gửi lại lần lượt và không an toàn khi đồng thời; CSDL phải bảo đảm tính duy nhất, và sự kiện phải đi sau commit.",
@@ -549,24 +550,24 @@ w.bullets(["Một tủ và một drone; ở hai lần thử nắp ngày 04/11 v�
            "Cơ cấu chấp hành, autopilot, broker và dịch vụ trong phòng thí nghiệm là bản thay thế (GPIO mô phỏng, MAVLink giả, broker MQTT trong tiến trình, dịch vụ giả); không có ảnh hưởng của mạng và TLS.",
            "Xác nhận nắp là số bước; vị trí vật lý của nắp không được đo độc lập.",
            "Code backend được chạy dưới dạng hai dịch vụ và unit test, không phải toàn hệ thống đã triển khai (E5b cho thấy điều này có thể che gì); N1, N2, N3 và N6 mới đo được một phần.",
-           f"Các bản sửa thử nghiệm của C1, C4 và token chỉ được thử bằng các thí nghiệm của báo cáo này và unit test sẵn có ({FIXED_UNIT['payment-service'].replace('of', 'trên')} của payment-service đạt); chưa được duyệt, triển khai hay thử trên tủ. Bản sửa PIN đi qua pull request và kiểm thử của sản phẩm ({AFTER_UNIT['iot-service'].replace('of', 'trên')} của iot-service) nhưng chưa có người thứ hai duyệt.",
+           f"Các bản sửa đi qua pull request và kiểm thử của sản phẩm ({FIXC['unit_tests']['iot-service'].replace('of', 'trên')} của iot-service, {FIXC['unit_tests']['payment-service'].replace('of', 'trên')} của payment-service, {FIXC['unit_tests']['cabinet controller (python)'].replace('of', 'trên')} của bộ điều khiển tủ) nhưng chưa có người thứ hai duyệt và chưa được chạy thử trên tủ.",
            "Kết quả đồng thời phụ thuộc thời điểm luồng; số đếm cho thấy lỗi có tồn tại, không cho biết tần suất trên production."])
 w.h3("6.4 Kết luận")
 w.para(f"Việc tích hợp drone, tủ thông minh và nền tảng đám mây đã được nghiên cứu trên một nguyên mẫu đang chạy. Năm thách thức được giải quyết bằng mã lệnh, hạn lệnh và kiểm trạng thái, thả khi có xác nhận, cầu nối telemetry, xử lý webhook luỹ đẳng và kiểm soát mở ô nhiều lớp. "
        f"Đo trên code sản phẩm, nắp không chạy thêm lần nào vì lệnh gửi lại, quá hạn hoặc thừa ({core['FULL']['runs']} lượt T1–T4), kiện không bao giờ bị thả trước khi nắp mở ({T['runs']} lượt phòng thí nghiệm, {F['servo_sessions']} lần thả thật), và mọi lần mất telemetry đều phục hồi. "
-       f"Webhook phát lại lần lượt không bao giờ bị tính hai lần, còn các bản cùng lúc làm lặp sự kiện hoàn tất và ở một lượt là cả tiền. Khoá PIN không hoạt động ở bản đầu; đã được sửa và triển khai ngày 30/11/2026. Với từng lỗ hổng còn lại, một thay đổi nhỏ đã đóng các kịch bản lỗi trong phòng thí nghiệm; áp dụng các thay đổi đó là bước tiếp theo. "
-       f"**RQ1:** bảy thách thức, một dạng chung. **RQ2:** giải pháp sẵn có là đủ nếu bộ nhớ, tính nguyên tử và xác nhận của chúng được thiết kế rõ ràng. **RQ3:** hiệu quả với gửi lại, trễ và mất kết nối, và với khoá PIN sau khi sửa; chưa hiệu quả với webhook cùng lúc và khởi động lại, những chỗ mà bản sửa thử nghiệm đã đo là hiệu quả.")
+       f"Webhook phát lại lần lượt không bao giờ bị tính hai lần, còn các bản cùng lúc làm lặp sự kiện hoàn tất và ở một lượt là cả tiền. Khoá PIN không hoạt động ở bản đầu. Với từng lỗ hổng, một thay đổi nhỏ đã đóng các kịch bản lỗi trong phòng thí nghiệm, và tất cả đã được đưa vào sản phẩm, triển khai ngày 30/11/2026. "
+       f"**RQ1:** bảy thách thức, một dạng chung. **RQ2:** giải pháp sẵn có là đủ nếu bộ nhớ, tính nguyên tử và xác nhận của chúng được thiết kế rõ ràng. **RQ3:** hiệu quả với gửi lại, trễ và mất kết nối ngay ở bản đầu, và với đồng thời, khởi động lại và khoá PIN sau các bản sửa ngày 30/11/2026.")
 w.h3("6.5 Hướng phát triển")
-w.bullets(["Duyệt và áp dụng các bản sửa thử nghiệm còn lại (C1, C4, token); lặp lại E1, E4 và E5a trên bản phát hành, và phép thử PIN trên hệ thống đã triển khai sau mỗi lần đổi gateway hoặc nginx.",
+w.bullets(["Một thành viên khác duyệt các bản sửa ngày 30/11/2026 và chạy thử trên CAB-TU01 (khởi động lại khi nắp đang chạy, lệnh cửa gửi lặp, token Bluetooth sau khởi động lại); lặp lại phép thử PIN trên hệ thống đã triển khai sau mỗi lần đổi gateway hoặc nginx.",
            "Nối công tắc hành trình cho cả hai nắp và so STEP_COUNT với LIMIT_SWITCH qua ít nhất 50 lần mở.",
            "Lặp lại E2 và E3 với drone thật, TLS và broker production trên mạng di động; đo N1–N3 và N6.",
            "Thí nghiệm với nhiều tủ và drone hơn; chỉ sau đó mới xét gán theo năng lượng."])
 w.h3("6.6 Ảnh hưởng tới sản phẩm")
 w.table("Liên kết tới sản phẩm", ["Phát hiện", "Quyết định liên quan", "Tích hợp (Report 4)", "Test case (Report 5)"], [
-    ["C1 xác nhận các lớp chặn; còn T6, T8, đã đo bản sửa", "Xác nhận ADR-0008 (hợp đồng MQTT); mở rộng cho khởi động lại và lệnh cửa", "3.16, 3.21", "Thêm ca lặp / quá hạn / khởi động lại cho Cabinet Controller"],
+    ["C1 xác nhận các lớp chặn; T6, T8 đã sửa 30/11/2026", "Xác nhận ADR-0008 (hợp đồng MQTT); bộ nhớ lệnh nay sống qua khởi động lại và áp dụng cho lệnh cửa", "3.16, 3.21", "Thêm ca lặp / quá hạn / khởi động lại cho Cabinet Controller"],
     ["C2 xác nhận việc chờ xác nhận", "ADR-0007; công tắc hành trình thành yêu cầu", "3.17", "Thêm ca nắp chậm, dừng và không xác nhận"],
     ["C3 xác nhận cầu nối", "Không đổi hợp đồng telemetry", "3.17", "Thêm ca broker ngừng và mất nhịp tim"],
-    ["C4 tìm thấy tranh chấp; đã đo bản sửa", "Đề xuất ADR mới: mỗi mã ngân hàng xử lý một lần một lúc, chỉ mục duy nhất, sự kiện sau commit", "3.7", "Thêm webhook cùng lúc (N4)"],
+    ["C4 tìm thấy tranh chấp; đã sửa 30/11/2026", "Đề xuất ADR mới để ghi lại quyết định: mỗi mã ngân hàng xử lý một lần một lúc, sự kiện sau commit", "3.7", "Thêm webhook cùng lúc (N4)"],
     ["C5 khoá PIN không hoạt động ở bản đầu; đã sửa 30/11/2026", "BR-09 giữ nguyên; thêm giới hạn theo nơi gọi (cùng cấu hình)", "3.8, 3.21", "Thêm mã sai ở kiosk, đổi số ô, đợt song song và khởi động lại (N5)"],
 ], [4.0, 4.8, 2.6, 4.6], size=8.5, bold_first=True)
 
@@ -602,7 +603,7 @@ w.h4("C. Bằng chứng vật lý")
 w.figure(HERE.parent / "figures" / "photo-cab-tu01.jpg", "Khoang điện của CAB-TU01 khi lắp: A đầu vào relay, B jumper relay, C và D cầu đấu, E driver bước TB6600, F nguồn, G Raspberry Pi 5", 6.4)
 w.para("Bằng chứng khác nhóm đang giữ: các phiên nắp trong log production (Hình 7), bảng kiểm thử nghiệm thu ngày 25/11/2026 kèm ảnh chụp, và video trình diễn tháng 11/2026.")
 w.h4("D. Sử dụng công cụ AI")
-w.para("Nhóm xác nhận rồi chép vào Report 2 mục 8 và Report 7 mục VIII.3. Ngày 30/11/2026 một trợ lý AI (Claude, Anthropic) được dùng để tìm và tóm tắt tài liệu, viết và chạy thí nghiệm cùng các bản sửa thử nghiệm, viết bản sửa khoá PIN của sản phẩm (merge qua pull request cùng kiểm thử của sản phẩm), truy vấn chỉ-đọc log production, soạn và dịch chữ và hình của báo cáo. "
+w.para("Nhóm xác nhận rồi chép vào Report 2 mục 8 và Report 7 mục VIII.3. Ngày 30/11/2026 một trợ lý AI (Claude, Anthropic) được dùng để tìm và tóm tắt tài liệu, viết và chạy thí nghiệm cùng các bản sửa thử nghiệm, viết các bản sửa của sản phẩm ngày 30/11/2026 (merge qua pull request cùng kiểm thử của sản phẩm), truy vấn chỉ-đọc log production, soạn và dịch chữ và hình của báo cáo. "
        "AI không được dùng để tạo số liệu: mọi con số đến từ một lần chạy script hoặc một log nêu ở Phụ lục A. Các phiên vật lý trên CAB-TU01 do nhóm thực hiện. Nhóm chịu trách nhiệm đọc nguồn, duyệt code và xác nhận kết luận.")
 
 missing = [k for k in REFS if k not in cite.order]

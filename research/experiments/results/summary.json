@@ -63,9 +63,9 @@
     "expected": 30,
     "extra": 0,
     "runs_with_extra": 0,
-    "p50_ms": 6.4,
-    "p95_ms": 35.1,
-    "max_ms": 83.4
+    "p50_ms": 6.6,
+    "p95_ms": 13.4,
+    "max_ms": 59.7
    }
   },
   "T2 same command ID sent 5 times": {
@@ -131,9 +131,9 @@
     "expected": 30,
     "extra": 0,
     "runs_with_extra": 0,
-    "p50_ms": 119.9,
-    "p95_ms": 168.9,
-    "max_ms": 254.0
+    "p50_ms": 119.3,
+    "p95_ms": 132.7,
+    "max_ms": 158.9
    }
   },
   "T3 expired command": {
@@ -199,9 +199,9 @@
     "expected": 0,
     "extra": 0,
     "runs_with_extra": 0,
-    "p50_ms": 6.5,
-    "p95_ms": 32.0,
-    "max_ms": 85.5
+    "p50_ms": 7.0,
+    "p95_ms": 9.9,
+    "max_ms": 11.6
    }
   },
   "T4 new command, lid already open": {
@@ -267,9 +267,9 @@
     "expected": 30,
     "extra": 0,
     "runs_with_extra": 0,
-    "p50_ms": 7.1,
-    "p95_ms": 10.9,
-    "max_ms": 30.1
+    "p50_ms": 4.7,
+    "p95_ms": 7.5,
+    "max_ms": 12.9
    }
   },
   "T5 resent after restart, position kept": {
@@ -335,9 +335,9 @@
     "expected": 30,
     "extra": 0,
     "runs_with_extra": 0,
-    "p50_ms": 3.3,
-    "p95_ms": 15.7,
-    "max_ms": 29.0
+    "p50_ms": 4.2,
+    "p95_ms": 5.6,
+    "max_ms": 6.2
    }
   },
   "T6 resent after restart, position lost": {
@@ -403,9 +403,9 @@
     "expected": 30,
     "extra": 0,
     "runs_with_extra": 0,
-    "p50_ms": 3.4,
-    "p95_ms": 8.2,
-    "max_ms": 14.9
+    "p50_ms": 4.0,
+    "p95_ms": 5.5,
+    "max_ms": 22.8
    }
   },
   "T7 as T6 but command expired": {
@@ -471,9 +471,9 @@
     "expected": 30,
     "extra": 0,
     "runs_with_extra": 0,
-    "p50_ms": 3.6,
-    "p95_ms": 8.6,
-    "max_ms": 10.2
+    "p50_ms": 3.8,
+    "p95_ms": 5.2,
+    "max_ms": 5.6
    }
   },
   "T8 customer door, same ID 5 times": {
@@ -495,9 +495,9 @@
     "expected": 30,
     "extra": 0,
     "runs_with_extra": 0,
-    "p50_ms": 20.9,
-    "p95_ms": 40.4,
-    "max_ms": 178.6
+    "p50_ms": 19.3,
+    "p95_ms": 40.8,
+    "max_ms": 165.0
    }
   }
  },
@@ -1016,7 +1016,7 @@
     "max_ms": 58.4
    }
   },
-  "candidate fix": {
+  "after the fix": {
    "W1 one valid webhook": {
     "runs": 30,
     "requests": 30,
@@ -1030,8 +1030,8 @@
     "dup_events": 0,
     "runs_dup_events": 0,
     "errors": 0,
-    "mean_ms": 29.6,
-    "max_ms": 97.2
+    "mean_ms": 14.2,
+    "max_ms": 23.0
    },
    "W2 same webhook 5 times in sequence": {
     "runs": 30,
@@ -1046,8 +1046,8 @@
     "dup_events": 0,
     "runs_dup_events": 0,
     "errors": 0,
-    "mean_ms": 16.6,
-    "max_ms": 60.2
+    "mean_ms": 8.5,
+    "max_ms": 23.1
    },
    "W3 same webhook 5 times at once (record exists)": {
     "runs": 30,
@@ -1062,8 +1062,8 @@
     "dup_events": 0,
     "runs_dup_events": 0,
     "errors": 0,
-    "mean_ms": 52.0,
-    "max_ms": 289.5
+    "mean_ms": 25.6,
+    "max_ms": 58.4
    },
    "W4 same webhook 5 times at once (no record yet)": {
     "runs": 30,
@@ -1078,8 +1078,8 @@
     "dup_events": 0,
     "runs_dup_events": 0,
     "errors": 0,
-    "mean_ms": 65.3,
-    "max_ms": 167.3
+    "mean_ms": 38.8,
+    "max_ms": 86.4
    },
    "W6 wrong API key": {
     "runs": 30,
@@ -1094,8 +1094,8 @@
     "dup_events": 0,
     "runs_dup_events": 0,
     "errors": 30,
-    "mean_ms": 1.1,
-    "max_ms": 6.1
+    "mean_ms": 0.6,
+    "max_ms": 6.8
    },
    "W7 no order reference in the content": {
     "runs": 30,
@@ -1110,8 +1110,8 @@
     "dup_events": 0,
     "runs_dup_events": 0,
     "errors": 30,
-    "mean_ms": 16.6,
-    "max_ms": 40.8
+    "mean_ms": 10.1,
+    "max_ms": 20.2
    },
    "W8 two different transfers for one order": {
     "runs": 30,
@@ -1126,8 +1126,8 @@
     "dup_events": 0,
     "runs_dup_events": 0,
     "errors": 0,
-    "mean_ms": 36.1,
-    "max_ms": 158.8
+    "mean_ms": 19.8,
+    "max_ms": 42.4
    },
    "W9 100 replays of one webhook (N4)": {
     "runs": 1,
@@ -1142,8 +1142,8 @@
     "dup_events": 0,
     "runs_dup_events": 0,
     "errors": 0,
-    "mean_ms": 10.2,
-    "max_ms": 32.4
+    "mean_ms": 6.3,
+    "max_ms": 16.3
    },
    "W5 webhook retried after a service restart": {
     "runs": 30,
@@ -1158,8 +1158,8 @@
     "dup_events": 0,
     "runs_dup_events": 0,
     "errors": 0,
-    "mean_ms": 9.4,
-    "max_ms": 24.0
+    "mean_ms": 7.9,
+    "max_ms": 24.1
    }
   }
  },
@@ -1330,8 +1330,8 @@
    "opened": 100,
    "allowed": 100,
    "unauthorised": 0,
-   "p50_ms": 2.287,
-   "p95_ms": 2.82,
+   "p50_ms": 2.453,
+   "p95_ms": 3.934,
    "codes": {
     "ACCEPTED": 100
    }
@@ -1342,8 +1342,8 @@
    "opened": 0,
    "allowed": 0,
    "unauthorised": 0,
-   "p50_ms": 0.224,
-   "p95_ms": 0.388,
+   "p50_ms": 0.266,
+   "p95_ms": 0.41,
    "codes": {
     "REPLAYED": 100
    }
@@ -1354,8 +1354,8 @@
    "opened": 100,
    "allowed": 100,
    "unauthorised": 0,
-   "p50_ms": 3.143,
-   "p95_ms": 4.044,
+   "p50_ms": 3.499,
+   "p95_ms": 5.078,
    "codes": {
     "ACCEPTED": 100,
     "REPLAYED": 1900
@@ -1367,8 +1367,8 @@
    "opened": 0,
    "allowed": 0,
    "unauthorised": 0,
-   "p50_ms": 0.179,
-   "p95_ms": 0.21,
+   "p50_ms": 0.17,
+   "p95_ms": 0.314,
    "codes": {
     "EXPIRED": 100
    }
@@ -1379,8 +1379,8 @@
    "opened": 0,
    "allowed": 0,
    "unauthorised": 0,
-   "p50_ms": 0.174,
-   "p95_ms": 0.214,
+   "p50_ms": 0.161,
+   "p95_ms": 0.267,
    "codes": {
     "BAD_EXPIRY": 100
    }
@@ -1391,8 +1391,8 @@
    "opened": 0,
    "allowed": 0,
    "unauthorised": 0,
-   "p50_ms": 0.162,
-   "p95_ms": 0.266,
+   "p50_ms": 0.155,
+   "p95_ms": 0.23,
    "codes": {
     "WRONG_LOCKER": 100
    }
@@ -1403,8 +1403,8 @@
    "opened": 0,
    "allowed": 0,
    "unauthorised": 0,
-   "p50_ms": 0.165,
-   "p95_ms": 0.196,
+   "p50_ms": 0.16,
+   "p95_ms": 0.241,
    "codes": {
     "BAD_SIGNATURE": 100
    }
@@ -1415,8 +1415,8 @@
    "opened": 0,
    "allowed": 0,
    "unauthorised": 0,
-   "p50_ms": 0.165,
-   "p95_ms": 0.208,
+   "p50_ms": 0.161,
+   "p95_ms": 0.345,
    "codes": {
     "BAD_SIGNATURE": 98,
     "BAD_VERSION": 2
@@ -1428,8 +1428,8 @@
    "opened": 0,
    "allowed": 0,
    "unauthorised": 0,
-   "p50_ms": 0.166,
-   "p95_ms": 0.224,
+   "p50_ms": 0.155,
+   "p95_ms": 0.311,
    "codes": {
     "BAD_SIGNATURE": 100
    }
@@ -1440,8 +1440,8 @@
    "opened": 0,
    "allowed": 0,
    "unauthorised": 0,
-   "p50_ms": 0.008,
-   "p95_ms": 0.016,
+   "p50_ms": 0.01,
+   "p95_ms": 0.025,
    "codes": {
     "BAD_VERSION": 100
    }
@@ -1452,8 +1452,8 @@
    "opened": 0,
    "allowed": 0,
    "unauthorised": 0,
-   "p50_ms": 0.007,
-   "p95_ms": 0.018,
+   "p50_ms": 0.006,
+   "p95_ms": 0.015,
    "codes": {
     "BAD_FORMAT": 100
    }
@@ -1464,8 +1464,8 @@
    "opened": 0,
    "allowed": 0,
    "unauthorised": 0,
-   "p50_ms": 0.232,
-   "p95_ms": 0.325,
+   "p50_ms": 0.226,
+   "p95_ms": 0.431,
    "codes": {
     "REPLAYED": 100
    }
@@ -1476,8 +1476,8 @@
    "opened": 0,
    "allowed": 0,
    "unauthorised": 0,
-   "p50_ms": 0.212,
-   "p95_ms": 0.299,
+   "p50_ms": 0.197,
+   "p95_ms": 0.3,
    "codes": {
     "EXPIRED": 100
    }

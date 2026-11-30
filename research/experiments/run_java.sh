@@ -8,11 +8,11 @@ export MSYS2_ARG_CONV_EXCL="-DargLine="                     # Git Bash must not 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKEND="${LOCKR_BACKEND:-$HERE/../../../backend}"
 COPY="${1:-$(mktemp -d)}"
-BEFORE="${LOCKR_BEFORE:-5fd0c30}" AFTER="${LOCKR_AFTER:-cd68147}"
+BEFORE="${LOCKR_BEFORE:-5fd0c30}" AFTER="${LOCKR_AFTER:-cd68147}" WEBHOOK="${LOCKR_WEBHOOK:-3bdbe24}"
 PG=lockr-research-pg PORT=55432
-mkdir -p "$COPY/as-built" "$COPY/fixed" "$COPY/product" "$HERE/results"
-for v in as-built fixed product; do
-  C="$BEFORE"; [ "$v" = product ] && C="$AFTER"
+mkdir -p "$COPY/as-built" "$COPY/product" "$COPY/webhook" "$HERE/results"
+for v in as-built product webhook; do
+  C="$BEFORE"; [ "$v" = product ] && C="$AFTER"; [ "$v" = webhook ] && C="$WEBHOOK"
   git -C "$BACKEND" archive "$C" | tar -x -C "$COPY/$v"
   P="$COPY/$v/payment-service/src/test/java/com/huynqb/laundrylocker/payment/experiment"
   I="$COPY/$v/iot-service/src/test/java/com/huynqb/laundrylocker/iot/experiment"
@@ -22,7 +22,6 @@ for v in as-built fixed product; do
   # iot-service has no in-memory database on its test class path (payment-service already has H2).
   python "$HERE/java/add_h2.py" "$COPY/$v/iot-service/pom.xml"
 done
-python "$HERE/java/apply_candidate_fix.py" "$COPY/fixed"
 docker inspect "$PG" >/dev/null 2>&1 || docker run -d --name "$PG" -e POSTGRES_PASSWORD=labonly \
     -p "127.0.0.1:$PORT:5432" --memory=512m postgres:16 >/dev/null
 until docker exec "$PG" pg_isready -U postgres >/dev/null 2>&1; do sleep 1; done
@@ -35,7 +34,7 @@ run() {   # variant service test prefix output-file [extra -D]
 }
 run as-built payment-service E4WebhookExperiment e4 e4_runs.csv
 run as-built payment-service E4WebhookExperiment e4 e4_runs_unique.csv -De4.unique=true
-run fixed    payment-service E4WebhookExperiment e4 e4_runs_fixed.csv -De4.unique=true
+run webhook  payment-service E4WebhookExperiment e4 e4_runs_fixed.csv
 run as-built iot-service E5PinLockoutExperiment e5 e5b_attempts.csv
 run product  iot-service E5PinLockoutExperiment e5 e5b_attempts_fixed.csv
 run as-built iot-service E5cWrongCodeThroughFeign e5 e5c_runs.csv

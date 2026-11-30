@@ -87,7 +87,7 @@ for sc, part in grouped(rows("e3_recovery.csv"), "scenario").items():
 
 # ---- E4 ----
 S["e4"] = {}
-for variant, name in (("as built", "e4_runs.csv"), ("unique index", "e4_runs_unique.csv"), ("candidate fix", "e4_runs_fixed.csv")):
+for variant, name in (("as built", "e4_runs.csv"), ("unique index", "e4_runs_unique.csv"), ("after the fix", "e4_runs_fixed.csv")):
     S["e4"][variant] = {}
     for sc, part in grouped(rows(name), "scenario").items():
         S["e4"][variant][sc] = dict(
@@ -158,13 +158,13 @@ LABEL = {
         "N4 autopilot loss: recovery": "N4 mất autopilot: phục hồi", "N5 bridge restart": "N5 khởi động lại cầu nối",
         "seconds (one dot per event, bar = median)": "giây (mỗi chấm là một sự kiện, vạch = trung vị)",
         "Money recorded twice": "Ghi tiền hai lần", "Completion event sent twice": "Sự kiện hoàn tất gửi hai lần", "as built": "hiện tại", "unique index": "chỉ mục duy nhất",
-        "candidate fix": "bản sửa thử", "runs of 30": "số lượt trên 30", "W2 in sequence": "W2 lần lượt", "W3 at once, record exists": "W3 cùng lúc, đã có bản ghi",
+        "after the fix": "sau khi sửa", "runs of 30": "số lượt trên 30", "W2 in sequence": "W2 lần lượt", "W3 at once, record exists": "W3 cùng lúc, đã có bản ghi",
         "W4 at once, no record": "W4 cùng lúc, chưa có bản ghi", "W5 after restart": "W5 sau khởi động lại", "controller update, 4 Nov 2026": "cập nhật bộ điều khiển 04/11/2026",
         "opened, STEP_COUNT confirmation": "mở, xác nhận STEP_COUNT", "reported open, no confirmation": "báo mở, không xác nhận", "failed, session closed": "thất bại, đóng phiên",
         "lid session on CAB-TU01 (24 Oct to 29 Nov 2026)": "phiên nắp của CAB-TU01 (24/10 đến 29/11/2026)", "open request to\n'lid open' (s)": "từ yêu cầu mở đến\n“nắp đã mở” (s)",
     },
 }
-COLOUR3 = (("as built", BLUE), ("unique index", ORANGE), ("candidate fix", "#1f9d6b"))
+COLOUR3 = (("as built", BLUE), ("unique index", ORANGE), ("after the fix", "#1f9d6b"))
 
 
 def draw(lang):
