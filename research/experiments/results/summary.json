@@ -1,0 +1,1794 @@
+{
+ "e1": {
+  "T1 one valid command": {
+   "FULL": {
+    "runs": 30,
+    "received": 30,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 3.2,
+    "p95_ms": 42.6,
+    "max_ms": 49.0
+   },
+   "NO_ID": {
+    "runs": 30,
+    "received": 30,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 3.5,
+    "p95_ms": 52.0,
+    "max_ms": 96.7
+   },
+   "NO_POSITION": {
+    "runs": 30,
+    "received": 30,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 2.4,
+    "p95_ms": 23.2,
+    "max_ms": 47.3
+   },
+   "NO_EXPIRY": {
+    "runs": 30,
+    "received": 30,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 2.8,
+    "p95_ms": 15.6,
+    "max_ms": 24.6
+   },
+   "NONE": {
+    "runs": 30,
+    "received": 30,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 2.6,
+    "p95_ms": 4.4,
+    "max_ms": 82.3
+   },
+   "FIXED": {
+    "runs": 30,
+    "received": 30,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 6.4,
+    "p95_ms": 35.1,
+    "max_ms": 83.4
+   }
+  },
+  "T2 same command ID sent 5 times": {
+   "FULL": {
+    "runs": 30,
+    "received": 150,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 114.3,
+    "p95_ms": 117.7,
+    "max_ms": 127.7
+   },
+   "NO_ID": {
+    "runs": 30,
+    "received": 150,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 115.2,
+    "p95_ms": 132.0,
+    "max_ms": 136.9
+   },
+   "NO_POSITION": {
+    "runs": 30,
+    "received": 150,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 116.2,
+    "p95_ms": 120.4,
+    "max_ms": 120.8
+   },
+   "NO_EXPIRY": {
+    "runs": 30,
+    "received": 150,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 114.8,
+    "p95_ms": 119.6,
+    "max_ms": 123.0
+   },
+   "NONE": {
+    "runs": 30,
+    "received": 150,
+    "activations": 150,
+    "expected": 30,
+    "extra": 120,
+    "runs_with_extra": 30,
+    "p50_ms": 532.6,
+    "p95_ms": 552.7,
+    "max_ms": 574.3
+   },
+   "FIXED": {
+    "runs": 30,
+    "received": 150,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 119.9,
+    "p95_ms": 168.9,
+    "max_ms": 254.0
+   }
+  },
+  "T3 expired command": {
+   "FULL": {
+    "runs": 30,
+    "received": 30,
+    "activations": 0,
+    "expected": 0,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 4.5,
+    "p95_ms": 14.8,
+    "max_ms": 33.5
+   },
+   "NO_ID": {
+    "runs": 30,
+    "received": 30,
+    "activations": 0,
+    "expected": 0,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 3.3,
+    "p95_ms": 5.9,
+    "max_ms": 5.9
+   },
+   "NO_POSITION": {
+    "runs": 30,
+    "received": 30,
+    "activations": 0,
+    "expected": 0,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 4.7,
+    "p95_ms": 5.7,
+    "max_ms": 8.9
+   },
+   "NO_EXPIRY": {
+    "runs": 30,
+    "received": 30,
+    "activations": 30,
+    "expected": 0,
+    "extra": 30,
+    "runs_with_extra": 30,
+    "p50_ms": 3.1,
+    "p95_ms": 24.7,
+    "max_ms": 35.9
+   },
+   "NONE": {
+    "runs": 30,
+    "received": 30,
+    "activations": 30,
+    "expected": 0,
+    "extra": 30,
+    "runs_with_extra": 30,
+    "p50_ms": 4.4,
+    "p95_ms": 57.3,
+    "max_ms": 108.4
+   },
+   "FIXED": {
+    "runs": 30,
+    "received": 30,
+    "activations": 0,
+    "expected": 0,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 6.5,
+    "p95_ms": 32.0,
+    "max_ms": 85.5
+   }
+  },
+  "T4 new command, lid already open": {
+   "FULL": {
+    "runs": 30,
+    "received": 60,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 2.0,
+    "p95_ms": 3.7,
+    "max_ms": 5.2
+   },
+   "NO_ID": {
+    "runs": 30,
+    "received": 60,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 2.3,
+    "p95_ms": 6.5,
+    "max_ms": 6.9
+   },
+   "NO_POSITION": {
+    "runs": 30,
+    "received": 60,
+    "activations": 60,
+    "expected": 30,
+    "extra": 30,
+    "runs_with_extra": 30,
+    "p50_ms": 3.5,
+    "p95_ms": 96.6,
+    "max_ms": 116.3
+   },
+   "NO_EXPIRY": {
+    "runs": 30,
+    "received": 60,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 2.4,
+    "p95_ms": 6.6,
+    "max_ms": 22.7
+   },
+   "NONE": {
+    "runs": 30,
+    "received": 60,
+    "activations": 60,
+    "expected": 30,
+    "extra": 30,
+    "runs_with_extra": 30,
+    "p50_ms": 2.5,
+    "p95_ms": 42.5,
+    "max_ms": 83.4
+   },
+   "FIXED": {
+    "runs": 30,
+    "received": 60,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 7.1,
+    "p95_ms": 10.9,
+    "max_ms": 30.1
+   }
+  },
+  "T5 resent after restart, position kept": {
+   "FULL": {
+    "runs": 30,
+    "received": 60,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 4.4,
+    "p95_ms": 17.0,
+    "max_ms": 40.6
+   },
+   "NO_ID": {
+    "runs": 30,
+    "received": 60,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 3.1,
+    "p95_ms": 6.0,
+    "max_ms": 8.1
+   },
+   "NO_POSITION": {
+    "runs": 30,
+    "received": 60,
+    "activations": 60,
+    "expected": 30,
+    "extra": 30,
+    "runs_with_extra": 30,
+    "p50_ms": 5.4,
+    "p95_ms": 56.7,
+    "max_ms": 95.0
+   },
+   "NO_EXPIRY": {
+    "runs": 30,
+    "received": 60,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 5.9,
+    "p95_ms": 12.9,
+    "max_ms": 16.0
+   },
+   "NONE": {
+    "runs": 30,
+    "received": 60,
+    "activations": 60,
+    "expected": 30,
+    "extra": 30,
+    "runs_with_extra": 30,
+    "p50_ms": 4.0,
+    "p95_ms": 85.2,
+    "max_ms": 95.9
+   },
+   "FIXED": {
+    "runs": 30,
+    "received": 60,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 3.3,
+    "p95_ms": 15.7,
+    "max_ms": 29.0
+   }
+  },
+  "T6 resent after restart, position lost": {
+   "FULL": {
+    "runs": 30,
+    "received": 60,
+    "activations": 60,
+    "expected": 30,
+    "extra": 30,
+    "runs_with_extra": 30,
+    "p50_ms": 3.2,
+    "p95_ms": 53.3,
+    "max_ms": 93.5
+   },
+   "NO_ID": {
+    "runs": 30,
+    "received": 60,
+    "activations": 60,
+    "expected": 30,
+    "extra": 30,
+    "runs_with_extra": 30,
+    "p50_ms": 5.7,
+    "p95_ms": 91.5,
+    "max_ms": 116.2
+   },
+   "NO_POSITION": {
+    "runs": 30,
+    "received": 60,
+    "activations": 60,
+    "expected": 30,
+    "extra": 30,
+    "runs_with_extra": 30,
+    "p50_ms": 5.7,
+    "p95_ms": 86.2,
+    "max_ms": 114.1
+   },
+   "NO_EXPIRY": {
+    "runs": 30,
+    "received": 60,
+    "activations": 60,
+    "expected": 30,
+    "extra": 30,
+    "runs_with_extra": 30,
+    "p50_ms": 6.4,
+    "p95_ms": 110.6,
+    "max_ms": 112.5
+   },
+   "NONE": {
+    "runs": 30,
+    "received": 60,
+    "activations": 60,
+    "expected": 30,
+    "extra": 30,
+    "runs_with_extra": 30,
+    "p50_ms": 6.6,
+    "p95_ms": 109.8,
+    "max_ms": 112.7
+   },
+   "FIXED": {
+    "runs": 30,
+    "received": 60,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 3.4,
+    "p95_ms": 8.2,
+    "max_ms": 14.9
+   }
+  },
+  "T7 as T6 but command expired": {
+   "FULL": {
+    "runs": 30,
+    "received": 60,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 4.2,
+    "p95_ms": 6.0,
+    "max_ms": 7.0
+   },
+   "NO_ID": {
+    "runs": 30,
+    "received": 60,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 5.0,
+    "p95_ms": 15.2,
+    "max_ms": 24.1
+   },
+   "NO_POSITION": {
+    "runs": 30,
+    "received": 60,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 5.0,
+    "p95_ms": 7.1,
+    "max_ms": 7.7
+   },
+   "NO_EXPIRY": {
+    "runs": 30,
+    "received": 60,
+    "activations": 60,
+    "expected": 30,
+    "extra": 30,
+    "runs_with_extra": 30,
+    "p50_ms": 9.1,
+    "p95_ms": 107.1,
+    "max_ms": 188.1
+   },
+   "NONE": {
+    "runs": 30,
+    "received": 60,
+    "activations": 60,
+    "expected": 30,
+    "extra": 30,
+    "runs_with_extra": 30,
+    "p50_ms": 14.5,
+    "p95_ms": 104.7,
+    "max_ms": 123.4
+   },
+   "FIXED": {
+    "runs": 30,
+    "received": 60,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 3.6,
+    "p95_ms": 8.6,
+    "max_ms": 10.2
+   }
+  },
+  "T8 customer door, same ID 5 times": {
+   "FULL": {
+    "runs": 30,
+    "received": 150,
+    "activations": 150,
+    "expected": 30,
+    "extra": 120,
+    "runs_with_extra": 30,
+    "p50_ms": 19.6,
+    "p95_ms": 41.7,
+    "max_ms": 83.7
+   },
+   "FIXED": {
+    "runs": 30,
+    "received": 150,
+    "activations": 30,
+    "expected": 30,
+    "extra": 0,
+    "runs_with_extra": 0,
+    "p50_ms": 20.9,
+    "p95_ms": 40.4,
+    "max_ms": 178.6
+   }
+  }
+ },
+ "e1_core": {
+  "FULL": {
+   "runs": 120,
+   "runs_with_extra": 0
+  },
+  "NO_ID": {
+   "runs": 120,
+   "runs_with_extra": 0
+  },
+  "NO_POSITION": {
+   "runs": 120,
+   "runs_with_extra": 30
+  },
+  "NO_EXPIRY": {
+   "runs": 120,
+   "runs_with_extra": 30
+  },
+  "NONE": {
+   "runs": 120,
+   "runs_with_extra": 90
+  },
+  "FIXED": {
+   "runs": 120,
+   "runs_with_extra": 0
+  }
+ },
+ "e2": {
+  "S1 normal opening": {
+   "runs": 30,
+   "releases": 30,
+   "expected": 30,
+   "premature": 0,
+   "timer_premature": 3,
+   "correct": 30,
+   "open_commands": 30,
+   "motor_activations": 30,
+   "travel_s": 0.55,
+   "gap_min": 0.03,
+   "gap_p50": 0.7,
+   "gap_max": 1.16,
+   "conf_p50": 0.7
+  },
+  "S2 slow lid (5 times slower)": {
+   "runs": 30,
+   "releases": 30,
+   "expected": 30,
+   "premature": 0,
+   "timer_premature": 30,
+   "correct": 30,
+   "open_commands": 30,
+   "motor_activations": 30,
+   "travel_s": 2.54,
+   "gap_min": 0.09,
+   "gap_p50": 0.34,
+   "gap_max": 1.0,
+   "conf_p50": 0.34
+  },
+  "S3 lid stops midway": {
+   "runs": 30,
+   "releases": 0,
+   "expected": 0,
+   "premature": 0,
+   "timer_premature": 30,
+   "correct": 30,
+   "open_commands": 30,
+   "motor_activations": 30,
+   "travel_s": 0.21,
+   "gap_min": null,
+   "gap_p50": null,
+   "gap_max": null,
+   "conf_p50": null
+  },
+  "S4 result message lost, command resent": {
+   "runs": 30,
+   "releases": 30,
+   "expected": 30,
+   "premature": 0,
+   "timer_premature": 0,
+   "correct": 30,
+   "open_commands": 60,
+   "motor_activations": 30,
+   "travel_s": 0.51,
+   "gap_min": 3.69,
+   "gap_p50": 4.06,
+   "gap_max": 4.48,
+   "conf_p50": 0.46
+  },
+  "S5 backend update delayed 2 s": {
+   "runs": 30,
+   "releases": 30,
+   "expected": 30,
+   "premature": 0,
+   "timer_premature": 1,
+   "correct": 30,
+   "open_commands": 30,
+   "motor_activations": 30,
+   "travel_s": 0.51,
+   "gap_min": 2.02,
+   "gap_p50": 2.35,
+   "gap_max": 2.91,
+   "conf_p50": 2.35
+  },
+  "S6 release order delivered 5 times": {
+   "runs": 30,
+   "releases": 30,
+   "expected": 30,
+   "premature": 0,
+   "timer_premature": 0,
+   "correct": 30,
+   "open_commands": 30,
+   "motor_activations": 30,
+   "travel_s": 0.5,
+   "gap_min": 0.27,
+   "gap_p50": 0.68,
+   "gap_max": 1.08,
+   "conf_p50": 0.68
+  },
+  "S7 forged release order while opening": {
+   "runs": 30,
+   "releases": 30,
+   "expected": 30,
+   "premature": 0,
+   "timer_premature": 30,
+   "correct": 30,
+   "open_commands": 30,
+   "motor_activations": 30,
+   "travel_s": 2.52,
+   "gap_min": 0.01,
+   "gap_p50": 0.5,
+   "gap_max": 0.96,
+   "conf_p50": 0.5
+  }
+ },
+ "e2_total": {
+  "runs": 210,
+  "premature": 0,
+  "timer_premature": 94,
+  "correct": 210
+ },
+ "e3": {
+  "N1 normal": {
+   "scenario": "N1 normal",
+   "produced": "298",
+   "received": "298",
+   "duplicates": "0",
+   "delivery_ratio": "1.0",
+   "lat_mean_ms": "1.9",
+   "lat_p95_ms": "3.89",
+   "lat_max_ms": "7.95",
+   "interval_mean_s": "1.009",
+   "interval_p95_s": "1.017",
+   "interval_max_s": "1.032"
+  },
+  "N2 unstable network": {
+   "scenario": "N2 unstable network",
+   "produced": "297",
+   "received": "284",
+   "duplicates": "0",
+   "delivery_ratio": "0.9562",
+   "lat_mean_ms": "189.46",
+   "lat_p95_ms": "298.91",
+   "lat_max_ms": "390.27",
+   "interval_mean_s": "1.055",
+   "interval_p95_s": "1.194",
+   "interval_max_s": "3.068"
+  },
+  "N3 broker outages": {
+   "scenario": "N3 broker outages",
+   "produced": "150",
+   "received": "50",
+   "duplicates": "0",
+   "delivery_ratio": "0.3333",
+   "lat_mean_ms": "1.74",
+   "lat_p95_ms": "4.06",
+   "lat_max_ms": "4.44",
+   "interval_mean_s": "3.065",
+   "interval_p95_s": "12.11",
+   "interval_max_s": "13.078"
+  }
+ },
+ "e3_recovery": {
+  "N2 connection cut": {
+   "events": 8,
+   "recovered": 8,
+   "min": 1.86,
+   "p50": 2.08,
+   "p95": 2.38,
+   "max": 2.43
+  },
+  "N3 broker outage 10 s": {
+   "events": 10,
+   "recovered": 10,
+   "min": 1.08,
+   "p50": 1.12,
+   "p95": 1.87,
+   "max": 2.08
+  },
+  "N4 autopilot loss: detection": {
+   "events": 5,
+   "recovered": 5,
+   "min": 5.03,
+   "p50": 5.07,
+   "p95": 5.09,
+   "max": 5.09
+  },
+  "N4 autopilot loss: recovery": {
+   "events": 5,
+   "recovered": 5,
+   "min": 1.07,
+   "p50": 2.12,
+   "p95": 2.15,
+   "max": 2.16
+  },
+  "N5 bridge restart": {
+   "events": 10,
+   "recovered": 10,
+   "min": 2.3,
+   "p50": 2.47,
+   "p95": 2.59,
+   "max": 2.6
+  }
+ },
+ "e4": {
+  "as built": {
+   "W1 one valid webhook": {
+    "runs": 30,
+    "requests": 30,
+    "expected": 30,
+    "completed": 30,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 600000.0,
+    "money_expected": 600000.0,
+    "events": 30,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 25.7,
+    "max_ms": 86.6
+   },
+   "W2 same webhook 5 times in sequence": {
+    "runs": 30,
+    "requests": 150,
+    "expected": 30,
+    "completed": 30,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 600000.0,
+    "money_expected": 600000.0,
+    "events": 30,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 16.1,
+    "max_ms": 268.4
+   },
+   "W3 same webhook 5 times at once (record exists)": {
+    "runs": 30,
+    "requests": 150,
+    "expected": 30,
+    "completed": 31,
+    "dup_records": 1,
+    "runs_dup_records": 1,
+    "money": 620000.0,
+    "money_expected": 600000.0,
+    "events": 149,
+    "dup_events": 119,
+    "runs_dup_events": 30,
+    "errors": 1,
+    "mean_ms": 47.7,
+    "max_ms": 162.2
+   },
+   "W4 same webhook 5 times at once (no record yet)": {
+    "runs": 30,
+    "requests": 150,
+    "expected": 30,
+    "completed": 30,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 600000.0,
+    "money_expected": 600000.0,
+    "events": 30,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 120,
+    "mean_ms": 57.5,
+    "max_ms": 118.6
+   },
+   "W6 wrong API key": {
+    "runs": 30,
+    "requests": 30,
+    "expected": 0,
+    "completed": 0,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 0.0,
+    "money_expected": 0.0,
+    "events": 0,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 30,
+    "mean_ms": 0.8,
+    "max_ms": 3.6
+   },
+   "W7 no order reference in the content": {
+    "runs": 30,
+    "requests": 30,
+    "expected": 0,
+    "completed": 0,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 0.0,
+    "money_expected": 0.0,
+    "events": 0,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 30,
+    "mean_ms": 13.6,
+    "max_ms": 29.5
+   },
+   "W8 two different transfers for one order": {
+    "runs": 30,
+    "requests": 60,
+    "expected": 60,
+    "completed": 60,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 1200000.0,
+    "money_expected": 1200000.0,
+    "events": 60,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 34.6,
+    "max_ms": 241.8
+   },
+   "W9 100 replays of one webhook (N4)": {
+    "runs": 1,
+    "requests": 101,
+    "expected": 1,
+    "completed": 1,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 20000.0,
+    "money_expected": 20000.0,
+    "events": 1,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 7.8,
+    "max_ms": 41.5
+   },
+   "W5 webhook retried after a service restart": {
+    "runs": 30,
+    "requests": 30,
+    "expected": 30,
+    "completed": 30,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 600000.0,
+    "money_expected": 600000.0,
+    "events": 30,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 14.0,
+    "max_ms": 97.4
+   }
+  },
+  "unique index": {
+   "W1 one valid webhook": {
+    "runs": 30,
+    "requests": 30,
+    "expected": 30,
+    "completed": 30,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 600000.0,
+    "money_expected": 600000.0,
+    "events": 30,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 32.7,
+    "max_ms": 85.0
+   },
+   "W2 same webhook 5 times in sequence": {
+    "runs": 30,
+    "requests": 150,
+    "expected": 30,
+    "completed": 30,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 600000.0,
+    "money_expected": 600000.0,
+    "events": 30,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 17.3,
+    "max_ms": 146.2
+   },
+   "W3 same webhook 5 times at once (record exists)": {
+    "runs": 30,
+    "requests": 150,
+    "expected": 30,
+    "completed": 30,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 600000.0,
+    "money_expected": 600000.0,
+    "events": 150,
+    "dup_events": 120,
+    "runs_dup_events": 30,
+    "errors": 11,
+    "mean_ms": 64.8,
+    "max_ms": 272.3
+   },
+   "W4 same webhook 5 times at once (no record yet)": {
+    "runs": 30,
+    "requests": 150,
+    "expected": 30,
+    "completed": 30,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 600000.0,
+    "money_expected": 600000.0,
+    "events": 33,
+    "dup_events": 3,
+    "runs_dup_events": 3,
+    "errors": 120,
+    "mean_ms": 76.5,
+    "max_ms": 328.4
+   },
+   "W6 wrong API key": {
+    "runs": 30,
+    "requests": 30,
+    "expected": 0,
+    "completed": 0,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 0.0,
+    "money_expected": 0.0,
+    "events": 0,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 30,
+    "mean_ms": 0.6,
+    "max_ms": 1.1
+   },
+   "W7 no order reference in the content": {
+    "runs": 30,
+    "requests": 30,
+    "expected": 0,
+    "completed": 0,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 0.0,
+    "money_expected": 0.0,
+    "events": 0,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 30,
+    "mean_ms": 19.3,
+    "max_ms": 53.2
+   },
+   "W8 two different transfers for one order": {
+    "runs": 30,
+    "requests": 60,
+    "expected": 60,
+    "completed": 60,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 1200000.0,
+    "money_expected": 1200000.0,
+    "events": 60,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 57.0,
+    "max_ms": 870.6
+   },
+   "W9 100 replays of one webhook (N4)": {
+    "runs": 1,
+    "requests": 101,
+    "expected": 1,
+    "completed": 1,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 20000.0,
+    "money_expected": 20000.0,
+    "events": 1,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 5.9,
+    "max_ms": 17.5
+   },
+   "W5 webhook retried after a service restart": {
+    "runs": 30,
+    "requests": 30,
+    "expected": 30,
+    "completed": 30,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 600000.0,
+    "money_expected": 600000.0,
+    "events": 30,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 11.6,
+    "max_ms": 58.4
+   }
+  },
+  "candidate fix": {
+   "W1 one valid webhook": {
+    "runs": 30,
+    "requests": 30,
+    "expected": 30,
+    "completed": 30,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 600000.0,
+    "money_expected": 600000.0,
+    "events": 30,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 29.6,
+    "max_ms": 97.2
+   },
+   "W2 same webhook 5 times in sequence": {
+    "runs": 30,
+    "requests": 150,
+    "expected": 30,
+    "completed": 30,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 600000.0,
+    "money_expected": 600000.0,
+    "events": 30,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 16.6,
+    "max_ms": 60.2
+   },
+   "W3 same webhook 5 times at once (record exists)": {
+    "runs": 30,
+    "requests": 150,
+    "expected": 30,
+    "completed": 30,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 600000.0,
+    "money_expected": 600000.0,
+    "events": 30,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 52.0,
+    "max_ms": 289.5
+   },
+   "W4 same webhook 5 times at once (no record yet)": {
+    "runs": 30,
+    "requests": 150,
+    "expected": 30,
+    "completed": 30,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 600000.0,
+    "money_expected": 600000.0,
+    "events": 30,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 65.3,
+    "max_ms": 167.3
+   },
+   "W6 wrong API key": {
+    "runs": 30,
+    "requests": 30,
+    "expected": 0,
+    "completed": 0,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 0.0,
+    "money_expected": 0.0,
+    "events": 0,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 30,
+    "mean_ms": 1.1,
+    "max_ms": 6.1
+   },
+   "W7 no order reference in the content": {
+    "runs": 30,
+    "requests": 30,
+    "expected": 0,
+    "completed": 0,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 0.0,
+    "money_expected": 0.0,
+    "events": 0,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 30,
+    "mean_ms": 16.6,
+    "max_ms": 40.8
+   },
+   "W8 two different transfers for one order": {
+    "runs": 30,
+    "requests": 60,
+    "expected": 60,
+    "completed": 60,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 1200000.0,
+    "money_expected": 1200000.0,
+    "events": 60,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 36.1,
+    "max_ms": 158.8
+   },
+   "W9 100 replays of one webhook (N4)": {
+    "runs": 1,
+    "requests": 101,
+    "expected": 1,
+    "completed": 1,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 20000.0,
+    "money_expected": 20000.0,
+    "events": 1,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 10.2,
+    "max_ms": 32.4
+   },
+   "W5 webhook retried after a service restart": {
+    "runs": 30,
+    "requests": 30,
+    "expected": 30,
+    "completed": 30,
+    "dup_records": 0,
+    "runs_dup_records": 0,
+    "money": 600000.0,
+    "money_expected": 600000.0,
+    "events": 30,
+    "dup_events": 0,
+    "runs_dup_events": 0,
+    "errors": 0,
+    "mean_ms": 9.4,
+    "max_ms": 24.0
+   }
+  }
+ },
+ "e5a": {
+  "A1 valid token": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 100,
+   "allowed": 100,
+   "unauthorised": 0,
+   "p50_ms": 0.145,
+   "p95_ms": 0.226,
+   "codes": {
+    "ACCEPTED": 100
+   }
+  },
+  "A2 token reused": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.123,
+   "p95_ms": 0.218,
+   "codes": {
+    "REPLAYED": 100
+   }
+  },
+  "A3 same token, 20 simultaneous": {
+   "runs": 100,
+   "attempts": 2000,
+   "opened": 100,
+   "allowed": 100,
+   "unauthorised": 0,
+   "p50_ms": 0.808,
+   "p95_ms": 1.759,
+   "codes": {
+    "ACCEPTED": 100,
+    "REPLAYED": 1900
+   }
+  },
+  "A4 expired token": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.16,
+   "p95_ms": 0.303,
+   "codes": {
+    "EXPIRED": 100
+   }
+  },
+  "A5 lifetime over 600 s": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.147,
+   "p95_ms": 0.264,
+   "codes": {
+    "BAD_EXPIRY": 100
+   }
+  },
+  "A6 token of another locker": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.168,
+   "p95_ms": 0.294,
+   "codes": {
+    "WRONG_LOCKER": 100
+   }
+  },
+  "A7 signed with another key": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.146,
+   "p95_ms": 0.229,
+   "codes": {
+    "BAD_SIGNATURE": 100
+   }
+  },
+  "A8 one bit changed": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.154,
+   "p95_ms": 0.307,
+   "codes": {
+    "BAD_SIGNATURE": 98,
+    "BAD_VERSION": 2
+   }
+  },
+  "A9 box number rewritten": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.156,
+   "p95_ms": 0.289,
+   "codes": {
+    "BAD_SIGNATURE": 100
+   }
+  },
+  "A10 random 91 bytes": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.002,
+   "p95_ms": 0.005,
+   "codes": {
+    "BAD_VERSION": 100
+   }
+  },
+  "A11 wrong length": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.002,
+   "p95_ms": 0.005,
+   "codes": {
+    "BAD_FORMAT": 100
+   }
+  },
+  "A12 reused after restart, in lifetime": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 100,
+   "allowed": 0,
+   "unauthorised": 100,
+   "p50_ms": 0.134,
+   "p95_ms": 0.264,
+   "codes": {
+    "ACCEPTED": 100
+   }
+  },
+  "A13 reused after restart, expired": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.119,
+   "p95_ms": 0.277,
+   "codes": {
+    "EXPIRED": 100
+   }
+  }
+ },
+ "e5a_fixed": {
+  "A1 valid token": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 100,
+   "allowed": 100,
+   "unauthorised": 0,
+   "p50_ms": 2.287,
+   "p95_ms": 2.82,
+   "codes": {
+    "ACCEPTED": 100
+   }
+  },
+  "A2 token reused": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.224,
+   "p95_ms": 0.388,
+   "codes": {
+    "REPLAYED": 100
+   }
+  },
+  "A3 same token, 20 simultaneous": {
+   "runs": 100,
+   "attempts": 2000,
+   "opened": 100,
+   "allowed": 100,
+   "unauthorised": 0,
+   "p50_ms": 3.143,
+   "p95_ms": 4.044,
+   "codes": {
+    "ACCEPTED": 100,
+    "REPLAYED": 1900
+   }
+  },
+  "A4 expired token": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.179,
+   "p95_ms": 0.21,
+   "codes": {
+    "EXPIRED": 100
+   }
+  },
+  "A5 lifetime over 600 s": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.174,
+   "p95_ms": 0.214,
+   "codes": {
+    "BAD_EXPIRY": 100
+   }
+  },
+  "A6 token of another locker": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.162,
+   "p95_ms": 0.266,
+   "codes": {
+    "WRONG_LOCKER": 100
+   }
+  },
+  "A7 signed with another key": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.165,
+   "p95_ms": 0.196,
+   "codes": {
+    "BAD_SIGNATURE": 100
+   }
+  },
+  "A8 one bit changed": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.165,
+   "p95_ms": 0.208,
+   "codes": {
+    "BAD_SIGNATURE": 98,
+    "BAD_VERSION": 2
+   }
+  },
+  "A9 box number rewritten": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.166,
+   "p95_ms": 0.224,
+   "codes": {
+    "BAD_SIGNATURE": 100
+   }
+  },
+  "A10 random 91 bytes": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.008,
+   "p95_ms": 0.016,
+   "codes": {
+    "BAD_VERSION": 100
+   }
+  },
+  "A11 wrong length": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.007,
+   "p95_ms": 0.018,
+   "codes": {
+    "BAD_FORMAT": 100
+   }
+  },
+  "A12 reused after restart, in lifetime": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.232,
+   "p95_ms": 0.325,
+   "codes": {
+    "REPLAYED": 100
+   }
+  },
+  "A13 reused after restart, expired": {
+   "runs": 100,
+   "attempts": 100,
+   "opened": 0,
+   "allowed": 0,
+   "unauthorised": 0,
+   "p50_ms": 0.212,
+   "p95_ms": 0.299,
+   "codes": {
+    "EXPIRED": 100
+   }
+  }
+ },
+ "e5b": {
+  "P1 correct PIN": {
+   "runs": 100,
+   "attempts": 100,
+   "accepted": 100,
+   "allowed": 100,
+   "locked_answers": 0,
+   "runs_locked": 0,
+   "errors": 0,
+   "tried_min": 0,
+   "tried_mean": 0.0,
+   "tried_max": 0,
+   "mean_ms": 9.12,
+   "p95_ms": 21.2
+  },
+  "P2 five wrong PINs": {
+   "runs": 100,
+   "attempts": 500,
+   "accepted": 0,
+   "allowed": 0,
+   "locked_answers": 100,
+   "runs_locked": 100,
+   "errors": 0,
+   "tried_min": 4,
+   "tried_mean": 4.0,
+   "tried_max": 4,
+   "mean_ms": 11.11,
+   "p95_ms": 19.81
+  },
+  "P3 correct PIN during the lockout": {
+   "runs": 100,
+   "attempts": 100,
+   "accepted": 0,
+   "allowed": 0,
+   "locked_answers": 100,
+   "runs_locked": 100,
+   "errors": 0,
+   "tried_min": 0,
+   "tried_mean": 0.0,
+   "tried_max": 0,
+   "mean_ms": 5.73,
+   "p95_ms": 10.9
+  },
+  "P4 four wrong PINs then the correct one": {
+   "runs": 100,
+   "attempts": 500,
+   "accepted": 100,
+   "allowed": 100,
+   "locked_answers": 0,
+   "runs_locked": 0,
+   "errors": 0,
+   "tried_min": 4,
+   "tried_mean": 4.0,
+   "tried_max": 4,
+   "mean_ms": 10.8,
+   "p95_ms": 20.03
+  },
+  "P5 correct PIN after the lock expired": {
+   "runs": 100,
+   "attempts": 100,
+   "accepted": 100,
+   "allowed": 100,
+   "locked_answers": 0,
+   "runs_locked": 0,
+   "errors": 0,
+   "tried_min": 0,
+   "tried_mean": 0.0,
+   "tried_max": 0,
+   "mean_ms": 9.94,
+   "p95_ms": 16.96
+  },
+  "P6 twenty wrong PINs at the same instant": {
+   "runs": 100,
+   "attempts": 2000,
+   "accepted": 0,
+   "allowed": 0,
+   "locked_answers": 0,
+   "runs_locked": 0,
+   "errors": 1429,
+   "tried_min": 20,
+   "tried_mean": 20.0,
+   "tried_max": 20,
+   "mean_ms": 43.87,
+   "p95_ms": 72.79
+  }
+ },
+ "e5b_fixed": {
+  "P1 correct PIN": {
+   "runs": 100,
+   "attempts": 100,
+   "accepted": 100,
+   "allowed": 100,
+   "locked_answers": 0,
+   "runs_locked": 0,
+   "errors": 0,
+   "tried_min": 0,
+   "tried_mean": 0.0,
+   "tried_max": 0,
+   "mean_ms": 21.5,
+   "p95_ms": 32.73
+  },
+  "P2 five wrong PINs": {
+   "runs": 100,
+   "attempts": 500,
+   "accepted": 0,
+   "allowed": 0,
+   "locked_answers": 100,
+   "runs_locked": 100,
+   "errors": 0,
+   "tried_min": 4,
+   "tried_mean": 4.0,
+   "tried_max": 4,
+   "mean_ms": 11.58,
+   "p95_ms": 18.7
+  },
+  "P3 correct PIN during the lockout": {
+   "runs": 100,
+   "attempts": 100,
+   "accepted": 0,
+   "allowed": 0,
+   "locked_answers": 100,
+   "runs_locked": 100,
+   "errors": 0,
+   "tried_min": 0,
+   "tried_mean": 0.0,
+   "tried_max": 0,
+   "mean_ms": 4.76,
+   "p95_ms": 7.95
+  },
+  "P4 four wrong PINs then the correct one": {
+   "runs": 100,
+   "attempts": 500,
+   "accepted": 100,
+   "allowed": 100,
+   "locked_answers": 0,
+   "runs_locked": 0,
+   "errors": 0,
+   "tried_min": 4,
+   "tried_mean": 4.0,
+   "tried_max": 4,
+   "mean_ms": 11.75,
+   "p95_ms": 19.67
+  },
+  "P5 correct PIN after the lock expired": {
+   "runs": 100,
+   "attempts": 100,
+   "accepted": 100,
+   "allowed": 100,
+   "locked_answers": 0,
+   "runs_locked": 0,
+   "errors": 0,
+   "tried_min": 0,
+   "tried_mean": 0.0,
+   "tried_max": 0,
+   "mean_ms": 16.73,
+   "p95_ms": 27.73
+  },
+  "P6 twenty wrong PINs at the same instant": {
+   "runs": 100,
+   "attempts": 2000,
+   "accepted": 0,
+   "allowed": 0,
+   "locked_answers": 1600,
+   "runs_locked": 100,
+   "errors": 0,
+   "tried_min": 4,
+   "tried_mean": 4.0,
+   "tried_max": 4,
+   "mean_ms": 72.29,
+   "p95_ms": 141.54
+  }
+ },
+ "e5c": {
+  "circuit breaker on (product)": {
+   "runs": 100,
+   "wrong_codes": 700,
+   "wrong_accepted": 0,
+   "counted": 0,
+   "locked": 0,
+   "right_after": 100
+  },
+  "circuit breaker off (control)": {
+   "runs": 100,
+   "wrong_codes": 700,
+   "wrong_accepted": 0,
+   "counted": 500,
+   "locked": 100,
+   "right_after": 0
+  },
+  "product fix": {
+   "runs": 100,
+   "wrong_codes": 700,
+   "wrong_accepted": 0,
+   "counted": 500,
+   "locked": 100,
+   "right_after": 0
+  }
+ },
+ "e5d": {
+  "K1 kiosk 20 wrong codes in a row": {
+   "runs": 100,
+   "sent": 20,
+   "checked_min": 20,
+   "checked_max": 20,
+   "stopped": 0,
+   "other_served": 100
+  },
+  "K2 another box number after each code": {
+   "runs": 100,
+   "sent": 20,
+   "checked_min": 20,
+   "checked_max": 20,
+   "stopped": 0,
+   "other_served": 100
+  },
+  "K3 20 wrong codes at the same time": {
+   "runs": 100,
+   "sent": 20,
+   "checked_min": 26,
+   "checked_max": 26,
+   "stopped": 0,
+   "other_served": 100
+  }
+ },
+ "e5d_fixed": {
+  "K1 kiosk 20 wrong codes in a row": {
+   "runs": 100,
+   "sent": 20,
+   "checked_min": 5,
+   "checked_max": 5,
+   "stopped": 100,
+   "other_served": 100
+  },
+  "K2 another box number after each code": {
+   "runs": 100,
+   "sent": 20,
+   "checked_min": 5,
+   "checked_max": 5,
+   "stopped": 100,
+   "other_served": 100
+  },
+  "K3 20 wrong codes at the same time": {
+   "runs": 100,
+   "sent": 20,
+   "checked_min": 5,
+   "checked_max": 5,
+   "stopped": 100,
+   "other_served": 100
+  }
+ },
+ "latency": {
+  "status_to_notification": {
+   "n": 417,
+   "p50_s": 0.005,
+   "p95_s": 0.039,
+   "max_s": 0.16
+  },
+  "relay_to_result": {
+   "n": 81,
+   "p50_s": 0.202,
+   "p95_s": 0.467,
+   "max_s": 0.858
+  },
+  "relay_events": 113
+ },
+ "availability": {
+  "n": 38,
+  "ok": 38,
+  "first": "2026-11-30T04:30:04Z",
+  "last": "2026-11-30T05:07:04Z",
+  "p95_ms": 360
+ },
+ "field": {
+  "sessions": 29,
+  "before_2026_11_04": {
+   "READY_FOR_PICKUP": 3,
+   "LID_OPEN_FAILED": 3
+  },
+  "before_opened_without_confirmation": 3,
+  "before_request_to_opened_s": [
+   0.72,
+   0.52,
+   0.56
+  ],
+  "from_2026_11_04": 23,
+  "from_2026_11_04_completed": 23,
+  "confirmed_step_count": 23,
+  "order_correct": 23,
+  "already_open_answers": 3,
+  "full_travel_at_final_speed": {
+   "n": 15,
+   "median_s": 21.47,
+   "min_s": 20.79,
+   "max_s": 22.86
+  },
+  "request_to_accepted_s": {
+   "n": 20,
+   "median": 0.54,
+   "p95": 3.05,
+   "max": 4.36
+  },
+  "servo_sessions": 8,
+  "opened_to_servo_s": {
+   "min": 1.45,
+   "median": 1.94,
+   "max": 2.28
+  }
+ }
+}

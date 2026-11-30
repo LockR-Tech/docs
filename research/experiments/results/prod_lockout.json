@@ -1,0 +1,12 @@
+{
+ "date": "30/11/2026",
+ "backend_commit": "cd68147",
+ "endpoint": "POST /api/iot/unlock-with-code (kiosk path), demonstration locker CAB-DEMO-01",
+ "wrong_codes": 6,
+ "answered_wrong": 4,
+ "stopped_at": 5,
+ "message": "Nhập sai mã quá 5 lần! Tạm dừng nhận mã tại đây, vui lòng thử lại sau khoảng 15 phút.",
+ "forged_address_headers": 2,
+ "forged_still_stopped": 2,
+ "note": "Six made-up codes from one client, then two more with a forged X-Real-IP and X-Forwarded-For header; no box was opened."
+}

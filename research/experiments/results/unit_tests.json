@@ -1,0 +1,23 @@
+{
+ "run_on": "2026-11-30, backend 5fd0c30 (clean copy), iot 9eb7098",
+ "DroneLockerCommunicationServiceTest": 50,
+ "DroneTelemetryMqttListenerTest": 7,
+ "DroneTelemetryServiceTest": 12,
+ "LockerMqttServiceTest": 14,
+ "BleOrderServiceTest": 13,
+ "BleTestServiceTest": 8,
+ "IotServiceTest": 25,
+ "SepayServiceTest": 10,
+ "PaymentServiceMoneyRulesTest": 17,
+ "iot (cabinet) python tests": 79,
+ "drone-iot python tests": 58,
+ "failures": 0,
+ "skipped": 3,
+ "with candidate fix": {
+  "payment-service": "86 of 86"
+ },
+ "product after the fix of the PIN rule (backend cd68147)": {
+  "iot-service": "148 of 148",
+  "common-lib": "70 of 70"
+ }
+}
