@@ -9,6 +9,8 @@
 | [NHAT-KY-DOC-TAI-LIEU.md](NHAT-KY-DOC-TAI-LIEU.md) | 19 nguồn; thành viên đọc và điền ba cột cuối |
 | [experiments/](experiments/README.md) | Script, dữ liệu thô, cách chạy lại; báo cáo dựng lại bằng `build_report.py`, `build_report_vi.py` |
 | [figures/](figures/) | Hình (Anh, Việt) và nguồn Mermaid |
+| [DDSLMS_R3_Applied_Research_Guideline.pdf](DDSLMS_R3_Applied_Research_Guideline.pdf) · [DDSLMS_Liturature Review.pdf](DDSLMS_Liturature%20Review.pdf) | Hướng dẫn R3' và hướng dẫn tổng quan tài liệu của GVHD (đề tài và các thách thức C1–C7) |
+| [SEP490_Research_Guideline.docx](SEP490_Research_Guideline.docx) · [SEP490_Research_Component_Report_v2.docx](SEP490_Research_Component_Report_v2.docx) | Hướng dẫn và mẫu báo cáo Research Component của môn SEP490 |
 
 Code thí nghiệm viết cho `iot` `9eb7098` và `backend` `5fd0c30`; riêng khoá PIN đo cả trước và sau bản sửa (`backend` `cd68147`). Chạy ngày 2026-11-30.
 
@@ -35,5 +37,3 @@ Code thí nghiệm viết cho `iot` `9eb7098` và `backend` `5fd0c30`; riêng kh
 | C5 khoá PIN, sau bản sửa ([backend #159](https://github.com/LockR-Tech/backend/pull/159)) | 100/100 ô; kiosk dừng sau 5 mã ở 300/300 lượt; production: dừng ở mã thứ 5 | `results/e5c_runs_fixed.csv`, `e5d_runs_fixed.csv`, `prod_lockout.json` |
 
 Các số đo một phần N1, N2, N3, N6 nằm ở bảng 22 của báo cáo; chúng **chưa phải** kết quả của yêu cầu phi chức năng tương ứng.
-
-Mẫu báo cáo và hướng dẫn của GVHD / bộ môn không đưa lên repo.
