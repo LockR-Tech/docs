@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-11-30
 
+- flow-3 F3-G15 (bổ sung), STATUS § 5: trang gửi hàng bằng drone cùng kiểu Thuê tủ, icon drone thay icon máy bay ở app / web / kiosk, hướng dẫn trang Bảo trì khớp kế hoạch định kỳ mới ([mobile #152](https://github.com/LockR-Tech/mobile/pull/152), [frontend #127](https://github.com/LockR-Tech/frontend/pull/127), [iot #54](https://github.com/LockR-Tech/iot/pull/54)).
 - research/: thêm hướng dẫn R3' và hướng dẫn tổng quan tài liệu của GVHD, hướng dẫn và mẫu báo cáo Research Component của SEP490.
 - STATUS § 2 SEC-10 (mới, đã vá), § 5, flow-2 F2.07, research/: khoá ô chống dò mã chạy lại và giới hạn theo nơi gọi ([backend #159](https://github.com/LockR-Tech/backend/pull/159)); báo cáo Research Component Anh + Việt và các thí nghiệm C1, C4, C5. Không đổi checklist.
 - research/ (mới), STATUS § 5: Research Component — bằng chứng thách thức C2, C3 (script + dữ liệu thô), số đo một phần N1/N2/N3/N6, hình và nhật ký đọc tài liệu. Báo cáo hoàn chỉnh chưa công khai. Không đổi checklist.
