@@ -13,7 +13,7 @@ Re-run everything: `bash run_all.sh` (about 1.5 h). Nothing here touches the rea
 | `java/E5PinLockoutExperiment.java` | C5 | `iot-service` `IotService.verifyAccess` (stubbed order client) | `e5b_attempts.csv`, `e5b_attempts_fixed.csv` |
 | `java/E5cWrongCodeThroughFeign.java` | C5 | the same, through the real Feign client and circuit breaker | `e5c_runs.csv`, `e5c_runs_fixed.csv` |
 | `java/E5dKioskCode.java` | C5 | wrong codes sent like the kiosk (code only), through the same client | `e5d_runs.csv`, `e5d_runs_fixed.csv` |
-| `candidate_fix.py`, `java/apply_candidate_fix.py` | C1, C4, C5 token | candidate fixes, applied to copies only; **not part of the product** | `e1_*fixed*`, `e4_runs_fixed.csv`, `e5a_*fixed*` |
+| `candidate_fix.py`, `java/apply_candidate_fix.py` | C1, C4, C5 token | laboratory versions of the fixes (first measurement). The product fixes of 30/11/2026 replaced them: files ending in `_fixed` now come from the product (`product_fix.json`) | `e1_*fixed*`, `e4_runs_fixed.csv`, `e5a_*fixed*` |
 | `field_query.sql`, `field_analysis.py` | C2 | log of CAB-TU01 | `field_cab_tu01.csv`, `field_summary.json` |
 | `field_query_latency.sql`, `field_latency.py` | N2, N3 (parts) | deployed system | `field_latency.csv`, `field_latency.json` |
 | `api_latency.py`, `availability_probe.py` | N1, N6 (parts) | deployed API | `api_latency.*`, `availability.csv` |
@@ -29,5 +29,7 @@ What is simulated: GPIO pins, the autopilot (synthetic MAVLink), the MQTT broker
 (`lockr-research-pg`, 127.0.0.1:55432). `results/h2` keeps the first execution on H2, which is not used: it showed far more double
 records than PostgreSQL. E4 W3/W4 and E5b P6 depend on thread timing: their counts change between executions.
 
-C5 PIN: the product was fixed on 30/11/2026 (backend `cd68147`, pull request #159). For E5b–E5d the files ending in `_fixed` are
-measured on that commit, the others on `5fd0c30`; `run_java.sh` takes both from the backend history.
+The product was fixed on 30/11/2026: PIN lockout (backend `cd68147`, #159), simultaneous webhooks (backend `3bdbe24`, #160), command
+memory and Bluetooth nonces across restarts (iot `0a0893d`, #55). Files ending in `_fixed` are measured on those commits, the others on
+`5fd0c30` / `9eb7098`; `run_java.sh` takes the backend commits from the history. `cabinet_rig.py` and `e5_ble_token.py` detect the fixed
+iot code and use it for FIXED; on the old code they install `candidate_fix.py`.

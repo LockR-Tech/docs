@@ -59,7 +59,8 @@ Pi từ chối (mã lỗi gửi lại app):
 | `NO_KEY` | Pi chưa tải được khoá (cần có mạng ít nhất một lần) |
 | `NOT_CONFIGURED` · `WRONG_LOCKER` | Pi chưa gán tủ / mã cho tủ khác |
 | `EXPIRED` · `BAD_EXPIRY` | quá hạn (cho lệch đồng hồ 30 s) / hạn xa hơn 600 s |
-| `REPLAYED` | nonce đã dùng (Pi nhớ tới khi mã hết hạn) |
+| `REPLAYED` | nonce đã dùng (Pi nhớ tới khi mã hết hạn, ghi ra `config/ble_used_nonces.json` nên vẫn nhớ sau khi khởi động lại) |
+| `STORAGE_ERROR` | Pi không ghi được nonce ra đĩa ⇒ từ chối mã; khách mở bằng PIN hoặc mở từ xa |
 | `INVALID_SLOT` · `HARDWARE_ERROR` | ô không có relay / lỗi phần cứng |
 | `JAMMED` | đã kích relay nhưng cảm biến vẫn báo cửa đóng (chỉ khi Pi bật `REQUIRE_DOOR_SENSOR`, giống mở từ xa) |
 

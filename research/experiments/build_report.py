@@ -18,6 +18,7 @@ from report_refs import REFS, Cite
 
 S = json.loads((RESULTS / "summary.json").read_text(encoding="utf-8"))
 UNIT = json.loads((RESULTS / "unit_tests.json").read_text(encoding="utf-8"))
+FIXC = json.loads((RESULTS / "product_fix.json").read_text(encoding="utf-8"))
 FIXED_UNIT = UNIT["with candidate fix"]
 AFTER_UNIT = UNIT["product after the fix of the PIN rule (backend cd68147)"]
 PROD = json.loads((RESULTS / "prod_lockout.json").read_text(encoding="utf-8"))
@@ -44,7 +45,7 @@ set_text(P(20), "– Ho Chi Minh, November 2026 –")
 rec = Table(body[24], doc)
 first = ("30/11/2026", "A", "Nguyễn Quốc Bảo Huy",
          "First complete version: sections 1–6 following the SEP490 Research Component template and the supervisor's R3' "
-         "guideline; laboratory results of challenges C1–C5 on PostgreSQL 16, field record of CAB-TU01, candidate fixes measured on a copy of the code; the fix of the PIN lockout adopted in the product on 30/11/2026 and measured again.")
+         "guideline; laboratory results of challenges C1–C5 on PostgreSQL 16, field record of CAB-TU01, fixes measured first on a copy of the code, then adopted in the product on 30/11/2026 and measured again.")
 for c, t in zip(rec.rows[1].cells, first):
     p = c.paragraphs[0]
     r = p.add_run(t)
@@ -147,7 +148,7 @@ w.h3("1.6 Expected Research Contributions")
 w.bullets(["an evidence-based list of integration challenges of one real locker–drone prototype;",
            "a layered design for lid commands and a confirmation rule for parcel release, with the effect of each layer measured by ablation;",
            "re-runnable experiments with raw data, including the cases in which the implemented solution is not sufficient;",
-           "for each such case, a candidate fix measured in the same experiment;",
+           "for each such case, a fix measured in the same experiment and then adopted in the product;",
            "engineering lessons for similar IoT logistics systems."])
 
 # ================================================================ 2. Plan
@@ -174,7 +175,7 @@ w.table("Problem–solution mapping", ["ID", "Candidate solutions", "Selected fo
 w.h3("2.4 Research Methodology")
 w.para("The study combines a literature review, an engineering case study of DDSLMS, design and implementation, controlled experiments and a comparative "
        "analysis. Comparisons are made in three ways only: **ablation** (the same code with one protection removed, C1), **counter-factual "
-       "baseline on the same run** (C2) and **fix** (the same scenarios on a copy of the code with a change: C1, C4 and the token of C5, not deployed; for the PIN of C5, the product after its fix of 30/11/2026). The field record is descriptive; because firmware and settings changed between sessions, no before/after "
+       "baseline on the same run** (C2) and **fix** (the same scenarios on the product after the fixes of 30/11/2026). The field record is descriptive; because firmware and settings changed between sessions, no before/after "
        "improvement is claimed from it.")
 w.table("Research plan", ["Item", "Plan"], [
     ["Research approach", "Experimental comparison on product code with simulated GPIO, autopilot and external services, plus field logs of one real cabinet."],
@@ -189,7 +190,7 @@ w.table("Activities", ["Activity", "Expected output", "State on 30/11/2026"], [
     ["Literature review", "Related work and solution comparison (section 3)", "Done; six works still to be read in full (marked †)"],
     ["Problem analysis", "Integration challenge list (Tables 1 and 10)", "Done"],
     ["Solution design and implementation", "Solutions in the product (section 4.4)", "Done for C1–C5"],
-    ["Experimental testing", "Test cases and raw data", "Laboratory runs, candidate fixes and field record done; physical repeats on CAB-TU01 planned"],
+    ["Experimental testing", "Test cases and raw data", "Laboratory runs, fixes (deployed 30/11/2026) and field record done; physical repeats on CAB-TU01 planned"],
     ["Result analysis and report", "Tables, charts, findings", "This version; final version in Report 7"],
 ], [4, 6, 6])
 
@@ -303,28 +304,28 @@ w.para("**C3 – MAVLink-to-MQTT bridge** (`iot/drone-iot`). A read-only reader 
        "Old values are not resent after an outage; every group carries its age and a `stale` flag, and `link.mavlink` becomes `heartbeat_lost` after 5 s of silence. Reconnection is automatic (1–30 s back-off), "
        "with a retained online/offline status and Last Will.")
 w.para("**C4 – webhook processing** (`payment-service/PaymentService.handleSepayWebhook`). The API key is compared in constant time; the bank transaction id is looked up; a known id returns the stored "
-       "result; otherwise the payment is completed and an event is published, all in one transaction. The column `reference_transaction_id` has no unique constraint.")
+       "result; otherwise the payment is completed and an event is published, all in one transaction. The column `reference_transaction_id` has no unique constraint; since 30/11/2026 copies of one bank transaction wait for each other (below).")
 w.para("**C5 – access control.** _PIN_ (`iot-service/IotService.verifyAccess`): one counter per box in the database; five wrong codes are meant to lock the box for 15 minutes (BR-09). The code is looked up in order-service through a Feign client with a circuit breaker; a failed look-up that is not a 4xx answer is treated as an outage and not counted. As first built, the check looked only at the outermost exception; the version deployed on 30/11/2026 (backend `cd68147`) corrects this and adds a limit per caller (below). _Bluetooth_ "
        "(`iot/services/ble_open_token.py`): a 91-byte token with locker, box, user, expiry (120 s) and nonce, signed with Ed25519; the cabinet holds only the public key, works offline and remembers used "
-       "nonces in RAM until they expire.")
-w.para("**Candidate fixes.** Where an experiment showed a gap, a change was written and measured on a copy of the code (`candidate_fix.py`, `java/apply_candidate_fix.py`). The fix of the PIN rule was then adopted in the product in a different form; **the other three are not part of the product.**", after=3, keep=True)
-w.table("Fixes measured in the laboratory", ["ID", "Gap", "Change"], [
-    ["C1", "Command memory lost at restart; no ID check on the customer door", "Executed command IDs are written to a file before anything moves; the customer door uses the same memory. A command executed before a restart is never executed again; with an unknown lid position the answer is FAILED, so no parcel is released on a guess."],
-    ["C4", "Look-up and write not atomic; event sent before commit", "One database lock per bank transaction id for the whole transaction (`pg_advisory_xact_lock`), unique index as a second barrier, events published after commit."],
-    ["C5 PIN (in the product since 30/11/2026)", "Wrong codes taken for an outage; counter not atomic; a code typed at the kiosk names no box, so it cannot be counted per box", "The 4xx answer is searched in the whole cause chain; one atomic statement counts a failure and sets the lock; a limit per caller address (the same administrator settings: 5 wrong codes, then 15 minutes) covers every entry point that accepts a code. The laboratory version serialised each box with a database lock instead."],
+       "nonces until they expire (in RAM as first built, on disk since 30/11/2026).")
+w.para(f"**Fixes.** Where an experiment showed a gap, a change was first written and measured on a copy of the code (`candidate_fix.py`, `java/apply_candidate_fix.py`), then adopted in the product on {FIXC['date']} (iot `{FIXC['iot']}`, backend `{FIXC['backend_pin']}` and `{FIXC['backend_webhook']}`) and measured again. The table describes the version in the product.", after=3, keep=True)
+w.table("Fixes adopted in the product on 30/11/2026", ["ID", "Gap", "Change"], [
+    ["C1", "Command memory lost at restart; no ID check on the customer door", "The IDs of lid and door commands are written to a file before anything moves, with the result once it is known. A command received before a restart is never executed again; with an unknown lid position the answer is FAILED (POSITION_UNKNOWN), so no parcel is released on a guess. If the file cannot be written the controller keeps the memory in RAM."],
+    ["C4", "Look-up and write not atomic; event sent before commit", "One database lock per bank transaction id for the whole transaction (`pg_advisory_xact_lock`) and events published after commit. The laboratory version added a unique index as a second barrier; the product leaves it out, so no migration touches existing payments."],
+    ["C5 PIN", "Wrong codes taken for an outage; counter not atomic; a code typed at the kiosk names no box, so it cannot be counted per box", "The 4xx answer is searched in the whole cause chain; one atomic statement counts a failure and sets the lock; a limit per caller address (the same administrator settings: 5 wrong codes, then 15 minutes) covers every entry point that accepts a code. The laboratory version serialised each box with a database lock instead."],
     ["C5 token", "Used tokens forgotten at restart", "The nonce is written to disk before the box opens; if it cannot be written the token is refused."],
 ], [1.5, 4.6, 9.8], bold_first=True)
 w.h3("4.5 Experimental Design")
 w.table("Evaluation design", ["Item", "Content"], [
     ["Research question", "RQ3 (with the alternatives of RQ2)"],
-    ["Alternatives (version, key parameters)", f"Product code: iot `{E1M['iot_commit']}`, backend `{JAVA['backend_commit']}`, after the PIN fix `{JAVA['backend_commit_after']}`. C1: FULL, NO_ID, NO_POSITION, NO_EXPIRY, NONE. C2: confirmed release; timer = 1.2 × nominal travel. C4: as built; unique index on the bank transaction id; candidate fix. C1 and the token of C5: also with the candidate fix of section 4.4; PIN of C5: as built and after the product fix."],
+    ["Alternatives (version, key parameters)", f"Product code as built: iot `{E1M['iot_commit']}`, backend `{JAVA['backend_commit']}`; after the fixes: iot `{FIXC['iot']}`, backend `{FIXC['backend_pin']}` (PIN) and `{FIXC['backend_webhook']}` (webhook). C1: FULL, NO_ID, NO_POSITION, NO_EXPIRY, NONE. C2: confirmed release; timer = 1.2 × nominal travel. C4: as built; unique index only; after the fix. C1 and C5: also after the fix of section 4.4."],
     ["Baseline", "C1: NONE (no guard). C2: timer release. C4: as built. C3, C5: explicit criteria below."],
     ["Metrics (name, formula, unit)", "Extra activations = activations − expected; correct-sequence rate = correct runs / runs; delivery ratio = distinct sequence numbers received / produced; latency = arrival − `observedAt` (ms), mean and P95; recovery time (s); duplicate records = completed records − bank transactions; unauthorised openings = openings − allowed; wrong codes tried = wrong codes that did not meet the lock."],
     ["Data or test scenario", "E1 eight scenarios, E2 seven, E3 five, E4 nine, E5 thirteen + six + one + three (Tables 13–21). Expected behaviour is written in each table."],
     ["Tuning / evaluation split", "No parameter is tuned: product defaults are used. Scenarios and expected behaviour were coded before the runs; debugging runs with 1–2 repetitions were seen before this table was written and were then overwritten. The criteria below were not confirmed by the supervisor before the runs; if they change, everything can be re-run."],
     ["Environment (machine, versions, number of runs)", f"Laptop, Windows 11, Python {E1M['python']}, JDK 21; loopback network; simulated GPIO, autopilot, order service and RabbitMQ; {JAVA['database']} for E4 and E5b–E5d. 30 runs per cell (E1, E2, E4), 100 (E5), 300 s or 5–10 events (E3)."],
     ["Decision criterion (link NFR)", "C1: 0 extra activations in T1–T4, the scenarios of the supervisor guideline (T5–T8 are added and reported one by one). C2: 0 premature releases, 100 % correct order (guideline 5.2.2). C3 (proposed): delivery ratio ≥ 0.99 in normal operation, interval ≤ 2 s, every outage recovered. C4: N4 and no transaction recorded twice (guideline 5.2.4). C5: N5, lock after 5 wrong PINs, 100 % of reused tokens rejected."],
-    ["Threats to validity and mitigation", "Simulated actuators: field record of CAB-TU01 added. Back end replaced by a relay in E2: the Java orchestration is covered by its own unit tests. In-process broker instead of Mosquitto, loopback network: latency figures describe the software only. Results of a first execution on H2 (kept in `results/h2`) differed strongly from PostgreSQL and are not used. Candidate fixes were written by the same authors as the tests."],
+    ["Threats to validity and mitigation", "Simulated actuators: field record of CAB-TU01 added. Back end replaced by a relay in E2: the Java orchestration is covered by its own unit tests. In-process broker instead of Mosquitto, loopback network: latency figures describe the software only. Results of a first execution on H2 (kept in `results/h2`) differed strongly from PostgreSQL and are not used. The fixes were written by the same authors as the tests and merged without a second reviewer."],
 ], [3.6, 12.3], bold_first=True)
 w.h3("4.6 Data Collection Methods")
 w.para("Each experiment writes one CSV row per run and a manifest with the commit of the product repository, the library and interpreter versions and a hash of every script; `run_all.sh` repeats everything. In E1–E5 "
@@ -334,7 +335,7 @@ w.para("Each experiment writes one CSV row per run and a manifest with the commi
 # ================================================================ 5. Results
 w = writer(H["6"], w)
 w.h3("5.1 Introduction")
-w.para("The experiments evaluate the solutions of section 4.4 with the design of section 4.5; set-ups are described in each part. Changes against the design: the field record was added to E2; the unique-index variant was added to E4 after the first execution had shown duplicates; E5c was added after a comparison with the acceptance test of 25/11 showed that the stub used in E5b hides the path that fails in the product; E4 and E5b were repeated on PostgreSQL 16; candidate fixes were added for every gap found; after the PIN fix was deployed on 30/11/2026, E5b and E5c were repeated on it and E5d (guessing at the kiosk, where a code names no box) was added.", after=3)
+w.para("The experiments evaluate the solutions of section 4.4 with the design of section 4.5; set-ups are described in each part. Changes against the design: the field record was added to E2; the unique-index variant was added to E4 after the first execution had shown duplicates; E5c was added after a comparison with the acceptance test of 25/11 showed that the stub used in E5b hides the path that fails in the product; E4 and E5b were repeated on PostgreSQL 16; fixes were written for every gap found and, after they were deployed on 30/11/2026, E1, E4 and E5a–E5c were repeated on the product and E5d (guessing at the kiosk, where a code names no box) was added.", after=3)
 w.para("Results are given first, interpretation after. Counts are written as observed; with 30 runs, _0 of 30_ still allows a true rate of up to about 11 % (95 % Wilson upper bound), with 100 runs about 4 %.")
 w.h3("5.2 Experiments")
 
@@ -345,7 +346,7 @@ w.para("**A. Problem.** A lid command may arrive twice, late, or for a lid that 
 w.para("**E. Set-up.** The product's `LockerService` and `LidController` run on simulated pins that record every step pulse; "
        "a back-end client publishes commands at QoS 1 through a broker. A motor activation is a movement with at least one pulse. Each cell of Table 13 has 30 runs.", keep=True)
 E1 = S["e1"]
-names = {"FULL": "Product", "NO_ID": "Without ID", "NO_POSITION": "Without position", "NO_EXPIRY": "Without expiry", "NONE": "No guard", "FIXED": "Candidate fix"}
+names = {"FULL": "Product", "NO_ID": "Without ID", "NO_POSITION": "Without position", "NO_EXPIRY": "Without expiry", "NONE": "No guard", "FIXED": "After fix"}
 expect = {"T1": "1 activation", "T2": "1", "T3": "0 (rejected)", "T4": "1 (first only)", "T5": "1", "T6": "1", "T7": "1", "T8": "1 relay pulse"}
 rows = []
 for sc, v in E1.items():
@@ -371,12 +372,12 @@ w.para(f"**F. Results.** In the four guideline scenarios T1–T4 the product rec
        f"{core['FULL']['runs_with_extra']} extra activations in {core['FULL']['runs']} runs; without any guard {core['NONE']['runs_with_extra']} of {core['NONE']['runs']} runs had one. Of the added scenarios, T5 "
        f"({E1['T5 resent after restart, position kept']['FULL']['runs_with_extra']}/30) and T7 ({t7['runs_with_extra']}/30) show none, T6 ({t6['runs_with_extra']}/{t6['runs']}) and T8 ({t8['runs_with_extra']}/{t8['runs']}) fail. "
        f"The answer to a single command arrived after {t1['p50_ms']} ms (median; P95 {t1['p95_ms']} ms, with other programs running on the laptop), the refusal of an expired one after {t3['p50_ms']} ms (P95 {t3['p95_ms']} ms); in T2 the last answer "
-       f"waits for the lid movement ({t2['p50_ms']} ms on the scaled rail). With the candidate fix T6 fails in {f6['runs_with_extra']}/{f6['runs']} and T8 in {f8['runs_with_extra']}/{f8['runs']} runs; the other scenarios stay at "
+       f"waits for the lid movement ({t2['p50_ms']} ms on the scaled rail). After the fix T6 fails in {f6['runs_with_extra']}/{f6['runs']} and T8 in {f8['runs_with_extra']}/{f8['runs']} runs; the other scenarios stay at "
        f"{sum(E1[k]['FIXED']['runs_with_extra'] for k in E1 if k[:2] not in ('T6', 'T8'))}, and the answer to a single command takes {f1['p50_ms']} ms (median, P95 {f1['p95_ms']} ms) because the command is written to disk first.")
 w.para(f"**G. Analysis.** The criterion (T1–T4) is met. The ablation shows what each guard does: removing the position check fails T4 and T5, removing the expiry fails T3 and T7, "
        f"and removing only the ID fails none of these scenarios because the position check hides it, while T2 without the position check still passes because of the ID. The two guards back each other up. Two limits remain. "
        f"_T6_: after a restart **and** loss of the position the motor runs once more if the command is still valid; the expiry bounds this window (T7). _T8_: the customer door has no "
-       f"command ID check, so five copies give five relay pulses; the lock is only released again, but the behaviour should be aligned. Both disappear with a memory that survives the restart; the price is one file write per command and, in T6, an order that a technician must resolve instead of an automatic retry.")
+       f"command ID check, so five copies give five relay pulses; the lock is only released again, but the behaviour should be aligned. Both disappear with a memory that survives the restart, added to the product on 30/11/2026; the price is two file writes per command and, in T6, an order that a technician must resolve instead of an automatic retry.")
 
 # ---- C2
 w.h4("5.2.2 Lid opening and parcel release synchronisation (C2)")
@@ -427,11 +428,11 @@ w.para("**G. Analysis.** The criterion is met under the tested conditions. Loss 
 
 # ---- C4
 w.h4("5.2.4 Duplicate payment webhook (C4)")
-A, U, X = S["e4"]["as built"], S["e4"]["unique index"], S["e4"]["candidate fix"]
+A, U, X = S["e4"]["as built"], S["e4"]["unique index"], S["e4"]["after the fix"]
 w.para("**A. Problem.** One bank transfer must be recorded once, however often it is announced. **B. Root cause.** Retries are documented by the provider; that look-up and write are not atomic was a hypothesis, confirmed by W3 and W4. **C. Solution.** Look-up of the bank transaction id; "
        "variants with a unique index and with serialised processing. **D. Implementation.** Section 4.4.", after=3)
 w.para("**E. Set-up.** The real `PaymentService`, `SepayService` and JPA repositories run on PostgreSQL 16; order service and RabbitMQ are stubbed; completion events are counted. “At once” means five threads released by one latch. "
-       "The first variant adds only a unique index on `reference_transaction_id`, the second is the candidate fix.", keep=True)
+       "The first variant adds only a unique index on `reference_transaction_id`, the second is the product after the fix (without that index).", keep=True)
 rows = []
 for sc, v in sorted(A.items()):
     u, x = U[sc], X[sc]
@@ -444,7 +445,7 @@ def e4_shade(ri, ci, v):
     return OK if str(v).startswith("0/") else BAD
 
 
-w.table("E4 – webhook processing on PostgreSQL 16: runs with a duplicate (as built, with a unique index, with the candidate fix)", ["Scenario", "Requests", "Trans-actions", "Money, as built", "Money, index", "Money, fix", "Event, as built", "Event, index", "Event, fix", "Error answers"],
+w.table("E4 – webhook processing on PostgreSQL 16: runs with a duplicate (as built, with a unique index, after the fix)", ["Scenario", "Requests", "Trans-actions", "Money, as built", "Money, index", "Money, fix", "Event, as built", "Event, index", "Event, fix", "Error answers"],
         rows, [4.3, 1.4, 1.4, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 2.0], size=8, shade=e4_shade, center=(1, 2, 3, 4, 5, 6, 7, 8, 9))
 w.figure(FIG / "fig8-e4-duplicates.png", "E4 – replayed webhooks recorded more than once", 14.2)
 w3, w4 = A["W3 same webhook 5 times at once (record exists)"], A["W4 same webhook 5 times at once (no record yet)"]
@@ -454,11 +455,11 @@ x3, x4 = X["W3 same webhook 5 times at once (record exists)"], X["W4 same webhoo
 w.para(f"**F. Results.** Sequential replays, a retry after a service restart and 100 replays of one webhook (N4) gave 0 duplicates in every variant; wrong keys and unknown references recorded nothing; two different transfers for one order were both recorded, as required. "
        f"**Simultaneous** copies as built: when the payment record exists (W3) the money was recorded twice in {w3['runs_dup_records']}/30 runs and the completion event was sent more than once in {w3['runs_dup_events']}/30; when it does not exist yet (W4) there were {w4['runs_dup_records']}/30 and {w4['runs_dup_events']}/30, "
        f"but {w4['errors']} of {w4['requests']} requests ended with an error. With the unique index no money was recorded twice ({u3['runs_dup_records']}/30 and {u4['runs_dup_records']}/30) and the event was still repeated in {u3['runs_dup_events']}/30 and {u4['runs_dup_events']}/30 runs. "
-       f"With the candidate fix both stay at {x3['runs_dup_records'] + x4['runs_dup_records']}/60 for money and {x3['runs_dup_events'] + x4['runs_dup_events']}/60 for events, with {x3['errors'] + x4['errors']} error answers. The counts of simultaneous runs depend on thread timing. "
+       f"After the fix both stay at {x3['runs_dup_records'] + x4['runs_dup_records']}/60 for money and {x3['runs_dup_events'] + x4['runs_dup_events']}/60 for events, with {x3['errors'] + x4['errors']} error answers. The counts of simultaneous runs depend on thread timing. "
        f"In production, 29 SePay bank transactions (simulated and demonstration payments excluded) were recorded up to 30/11/2026 and none twice.")
 w.para("**G. Analysis.** N4 as written (replays) is met; the stronger criterion “no transaction recorded twice” is **not met for simultaneous delivery**. Cause: the look-up and the write are separate steps under READ COMMITTED isolation, the race predicted for check-then-record. "
        "The frequent symptom is the repeated event, because all copies update the same row and each sends its event before the commit; the double record needs a later copy that finds the first one already completed and takes it for a second transfer. "
-       "The unique index alone removes the double record but not the event, and the losing copies receive an error. Handling copies of one bank transaction one after another removes all three effects without an error, so the provider has nothing to retry. "
+       "The unique index alone removes the double record but not the event, and the losing copies receive an error. Handling copies of one bank transaction one after another removes all three effects without an error, so the provider has nothing to retry; this is the version now in the product. "
        "A first execution on H2 showed the double record in 38 of 60 runs: the database engine changes the result, and race conditions must be measured on the engine of the product.")
 
 # ---- C5
@@ -493,7 +494,7 @@ a12 = B["A12 reused after restart, in lifetime"]
 p6 = Q["P6 twenty wrong PINs at the same instant"]
 tot_b = {k: sum(v[k] for s, v in B.items() if not s.startswith("A12")) for k in ("attempts", "unauthorised")}
 w.para(f"**F. Results.** _Token:_ {tot_b['unauthorised']} unauthorised openings in {tot_b['attempts']} attempts of A1–A11 and A13, including 20 simultaneous presentations of one token. A12: after a restart within the token's lifetime the token was accepted again in "
-       f"{a12['unauthorised']}/{a12['runs']} runs as built and {b12['unauthorised']}/{b12['runs']} with the candidate fix; checking a valid token then takes {BF['A1 valid token']['p50_ms']} ms instead of {B['A1 valid token']['p50_ms']} ms (median, laptop disk). "
+       f"{a12['unauthorised']}/{a12['runs']} runs as built and {b12['unauthorised']}/{b12['runs']} after the fix; checking a valid token then takes {BF['A1 valid token']['p50_ms']} ms instead of {B['A1 valid token']['p50_ms']} ms (median, laptop disk). "
        f"_PIN rule alone (E5b):_ in sequence, 5 wrong codes locked the box in {Q['P2 five wrong PINs']['runs_locked']}/100 runs, the correct code was refused during the lock ({Q['P3 correct PIN during the lockout']['accepted']} openings) and accepted after it. "
        f"With 20 wrong codes at the same instant the box was locked in {p6['runs_locked']}/100 bursts as built: {p6['errors']} of {p6['attempts']} attempts ended in a database error and the rest were answered as wrong, so all {p6['tried_max']} codes were tried; after the fix {q6['tried_mean']:.0f} were answered as wrong, the fifth locked the box and {q6['runs_locked']}/100 were locked, without errors. "
        f"_Product path (E5c):_ **none of the {on['wrong_codes']} wrong codes was counted and {on['locked']}/{on['runs']} boxes were locked**; with the circuit breaker off {off['locked']}/{off['runs']}, after the product fix {fx['locked']}/{fx['runs']}. No wrong code opened a box in any variant. "
@@ -503,7 +504,7 @@ w.para(f"**F. Results.** _Token:_ {tot_b['unauthorised']} unauthorised openings 
 w.para("**G. Analysis.** N5 is met for token reuse while the controller is running. The PIN lockout **was not met as first built**: the circuit breaker wraps the 4xx answer of order-service in a `NoFallbackAvailableException`; "
        "`isOrderLookupUnavailable` looked only at the outer exception, took every wrong code for an outage, did not count it and answered that the system was busy. The rule itself worked in sequence (E5b) but was never reached, and the counter was read and written without a lock. "
        "The fix deployed on 30/11/2026 searches the whole cause chain, counts with one atomic statement and adds a limit per caller, because a code typed at the kiosk names no box; it meets N5 in every PIN scenario in the laboratory and on the deployed system. Its limits: callers behind one shared address share the five attempts; the limit is kept in the memory of one iot-service instance; "
-       "an attacker with many addresses still gets five attempts per address every 15 minutes. One gap remains open: used tokens are remembered in RAM, so a restart within 150 s reopens the window of one captured token; the candidate fix removes it in the laboratory and is not deployed. The findings apply to the tested scenarios only; the radio layer was not examined.")
+       "an attacker with many addresses still gets five attempts per address every 15 minutes. A second gap, also fixed on 30/11/2026: used tokens were remembered in RAM, so a restart within 150 s reopened the window of one captured token; they are now written to disk before the box opens. The findings apply to the tested scenarios only; the radio layer was not examined.")
 
 # ---- 5.2 overall
 w.h3("5.3 Overall System Performance Evaluation")
@@ -517,21 +518,21 @@ w.table("Results against the requirements", ["Requirement", "Target (source)", "
     ["Door opening after PIN / Open", "≤ 5 s in 95 % of 50 opens (N2)", f"Last part only: {L['relay_to_result']['p50_s']:.2f} s median, {L['relay_to_result']['p95_s']:.2f} s P95 from the relay to the recorded result (n = {L['relay_to_result']['n']}, field); whole chain: To be measured on CAB-TU01", "Partly: last part"],
     ["Lid command acknowledged", "≤ 5 s (proposed)", f"{F['request_to_accepted_s']['median']} s median, {F['request_to_accepted_s']['p95']} s P95 (n = {F['request_to_accepted_s']['n']}, field)", "Pass (field)"],
     ["Lid fully open", "No target agreed", f"{F['full_travel_at_final_speed']['median_s']} s median (n = {F['full_travel_at_final_speed']['n']}, field)", "Recorded"],
-    ["Duplicate webhook processing", "0 of 100 replays (N4)", f"{g['dup_records']} of 100; simultaneous: money {w3['runs_dup_records'] + w4['runs_dup_records']}, event {w3['runs_dup_events'] + w4['runs_dup_events']} of 60 runs; candidate fix: {x3['runs_dup_records'] + x4['runs_dup_records']} and {x3['runs_dup_events'] + x4['runs_dup_events']}", "Pass as written; fail when simultaneous"],
-    ["Duplicate lid command", "No repeated activation (proposed)", f"{core['FULL']['runs_with_extra']} of {core['FULL']['runs']} runs (T1–T4); candidate fix: T6 {f6['runs_with_extra']}/30, T8 {f8['runs_with_extra']}/30", "Pass; T6 and T8 open"],
+    ["Duplicate webhook processing", "0 of 100 replays (N4)", f"{g['dup_records']} of 100; simultaneous: money {w3['runs_dup_records'] + w4['runs_dup_records']}, event {w3['runs_dup_events'] + w4['runs_dup_events']} of 60 runs as built; after the fix: {x3['runs_dup_records'] + x4['runs_dup_records']} and {x3['runs_dup_events'] + x4['runs_dup_events']}", "Pass (after the fix)"],
+    ["Duplicate lid command", "No repeated activation (proposed)", f"{core['FULL']['runs_with_extra']} of {core['FULL']['runs']} runs (T1–T4); T6 and T8 after the fix: {f6['runs_with_extra']}/30 and {f8['runs_with_extra']}/30", "Pass (after the fix)"],
     ["PIN lockout", "Lock after 5 wrong codes (N5)", f"As first built {on['locked']}/{on['runs']} boxes locked through the product's client; after the fix of 30/11/2026 {fx['locked']}/{fx['runs']}, kiosk caller stopped after 5 codes in {d1_stop}/300 runs; deployed system: stopped at the {PROD['stopped_at']}th code", "Pass (after the fix)"],
-    ["Bluetooth token reuse", "100 % rejected (N5)", f"{B['A2 token reused']['runs'] - B['A2 token reused']['unauthorised']}/100 rejected; after a restart {a12['unauthorised']}/100 accepted, candidate fix {b12['unauthorised']}/100", "Pass; restart open"],
+    ["Bluetooth token reuse", "100 % rejected (N5)", f"{B['A2 token reused']['runs'] - B['A2 token reused']['unauthorised']}/100 rejected; after a restart {a12['unauthorised']}/100 accepted as built, {b12['unauthorised']}/100 after the fix", "Pass (after the fix)"],
     ["Premature parcel release", "0 (proposed)", f"{T['premature']} of {T['runs']} runs; field 0 of {F['servo_sessions']} servo releases", "Pass"],
 ], [3.3, 4.0, 5.7, 2.9], size=8.5, bold_first=True,
     shade=lambda ri, ci, v: None if ci != 3 else (BAD if v == "Fail" else OK if v.startswith("Pass (") or v == "Pass" else MID if v not in ("–", "Recorded") else None))
 w.para("The thresholds of the original registration (300 ms, 2 s, 3–5 s, 95 %) were replaced by N1–N6 in registration v2.0; both are shown. The proposed criteria need the supervisor's confirmation.")
 w.h3("5.4 Summary of Experimental Findings")
-w.bullets(["**Targets met:** C1 in T1–T4, C2 in all scenarios, C3 under the tested faults, N4 for replays, N5 for token reuse, and N5 for the PIN lockout after its fix.",
-           "**Target not met as first built:** the PIN lockout of N5; wrong codes were not counted (E5c, confirmed by the acceptance test of 25/11). Repaired and deployed on 30/11/2026, then checked on the deployed system.",
+w.bullets(["**Targets met:** C1 in T1–T4, C2 in all scenarios, C3 under the tested faults, N4 for replays, N5 for token reuse; after the fixes of 30/11/2026 also T5–T8, simultaneous webhooks, token reuse after a restart and the PIN lockout.",
+           "**Not met as first built:** the PIN lockout of N5 (wrong codes were not counted, E5c, confirmed by the acceptance test of 25/11); simultaneous webhooks (W3, W4); T6, T8 and token reuse after a restart (A12). All were fixed and deployed on 30/11/2026; the PIN lockout was also checked on the deployed system.",
            f"**Measured effect of a deployed solution:** guards of C1 ({core['NONE']['runs_with_extra']} → {core['FULL']['runs_with_extra']} of {core['FULL']['runs']} runs with an extra activation) confirmation in C2 ({T['timer_premature']} → {T['premature']} of {T['runs']} premature releases) and the PIN fix (boxes locked after seven wrong codes {on['locked']} → {fx['locked']} of 100; codes checked per kiosk run 20 → 5).",
-           f"**Measured effect of a candidate fix (not deployed):** T6 {t6['runs_with_extra']} → {f6['runs_with_extra']} and T8 {t8['runs_with_extra']} → {f8['runs_with_extra']} of 30 runs; repeated completion event {w3['runs_dup_events'] + w4['runs_dup_events']} → {x3['runs_dup_events'] + x4['runs_dup_events']} and double record {w3['runs_dup_records'] + w4['runs_dup_records']} → {x3['runs_dup_records'] + x4['runs_dup_records']} of 60 runs; "
+           f"**Measured effect of the fixes of 30/11/2026:** T6 {t6['runs_with_extra']} → {f6['runs_with_extra']} and T8 {t8['runs_with_extra']} → {f8['runs_with_extra']} of 30 runs; repeated completion event {w3['runs_dup_events'] + w4['runs_dup_events']} → {x3['runs_dup_events'] + x4['runs_dup_events']} and double record {w3['runs_dup_records'] + w4['runs_dup_records']} → {x3['runs_dup_records'] + x4['runs_dup_records']} of 60 runs; "
            f"token accepted after a restart {a12['unauthorised']} → {b12['unauthorised']} of 100.",
-           "**Unresolved in the product until the fixes are adopted:** T6 and T8, simultaneous webhooks (W3, W4), token reuse after a restart (A12). **Unresolved without a fix:** no limit switch on the lid.",
+           "**Still open:** no limit switch on the lid; the fixes of 30/11/2026 have not yet been exercised on CAB-TU01.",
            "**Conditions:** simulated actuators and loopback network in the laboratory; one cabinet, one drone and no flight with a parcel in the field."])
 
 # ================================================================ 6. Discussion
@@ -542,7 +543,7 @@ w.para("**RQ1 – which challenges.** Seven were identified; five were studied. 
 w.para("**RQ2 – which solutions.** Known solutions were enough; the work was in combining them. Receiver-side idempotency as described for messaging "
        f"{cite('juluri2023')} carried over to motors only together with freshness and state. Stage confirmation {cite('desai2026')} carried over to the lid and servo, but its value is bounded by the sensor behind it. The provider's advice on a unique transaction id {cite('sepay')} is not yet followed; the experiments show that it removes the double record but does not stop repeated events.")
 w.para("**RQ3 – how effective.** Under the tested conditions the implemented solutions removed repeated lid movements for resent, late and redundant commands, prevented every premature release, kept telemetry fresh across outages, and resisted token replay. "
-       "They did not hold where two requests run at the same instant (webhook, PIN), where the memory behind the decision was lost (restart), or where another layer changed the error the solution relies on (PIN lockout). Every gap for which a change was tried could be closed in the laboratory, so the solutions are adequate but their first implementation was not complete; the PIN lockout has since been repaired in the product. Comparison with published numbers is not possible: the works consulted measure network latency or simulated logistics, not actuation; our latencies are loopback figures.")
+       "They did not hold where two requests run at the same instant (webhook, PIN), where the memory behind the decision was lost (restart), or where another layer changed the error the solution relies on (PIN lockout). Every gap for which a change was tried could be closed in the laboratory, so the solutions are adequate but their first implementation was not complete; the gaps have since been repaired in the product. Comparison with published numbers is not possible: the works consulted measure network latency or simulated logistics, not actuation; our latencies are loopback figures.")
 w.h3("6.2 Lessons Learned")
 w.bullets(["An idempotency key needs a place to live: RAM is enough for resends, not for restarts.",
            "Check-then-act is safe for retries in sequence and unsafe for concurrent ones; the database must enforce uniqueness, and events must leave after commit.",
@@ -558,24 +559,24 @@ w.bullets(["One cabinet and one drone; in two lid tests of 04/11 the recorded po
            "Laboratory actuators, autopilot, broker and neighbouring services are stand-ins (simulated GPIO, synthetic MAVLink, in-process MQTT broker, stubbed services); network and TLS effects are absent.",
            "Lid confirmation is a step count; the physical lid position was not measured independently.",
            "Back-end code was exercised as two services and unit tests, not as the deployed whole (E5b shows what this can hide); N1, N2, N3 and N6 are measured only in part.",
-           f"The candidate fixes of C1, C4 and the token were tested only by the experiments of this report and the existing unit tests ({FIXED_UNIT['payment-service']} of payment-service pass); they have not been reviewed, deployed or tested on the cabinet. The PIN fix went through the product's pull request and tests ({AFTER_UNIT['iot-service']} of iot-service) without a second reviewer.",
+           f"The fixes went through the product's pull requests and tests ({FIXC['unit_tests']['iot-service']} of iot-service, {FIXC['unit_tests']['payment-service']} of payment-service, {FIXC['unit_tests']['cabinet controller (python)']} of the cabinet controller) without a second reviewer, and have not yet been exercised on the cabinet.",
            "Concurrency results depend on thread timing; the counts show that the failure exists, not how often it happens in production."])
 w.h3("6.4 Conclusion")
 w.para(f"The integration of a drone, a smart locker and a cloud platform was studied on a working prototype. Five challenges were addressed with command identity, freshness and state checks, confirmed release, a telemetry bridge, idempotent webhook processing and layered access control. "
        f"Measured on the product code, the lid never moved an extra time for a resent, expired or redundant command ({core['FULL']['runs']} runs of T1–T4), the parcel was never released before the lid was open ({T['runs']} laboratory runs, {F['servo_sessions']} real releases), and no telemetry outage went unrecovered. "
-       f"Sequential webhook replays were never counted twice, whereas simultaneous copies repeated the completion event and in one run the money. The PIN lockout did not work as first built; it was repaired and deployed on 30/11/2026. For each of the other gaps a small change closed the failing scenarios in the laboratory; adopting those changes is the next step. **RQ1:** seven challenges, one pattern. **RQ2:** existing solutions suffice if their memory, atomicity and confirmation are designed explicitly. "
-       f"**RQ3:** effective for retries, delays and disconnections, and for the PIN lockout after its repair; not yet for simultaneous webhooks and restarts, where the measured candidate fixes are.")
+       f"Sequential webhook replays were never counted twice, whereas simultaneous copies repeated the completion event and in one run the money. The PIN lockout did not work as first built. For each gap a small change closed the failing scenarios in the laboratory, and all of them were adopted and deployed on 30/11/2026. **RQ1:** seven challenges, one pattern. **RQ2:** existing solutions suffice if their memory, atomicity and confirmation are designed explicitly. "
+       f"**RQ3:** effective for retries, delays and disconnections as first built, and for concurrency, restarts and the PIN lockout after the fixes of 30/11/2026.")
 w.h3("6.5 Future Work")
-w.bullets(["Review and adopt the remaining candidate fixes (C1, C4, token); repeat E1, E4 and E5a on the released version, and the PIN test on the deployed system after every change of the gateway or nginx.",
+w.bullets(["Have a second team member review the fixes of 30/11/2026 and exercise them on CAB-TU01 (restart during a lid movement, repeated door command, Bluetooth token after a restart); repeat the PIN test on the deployed system after every change of the gateway or nginx.",
            "Wire limit switches on both lids and compare STEP_COUNT with LIMIT_SWITCH over at least 50 openings.",
            "Repeat E2 and E3 with the real drone, TLS and the production broker over a mobile network; measure N1–N3 and N6.",
            "Experiments with more cabinets and drones; energy-aware assignment only after that."])
 w.h3("6.6 Effect on the Product")
 w.table("Links to the product", ["Finding", "Decision affected", "Integration (Report 4)", "Test case (Report 5)"], [
-    ["C1 guards confirmed; T6, T8 open, fix measured", "ADR-0008 (MQTT contract) confirmed; extend to restarts and door commands", "3.16, 3.21", "Add duplicate / expired / restart cases to Cabinet Controller"],
+    ["C1 guards confirmed; T6, T8 fixed 30/11/2026", "ADR-0008 (MQTT contract) confirmed; command memory now survives restarts and covers door commands", "3.16, 3.21", "Add duplicate / expired / restart cases to Cabinet Controller"],
     ["C2 confirmation confirmed", "ADR-0007; limit switch becomes a requirement", "3.17", "Add slow, stopped and unconfirmed lid"],
     ["C3 bridge confirmed", "Telemetry contract unchanged", "3.17", "Add broker outage and heartbeat loss"],
-    ["C4 race found; fix measured", "New ADR proposed: one transaction at a time per bank id, unique index, events after commit", "3.7", "Add simultaneous webhooks (N4)"],
+    ["C4 race found; fixed 30/11/2026", "New ADR proposed to record the decision: one transaction at a time per bank id, events after commit", "3.7", "Add simultaneous webhooks (N4)"],
     ["C5 lockout not effective as built; repaired 30/11/2026", "BR-09 unchanged; limit per caller added (same settings)", "3.8, 3.21", "Add wrong codes at the kiosk, changing box numbers, parallel attempts and restart (N5)"],
 ], [4.0, 4.8, 2.6, 4.6], size=8.5, bold_first=True)
 
@@ -612,7 +613,7 @@ w.h4("C. Physical evidence")
 w.figure(HERE.parent / "figures" / "photo-cab-tu01.jpg", "Electrical compartment of CAB-TU01 during assembly: A relay inputs, B relay jumpers, C and D terminal blocks, E stepper driver TB6600, F power supply, G Raspberry Pi 5", 6.4)
 w.para("Further evidence kept by the team: the lid sessions in the production log (Figure 7), the acceptance test sheet of 25/11/2026 with screenshots, and the demonstration videos of November 2026.")
 w.h4("D. Use of AI tools")
-w.para("To be confirmed by the team and copied to Report 2 section 8 and Report 7 section VIII.3. An AI assistant (Claude, Anthropic) was used on 30/11/2026 to search and summarise literature, to write and run the laboratory experiments and candidate fixes, to write the product fix of the PIN lockout (merged through a pull request with the product tests), to query the production log read-only, and to draft and translate the text and figures of this report. "
+w.para("To be confirmed by the team and copied to Report 2 section 8 and Report 7 section VIII.3. An AI assistant (Claude, Anthropic) was used on 30/11/2026 to search and summarise literature, to write and run the laboratory experiments and candidate fixes, to write the product fixes of 30/11/2026 (merged through pull requests with the product tests), to query the production log read-only, and to draft and translate the text and figures of this report. "
        "It was not used to produce data: every number comes from a script run or a log named in Appendix A. The physical sessions on CAB-TU01 were carried out by the team. The team remains responsible for reading the sources, reviewing the code and confirming the conclusions.")
 
 missing = [k for k in REFS if k not in cite.order]

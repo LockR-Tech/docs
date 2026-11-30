@@ -112,8 +112,12 @@ Pi đổi `slotIndex` ra chân phần cứng: `GPIO_RELAY_PINS[slotIndex]` và `
 | `INVALID_SLOT` | `slotIndex` vượt số ô phần cứng |
 | `NO_LID` | Lệnh có `lid: true` nhưng ô không nằm dưới nắp trục nào (`LID1_BOXES` / `LID2_BOXES`) |
 | `UNKNOWN_SLAVE`, `GPIO_NOT_STARTED` | Cấu hình GPIO sai hoặc chưa khởi động (`HARDWARE_BACKEND=gpio`) |
+| `POSITION_UNKNOWN` | Lệnh nắp drone (`lid: true`) đã nhận trước khi Pi khởi động lại mà vị trí nắp không rõ (hoặc lệnh bị cắt giữa chừng): không chạy lại, cần kỹ thuật viên kiểm tra |
+| `INTERRUPTED` | Lệnh mở cửa ô bị cắt ngang trước khi có kết quả (tiến trình dừng): không mở lại, ô có thể đã mở |
 | `TIMEOUT`, `SERIAL_ERROR` | Arduino không trả lời hoặc lỗi cổng RS485 (`HARDWARE_BACKEND=rs485`) |
 | `HW_ERROR` | Lỗi phần cứng khác; chi tiết nằm ở `errorMessage` |
+
+Lệnh gửi lại với cùng `commandId` (QoS 1, hết giờ chờ) không chạy motor / nhả khoá lần hai: Pi ghi `commandId` và kết quả ra `config/command_journal.json` (nhớ `DRONE_LID_COMMAND_MEMORY_S`, kể cả qua khởi động lại) và trả lại đúng kết quả cũ kèm `"duplicate": true`.
 
 Lệnh mở xếp hàng trên Pi: mỗi lúc chỉ một khoá có điện, lệnh sau chờ lệnh trước (khoảng 3 giây mỗi lệnh).
 

@@ -19,5 +19,10 @@
  "product after the fix of the PIN rule (backend cd68147)": {
   "iot-service": "148 of 148",
   "common-lib": "70 of 70"
+ },
+ "product after the fixes of 30/11/2026": {
+  "iot-service": "148 of 148",
+  "payment-service": "89 of 89",
+  "cabinet controller (python)": "202 of 202"
  }
 }

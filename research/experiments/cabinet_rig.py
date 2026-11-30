@@ -4,6 +4,7 @@ Nothing here drives hardware: FakePins records every step pulse and relay pulse 
 """
 from __future__ import annotations
 
+import inspect
 import json
 import logging
 import sys
@@ -24,6 +25,10 @@ from hardware.lid_controller import LidController                      # noqa: E
 from infracstructure.cabinet_state import CabinetState                 # noqa: E402
 from infracstructure.mqtt_client import MQTTClientWrapper              # noqa: E402
 from services.locker_service import LockerService                      # noqa: E402
+
+# iot after the fix of 30/11/2026 keeps executed command IDs in a file (command_journal_file); before it, FIXED
+# installs the laboratory version of the same idea (candidate_fix.py).
+JOURNAL = "command_journal_file" in inspect.signature(LockerService.__init__).parameters
 
 import paho.mqtt.client as paho                                        # noqa: E402
 
@@ -67,7 +72,8 @@ class CountingLid(LidController):
 
 
 class Cabinet:
-    """variant: FULL (product) | FIXED (product + candidate_fix.py) | NO_ID | NO_POSITION | NO_EXPIRY | NONE (no guard at all)."""
+    """variant: FULL (product) | FIXED (product after the fix; before it, product + candidate_fix.py) | NO_ID |
+    NO_POSITION | NO_EXPIRY | NONE (no guard at all)."""
 
     def __init__(self, variant: str = "FULL", position_steps: int | None = 0, steps_per_sec: int = 4000):
         self.variant = variant
@@ -88,14 +94,18 @@ class Cabinet:
 
     def _start_service(self):
         self.mqtt = MQTTClientWrapper()
+        journal = {"command_journal_file": f"{self.tmp.name}/journal.json"} if JOURNAL else {}
         self.service = LockerService(self.mqtt, None, serial_manager=self.doors, cabinet_state=self.state,
-                                     lids={1: self.lid})
+                                     lids={1: self.lid}, **journal)
         if self.variant in ("NO_ID", "NONE"):
             self.service._drone_lid_cached = lambda key: None
             self.service._drone_lid_done = lambda key, payload: None
+            if JOURNAL:
+                self.service._journal.claim = lambda key: None
+                self.service._journal.done = lambda key, payload: None
         if self.variant in ("NO_EXPIRY", "NONE"):
             self.service._expired = lambda expires_at: False
-        if self.variant == "FIXED":
+        if self.variant == "FIXED" and not JOURNAL:
             import candidate_fix
             candidate_fix.install(self.service, self.lid, f"{self.tmp.name}/commands.json")
         self.mqtt.callback = self.service.handle_incoming_message

@@ -5,7 +5,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
 PY="${PYTHON:-python}"
 "$PY" e5_ble_token.py 100
-"$PY" e5_ble_token.py 100 FIXED
+"$PY" e5_ble_token.py 100 FIXED                 # FIXED = iot after the fix (0a0893d) when the iot repository has it
 "$PY" e1_duplicate_command.py 30
 "$PY" e1_duplicate_command.py 30 FIXED
 "$PY" e2_release_sync.py 30

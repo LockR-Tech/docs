@@ -37,16 +37,25 @@ def token(locker=LOCKER, box=3, user=42, ttl=120, key=KEY, version=1, now=None):
     return body + key.sign(body)
 
 
+# iot after the fix of 30/11/2026: ReplayGuard(path) keeps used nonces on disk; before it, FIXED uses candidate_fix.py.
+PRODUCT_PATH = "path" in __import__("inspect").signature(ReplayGuard.__init__).parameters
+
+
 def new_guard():
     if not FIXED:
         return ReplayGuard()
+    path = os.path.join(tempfile.mkdtemp(prefix="e5a-"), "nonces.json")
+    if PRODUCT_PATH:
+        return ReplayGuard(path)
     from candidate_fix import PersistentReplayGuard
-    return PersistentReplayGuard(os.path.join(tempfile.mkdtemp(prefix="e5a-"), "nonces.json"))
+    return PersistentReplayGuard(path)
 
 
 def restarted(guard):
-    """The guard of a new controller process: empty in the product, reloaded from disk with the candidate fix."""
-    return type(guard)(guard.path) if FIXED else ReplayGuard()
+    """The guard of a new controller process: empty in RAM, reloaded from disk with the fix."""
+    if not FIXED:
+        return ReplayGuard()
+    return ReplayGuard(guard._path) if PRODUCT_PATH else type(guard)(guard.path)
 
 
 def attempt(data, guard, now=None):
