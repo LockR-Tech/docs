@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-01
+
+- flow-3 F3-G17 (mới), STATUS § 3, admin-reporting-api: con số trên web admin bấm ra đúng danh sách, liên kết phiếu sự cố nhảy tới phiếu kể cả khi bấm lại; `from`/`to`/`orderType` cho danh sách phản hồi, `hours` cho lịch sử chặn bay. Không đổi checklist.
+
 ## 2026-11-30
 
 - flow-1 gap F1-G16, STATUS § 3: camera drone qua Cloudflare Tunnel + link ký có hạn — code xong, còn cấu hình tunnel và khoá trên Pi / VM.

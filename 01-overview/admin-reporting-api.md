@@ -744,7 +744,7 @@ the existing `/api/admin/dashboard/**` route. Customer name/email come from user
 
 | Endpoint | Body / query | Returns |
 |---|---|---|
-| `GET /api/admin/feedback` | `page`, `size` (≤100), `minRating`, `maxRating`, `isResolved`, `userId` | page of `{id, userId, userName, email, rating, comment, relatedOrderId, orderCode, orderDescription, isResolved, replied, createdAt, updatedAt}`, newest first |
+| `GET /api/admin/feedback` | `page`, `size` (≤100), `minRating`, `maxRating`, `isResolved`, `userId`, `from` / `to` (VN dates, inclusive), `orderType` | page of `{id, userId, userName, email, rating, comment, relatedOrderId, orderCode, orderDescription, isResolved, replied, createdAt, updatedAt}`, newest first |
 | `GET /api/admin/feedback/{id}` | — | `{… userEmail, userPhone, serviceType, orderAmount, adminReply, repliedAt, resolvedBy (admin name), resolvedAt …}` |
 | `PATCH` (or `PUT`) `/api/admin/feedback/{id}/status` | `{status: "RESOLVED" \| "PENDING"}` | the list item; 400 `FEEDBACK_STATUS_INVALID` otherwise |
 | `POST /api/admin/feedback/{id}/reply` | `{reply}` (≤2000) | detail; the customer gets a `FEEDBACK_REPLY` notification (best effort) |
