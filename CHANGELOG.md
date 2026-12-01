@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-01
 
+- flow-1 F1-G18 (mới), STATUS § 5: nhật ký giao tiếp IoT chia bốn tab theo mục đích, gom theo đơn / lượt thử; API `drone-locker-logs/groups`. Không đổi checklist.
 - flow-3 F3-G18 (mới), STATUS § 3: kiosk nhắc xem mục Nội dung cập nhật hoặc Spam khi nhập mã gửi qua email ([iot #57](https://github.com/LockR-Tech/iot/pull/57), [frontend #132](https://github.com/LockR-Tech/frontend/pull/132)); app chờ PR. Không đổi checklist.
 - flow-3 F3-G17 (mới), STATUS § 5, admin-reporting-api: con số trên web admin bấm ra đúng danh sách, liên kết phiếu sự cố nhảy tới phiếu kể cả khi bấm lại; `from`/`to`/`orderType` cho danh sách phản hồi, `hours` cho lịch sử chặn bay. Không đổi checklist.
 
