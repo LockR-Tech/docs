@@ -4,7 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-01
 
-- flow-3 F3-G17 (mới), STATUS § 3, admin-reporting-api: con số trên web admin bấm ra đúng danh sách, liên kết phiếu sự cố nhảy tới phiếu kể cả khi bấm lại; `from`/`to`/`orderType` cho danh sách phản hồi, `hours` cho lịch sử chặn bay. Không đổi checklist.
+- flow-3 F3-G17 (mới), STATUS § 5, admin-reporting-api: con số trên web admin bấm ra đúng danh sách, liên kết phiếu sự cố nhảy tới phiếu kể cả khi bấm lại; `from`/`to`/`orderType` cho danh sách phản hồi, `hours` cho lịch sử chặn bay. Không đổi checklist.
 
 ## 2026-11-30
 
