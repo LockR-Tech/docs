@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Cập nhật lần cuối** | 2026-12-01 |
+| **Cập nhật lần cuối** | 2026-12-02 |
 | **Người cập nhật** | Claude Code — 2026-10-22: vá SEC-03/05/06 và SEC-09 mới (actuator gateway) trên nhánh backend `sec/sec-03-05-06-khoa-api-don-iot`, **chưa PR** (§ 2, § 3). Trước đó, 2026-10-13: chỉ còn thanh toán **SePay (chuyển khoản VietQR)** — gỡ MoMo/VNPay ở backend, kiosk, web admin, app — và **đăng nhập SĐT chạy thật** trên app: [backend #64](https://github.com/LockR-Tech/backend/pull/64) (sửa CI/deploy đỏ), [backend #65](https://github.com/LockR-Tech/backend/pull/65), [iot #16](https://github.com/LockR-Tech/iot/pull/16), [frontend #46](https://github.com/LockR-Tech/frontend/pull/46), [mobile #62](https://github.com/LockR-Tech/mobile/pull/62), **PR mở, chưa merge**. Các PR ngày 12/10 (backend #59, #61, #62, mobile #56, iot #15) **đã merge** nhưng backend **chưa lên production**: CI/deploy backend đỏ từ 12/10 cho tới khi merge #64. |
 | **Tổng tiến độ 4 luồng** | **76,3 %** |
 
@@ -57,6 +57,7 @@ Mọi con số bên dưới đúng với các commit này. Trước khi tin STAT
 | Việc | Gap | Người/nhánh | Trạng thái |
 |---|---|---|---|
 | **Nhắc nơi tìm mã gửi qua email** ở app và kiosk — [flow-3 F3-G18](02-flows/flow-3-roles-maintenance.md) | F3-G18 | Claude Code · `feat/f3-g18-nhac-noi-nhan-ma` (mobile) | Kiosk + hướng dẫn đã merge ([iot #57](https://github.com/LockR-Tech/iot/pull/57), [frontend #132](https://github.com/LockR-Tech/frontend/pull/132)); còn app: code xong, chờ CI `main` mobile xanh |
+| **Quyền thêm cho KTV tủ và KTV drone**: KTV tủ thấy lý do huỷ hồ sơ lắp đặt, dùng lệnh an toàn (nắp về gốc, dừng nắp, mở thử ô) và xem nhật ký điều khiển / IoT của tủ mình đang giữ phiếu; KTV drone xem lịch sử chuyến bay của drone mình, nhật ký drone ↔ tủ của đơn mình, "Đơn đã xong", và tạm dừng bay ở trạm mình đang trực (chỉ admin mở lại) — [flow-3 F3-G19](02-flows/flow-3-roles-maintenance.md) | F3-G19 | Claude Code · `feat/f3-g19-quyen-them-ktv` (backend, frontend, mobile, docs) | Code xong, chờ PR |
 | **Checklist lấy hàng tại nhà + kiểm hàng ở trạm**: KTV cân kiện kèm ảnh trên cân; nặng hơn khai báo ⇒ người gửi trả phụ phí bằng QR trên app, bớt hàng thì cân lại, không đồng ý ⇒ đóng đơn và hoàn đủ; người giao ký + họ tên, đánh dấu điểm bất thường. Ở trạm: ảnh nạp kiện bắt buộc, lưu ý cho người vận hành, lệch quá 50 g so với lúc lấy ⇒ chặn phóng tới khi admin bấm "Cho phóng". **Backend và app phải merge cùng lúc** (app cũ bị từ chối ở bước lấy hàng / nạp hàng) | F1-G15 | `feat/f1-g15-kiem-hang-tai-nha` (backend, mobile, frontend) | Code + test xong, chờ PR |
 | **Nhật ký hiện mã đơn có link**: tủ / drone / sự cố hiện ORD-… mở chi tiết đơn thay cho "Đơn #223" | F1-G17 | `feat/f1-g17-ma-don-trong-nhat-ky` (backend, frontend) | Code xong, chờ PR |
 | **Camera drone xem được khi khác mạng**: Pi mở camera qua Cloudflare Tunnel, backend cấp link ký có hạn (10 phút) cho admin / KTV phụ trách / người gửi và người nhận khi drone đang bay; app (MJPEG) và web tự làm mới link. **Còn cấu hình**: tunnel `drone-cam.locker-drone.tech` + `DRONE_CAMERA_STREAM_SECRET` trên Pi và VM (`iot/drone-iot/README.md` § Camera qua Internet) | F1-G16 | `feat/f1-g16-camera-drone-qua-tunnel` (backend, mobile, frontend, iot) | Code + test xong |

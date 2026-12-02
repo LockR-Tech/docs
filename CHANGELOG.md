@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-02
+
+- flow-3 F3-G19 (mới), STATUS § 3, architecture: quyền thêm cho KTV tủ (lý do huỷ lắp đặt, lệnh an toàn + nhật ký tủ khi giữ phiếu) và KTV drone (lịch sử chuyến bay, nhật ký drone ↔ tủ, đơn đã xong, tạm dừng bay ở trạm — chỉ admin mở lại); chạy nắp N vòng / chỉnh thông số nắp chỉ còn ADMIN. Không đổi checklist.
+
 ## 2026-12-01
 
 - flow-1 F1-G18 (mới), STATUS § 5: nhật ký giao tiếp IoT chia bốn tab theo mục đích, gom theo đơn / lượt thử; API `drone-locker-logs/groups`. Không đổi checklist.
