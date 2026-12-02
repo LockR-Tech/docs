@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-02
 
+- flow-3 F3-G19, STATUS § 5: sửa sau khi lên — không mở thử ô bị báo sự cố mà còn hàng (`preFaultStatus` trong sơ đồ ô), nhật ký drone – tủ trên app chỉ tô đỏ dòng lỗi thật ([backend #172](https://github.com/LockR-Tech/backend/pull/172), [mobile #162](https://github.com/LockR-Tech/mobile/pull/162)).
 - flow-3 F3-G19, STATUS § 5: đã lên production ([backend #170](https://github.com/LockR-Tech/backend/pull/170), [mobile #159](https://github.com/LockR-Tech/mobile/pull/159), [frontend #137](https://github.com/LockR-Tech/frontend/pull/137); ảnh HDSD [frontend #138](https://github.com/LockR-Tech/frontend/pull/138), [mobile #160](https://github.com/LockR-Tech/mobile/pull/160)).
 - flow-3 F3-G19 (mới), STATUS § 3, architecture: quyền thêm cho KTV tủ (lý do huỷ lắp đặt, lệnh an toàn + nhật ký tủ khi giữ phiếu) và KTV drone (lịch sử chuyến bay, nhật ký drone ↔ tủ, đơn đã xong, tạm dừng bay ở trạm — chỉ admin mở lại); chạy nắp N vòng / chỉnh thông số nắp chỉ còn ADMIN. Không đổi checklist.
 
