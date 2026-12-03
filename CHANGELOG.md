@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-03
+
+- flow-3 F3-G19, STATUS § 5: nút "Tạm dừng bay ở trạm này" và dòng trạm đang dừng nằm trong khung thời tiết của chính trạm ([mobile #163](https://github.com/LockR-Tech/mobile/pull/163), [frontend #139](https://github.com/LockR-Tech/frontend/pull/139)).
+
 ## 2026-12-02
 
 - flow-3 F3-G19, STATUS § 5: sửa sau khi lên — không mở thử ô bị báo sự cố mà còn hàng (`preFaultStatus` trong sơ đồ ô), nhật ký drone – tủ trên app chỉ tô đỏ dòng lỗi thật ([backend #172](https://github.com/LockR-Tech/backend/pull/172), [mobile #162](https://github.com/LockR-Tech/mobile/pull/162)).
