@@ -70,10 +70,12 @@ Ngoại lệ:
 
 1. **Khách** (kiosk) — "Gửi đồ / Thuê tủ" → đăng nhập bằng OTP qua SĐT hoặc email; chưa có tài khoản → "Đăng ký nhanh".
 2. **Khách** — chọn ô trống trên sơ đồ → chọn thời gian "Theo giờ" (dưới 24 giờ) hoặc "Theo ngày" (như app), mã giảm giá → "Đặt tủ ngay".
+   - Sơ đồ tự làm mới mỗi 5 giây; chú thích: Trống, Đang chọn, Đang dùng, Đã đặt, Ô của bạn, Drone, Lỗi / bảo trì. Ô đang chọn bị người khác lấy thì kiosk bỏ chọn và báo *(04/12/2026)*.
 3. **Khách** — thanh toán chuyển khoản VietQR/SePay (kiosk tự hiện mã QR) → kiosk hiện **mã mở ô** kèm lời nhắc → tủ tự mở ô → bỏ đồ → "Đã bỏ hàng xong".
    - Thuê bằng **email**: ngay khi đơn `PAID`, order-service gửi thư tới email tài khoản gồm mã đơn, mã mở ô, tủ + địa chỉ, số ô, số giờ, số tiền (cả đơn thuê từ app nếu tài khoản có email). Kiosk báo "mã đã gửi về email".
    - Thuê bằng **SĐT** (tài khoản thường không có email ⇒ không có thư): kiosk nhắc ghi lại / chụp mã, mã xem lại ở mục Đơn tủ trên app.
 4. **Khách** — lần sau nhập mã thuê ở kiosk → "Đóng cửa, tiếp tục thuê" hoặc "Lấy hết đồ & kết thúc thuê".
+   - Đã đăng nhập ở kiosk: chạm ô "Ô của bạn" trên sơ đồ → "Kết thúc thuê & trả ô". Đơn đã trả tiền nhưng chưa xác nhận cất đồ (`INITIALIZED`) thì kiosk xác nhận cất đồ trước rồi mới kết thúc *(04/12/2026)*.
 
 ## 5. Ủy quyền lấy hộ *(đã gỡ 27/11/2026 — F3-G15)*
 
