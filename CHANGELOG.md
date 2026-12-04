@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-04
+
+- STATUS § 5, tóm tắt luồng § 4: kiosk tự đồng bộ trạng thái ô, kết thúc thuê được đơn chưa xác nhận cất đồ; thẻ phiếu sự cố kiểu mới và dòng nhắc kế hoạch bảo trì mới hiện đúng số (F3-G17) ([iot #58](https://github.com/LockR-Tech/iot/pull/58), [frontend #140](https://github.com/LockR-Tech/frontend/pull/140), [#141](https://github.com/LockR-Tech/frontend/pull/141), [#142](https://github.com/LockR-Tech/frontend/pull/142)).
+
 ## 2026-12-03
 
 - flow-3 F3-G19, STATUS § 5: nút "Tạm dừng bay ở trạm này" và dòng trạm đang dừng nằm trong khung thời tiết của chính trạm ([mobile #163](https://github.com/LockR-Tech/mobile/pull/163), [frontend #139](https://github.com/LockR-Tech/frontend/pull/139)).
