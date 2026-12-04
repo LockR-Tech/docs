@@ -1189,7 +1189,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="xm0b7bpdwRgFw9Hwd2l7-16" value="" style="group" parent="1" vertex="1" connectable="0">
-          <mxGeometry x="1483" y="652" width="328" height="140" as="geometry" />
+          <mxGeometry x="1483" y="642" width="328" height="160" as="geometry" />
         </mxCell>
         <mxCell id="fe05-i1" value="View Lockers On Map" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="xm0b7bpdwRgFw9Hwd2l7-16" vertex="1">
           <mxGeometry x="8" width="320" height="20" as="geometry" />
@@ -1197,7 +1197,7 @@
         <mxCell id="fe05-i1-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="xm0b7bpdwRgFw9Hwd2l7-16" source="fe05" target="fe05-i1" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint y="70" />
+              <mxPoint y="80" />
               <mxPoint y="10" />
             </Array>
           </mxGeometry>
@@ -1208,7 +1208,7 @@
         <mxCell id="fe05-i2-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="xm0b7bpdwRgFw9Hwd2l7-16" source="fe05" target="fe05-i2" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint y="70" />
+              <mxPoint y="80" />
               <mxPoint y="30" />
             </Array>
           </mxGeometry>
@@ -1219,7 +1219,7 @@
         <mxCell id="fe05-i3-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="xm0b7bpdwRgFw9Hwd2l7-16" source="fe05" target="fe05-i3" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint y="70" />
+              <mxPoint y="80" />
               <mxPoint y="50" />
             </Array>
           </mxGeometry>
@@ -1230,8 +1230,8 @@
         <mxCell id="fe05-i4-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="xm0b7bpdwRgFw9Hwd2l7-16" source="fe05" target="fe05-i4" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint y="70" />
-              <mxPoint y="70" />
+              <mxPoint y="80" />
+              <mxPoint y="80" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -1241,7 +1241,7 @@
         <mxCell id="fe05-i5-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="xm0b7bpdwRgFw9Hwd2l7-16" source="fe05" target="fe05-i5" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint y="70" />
+              <mxPoint y="80" />
               <mxPoint y="90" />
             </Array>
           </mxGeometry>
@@ -1252,7 +1252,7 @@
         <mxCell id="fe05-i6-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="xm0b7bpdwRgFw9Hwd2l7-16" source="fe05" target="fe05-i6" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint y="70" />
+              <mxPoint y="80" />
               <mxPoint y="110" />
             </Array>
           </mxGeometry>
@@ -1263,8 +1263,19 @@
         <mxCell id="fe05-i7-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="xm0b7bpdwRgFw9Hwd2l7-16" source="fe05" target="fe05-i7" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint y="70" />
+              <mxPoint y="80" />
               <mxPoint y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fe05-i8" value="Install &amp;amp; Commission Locker" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="xm0b7bpdwRgFw9Hwd2l7-16" vertex="1">
+          <mxGeometry x="8" y="140" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="fe05-i8-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="xm0b7bpdwRgFw9Hwd2l7-16" source="fe05" target="fe05-i8" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint y="80" />
+              <mxPoint y="150" />
             </Array>
           </mxGeometry>
         </mxCell>

@@ -31,6 +31,7 @@ LEFT = [
 RIGHT = [
     ("adm", "Manage Accounts", [("Create Staff Account", G), ("Assign Roles", G), ("Lock / Unlock Account", G)]),
     ("adm", "Manage Lockers &amp; Boxes", [("Assign Controller (Pi)", G), ("Grant Bluetooth Test", G), ("Assign Technician", G)]),
+    ("adm", "Manage Locker Installation", [("Create Installation Record", G), ("Approve Commissioning", G), ("Return / Cancel Record", G)]),
     ("adm", "Manage Drones", [("Register Drone Device", G), ("View Drone Logs", G)]),
     ("adm", "Monitor Orders &amp; Journeys", [("View Order Detail", G), ("Handle Parcel Incidents", G)]),
     ("adm", "Process Refunds", [("Approve Refund", G), ("Upload Transfer Receipt", I), ("Reject Refund", G)]),
@@ -42,6 +43,7 @@ RIGHT = [
     ("lt", "Handle Incident Ticket", [("Claim Ticket", I), ("Extend SLA", E), ("Resolve Ticket", I)]),
     ("lt", "Perform Periodic Inspection", [("Fill Checklist", I), ("Create Ticket from Inspection", E)]),
     ("lt", "Manage IoT Devices", [("Emergency Open Box", E), ("Control Sliding Lid", E)]),
+    ("lt", "Install &amp; Commission Locker", [("Pair Controller by QR", I), ("Test Every Box", I), ("Submit for Approval", I)]),
     ("lt", "Recover Dropped Parcel", [("View Recovery Queue", I), ("Return Parcel to Hub", I)]),
     ("dt", "Process Drone Order", [("Accept Drone Order", I), ("Launch Drone", I), ("Confirm Loading", I)]),
     ("dt", "Manage Drone Fleet", [("Update Drone Status", G), ("Plan Mission", G), ("View Flight Data", G)]),
@@ -54,7 +56,7 @@ ACTORS = {"guest": "Guest", "reg": "Registered User", "cus": "Customer", "rec": 
           "pi": "Locker Controller (Pi)", "sch": "System Scheduler"}
 INCLUDES = [("Send Parcel via Locker", "Make Payment"), ("Rent Locker by Hours", "Make Payment")]
 
-BX0, BX1, BY0, BY1 = 200, 1520, 70, 2392
+BX0, BX1, BY0, BY1 = 200, 1520, 70, 2620
 MW, MH = 198, 58                       # main use case
 CWD, CHT = 160, 40                     # child use case
 LMX, RMX = 332, 1388                   # main column centres

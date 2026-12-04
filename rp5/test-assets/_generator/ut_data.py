@@ -583,4 +583,41 @@ adminAssignsATechnicianByHand|N|Caller ADMIN|Assign technician|PICKUP_ASSIGNED
 fullJourneyFromHomePickupToTheReceiverLocker|N|Order paid|Pickup, load, fly, land|Ready for pickup
 senderMayCancelUntilTheParcelIsPickedUpAndTheTechnicianIsFreed|B|Before / after pickup|Cancel|CANCELED / DRONE_ORDER_STATUS_INVALID
 """),
+dict(cls="LockerInstallationServiceTest", req="Locker Installation", target="LockerInstallationService", method="create() / updateCheck() / submit() / approve()",
+     desc="Installation record of a new locker: plan, checklist confirmed by the technician or by cabinet data, submit, approve, return and cancel.", pre="Repositories, IotClient and LockerService mocked",
+     tests="""
+createPlansLockerAssignsTechnicianAndSeedsEveryCheck|N|Locker without open record|Create record for a technician|Record SCHEDULED, locker PLANNED;8 PENDING checks, installer assigned
+createRejectsWhenAnotherDossierIsOpen|A|Locker has an open record|Create record||INSTALLATION_ALREADY_OPEN
+createRejectsLockerStillHoldingOrders|A|Locker has an OCCUPIED box|Create record||INSTALLATION_LOCKER_IN_USE
+technicianCannotTickStepsTheSystemVerifies|A|Record IN_PROGRESS|Confirm an automatic step||INSTALLATION_CHECK_AUTO
+photoRequiredStepNeedsAPhotoBeforePassing|A|Record IN_PROGRESS|Confirm MOUNTING without photo;Add photo, confirm again|Step PASSED by TECHNICIAN|INSTALLATION_PHOTO_REQUIRED
+lidCanBeMarkedNotApplicableWithReasonAndSurvivesRefresh|B|Record IN_PROGRESS|LID not applicable, blank then with reason;MOUNTING not applicable|LID NOT_APPLICABLE after refresh|INSTALLATION_CHECK_NOTE_REQUIRED;INSTALLATION_CHECK_NA_NOT_ALLOWED
+technicianActionsReturnControllerSoAppKeepsBoxTestEnabled|N|Record IN_PROGRESS;Controller online, layout COMPLETED|LID not applicable, blank then with reason|Response keeps controller MAC
+otherTechnicianCannotWorkOnTheDossier|A|Record IN_PROGRESS|Another technician opens the record||INSTALLATION_NOT_ASSIGNED
+autoChecksPassFromControllerConfigAndBoxTests|N|Record IN_PROGRESS;Controller online, layout COMPLETED|Box and lid test commands|Automatic steps PASSED;Latest result of each box used
+latestBoxFailureFailsBoxTestAndMissingBoxKeepsItPending|B|Record IN_PROGRESS;Controller online, layout COMPLETED|Latest box command TIMEOUT, box not tested|BOX_TEST FAILED, then PENDING
+failedLidCommandShowsControllerReason|A|Record IN_PROGRESS;Controller online, layout COMPLETED|Lid command FAILED with reason|LID FAILED with the controller reason
+serverTimestampInNotesIsShownInVietnamTime|N|Record IN_PROGRESS;Controller online, layout COMPLETED|Box and lid test commands|Note time in Vietnam time
+offlineOrUnsetControllerKeepsStepsPending|B|Record IN_PROGRESS|Controller offline or not set|Automatic steps stay PENDING
+submitListsWhatIsMissing|A|Record IN_PROGRESS|Submit with 1 site photo||INSTALLATION_INCOMPLETE
+submitNeedsIotDataToVerify|A|Record IN_PROGRESS;Cabinet data not readable|Submit||IOT_SERVICE_UNAVAILABLE
+completeDossierIsSubmittedThenApproved|N|Record IN_PROGRESS;Controller online, layout COMPLETED|Submit with 2 site photos;Admin approves|Record SUBMITTED, locker COMMISSIONING;Record APPROVED, locker ACTIVE
+returnSendsDossierBackWithReason|N|Record SUBMITTED|Admin returns with a reason|Record IN_PROGRESS, locker INSTALLING
+cancelRestoresPreviousLockerStatus|B|Record open, previous status MAINTENANCE|Admin cancels with a reason;Cancel again|Locker back to MAINTENANCE|INSTALLATION_CLOSED
+deletingLastRequiredPhotoReopensTheStep|B|Record IN_PROGRESS|Delete the only KIOSK photo|KIOSK back to PENDING
+duplicatePhotoIsRejected|A|Record IN_PROGRESS|Add a photo already attached||ATTACHMENT_DUPLICATE
+approveAssignsTechnicianWhenLockerUnassignedAndHistoryRemainsReadable|N|Record IN_PROGRESS;Controller online, layout COMPLETED;Locker without technician|Submit with 2 site photos;Admin approves|Record APPROVED, locker ACTIVE;Installer assigned to the locker;Latest record readable by technicians
+"""),
+dict(cls="CabinetCommissioningServiceTest", req="Pair Controller by Kiosk QR", target="CabinetCommissioningService", method="bind() / candidates() / status()",
+     desc="Technician pairs the Pi with the locker being installed from the kiosk QR; commissioning data read by locker-service.", pre="GatewayDeviceRepository, provisioning and cabinet control mocked",
+     tests="""
+qrFromTheKioskBindsTheControllerAndStartsTheSetupWithDoorTest|N|Pi announced, online and free|QR LOCKR-PI:<MAC>|Controller assigned, setup with box open test
+invalidMacIsRejectedBeforeLookingUpDevices|A||Text that is not a MAC|No device lookup|CONTROLLER_MAC_INVALID
+controllerNeverDiscoveredCannotBeBound|A|Pi never announced|Valid MAC||CONTROLLER_NOT_DISCOVERED
+controllerOfAnotherLockerIsNotTakenOver|A|Pi assigned to another locker|Valid MAC||CONTROLLER_ASSIGNED_ELSEWHERE
+offlineControllerIsNotBound|A|Pi offline|Valid MAC||CONTROLLER_OFFLINE
+technicianOutsideTheLockerScopeCannotBind|A|Technician not in charge of the locker|Valid MAC|No device lookup|CABINET_FORBIDDEN
+candidatesAreOnlineControllersFreeOrAlreadyOnThisLocker|B|Online, offline and assigned Pis|List candidates|Only online free Pis or the Pi of this locker
+statusCarriesControllerHardwareApplyAndTestCommandsSinceTheStart|N|Pi assigned, configuration applied|Status since the start time|Controller, apply status and test commands since start
+"""),
 ]
