@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-04
 
+- STATUS § 5: thẻ phiếu sự cố Kiosk / Drone — nhóm ảnh trống có ô giữ chỗ "Chưa có ảnh" cao bằng ảnh (F3-G17) ([frontend #143](https://github.com/LockR-Tech/frontend/pull/143)).
 - STATUS § 5, tóm tắt luồng § 4: kiosk tự đồng bộ trạng thái ô, kết thúc thuê được đơn chưa xác nhận cất đồ; thẻ phiếu sự cố kiểu mới và dòng nhắc kế hoạch bảo trì mới hiện đúng số (F3-G17) ([iot #58](https://github.com/LockR-Tech/iot/pull/58), [frontend #140](https://github.com/LockR-Tech/frontend/pull/140), [#141](https://github.com/LockR-Tech/frontend/pull/141), [#142](https://github.com/LockR-Tech/frontend/pull/142)).
 
 ## 2026-12-03
