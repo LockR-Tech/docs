@@ -4,6 +4,8 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-04
 
+- flow-3 F3-G20 (mới, đã làm), § 4 phân quyền + kiểm tra định kỳ, STATUS § 5, architecture: lịch kiểm tra theo KTV thiết bị, giao KTV thay thế cho 1 kỳ quá hạn, sửa dữ liệu production ([backend `013e402`](https://github.com/LockR-Tech/backend/commit/013e402), [frontend `fb445d4`](https://github.com/LockR-Tech/frontend/commit/fb445d4), [mobile `559c5c1`](https://github.com/LockR-Tech/mobile/commit/559c5c1)).
+- Merge `origin/main` vào nhánh `docs/f3-g12-lap-dat-tu-trong-report` (xung đột CHANGELOG ngày 30/11: giữ cả hai).
 - STATUS § 5: thẻ phiếu sự cố Kiosk / Drone — nhóm ảnh trống có ô giữ chỗ "Chưa có ảnh" cao bằng ảnh (F3-G17) ([frontend #143](https://github.com/LockR-Tech/frontend/pull/143)).
 - STATUS § 5, tóm tắt luồng § 4: kiosk tự đồng bộ trạng thái ô, kết thúc thuê được đơn chưa xác nhận cất đồ; thẻ phiếu sự cố kiểu mới và dòng nhắc kế hoạch bảo trì mới hiện đúng số (F3-G17) ([iot #58](https://github.com/LockR-Tech/iot/pull/58), [frontend #140](https://github.com/LockR-Tech/frontend/pull/140), [#141](https://github.com/LockR-Tech/frontend/pull/141), [#142](https://github.com/LockR-Tech/frontend/pull/142)).
 
