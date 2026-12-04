@@ -2,8 +2,31 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-04
+
+- STATUS § 5: thẻ phiếu sự cố Kiosk / Drone — nhóm ảnh trống có ô giữ chỗ "Chưa có ảnh" cao bằng ảnh (F3-G17) ([frontend #143](https://github.com/LockR-Tech/frontend/pull/143)).
+- STATUS § 5, tóm tắt luồng § 4: kiosk tự đồng bộ trạng thái ô, kết thúc thuê được đơn chưa xác nhận cất đồ; thẻ phiếu sự cố kiểu mới và dòng nhắc kế hoạch bảo trì mới hiện đúng số (F3-G17) ([iot #58](https://github.com/LockR-Tech/iot/pull/58), [frontend #140](https://github.com/LockR-Tech/frontend/pull/140), [#141](https://github.com/LockR-Tech/frontend/pull/141), [#142](https://github.com/LockR-Tech/frontend/pull/142)).
+
+## 2026-12-03
+
+- flow-3 F3-G19, STATUS § 5: nút "Tạm dừng bay ở trạm này" và dòng trạm đang dừng nằm trong khung thời tiết của chính trạm ([mobile #163](https://github.com/LockR-Tech/mobile/pull/163), [frontend #139](https://github.com/LockR-Tech/frontend/pull/139)).
+
+## 2026-12-02
+
+- flow-3 F3-G19, STATUS § 5: sửa sau khi lên — không mở thử ô bị báo sự cố mà còn hàng (`preFaultStatus` trong sơ đồ ô), nhật ký drone – tủ trên app chỉ tô đỏ dòng lỗi thật ([backend #172](https://github.com/LockR-Tech/backend/pull/172), [mobile #162](https://github.com/LockR-Tech/mobile/pull/162)).
+- flow-3 F3-G19, STATUS § 5: đã lên production ([backend #170](https://github.com/LockR-Tech/backend/pull/170), [mobile #159](https://github.com/LockR-Tech/mobile/pull/159), [frontend #137](https://github.com/LockR-Tech/frontend/pull/137); ảnh HDSD [frontend #138](https://github.com/LockR-Tech/frontend/pull/138), [mobile #160](https://github.com/LockR-Tech/mobile/pull/160)).
+- flow-3 F3-G19 (mới), STATUS § 3, architecture: quyền thêm cho KTV tủ (lý do huỷ lắp đặt, lệnh an toàn + nhật ký tủ khi giữ phiếu) và KTV drone (lịch sử chuyến bay, nhật ký drone ↔ tủ, đơn đã xong, tạm dừng bay ở trạm — chỉ admin mở lại); chạy nắp N vòng / chỉnh thông số nắp chỉ còn ADMIN. Không đổi checklist.
+
+## 2026-12-01
+
+- flow-1 F1-G18 (mới), STATUS § 5: nhật ký giao tiếp IoT chia bốn tab theo mục đích, gom theo đơn / lượt thử; API `drone-locker-logs/groups`. Không đổi checklist.
+- flow-3 F3-G18 (mới), STATUS § 3: kiosk nhắc xem mục Nội dung cập nhật hoặc Spam khi nhập mã gửi qua email ([iot #57](https://github.com/LockR-Tech/iot/pull/57), [frontend #132](https://github.com/LockR-Tech/frontend/pull/132)); app chờ PR. Không đổi checklist.
+- flow-3 F3-G17 (mới), STATUS § 5, admin-reporting-api: con số trên web admin bấm ra đúng danh sách, liên kết phiếu sự cố nhảy tới phiếu kể cả khi bấm lại; `from`/`to`/`orderType` cho danh sách phản hồi, `hours` cho lịch sử chặn bay. Không đổi checklist.
+
 ## 2026-11-30
 
+- flow-1 gap F1-G16, STATUS § 3: camera drone qua Cloudflare Tunnel + link ký có hạn — code xong, còn cấu hình tunnel và khoá trên Pi / VM.
+- flow-1 § 3.2 bước 8, § 3.3 bước 11, gap F1-G15 / F1-G16 / F1-G17 (mới), STATUS § 3: checklist lấy hàng tại nhà (cân + ảnh, phụ phí trả bằng QR, bớt hàng cân lại, không đồng ý ⇒ đóng đơn hoàn đủ, chữ ký, điểm bất thường), kiểm hàng ở trạm (ảnh nạp, lưu ý vận hành, cân lệch chặn phóng tới khi admin duyệt), nhật ký hiện mã đơn, kế hoạch camera drone qua Cloudflare Tunnel.
 - rp3, rp4, rp5 (F3-G12, bổ sung): vẽ lại logical ERD locker_db (thêm locker_installations, locker_installation_checks, locker_installation_photos; dời technician_presences ra cột ngoài) ở SRS Figure 3.1.5.5 và SDD Figure 2.2.4; Unit Test thêm F039 LockerInstallationService (21 test) và F040 CabinetCommissioningService (8 test), tất cả pass khi chạy JUnit 30/11; Test Documentation cập nhật Figure 4.1, 4.2; sửa ô Notes của sheet Test Statistics. Không đổi checklist.
 - rp1, rp3, rp4, rp5, rp6 (F3-G12): bổ sung chức năng lắp đặt & nghiệm thu tủ vào các report — Report 1 thêm "Install & Commission Locker" vào FE-05 + vẽ lại Figure 6.1; SRS thêm UC36–UC37, mục 3.3.12 (KTV tủ), 3.5.3 (màn gán bộ điều khiển trên kiosk), tab Lắp đặt ở 3.6.4, bảng màn hình / phân quyền, BR-28, BR-29, MSG44–MSG48, trạng thái tủ / hồ sơ, vẽ lại use case + screen flow KTV tủ và admin web (ảnh app chụp bằng widget test, dữ liệu giả); Project Tracking thêm WBS #78–#79; SDD thêm mục 3.22 (class, 2 sequence, đặc tả lớp) + 3 bảng locker_db, đánh số lại 3.22–3.26 thành 3.23–3.27; Test Report thêm module 46 (12 test case), Test Documentation thêm phạm vi kiểm thử; User Guide thêm Workflow 4 phần I. Không đổi checklist.
 - STATUS § 2 SEC-11 (mới, đã vá), § 5, mqtt-contract § 2.2, ble-open-contract § 3, research/: webhook trùng cùng lúc chỉ ghi nhận một lần ([backend #160](https://github.com/LockR-Tech/backend/pull/160)); lệnh nắp / cửa và mã Bluetooth nhớ qua khởi động lại ([iot #55](https://github.com/LockR-Tech/iot/pull/55)); báo cáo Research cập nhật theo code đã sửa, sửa câu cũ trong bản tiếng Việt. Không đổi checklist.
