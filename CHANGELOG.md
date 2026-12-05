@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-05
 
+- flow-4 F4-G11, F4-G12, F4.05; STATUS § 1 L4, § 3 → § 5: trợ lý theo vai trò + đọc dữ liệu hệ thống và kho tri thức hỏi nhanh đã lên production ([backend #174](https://github.com/LockR-Tech/backend/pull/174), [mobile #165](https://github.com/LockR-Tech/mobile/pull/165), [frontend #145](https://github.com/LockR-Tech/frontend/pull/145)).
 - flow-4 F4-G12 (mới), F4-G11, § 3 luồng chạy, § 4, F4.05; STATUS § 1 L4 + § 3: trợ lý trả lời theo vai trò đang dùng, tra dữ liệu hệ thống bằng công cụ chỉ-đọc theo vai trò, tab Hỏi trợ lý trên web admin; kho tri thức thêm 4 tài liệu hỏi nhanh theo vai trò (51 tài liệu, 165 câu đánh giá). Code ở local, chưa merge.
 
 ## 2026-12-04
