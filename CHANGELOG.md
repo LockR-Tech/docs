@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-05
+
+- flow-4 F4-G12 (mới), F4-G11, § 3 luồng chạy, § 4, F4.05; STATUS § 1 L4 + § 3: trợ lý trả lời theo vai trò đang dùng, tra dữ liệu hệ thống bằng công cụ chỉ-đọc theo vai trò, tab Hỏi trợ lý trên web admin; kho tri thức thêm 4 tài liệu hỏi nhanh theo vai trò (51 tài liệu, 165 câu đánh giá). Code ở local, chưa merge.
+
 ## 2026-12-04
 
 - flow-3 F3-G20 (mới, đã làm), § 4 phân quyền + kiểm tra định kỳ, STATUS § 5, architecture: lịch kiểm tra theo KTV thiết bị, giao KTV thay thế cho 1 kỳ quá hạn, sửa dữ liệu production ([backend `013e402`](https://github.com/LockR-Tech/backend/commit/013e402), [frontend `fb445d4`](https://github.com/LockR-Tech/frontend/commit/fb445d4), [mobile `559c5c1`](https://github.com/LockR-Tech/mobile/commit/559c5c1)).
