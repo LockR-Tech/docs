@@ -1,7 +1,7 @@
 {
  "id": "WF-04",
  "title": "Maintenance of Lockers and Drones",
- "purpose": "This workflow keeps lockers and drones safe to use. The admin defines periodic inspection schedules with a checklist and assigns a technician, who is notified, inspects the asset on site and records every checklist item as Pass, Fail or Not applicable. A fully passed inspection keeps the asset in service and moves the next due date forward by the interval; a failed item on a cabinet opens a repair ticket for the same technician (and puts the chosen box into FAULT) and the due date moves only when that ticket is resolved, while a failed drone item puts the drone into FAULT and opens a drone ticket.",
+ "purpose": "This workflow keeps lockers and drones safe to use. The admin defines periodic inspection schedules with a checklist; the schedule is always carried out by the technician in charge of the device, who is notified, inspects the asset on site and records every checklist item as Pass, Fail or Not applicable. A fully passed inspection keeps the asset in service and moves the next due date forward by the interval; a failed item on a cabinet opens a repair ticket for the same technician (and puts the chosen box into FAULT) and the due date moves only when that ticket is resolved, while a failed drone item puts the drone into FAULT and opens a drone ticket. The admin then confirms each recorded inspection item by item, and an overdue period can be given to another technician for that one time.",
  "actors": [
   "Admin (admin web)",
   "Locker Technician (mobile app)",
@@ -18,35 +18,35 @@
    "heading": "A. Admin creates an inspection schedule and assigns technicians (admin web)",
    "steps": [
     {
-     "text": "The admin opens \"Bảo trì, sự cố thiết bị\" (Maintenance & device incidents) in the side menu; the section \"Kế hoạch bảo trì định kỳ Kiosk & Drone\" (Periodic maintenance plans for lockers and drones) lists every schedule and can be searched and filtered by \"Tất cả KTV phụ trách\" (All technicians) and \"Tất cả trạng thái\" (All statuses). Each card shows the plan name, priority, tags such as \"Đến hạn\" (Due), \"Quá hạn 5 ngày\" (5 days overdue) or \"Còn 1 ngày nữa\" (1 day left), the cabinet, address, \"Hạn kiểm tra\" (Due), \"Ca\" (Time slot), \"Chu kỳ\" (Interval) and \"KTV phụ trách\" (Assigned technician), with the buttons \"Đổi KTV\" (Change technician), \"Chi tiết & Lịch sử\" (Details & history), \"Ghi nhận kiểm tra\" (Record inspection), edit and delete.",
+     "text": "The admin opens \"Bảo trì & sự cố tủ\" (Locker maintenance & incidents) under \"Tủ & vận hành\" (Lockers & operations) in the side menu; drones have their own page \"Bảo trì & sự cố Drone\" under \"Drone\". The tab \"Lịch bảo trì & Nhật ký\" (Schedules & log) shows \"Kế hoạch bảo trì định kỳ Kiosk & Drone\" (Periodic maintenance plans) with the cards \"Cần ghi nhận\" (To acknowledge), \"Đến hạn hôm nay / Quá hạn\" (Due today / Overdue), \"Đang hiệu lực\" (Active), \"Chưa bắt đầu\" (Not started), \"Đã kết thúc\" (Ended) and \"Tất cả kế hoạch\" (All plans); clicking a card filters the list, which can also be searched and filtered by station, technician and status. Each plan card shows its name, status, cabinet and address, \"Thời gian hiệu lực\" (Validity), the interval and number of criteria, \"Kỳ kiểm tra tiếp theo\" (Next inspection) with a tag such as \"Quá hạn 3 ngày\" (3 days overdue), \"KTV phụ trách\" (Technician in charge) and \"Lần gần nhất\" (Last done), with \"Chi tiết & Lịch sử\" (Details & history), edit and delete. Only an overdue period also shows \"Đổi KTV\" (Change technician, Part D). Names of non-demo accounts are blurred in the figures.",
      "images": [
       "png/admin/wf4-a02-schedule-list.png"
      ],
-     "caption": "Inspection Schedule List (admin web)"
+     "caption": "Inspection Schedule List with Due and Overdue Filter (admin web)"
     },
     {
-     "text": "At the top the admin switches between \"Phần Kiosk\" (Locker part) and \"Phần Drone\" (Drone part) and reads the cards \"Tổng Kiosk có lịch\" (Cabinets with a schedule), \"Đến hạn hôm nay\" (Due today), \"Quá hạn kiểm định\" (Overdue) and \"Tỷ lệ đúng hạn\" (On-time rate). In \"Thiết lập Kế hoạch Kiểm tra định kỳ Kiosk mới\" (Set up a new locker inspection plan) the admin selects \"Thiết bị Kiosk\" (Cabinet), whose address is attached to the technician's job, enters \"Tên kế hoạch kiểm tra\" (Plan name), \"Kỹ thuật viên phụ trách\" (Assigned technician), \"Chu kỳ lặp lại (ngày)\" (Repeat interval, days), \"Mức độ ưu tiên\" (Priority), the location inside the building, \"Ngày kiểm tra đầu tiên\" (First inspection date), \"Giờ hẹn bắt đầu cụ thể\" (Start time), \"Khung giờ / Ca kiểm tra\" (Time slot) and the checklist with one item per line or by tapping the sample chips, then clicks \"Thiết lập Kế hoạch Kiosk\" (Create locker plan); the technician is notified with \"Lịch kiểm tra mới\" (New inspection schedule).",
+     "text": "\"Thiết lập kế hoạch mới\" (Set up a new plan) opens \"Thiết lập kế hoạch kiểm tra Kiosk mới\" (New locker inspection plan). The admin selects \"Trạm Kiosk\" (Cabinet), whose address is shown and attached to the technician's job, and enters \"Tên kế hoạch kiểm tra\" (Plan name), \"Chu kỳ lặp (ngày)\" (Repeat interval, days; limited by the chosen dates, for example \"Chu kỳ lặp tối đa 115 ngày theo khoảng thời gian đã chọn\"), \"Mức độ ưu tiên\" (Priority), \"Ngày bắt đầu kiểm tra\" (Start date), \"Ngày kết thúc lịch\" (End date), \"Vị trí đặt tủ cụ thể (tuỳ chọn)\" (Exact location, optional) and \"Bộ tiêu chí kiểm tra\" (Checklist), which starts with six default criteria such as \"🧹 Vệ sinh tủ & ngoại quan sạch sẽ\" and \"🔒 Kiểm tra khóa điện tử & tiếp điểm cửa\" and can be extended with \"Thêm tiêu chí\" (Add criterion). \"KTV phụ trách thiết bị\" (Device technician) is filled in from the cabinet (\"Theo thiết bị\") and cannot be changed here: a schedule is always carried out by the technician in charge of the device. \"Tạo kế hoạch\" (Create plan) shows \"Đã thiết lập kế hoạch kiểm tra định kỳ thành công.\" (Plan created) and the technician is notified with \"Lịch kiểm tra mới\" (New inspection schedule). In the example the admin creates \"Kiểm tra định kỳ tủ Crescent Mall hằng tuần\" (weekly inspection of the Crescent Mall cabinet), every 7 days from 07/12/2026 to 31/03/2027.",
      "images": [
       "png/admin/wf4-a01-schedule-form.png"
      ],
      "caption": "Locker Inspection Plan Form (admin web)"
     },
     {
-     "text": "In \"Phần Drone\" the form \"Thiết lập Kế hoạch Kiểm tra định kỳ Drone mới\" (Set up a new drone inspection plan) works the same way with \"Thiết bị Drone\" (Drone), \"Vị trí chi tiết / bãi đáp\" (Location / landing pad), \"Bộ tiêu chí an toàn Drone\" (Drone safety checklist) and the button \"Thiết lập Kế hoạch Drone\" (Create drone plan). The yellow notice explains that creating the schedule puts the drone into \"Đang bảo dưỡng\" (Under maintenance), so it takes no flights until its first inspection is recorded as PASSED, and that a drone with an active mission (reserved or flying) cannot get a schedule.",
+     "text": "On \"Bảo trì & sự cố Drone\" the same tab offers \"Thiết lập kế hoạch bảo trì Drone mới\" (New drone maintenance plan): \"Trạm hoạt động (phân bổ theo trạm)\" (Station) narrows the list, \"Thiết bị Drone\" (Drone) lists the drones grouped by station with their state, and the plan name, interval, priority and dates work as for lockers. \"KTV phụ trách thiết bị\" is again taken from the drone, with the note that the schedule is always done by the device's technician and that only an overdue period can be given to another technician. \"Vị trí bãi đáp / Khu vực (tuỳ chọn)\" (Landing pad / area) and \"Bộ tiêu chí kiểm tra\" (5 criteria: airframe, landing gear and propellers; battery, connectors and charging; IMU, compass and positioning sensors; GPS, telemetry and Return-to-Home; no-load motor test) complete the form, and \"Tạo kế hoạch\" saves it.",
      "images": [
       "png/admin/wf4-a03-drone-schedule-form.png"
      ],
-     "caption": "Drone Inspection Plan Form (admin web)"
+     "caption": "Drone Maintenance Plan Form (admin web)"
     },
     {
-     "text": "On the cabinet detail page, tab \"Phụ trách & vị trí\" (Technician & location), the admin picks the technician under \"KTV phụ trách\" (Assigned technician) and clicks \"Lưu\" (Save), so that \"Phiếu sự cố mới của tủ gửi riêng cho Gia Bảo Phạm\" (new tickets of this cabinet go only to Gia Bảo Phạm); \"Vị trí & Tọa độ GPS tủ\" (Cabinet location & GPS) shows the address and coordinates. The cards \"Tổng số ô vật lý\" (Physical boxes), \"Ô trống\" (Empty), \"Đang dùng\" (In use) and \"Ô hỏng\" (Faulty) count the boxes by state.",
+     "text": "On the cabinet detail page, tab \"Phụ trách & vị trí\" (Technician & location), the admin picks the technician under \"KTV phụ trách\" (Assigned technician) and clicks \"Lưu\" (Save), so that \"Phiếu sự cố mới của tủ gửi riêng cho Gia Bảo Phạm\" (new tickets of this cabinet go only to Gia Bảo Phạm); this technician also carries out every periodic schedule of the cabinet. \"Vị trí & Tọa độ GPS tủ\" (Cabinet location & GPS) shows the address and coordinates (blurred in the figure) with \"Chỉnh sửa bản đồ\" (Edit on map), and the cards \"Tổng số ô vật lý\" (Physical boxes), \"Ô trống\" (Empty), \"Đang dùng\" (In use) and \"Ô hỏng\" (Faulty) count the boxes by state.",
      "images": [
       "png/admin/wf4-a04-locker-detail.png"
      ],
      "caption": "Cabinet Detail – Technician and Location (admin web)"
     },
     {
-     "text": "On \"Chi tiết LR-DRN-08\" (Drone detail) the badge \"Đang bảo trì\" (Under maintenance) and \"Trạng thái nhiệm vụ: Đang bảo trì\" (Mission state) show that the drone waits for its first inspection; the admin sets the drone technician in \"KTV phụ trách\" and the station in \"Trạm/Kiosk của Drone\" (Drone station), each with \"Lưu\". The block \"Thao tác quản trị\" (Admin actions) offers \"Đổi mã\" (Change code), \"Cập nhật pin\" (Update battery) and \"Xoá Drone\" (Delete drone), and \"Bộ điều khiển & Thiết bị phần cứng\" (Controller & hardware) links a Raspberry Pi with \"Gán bộ điều khiển Pi\" (Assign Pi controller).",
+     "text": "On \"Chi tiết LR-DRN-08\" (Drone detail) the admin sets the drone technician in \"KTV phụ trách\" (\"Phiếu sự cố mới của Drone gửi riêng cho Quốc Huy Đặng\", new tickets of the drone go only to Quốc Huy Đặng) and the station in \"Trạm/Kiosk của Drone\" (Drone station), each with \"Lưu\"; \"Thông tin Drone\" (Drone information) shows the last charge and \"Trạng thái nhiệm vụ\" (Mission state). \"Thao tác quản trị\" (Admin actions) offers \"Đổi mã\" (Change code), \"Cập nhật pin\" (Update battery) and \"Xoá Drone\" (Delete drone), and \"Bộ điều khiển & Thiết bị phần cứng\" (Controller & hardware) links a Raspberry Pi with \"Gán bộ điều khiển Pi\" (Assign Pi controller).",
      "images": [
       "png/admin/wf4-a05-drone-detail.png"
      ],
@@ -65,7 +65,7 @@
      "caption": "Location Access Notice (technician)"
     },
     {
-     "text": "The header card shows \"NGOÀI CA\" (Off shift) with \"GPS đã tắt · Vào ca để kích hoạt vị trí\" (GPS off – start the shift to enable location) and the button \"Vào ca\" (Start shift). After \"Vào ca\" the card shows \"ĐANG TRONG CA\" (On shift) with \"GPS: Hoạt động (±10m) · Vừa xong\" (GPS active, just now), the target icon \"Cập nhật lại GPS\" (Refresh GPS) and the button \"Hết ca\" (End shift).",
+     "text": "The header card shows \"NGOÀI CA\" (Off shift) with \"GPS đã tắt · Vào ca để kích hoạt vị trí\" (GPS off – start the shift to enable location) and the button \"Vào ca\" (Start shift). After \"Vào ca\" the card shows \"ĐANG TRONG CA\" (On shift) with \"GPS: Hoạt động\" (GPS active) and the time of the last fix, the target icon \"Cập nhật lại GPS\" (Refresh GPS) and the button \"Hết ca\" (End shift). The tiles above count \"Chờ xử lý\" (Waiting), \"Đang làm\" (In progress), \"Định kỳ\" (Periodic) and \"Trạm tủ\" (Cabinets).",
      "images": [
       "png/wf4/s02-ktv-off-shift.png",
       "png/wf4/s03-ktv-on-shift.png"
@@ -73,14 +73,14 @@
      "caption": "Off Shift and On Shift (locker technician)"
     },
     {
-     "text": "The drone technician's home has the tabs \"Điều phối\" (Dispatch), \"Đội bay\" (Fleet), \"Sự cố\" (Incidents), \"Việc của tôi\" (My jobs), \"Định kỳ\" (Periodic) and \"Công cụ bay\" (Flight tools). The round GPS icon of the shift card opens \"Đang trong ca làm việc\" (On shift) with the coordinates, accuracy and last update under \"THÔNG TIN GPS THIẾT BỊ\" (Device GPS info) and the buttons \"Mở Google Maps\" (Open Google Maps) and \"Cập nhật GPS\" (Update GPS).",
+     "text": "The drone technician's home has the tabs \"Điều phối\" (Dispatch), \"Đội bay\" (Fleet), \"Sự cố\" (Incidents), \"Việc của tôi\" (My jobs), \"Định kỳ\" (Periodic) and \"Công cụ bay\" (Flight tools); once on shift the dispatch tab says \"Đang trong ca · nhận việc lấy hàng\" (On shift – taking pickup jobs). The round GPS icon of the shift card opens \"Đang trong ca làm việc\" (On shift) with the coordinates (blurred in the figure), accuracy and last update under \"THÔNG TIN GPS THIẾT BỊ\" (Device GPS info), the buttons \"Xem trên bản đồ\" (View on the map, inside the app) and \"Cập nhật GPS\" (Update GPS), and the privacy note that location is read only during the shift.",
      "images": [
       "png/wf4/s04-drone-shift-gps.png"
      ],
      "caption": "Shift GPS Information (drone technician)"
     },
     {
-     "text": "The locker technician is notified when work is assigned and when a schedule falls due (checked every morning at 07:00): the bell opens \"Thông báo\" (Notifications) with items such as \"Lịch kiểm tra mới\" (New inspection schedule), \"Phân công phụ trách tủ\" (Cabinet assigned to you) and \"Lịch kiểm tra định kỳ tới hạn\" (Periodic inspection due), unread items marked with a dot and the buttons \"Đọc tất cả\" (Read all), delete and refresh. The drone technician's header has no bell, so a new drone schedule is found in the \"Định kỳ\" tab (Part E).",
+     "text": "The technician is notified when work is assigned and when a schedule falls due (checked every morning at 07:00): the bell opens \"Thông báo\" (Notifications) with items such as \"Lịch kiểm tra mới\" (New inspection schedule), \"Phiếu sự cố mới cần xử lý\" (New ticket to handle) and \"Lịch kiểm tra định kỳ tới hạn\" (Periodic inspection due), unread items marked with a dot and the buttons \"Đọc tất cả\" (Read all), delete and refresh.",
      "images": [
       "png/wf4/s05-notifications.png"
      ],
@@ -99,7 +99,7 @@
    "heading": "C. Locker technician performs a periodic inspection (mobile app)",
    "steps": [
     {
-     "text": "The locker technician opens the tab \"Định kỳ\" (Periodic) and filters \"Của tôi\" (Mine) or \"Tất cả\" (All) and \"Mọi hạn\" (Any date), \"Đến hạn\" (Due) or \"Sắp tới\" (Upcoming); card #20 shows \"Đến hạn hôm nay\" (Due today), cabinet HCM-Q7-01, \"Hạn: 09:00:00 15/11/2026\" (Due), \"Chu kỳ: Mỗi 7 ngày\" (Every 7 days) and \"Phụ trách\" (Assigned to you). \"Chi tiết\" (Details) opens the plan with priority, time slot, \"KTV phụ trách: Bạn\" (Assigned technician: you), the location in the building, \"Chỉ đường tới tủ\" (Directions to cabinet), \"Lần kiểm tra trước\" (Last inspection) and the button \"Kiểm tra ngay\" (Inspect now).",
+     "text": "The locker technician opens the tab \"Định kỳ\" (Periodic). The note at the top explains the rule: when a schedule is due, tap \"Kiểm tra\" (Inspect) and rate every item; all passed moves the next due date, a failed item opens a ticket for you and the due date moves only when that ticket is completed. \"Lịch được phân công cho bạn\" (Schedules assigned to you), the cabinet filter and the chips \"Tất cả\" (All), \"Đang hiệu lực\" (Active) and \"Chưa bắt đầu\" (Not started) narrow the list, which is grouped by cabinet (\"Tủ Crescent Mall – Tầng trệt · HCM-Q7-01 · 1 lịch\"). The new plan is marked \"MỚI\" (New) with \"Hạn: 07/12/2026\", \"Đến hạn hôm nay\" (Due today) and \"Chu kỳ: Mỗi 7 ngày\" (Every 7 days). \"Chi tiết\" (Details) opens the plan record with the cabinet, address, location in the building, \"Chỉ đường\" (Directions, on the map inside the app), the dates, priority, \"Kỹ thuật viên phụ trách: Bạn (Được giao cho tôi)\" (Technician: you), \"Lần gần nhất\" (Last inspection) and \"Bộ tiêu chí kiểm định\" (Checklist), with the button \"Bắt đầu kiểm tra ngay (Đến hạn)\" (Start inspection now).",
      "images": [
       "png/wf4/s07-periodic-list.png",
       "png/wf4/s08-schedule-detail.png"
@@ -107,28 +107,28 @@
      "caption": "Periodic List and Schedule Detail (locker technician)"
     },
     {
-     "text": "\"Kiểm tra\" (Inspect) or \"Kiểm tra ngay\" opens \"Xác nhận kiểm tra định kỳ\" (Confirm periodic inspection) with the cabinet, \"Chu kỳ: 7 ngày\" (Interval: 7 days), the address and location note, and \"Hạng mục kiểm tra (0/6)\" (Check items) defined by the admin. For each item the technician selects \"Đạt\" (Pass), \"Không đạt\" (Fail) or \"Không áp dụng\" (Not applicable) and may open \"Ghi chú\" (Note).",
+     "text": "\"Kiểm tra\" or the button in the record opens \"Xác nhận kiểm tra định kỳ\" (Confirm periodic inspection) with the cabinet, \"Chu kỳ: 7 ngày\" (Interval: 7 days), the address and location note, and \"Hạng mục kiểm tra (0/6)\" (Check items) defined by the admin. For each item the technician selects \"Đạt\" (Pass), \"Không đạt\" (Fail) or \"Không áp dụng\" (Not applicable) and may add \"Ghi chú\" (Note) and \"Thêm ảnh (tuỳ chọn)\" (Add photo, optional).",
      "images": [
       "png/wf4/s09-checklist.png"
      ],
      "caption": "Inspection Checklist (locker technician)"
     },
     {
-     "text": "When a check fails, for example the electronic lock of box 3 does not release, the technician taps \"Không đạt\"; the item turns red and the field \"Mô tả lỗi phát hiện (tuỳ chọn)\" (Describe the defect, optional) appears. The counter \"Hạng mục kiểm tra (4/6)\" shows how many items have been rated so far.",
+     "text": "When a check fails, for example the electronic lock of box 3 does not release, the technician taps \"Không đạt\"; the item turns red and a text field appears for the defect (\"Khóa điện từ ô 3 không nhả chốt khi mở thử\", the lock of box 3 does not release on a test open). The counter \"Hạng mục kiểm tra (2/6)\" shows how many items have been rated so far.",
      "images": [
       "png/wf4/s10-item-failed.png"
      ],
      "caption": "Checklist Item Marked as Failed (locker technician)"
     },
     {
-     "text": "With every item rated the sheet shows \"Kết quả: KHÔNG ĐẠT — hệ thống sẽ mở phiếu sự cố giao cho bạn. Hạn kiểm tra kế tiếp chỉ dời khi phiếu được hoàn tất.\" (Result: FAILED – a ticket will be opened for you; the next due date moves only when the ticket is completed). Under \"Ô bị hỏng (tuỳ chọn)\" (Faulty box, optional) the technician selects the box (\"Ô #3 · Trống\"), which becomes FAULT and is linked to the ticket, or keeps \"Không gắn ô — sự cố cấp tủ\" (No box – cabinet-level incident), adds \"Mô tả sự cố\" (Incident description), an optional \"Ghi chú biên bản kiểm tra\" (Inspection note) and photos with \"Chụp ảnh\" (camera or \"Chọn ảnh từ thư viện\", up to 10), and taps \"Xác nhận hoàn thành\" (Confirm completion).",
+     "text": "With every item rated the sheet warns \"Hệ thống sẽ tự động mở phiếu sự cố tương ứng cho các tiêu chí chưa đạt sau khi lưu.\" (A ticket is opened automatically for the failed criteria after saving). Under \"Ô bị hỏng (tuỳ chọn)\" (Faulty box, optional) the technician selects the box (\"Ô #3 · Trống\"), which becomes FAULT and is linked to the ticket, or leaves it empty for a cabinet-level ticket; adds \"Mô tả sự cố (tuỳ chọn)\" (Incident description) and \"Ghi chú biên bản kiểm tra (tuỳ chọn)\" (Inspection note), and taps \"Xác nhận hoàn thành\" (Confirm completion).",
      "images": [
       "png/wf4/s11-faulty-box-submit.png"
      ],
      "caption": "Failed Result, Faulty Box and Submit (locker technician)"
     },
     {
-     "text": "The app confirms \"Kiểm tra KHÔNG ĐẠT — đã mở phiếu RPT-55 giao cho bạn. Hạn kế tiếp chỉ dời khi phiếu được hoàn tất.\" (Inspection FAILED – ticket RPT-55 opened and assigned to you) with the shortcut \"Xem việc\" (View job). The schedule keeps its due date 09:00 15/11/2026, and its card shows \"Lần trước KHÔNG ĐẠT · Chờ hoàn tất phiếu RPT-55 trước…\" (Last result FAILED – complete ticket RPT-55 first) and the button \"Xử lý phiếu RPT-55\" (Handle ticket RPT-55) instead of \"Kiểm tra\", so no new inspection can be submitted until the ticket is resolved.",
+     "text": "The app confirms \"Kiểm tra KHÔNG ĐẠT — đã mở phiếu RPT-84 giao cho bạn. Hạn kế tiếp chỉ dời khi phiếu được hoàn tất.\" (Inspection FAILED – ticket RPT-84 opened and assigned to you; the next due date moves only when the ticket is completed) with the shortcut \"Xem việc\" (View job). The schedule keeps its due date 07/12/2026, and its card shows \"Lần trước KHÔNG ĐẠT · Chờ hoàn tất phiếu RPT-84 trước…\" (Last result FAILED – complete ticket RPT-84 first) and the button \"Xử lý phiếu RPT-84\" (Handle ticket RPT-84) instead of \"Kiểm tra\", so no new inspection can be submitted until the ticket is resolved.",
      "images": [
       "png/wf4/s12-fail-submitted.png",
       "png/wf4/s13-schedule-waiting-ticket.png"
@@ -138,24 +138,24 @@
    ]
   },
   {
-   "heading": "D. Repair ticket handled to resolution and re-inspection (locker technician)",
+   "heading": "D. Repair ticket, admin acknowledgement and overdue periods (locker technician and admin)",
    "steps": [
     {
-     "text": "The ticket of the failed inspection is already IN_PROGRESS for the inspecting technician and appears in \"Việc của tôi\" (My jobs) under \"Sự cố đang xử lý\" (Incidents in progress), below the shift overview, rating and SLA warning. The card shows RPT-55, the countdown \"Còn 03:59:07\" (time left), \"Đang xử lý\" (In progress), \"Tủ Crescent Mall – Tầng trệt · Ô 3\", the tag \"Từ kiểm tra định kỳ #20\" (From periodic inspection #20) and the buttons \"Chỉ đường\" (Directions), \"Gia hạn\" (Extend), \"Nghiệm thu\" (Acceptance photos) and \"Hoàn tất\" (Complete).",
+     "text": "The ticket of the failed inspection is already IN_PROGRESS for the inspecting technician. \"Việc của tôi\" (My jobs) lists the schedule under \"Lịch bảo trì định kỳ đến hạn (1)\" (Due periodic schedules) and the ticket under \"Sự cố đang xử lý (1)\" (Incidents in progress): RPT-84 with the countdown \"Còn 03:59:12\" (time left), \"Đang xử lý\" (In progress), \"Tủ Crescent Mall – Tầng trệt · Ô 3\", the tag \"Từ kiểm tra định kỳ #53\" (From periodic inspection #53) and the buttons \"Chỉ đường\" (Directions), \"Gia hạn\" (Extend), \"Xác nhận\" (Confirm on site) and \"Hoàn tất\" (Complete).",
      "images": [
       "png/wf4/s14-my-jobs.png"
      ],
-     "caption": "My Jobs with the Repair Ticket (locker technician)"
+     "caption": "My Jobs with the Due Schedule and Repair Ticket (locker technician)"
     },
     {
-     "text": "Tapping the card, or \"Xử lý phiếu RPT-55\" on the schedule, opens \"Hồ sơ chi tiết phiếu sự cố kỹ thuật\" (Technical incident record) with \"Tạo lúc\" (Created), \"Hạn SLA\" (SLA due, 4 hours later), the cabinet and box and the description written during the inspection. The bottom bar offers \"Kiểm tra ô & Khóa sự cố tại Kiosk\" (Check box & lock incident at the kiosk), \"Nghiệm thu & Hoàn tất xử lý\" (Accept & complete), \"Không đúng mô tả — đóng phiếu & phản hồi\" (Not as described – close & reply), \"Trả lại phiếu về hàng chờ\" (Return to queue), \"Chỉ đường tới tủ\" (Directions) and \"Gia hạn SLA\" (Extend SLA).",
+     "text": "Tapping the card, or \"Xử lý phiếu RPT-84\" on the schedule, opens \"Hồ sơ chi tiết phiếu sự cố kỹ thuật\" (Technical incident record) with \"Tạo lúc\" (Created), \"Hạn SLA\" (SLA due, 4 hours later), the tag \"Từ kiểm tra định kỳ #53\", the cabinet and box with \"Chỉ đường tới tủ\" (Directions), the technician and \"Nội dung ghi nhận bảo trì\" (Maintenance note) written during the inspection, and \"Điều khiển & nhật ký tủ\" (Cabinet control & log, as in WF-03). The bottom bar offers \"Kiểm tra ô & Khóa sự cố tại Kiosk\" (Check box & lock incident at the kiosk), \"Nghiệm thu & Hoàn tất xử lý\" (Accept & complete), \"Không đúng mô tả — đóng phiếu & phản hồi\" (Not as described – close & reply), \"Trả lại phiếu về hàng chờ\" (Return to queue), \"Chỉ đường tới tủ\" and \"Gia hạn SLA\" (Extend SLA).",
      "images": [
       "png/wf4/s15-ticket-detail.png"
      ],
      "caption": "Repair Ticket Detail (locker technician)"
     },
     {
-     "text": "During the repair the technician taps \"Thêm bước xử lý / ghi chú nhanh...\" (Add step / quick note), picks a quick chip such as \"🔧 Thay thế linh kiện\" (Replace part) and completes the note, can attach a photo with the camera icon, and taps send. The entry appears in \"Nhật ký & Lịch sử xử lý của KTV\" (Technician log & history) with the technician's name and time.",
+     "text": "During the repair the technician taps \"Thêm bước xử lý / ghi chú nhanh...\" (Add step / quick note), picks a quick chip such as \"🔧 Thay thế linh kiện\" (Replace part) and completes the note (\"đã thay khóa điện từ mới cho ô 3\", new lock fitted to box 3), can attach a photo with the camera icon, and taps send. The entry appears in \"Nhật ký & Lịch sử xử lý của KTV\" (Technician log & history) with the technician's name and time.",
      "images": [
       "png/wf4/s16-progress-note.png",
       "png/wf4/s17-progress-logged.png"
@@ -163,14 +163,14 @@
      "caption": "Progress Note and Technician Log (locker technician)"
     },
     {
-     "text": "\"Nghiệm thu & Hoàn tất xử lý\" opens \"Nghiệm thu hoàn tất sửa chữa\" (Repair acceptance) with the photo groups \"Trước khi sửa\" (Before repair), \"Trong quá trình sửa\" (During repair) and \"Sau khi xong\" (After repair), \"Ghi chú kỹ thuật & linh kiện\" (Technical note & parts) with quick phrases such as \"Đã thay thế linh kiện khóa điện tử\" (Replaced the electronic lock part) and the switch \"Mở thử ô sau sửa\" (Test-open the box after repair). The business rules require an after-repair photo, so the technician adds at least one under \"Sau khi xong\" (the screen marks it optional) and taps \"Xác nhận & Hoàn tất sửa chữa\" (Confirm & complete repair).",
+     "text": "\"Nghiệm thu & Hoàn tất xử lý\" opens \"Nghiệm thu hoàn tất sửa chữa\" (Repair acceptance) with the photo groups \"Trước khi sửa\" (Before repair, saved as the on-site confirmation photo), \"Trong quá trình sửa\" (During repair) and \"Sau khi xong\" (After repair); each opens \"Chụp ảnh từ máy ảnh\" (Camera) or \"Chọn ảnh từ thư viện (tối đa 10)\" (Library, up to 10). \"Ghi chú kỹ thuật & linh kiện\" (Technical note & parts) can be filled with quick phrases such as \"Đã thay thế linh kiện khóa điện tử\" (Replaced the electronic lock part). The business rules require an after-repair photo, so the technician adds at least one under \"Sau khi xong\" (the screen marks it optional) and taps \"Xác nhận & Hoàn tất sửa chữa\" (Confirm & complete repair). The photos in the figures are synthetic test images.",
      "images": [
       "png/wf4/s18-resolve-sheet.png"
      ],
      "caption": "Repair Acceptance Sheet (locker technician)"
     },
     {
-     "text": "The app shows \"Đã nghiệm thu và hoàn tất sự cố! Ô tủ đã hoạt động lại.\" (Incident accepted and completed – the box works again): the ticket becomes RESOLVED and moves to \"Lịch sử đã hoàn thành\" (Completed history), and box 3 returns to its previous state. Closing the ticket also moves the schedule: card #20 now shows \"Còn 7 ngày nữa đến hạn\" (Due in 7 days) with \"Hạn: 00:47:28 22/11/2026\", 7 days after the ticket was closed, and \"Kiểm tra\" is available again.",
+     "text": "The app shows \"Đã nghiệm thu và hoàn tất sự cố! Ô tủ đã hoạt động lại.\" (Incident accepted and completed – the box works again): the ticket becomes RESOLVED and box 3 returns to service. Closing the ticket also records the inspection period: the schedule card now shows \"Hạn: 14/12/2026\" and \"Còn 7 ngày nữa đến hạn\" (Due in 7 days) with the tag \"Chờ QTV xác nhận\" (Waiting for admin confirmation), and \"Chờ QTV ghi nhận\" (Waiting for the admin) replaces the inspect button.",
      "images": [
       "png/wf4/s19-ticket-resolved.png",
       "png/wf4/s20-schedule-after-ticket.png"
@@ -178,19 +178,54 @@
      "caption": "Ticket Resolved and Schedule Moved (locker technician)"
     },
     {
-     "text": "To confirm the repair the technician inspects the same schedule again with every item \"Đạt\"; the sheet shows \"Kết quả: ĐẠT — hạn kiểm tra kế tiếp dời sang 7 ngày sau.\" (Result: PASSED – next due date moves 7 days later), and the technician adds an optional note and photos and taps \"Xác nhận hoàn thành\". The app answers \"Đã ghi nhận ĐẠT cho \"Kiểm tra định kỳ khóa, cảm biến cửa và nguồn\" — hạn kế tiếp 22/11/2026.\" (PASSED recorded – next due 22/11/2026), counting 7 days from this inspection, and the plan records it as \"Lần kiểm tra trước\" (Last inspection).",
+     "text": "On the admin web the card \"Cần ghi nhận\" (To acknowledge) lists the schedules whose inspection is waiting for the admin, here the Crescent Mall plan with \"Chờ QTV ghi nhận\" (Waiting for the admin) and the button \"Ghi nhận kiểm tra\" (Acknowledge inspection).",
      "images": [
-      "png/wf4/s21-reinspect-all-pass.png",
-      "png/wf4/s22-pass-recorded.png"
+      "png/admin/wf4-a06-to-acknowledge.png"
      ],
-     "caption": "Re-inspection Passed (locker technician)"
+     "caption": "Inspections Waiting for Acknowledgement (admin web)"
     },
     {
-     "text": "Only the assigned technician can submit a schedule: when another locker technician opens schedule #20 from \"Tất cả\" (All), its \"Kiểm tra\" button is greyed out and the detail shows \"KTV phụ trách: Gia Bảo Phạm\" with the disabled button \"Lịch do KTV khác phụ trách\" (Schedule handled by another technician). The server also rejects a result sent by anyone else (\"Chỉ KTV phụ trách lịch mới hoàn tất được lần kiểm tra\", only the assigned technician can complete the inspection), so the schedule stays unchanged.",
+     "text": "\"Ghi nhận kiểm tra\" opens \"Nghiệm thu kiểm tra định kỳ\" (Periodic inspection acceptance) with \"Thông tin chung kế hoạch\" (Plan information), \"KTV kiểm tra\" (Inspecting technician) and the event \"Đã xử lý xong phiếu sự cố liên quan\" (Related ticket resolved) with its reason and the technician's note, and the linked ticket \"Phiếu xử lý sự cố của KTV · RPT-84\" with its status, log and photos; \"Nhật ký\" (Log) and \"Mở phiếu sự cố\" (Open ticket) show the full record.",
      "images": [
-      "png/wf4/s23-other-tech-blocked.png"
+      "png/admin/wf4-a06b-acknowledge-dialog.png"
      ],
-     "caption": "Schedule of Another Technician (locker technician)"
+     "caption": "Inspection Acceptance Dialog – Plan and Linked Ticket (admin web)"
+    },
+    {
+     "text": "In \"Kiểm tra lại từng tiêu chí\" (Check each criterion) every item shows the technician's rating (\"Không đạt\" with the defect for the lock) and the admin confirms \"Đạt\", \"Không đạt\" or \"Không áp dụng\" with an optional note; the header turns to \"Đã xác nhận đủ tất cả tiêu chí\" (All criteria confirmed). After an optional \"Ghi chú nghiệm thu của quản trị viên\" (Admin note) and up to 6 photos, \"Xác nhận ghi nhận kiểm tra\" (Confirm acknowledgement) shows \"Đã ghi nhận kết quả nghiệm thu kiểm tra định kỳ.\" (Inspection result acknowledged).",
+     "images": [
+      "png/admin/wf4-a06c-acknowledge-criteria.png"
+     ],
+     "caption": "Confirming Each Criterion (admin web)"
+    },
+    {
+     "text": "Back in the app the schedule card no longer waits for the admin and shows \"Chưa đến hạn\" (Not due yet) until 14/12/2026.",
+     "images": [
+      "png/wf4/s21-schedule-acknowledged.png"
+     ],
+     "caption": "Schedule After Acknowledgement (locker technician)"
+    },
+    {
+     "text": "When a period is overdue and the device's technician cannot do it (on leave, not responding), the admin uses \"Đổi KTV\" on that schedule. \"Đổi KTV cho kỳ kiểm tra quá hạn\" (Change technician for the overdue period) explains that the schedule's technician stays the device's technician and only this period is given to someone else, who can see only the latest inspection and their own. The admin picks \"KTV thực hiện kỳ này\" (Technician for this period), adds an optional reason and taps \"Giao kỳ này\" (Assign this period); the page confirms that later periods stay with the device's technician, who is told who took this one.",
+     "images": [
+      "png/admin/wf4-a02b-change-tech-overdue.png"
+     ],
+     "caption": "Change Technician for an Overdue Period (admin web)"
+    },
+    {
+     "text": "The substitute sees the schedule under \"Kỳ được giao kiểm tra thay (1)\" (Periods assigned to you as a substitute) with the tag \"Kiểm tra thay 1 lần\" (Substitute, once), \"Quá hạn 3 ngày\" (3 days overdue) and the note that later periods stay with Minh Khoa Trương, and taps \"Kiểm tra\" (Inspect).",
+     "images": [
+      "png/wf4/s23-substitute-period.png"
+     ],
+     "caption": "Period Assigned as a Substitute (locker technician)"
+    },
+    {
+     "text": "The substitute inspects the period as in Part C, here with every item \"Đạt\" (5/5). The app answers \"Đã ghi nhận ĐẠT cho \"Kiểm tra định kỳ hệ thống tủ & cảm biến HCM-Q1-01\" — hạn kế tiếp 21/12/2026.\" (PASSED recorded – next due 21/12/2026), the period leaves the substitute's list and the next period belongs to the device's technician again. Only the device's technician, or the substitute for that one period, can submit a result.",
+     "images": [
+      "png/wf4/s22-substitute-checklist.png",
+      "png/wf4/s22b-substitute-pass-recorded.png"
+     ],
+     "caption": "Substitute Inspection Passed (locker technician)"
     }
    ]
   },
@@ -198,7 +233,7 @@
    "heading": "E. Drone technician inspects and maintains a drone (mobile app)",
    "steps": [
     {
-     "text": "The drone technician opens \"Định kỳ\" (Periodic), which can be searched (\"Tìm lịch, mã Drone, KTV phụ trách...\") and filtered by \"Tất cả\" (All), \"Đến hạn\" (Due), \"Sắp tới\" (Upcoming) and priority; the card \"Kiểm tra định kỳ cánh quạt, pin và cảm biến\" shows \"Drone LR-DRN-08\", \"Mỗi 14 ngày\" (Every 14 days), \"Hạn: 15/11/2026\" and the technician. \"Chi tiết\" opens plan #21 (\"Định kỳ Drone\", \"Đến hạn hôm nay\", \"KTV phụ trách: Bạn\", the landing pad and \"Chỉ đường tới trạm Drone\" (Directions to the drone station)) with the button \"Kiểm tra ngay\" (Inspect now).",
+     "text": "The drone technician opens \"Định kỳ\" (Periodic). The note says that drone schedules are created by the admin and that a failed item sets the drone to fault and opens a ticket. The list can be searched (\"Tìm lịch, mã Drone, KTV phụ trách...\"), filtered by \"Tất cả\" (All), \"Đang hiệu lực\" (Active), \"Chưa bắt đầu\" (Not started), drone and priority, sorted by \"Hạn gần nhất\" (Nearest due), and grouped by drone (\"Drone LR-DRN-08 · Tủ Nhà Văn hóa Sinh viên ĐHQG · 1 lịch\"). The card \"Bảo dưỡng định kỳ khung cánh & hiệu chuẩn bay LR-DRN-08\" shows \"Ưu tiên cao\" (High priority), \"Mỗi 14 ngày\" (Every 14 days), \"Hạn: 05/12/2026\" with \"Quá hạn 2 ngày\" (2 days overdue), \"Kết thúc\" (End) and \"Lần gần nhất\" (Last done), with \"Chi tiết\" (Details) and \"Kiểm tra ngay\" (Inspect now). The record \"Định kỳ Drone\" shows the landing pad with \"Chỉ đường\" (Directions, inside the app), the dates, priority, \"Kỹ thuật viên phụ trách: Bạn (Được giao cho tôi)\" and the checklist, with \"Bắt đầu kiểm tra ngay (Đến hạn)\" (Start inspection now).",
      "images": [
       "png/wf4/s24-drone-periodic-list.png",
       "png/wf4/s25-drone-schedule-detail.png"
@@ -206,14 +241,14 @@
      "caption": "Drone Periodic List and Schedule Detail (drone technician)"
     },
     {
-     "text": "The drone checklist \"Hạng mục kiểm tra (5/5)\" covers the airframe, landing gear and propellers, battery and connectors, IMU and compass calibration, GPS and Return-to-Home, and a no-load motor test. The technician marks each item \"Đạt\" (Pass) and may type a note, for example \"Pin 82%, đầu nối sạch, không phồng\" (Battery 82 %, connectors clean, no swelling).",
+     "text": "The drone checklist \"Hạng mục kiểm tra (5/5)\" covers the carbon frame, landing gear and propeller balance; the LiPo battery, cell voltage, connectors and charging port; IMU, compass and obstacle sensors; GPS, telemetry and Return-to-Home; and a no-load motor test with the release mechanism. The technician marks each item \"Đạt\" (Pass) and may add a note or photo per item.",
      "images": [
       "png/wf4/s26-drone-checklist.png"
      ],
      "caption": "Drone Inspection Checklist (drone technician)"
     },
     {
-     "text": "The sheet shows \"Kết quả: ĐẠT — hạn kiểm tra kế tiếp dời sang 14 ngày sau.\" (Result: PASSED – next due date moves 14 days later); the technician adds a note and a photo under \"Ảnh minh chứng hiện trường\" (Site evidence photos) and taps \"Xác nhận hoàn thành\" (Confirm completion). The app shows \"Đã ghi nhận bảo trì ĐẠT và cập nhật chu kỳ tiếp theo.\" (Maintenance recorded as PASSED and next cycle updated), the card shows \"Hạn: 29/11/2026\" and \"Lần trước: 15/11/2026\" (Last done), and LR-DRN-08 leaves MAINTENANCE and returns to IDLE (\"Sẵn sàng\", Ready).",
+     "text": "Below the checklist the technician writes \"Ghi chú biên bản kiểm tra\" (Inspection note), for example \"Pin cân bằng cell, cánh quạt không nứt, chạy thử động cơ ổn định\" (cells balanced, no cracked propeller, motors run smoothly), and taps \"Xác nhận hoàn thành\" (Confirm completion). The app shows \"Đã ghi nhận bảo trì ĐẠT và cập nhật chu kỳ tiếp theo.\" (Maintenance recorded as PASSED and next cycle updated); the card now shows \"Hạn: 21/12/2026\", \"Còn 14 ngày nữa đến hạn\" (Due in 14 days), \"Lần gần nhất: 07/12/2026\" and \"Chờ QTV xác nhận\", and waits for the admin's acknowledgement as in Part D.",
      "images": [
       "png/wf4/s27-drone-pass-result.png",
       "png/wf4/s28-drone-pass-recorded.png"
@@ -221,12 +256,12 @@
      "caption": "Drone Inspection Passed (drone technician)"
     },
     {
-     "text": "If any drone item is marked \"Không đạt\" (Fail), the system sets the drone to FAULT (\"Lỗi\"), opens a drone ticket that is handled as in Part F, and still moves the next due date forward. The drone takes no deliveries until that ticket is resolved.",
+     "text": "If any drone item is marked \"Không đạt\" (Fail), the system sets the drone to FAULT (\"Lỗi\"), opens a drone ticket assigned to the inspecting technician and handled as in Part F. As for lockers, the due date stays and the schedule cannot be inspected again until that ticket is resolved; the drone takes no deliveries until then.",
      "images": [],
      "caption": ""
     },
     {
-     "text": "In \"Đội bay\" (Fleet) the technician sees the drones in their charge with status, station, battery and technician (an open drop incident is shown in red), followed by \"Drone chưa có KTV phụ trách\" (Drones without a technician) marked \"Chưa nhận\" (Not taken), which must be taken over first. Tapping LR-DRN-08 (\"Pin 82% · bạn đang phụ trách\", you are in charge) opens \"Nhả phụ trách\" (Release), \"Đổi trạng thái\" (Change status), \"Cập nhật pin %\" (Update battery %) and \"Nhật ký bảo trì\" (Maintenance log).",
+     "text": "In \"Đội bay\" (Fleet) the technician sees the drones in their charge with status, station, battery and technician, followed by \"Drone chưa có KTV phụ trách\" (Drones without a technician), which must be taken over first; the note explains that the battery updates from telemetry and otherwise shows the last value entered. Tapping LR-DRN-08 (\"Pin 95% · bạn đang phụ trách\", you are in charge) opens \"Nhả phụ trách\" (Release), \"Đổi trạng thái\" (Change status), \"Cập nhật pin %\" (Update battery %), \"Lịch sử chuyến bay\" (Flight history) and \"Nhật ký bảo trì\" (Maintenance log).",
      "images": [
       "png/wf4/s29-fleet-list.png",
       "png/wf4/s30-drone-actions.png"
@@ -234,7 +269,7 @@
      "caption": "Fleet and Drone Actions (drone technician)"
     },
     {
-     "text": "\"Cập nhật pin %\" asks for \"Pin còn lại (0-100)\" (Remaining battery) and saves with \"Lưu\" (Save). \"Nhật ký bảo trì · LR-DRN-08\" lists manual entries and automatic ones such as \"Đồng bộ trạng thái IDLE → MAINTENANCE\" (schedule created), \"Đồng bộ trạng thái MAINTENANCE → IDLE\" (inspection passed) and \"Cập nhật pin 95%\", and the technician adds an entry in \"Thêm bước xử lý / ghi chú...\" (Add a step / note) and taps send.",
+     "text": "\"Cập nhật pin %\" asks for \"Pin còn lại (0-100)\" (Remaining battery) and saves with \"Lưu\" (Save). \"Nhật ký bảo trì · LR-DRN-08\" lists manual entries and automatic ones such as \"Đồng bộ trạng thái IDLE → MAINTENANCE\" and \"Đồng bộ trạng thái MAINTENANCE → IDLE\", \"Chuyển trạng thái IDLE → CHARGING\" and the new \"Cập nhật pin 98%\"; the technician adds an entry in \"Thêm bước xử lý / ghi chú...\" (Add a step / note) and taps send.",
      "images": [
       "png/wf4/s31-battery-update.png",
       "png/wf4/s32-maintenance-log.png"
@@ -242,7 +277,7 @@
      "caption": "Battery Update and Maintenance Log (drone technician)"
     },
     {
-     "text": "\"Đổi trạng thái\" opens \"Đổi trạng thái drone\" (Change drone status) with \"Sẵn sàng\" (Ready), \"Đang sạc\" (Charging), \"Đang bảo trì\" (Under maintenance) and \"Lỗi\" (Fault); the technician selects one, for example \"Đang sạc\" while charging and \"Sẵn sàng\" afterwards, taps \"Xác nhận\" (Confirm) and sees \"Đã đổi trạng thái drone\" (Drone status changed). Choosing \"Lỗi\" requires a reason and opens a drone ticket, \"Sẵn sàng\" is refused while a ticket for the drone is still open, and a flying drone cannot be set to \"Lỗi\" directly.",
+     "text": "\"Đổi trạng thái\" opens \"Đổi trạng thái drone\" (Change drone status) with \"Sẵn sàng\" (Ready), \"Đang sạc\" (Charging), \"Đang bảo trì\" (Under maintenance) and \"Lỗi\" (Fault); the technician selects one, for example \"Đang sạc\" while charging and \"Sẵn sàng\" afterwards, and taps \"Xác nhận\" (Confirm). Choosing \"Lỗi\" requires a reason and opens a drone ticket, \"Sẵn sàng\" is refused while a ticket for the drone is still open, and a flying drone cannot be set to \"Lỗi\" directly.",
      "images": [
       "png/wf4/s33-change-status.png"
      ],
@@ -254,30 +289,39 @@
    "heading": "F. Drone ticket handled to resolution (drone technician)",
    "steps": [
     {
-     "text": "Drone tickets appear in \"Sự cố\" (Incidents) with the banner \"Có 1 sự cố Drone đang chờ tiếp nhận xử lý.\" (1 drone incident waiting), the filters \"Tất cả\" (All), \"Chờ nhận\" (Waiting), \"Đang xử lý\" (In progress) and \"Hoàn tất\" (Completed), and the groups \"Gửi trực tiếp cho bạn\" (Sent directly to you) and \"Hàng đợi kỹ thuật chung\" (Shared queue); a ticket from a failed drone inspection appears in the same way. The technician taps \"Nhận xử lý\" (Accept) on RPT-800056 \"Cánh quạt nứt\" (Cracked propeller, LR-DRN-09) and confirms \"Xác nhận nhận việc\" (Confirm taking the job), and the ticket moves from \"Mới\" (New, OPEN) to \"Đang xử lý\" (IN_PROGRESS).",
+     "text": "A drone ticket comes from a failed drone inspection, a fault set by a technician, or the admin's \"Tạo báo cáo sự cố Drone\" (Create drone incident report) on \"Bảo trì & sự cố Drone\": the admin selects \"Drone gặp sự cố\" (Drone), enters \"Tiêu đề sự cố\" (Title) and \"Mô tả và nguyên nhân ghi nhận\" (Description), may attach up to 10 photos and taps \"Tạo báo cáo sự cố\"; the ticket opens as waiting and the drone goes into the incident state. In the example the admin reports \"Cánh quạt số 3 nứt chân\" (Propeller 3 cracked at the root) on LR-DRN-03.",
+     "images": [
+      "png/admin/wf4-a10-drone-report-form.png"
+     ],
+     "caption": "Create Drone Incident Report (admin web)"
+    },
+    {
+     "text": "Drone tickets appear in \"Sự cố\" (Incidents) with the banner \"Có 1 sự cố Drone đang chờ tiếp nhận xử lý.\" (1 drone incident waiting), a search box, the filters \"Tất cả\" (All), \"Chờ nhận\" (Waiting), \"Đang xử lý\" (In progress) and more, and the groups \"Gửi trực tiếp cho bạn\" (Sent directly to you, because the technician is in charge of the drone) and \"Hàng đợi kỹ thuật chung\" (Shared queue). The technician taps \"Nhận xử lý\" (Accept) on RPT-85 and confirms \"Xác nhận nhận việc\" (Confirm taking the job); the app shows \"Đã nhận xử lý phiếu Drone RPT-85\" and the ticket moves from \"Mới\" (New, OPEN) to \"Đang xử lý\" (IN_PROGRESS).",
      "images": [
       "png/wf4/s34-drone-incidents.png",
-      "png/wf4/s35-accept-confirm.png"
+      "png/wf4/s35-accept-confirm.png",
+      "png/wf4/s35b-drone-accepted.png"
      ],
      "caption": "Drone Incident List and Accept Dialog (drone technician)"
     },
     {
-     "text": "\"Cập nhật xử lý\" (Update handling) opens \"Hồ sơ chi tiết phiếu sự cố kỹ thuật Drone\" (Drone incident record) with \"Mô tả hiện trường\" (Site description), \"Ảnh hồ sơ theo giai đoạn\" (Photos by stage) and \"Nhật ký & lịch sử xử lý của KTV\" (Technician log). \"Thêm bước xử lý / ảnh tiến độ\" (Add step / progress photo) opens a form where the technician adds photos with \"Thêm ảnh\" (Add photo), types what was checked or repaired and taps \"Lưu nhật ký\" (Save log).",
+     "text": "\"Cập nhật xử lý\" (Update handling) opens \"Hồ sơ chi tiết phiếu sự cố kỹ thuật Drone\" (Drone incident record) with \"Thông tin sự cố\" (Drone, station, reporter, technician, \"Hạn SLA\", \"Gia hạn SLA\" count and creation time), \"Mô tả hiện trường\" (Site description), \"Ảnh hồ sơ theo giai đoạn\" (Photos by stage) and \"Nhật ký & lịch sử xử lý của KTV\" (Technician log). \"Thêm bước xử lý / ảnh tiến độ\" (Add step / progress photo) opens a form where the technician adds photos with \"Thêm ảnh\" (Add photo), types what was checked or repaired and taps \"Lưu nhật ký\" (Save log); the entry appears in the log. The reporter's name is blurred in the figure.",
      "images": [
       "png/wf4/s36-drone-ticket-detail.png",
-      "png/wf4/s37-drone-add-step.png"
+      "png/wf4/s37-drone-add-step.png",
+      "png/wf4/s37b-drone-step-logged.png"
      ],
      "caption": "Drone Ticket Detail and Progress Step (drone technician)"
     },
     {
-     "text": "If more time is needed, \"Gia hạn SLA (0/2)\" (Extend SLA) opens \"Gia hạn SLA · RPT-800056\", where the technician chooses 2 to 24 hours and must enter \"Lý do gia hạn\" (Extension reason) before tapping \"Gia hạn\" (Extend); a ticket can be extended at most twice and each extension is written to the ticket log. \"Trả lại phiếu\" (Return ticket) sends the ticket back to the queue with a reason, and a technician holding several tickets past their SLA sees \"SLA: Hạn chế nhận việc\" (Restricted from taking jobs) and cannot accept new ones.",
+     "text": "If more time is needed, \"Gia hạn SLA (0/2)\" (Extend SLA) opens \"Gia hạn SLA · RPT-85\", where the technician chooses 2, 4, 8, 12 or 24 hours and must enter \"Lý do gia hạn\" (Extension reason) before tapping \"Gia hạn\" (Extend); a ticket can be extended at most twice and each extension is written to the ticket log (\"[GIA HẠN SLA] KTV gia hạn thêm +4 giờ (lần 1/2)\"). \"Trả lại phiếu\" (Return ticket) sends the ticket back to the queue with a reason, and a technician holding several tickets past their SLA sees \"SLA: Hạn chế nhận việc\" (Restricted from taking jobs) and cannot accept new ones.",
      "images": [
       "png/wf4/s38-sla-extend.png"
      ],
      "caption": "SLA Extension Dialog (drone technician)"
     },
     {
-     "text": "\"Nghiệm thu & hoàn tất sự cố\" (Accept and close incident) opens \"Nghiệm thu sự cố Drone\" (Drone incident acceptance), where the technician writes \"Kết quả khắc phục\" (Repair result), adds photos under \"Ảnh trong quá trình sửa\" (During repair) and \"Ảnh sau khi sửa xong\" (After repair) and taps \"Xác nhận hoàn tất\" (Confirm completion). The ticket shows \"Đã xong\" (Done, RESOLVED) with the photos by stage and the log entry \"[NGHIỆM THU THÀNH CÔNG]\" (Acceptance successful), and the drone returns to IDLE unless another ticket or its first inspection is still pending.",
+     "text": "\"Nghiệm thu & hoàn tất sự cố\" (Accept and close incident) opens \"Nghiệm thu sự cố Drone\" (Drone incident acceptance), where the technician writes \"Kết quả khắc phục\" (Repair result), can add photos under \"Ảnh trong quá trình sửa\" (During repair) and \"Ảnh sau khi sửa xong\" (After repair), both optional, and taps \"Xác nhận hoàn tất\" (Confirm completion). The ticket shows \"Đã xong\" (Done, RESOLVED) with the log entries of the repair step, the SLA extension and \"[NGHIỆM THU THÀNH CÔNG]\" (Acceptance successful), and the drone returns to IDLE unless another ticket is still open.",
      "images": [
       "png/wf4/s39-drone-resolve.png",
       "png/wf4/s40-drone-resolved-log.png"
@@ -290,21 +334,21 @@
    "heading": "G. Admin monitors maintenance (admin web)",
    "steps": [
     {
-     "text": "In \"Bảo trì, sự cố thiết bị\" (Maintenance & device incidents) the tab \"Sự cố Kiosk\" (Locker incidents) shows the ticket counters, a warning for tickets past their SLA and the ticket list, filtered by keyword, technician, cabinet, time and status. Searching \"Crescent\" shows RPT-55 with the tag \"Từ kiểm tra định kỳ\" (From periodic inspection), the status \"Đã hoàn tất\" (Completed), the technician Gia Bảo Phạm and the photos he attached; \"Nhật ký\" (Log) opens the handling record.",
+     "text": "On \"Bảo trì & sự cố tủ\" the tab \"Sự cố Kiosk\" (Locker incidents) shows the counters \"Sự cố đang mở\" (Open), \"Phiếu mới mở\" (New), \"Đang xử lý\" (In progress) and \"Đã hoàn tất\" (Completed), a warning for tickets past their SLA with \"Xem phiếu quá hạn SLA\" (View overdue tickets), and the ticket list, filtered by keyword, technician, cabinet, time and status chips. Searching \"RPT-84\" shows the ticket with \"Đã hoàn tất\" (Completed), \"Từ kiểm tra định kỳ\" (From periodic inspection), \"KTV: Gia Bảo Phạm\", the box and the description; \"Nhật ký\" (Log) opens the handling record.",
      "images": [
       "png/admin/wf4-a08-tickets-kiosk.png"
      ],
-     "caption": "Locker Incident Tickets from Inspections (admin web)"
+     "caption": "Locker Incident Ticket from an Inspection (admin web)"
     },
     {
-     "text": "The tab \"Sự cố Drone\" (Drone incidents) works the same way for drones and also offers \"Tạo báo cáo sự cố Drone\" (Create drone incident report). Filtering on LR-DRN-09 shows RPT-800056 \"Cánh quạt nứt\" (Cracked propeller) completed by Quốc Huy Đặng with the reporter's photo, the progress photo and the after-repair photo.",
+     "text": "\"Bảo trì & sự cố Drone\" works the same way for drones, with the tab \"Sự cố Drone\" (Drone incidents) and \"Tạo báo cáo sự cố Drone\". Searching \"LR-DRN-03\" shows RPT-85 \"Cánh quạt số 3 nứt chân\" with \"Đã hoàn tất\", \"KTV: Quốc Huy Đặng\" and \"KTV đã xử lý xong\" (Technician finished), followed by the photo groups of the ticket.",
      "images": [
       "png/admin/wf4-a09-tickets-drone.png"
      ],
      "caption": "Drone Incident Tickets (admin web)"
     },
     {
-     "text": "The page \"Quản lý Drone\" (Drone management) counts drones by status and filters them with chips such as \"Sẵn sàng\" (Ready), \"Đang bay\" (Flying), \"Bảo trì\" (Maintenance) and \"Lỗi\" (Fault). After the passed inspection LR-DRN-08 is back under \"Sẵn sàng\" with 95 % battery and its responsible technician Quốc Huy Đặng; each card offers \"Chi tiết\" (Details), \"Bảo trì\" (Maintenance) and \"Xóa\" (Delete).",
+     "text": "The page \"Quản lý Drone\" (Drone management, menu \"Đội bay\") counts drones in \"Tổng\" (Total), \"Sẵn sàng\" (Ready), \"Đang sạc\" (Charging) and \"Lỗi\" (Fault) and filters them with the chips \"Tất cả\", \"Sẵn sàng\", \"Đang sạc\", \"Đã giữ\" (Reserved), \"Đang bay\" (Flying), \"Bảo trì\" (Maintenance) and \"Lỗi\". Each card shows the station, battery and \"Phụ trách\" (Technician; names of non-demo accounts are blurred) with \"Chi tiết\" (Details), \"Bảo trì\" (Maintenance) and \"Xóa\" (Delete).",
      "images": [
       "png/admin/wf4-a07-drones.png"
      ],
@@ -316,12 +360,73 @@
    "heading": "H. Locker technician checks the cabinet's IoT controller (mobile app)",
    "steps": [
     {
-     "text": "In \"Thiết bị IoT\" (IoT devices) the locker technician sees the controllers of the cabinets in their charge by MAC address, with the cabinet, \"Tín hiệu cuối\" (Last signal) and \"Online\" or \"Offline\". Tapping the controller of HCM-Q7-01 shows \"Mã thiết bị\" (Device ID), \"Kết nối: Trực tuyến\" (Connection: online), the buttons \"Khởi động lại bộ điều khiển\" (Restart controller), \"Đánh dấu mất kết nối\" (Mark disconnected) and \"Đánh dấu lỗi\" (Mark faulty), and \"Nhật ký hoạt động\" (Activity log) with reconnect events, board model and firmware.",
+     "text": "In \"Thiết bị IoT\" (IoT devices) the locker technician sees the controllers of the cabinets in their charge by MAC address, with the cabinet, \"Tín hiệu cuối\" (Last signal) and \"Online\" or \"Offline\"; the note explains that the state is computed by the server from the last signal. Tapping the controller of HCM-Q7-01 shows \"Mã thiết bị\" (Device ID), the cabinet, \"Tín hiệu cuối\", \"Kết nối: Trực tuyến\" (Connection: online), the buttons \"Khởi động lại bộ điều khiển\" (Restart controller), \"Đánh dấu mất kết nối\" (Mark disconnected) and \"Đánh dấu lỗi\" (Mark faulty), and \"Nhật ký hoạt động\" (Activity log) with reconnect events, board model and firmware.",
      "images": [
       "png/wf4/s41-iot-devices.png",
       "png/wf4/s42-iot-device-detail.png"
      ],
      "caption": "IoT Devices and Device Detail (locker technician)"
+    }
+   ]
+  },
+  {
+   "heading": "I. Install and commission a new cabinet (admin web, kiosk, locker technician app)",
+   "steps": [
+    {
+     "text": "A new cabinet is not shown to customers until it has been installed and approved. On the cabinet detail page the admin opens the tab \"Lắp đặt\" (Installation) and creates the installation record: \"KTV lắp đặt\" (installing technician), \"Lịch lắp đặt\" (installation time), \"Liên hệ hiện trường\" (site contact), \"Nguồn điện\" (power source), \"Mạng\" (network: WIFI, 4G or LAN), the cabinet model and serial and a note. Saving sets the cabinet to PLANNED, makes the installer its responsible technician and notifies the technician. The record is refused while a box of the cabinet still holds an order. The same tab later shows the checklist \"Checklist nghiệm thu (n/8)\", who confirmed each step (\"KTV xác nhận\" by the technician or \"Hệ thống kiểm\" by the system) and the installation photos.",
+     "images": [
+      "rp3/srs-assets/admin-web/a04e-locker-installation.png"
+     ],
+     "caption": "Installation Tab of a Cabinet (admin web)"
+    },
+    {
+     "text": "The technician opens \"Lắp đặt tủ\" (Cabinet installation) with the wrench icon in the header or the banner \"Bạn có n hồ sơ lắp đặt tủ đang mở\" (You have n open installation records). The chips \"Đang mở\" (Open) and \"Đã hoàn tất\" (Completed) filter the records; each card shows the status \"Chờ lắp đặt\" (Waiting), \"Đang lắp đặt\" (Installing) or \"Chờ duyệt\" (Waiting for approval), the installation time and the progress \"n/8 bước đã xong\". A waiting record shows the site information with \"Gọi\" (Call) for the site contact and the hint \"Đến hiện trường rồi bấm Bắt đầu lắp đặt\" (Go to the site, then tap Start installation); on site the technician taps \"Bắt đầu lắp đặt\" and the cabinet becomes INSTALLING.",
+     "images": [
+      "rp3/srs-assets/mobile-kiosk-technician/k18-installation-list.png",
+      "rp3/srs-assets/mobile-kiosk-technician/k18b-installation-scheduled.png"
+     ],
+     "caption": "Installation Records and Waiting Record (locker technician)"
+    },
+    {
+     "text": "The Raspberry Pi of the new cabinet does not belong to any cabinet yet, so its kiosk shows \"Bộ điều khiển chưa gán vào tủ\" (Controller not assigned to a cabinet) with a QR code, the MAC address below it and the IP and firmware. On the step \"Gán bộ điều khiển & cài sơ đồ ô\" (Assign the controller and install the box layout) the technician taps \"Gán bộ điều khiển\" (Assign controller) and \"Quét QR\" (Scan QR) to scan that code; if the camera cannot read it, \"Chọn trong danh sách\" (Choose from the list) shows the online controllers that are free, to be matched with the MAC under the QR. The app confirms \"Đã gán — tủ đang cài sơ đồ ô và mở thử từng ô\" (Assigned – the cabinet is installing the box layout and test-opening every box); the kiosk then switches to the customer screen by itself.",
+     "images": [
+      "rp3/srs-assets/kiosk/k03-controller-setup-qr.png"
+     ],
+     "caption": "Controller Pairing Screen (kiosk)",
+     "more": [
+      {
+       "images": [
+        "rp3/srs-assets/mobile-kiosk-technician/k18f-controller-pairing.png",
+        "rp3/srs-assets/mobile-kiosk-technician/k18g-controller-candidates.png"
+       ],
+       "caption": "Pair the Controller by QR or from the List (locker technician)"
+      }
+     ]
+    },
+    {
+     "text": "Steps marked \"Hệ thống tự kiểm từ dữ liệu tủ\" (Checked by the system from cabinet data) cannot be ticked by hand: the network, the controller, the hardware configuration applied by the admin, the box test and the lid pass only when the cabinet reports them. On \"Mở thử từng ô\" (Test every box) the technician taps each box chip, or \"Mở thử lần lượt các ô chưa đạt\" (Test the remaining boxes in turn), checks that the door springs open and closes it; a chip turns green only after the cabinet confirms the open. On \"Thử nắp trượt / bãi đáp\" the technician uses \"Mở nắp\" (Open lid) and \"Đóng nắp\" (Close lid), or \"Không áp dụng\" (Not applicable) with a reason for a cabinet without a landing pad.",
+     "images": [
+      "rp3/srs-assets/mobile-kiosk-technician/k18c-installation-checklist.png",
+      "rp3/srs-assets/mobile-kiosk-technician/k18d-installation-box-test.png"
+     ],
+     "caption": "Site Information, Checklist and Box Test (locker technician)"
+    },
+    {
+     "text": "\"Lắp đặt cố định & cấp điện\" (Mounting and power) and \"Màn hình kiosk hoạt động\" (Kiosk screen works) need \"Chụp ảnh\" (Take photo) before \"Xác nhận đạt\" (Confirm passed); \"Mở ô bằng Bluetooth\" is confirmed or marked not applicable, and \"Báo lỗi\" (Report failure) asks for a reason. Under \"Ảnh hiện trường\" (Site photos) the technician adds at least 2 overview photos of the location. While something is missing the box \"Còn thiếu để gửi duyệt\" (Still missing before submitting) lists it and the bottom button reads \"Còn n mục chưa xong\" (n items left).",
+     "images": [
+      "rp3/srs-assets/mobile-kiosk-technician/k18e-installation-missing.png"
+     ],
+     "caption": "Site Photos and Missing Items (locker technician)"
+    },
+    {
+     "text": "When every step is passed or not applicable the technician taps \"Gửi duyệt nghiệm thu\" (Submit for approval) and confirms \"Gửi hồ sơ nghiệm thu?\"; the app shows \"Đã gửi duyệt\" (Submitted), the record becomes \"Chờ duyệt\" (Waiting for approval) and the cabinet COMMISSIONING.",
+     "images": [
+      "rp3/srs-assets/mobile-kiosk-technician/k18h-installation-submitted.png"
+     ],
+     "caption": "Record Waiting for Approval (locker technician)"
+    },
+    {
+     "text": "Back in the tab \"Lắp đặt\" (Figure 3.5.38) the admin reviews the checklist and photos. \"Duyệt nghiệm thu\" (Approve) re-reads the cabinet data and activates the cabinet (ACTIVE): customers can now see and book it in the app and at the kiosk. \"Trả lại KTV\" (Return to technician) with a reason sends the record back, and the app shows \"Admin trả lại: …\" on the card; \"Huỷ hồ sơ\" (Cancel record) with a reason closes it and restores the previous cabinet status. The technician is notified of every decision."
     }
    ]
   }

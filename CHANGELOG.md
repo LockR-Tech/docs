@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-07
+
+- rp6 Report 6: chụp lại ảnh WF-01 → WF-04 trên production bằng tài khoản demo theo giao diện hiện tại (ẩn nút giả lập thanh toán khi chụp), viết lại các bước WF-03/WF-04 (ảnh bắt buộc khi báo sự cố, điều khiển & nhật ký tủ, KTV theo thiết bị, admin ghi nhận kiểm tra, KTV thay thế kỳ quá hạn, báo cáo sự cố drone từ admin), dựng lại docx + PDF 128 trang. rp5 Report 5: chạy lại unit test backend 06/12 (1.803 test), module đăng nhập kiosk đổi sang OTP, bỏ ca ủy quyền lấy hộ, thêm 7 module hồi quy chạy thật 06–07/12 (359 ca: 341 đạt, 9 lỗi, 9 chờ) (F3-G13, F3-G15, F3-G19, F3-G20).
+
 ## 2026-12-05
 
 - STATUS § 5: menu trái web admin trên điện thoại là ngăn kéo trượt ra, không còn đè lên trang; mở bằng nút ☰ trên thanh đầu trang (F3-G15) ([frontend #146](https://github.com/LockR-Tech/frontend/pull/146)).

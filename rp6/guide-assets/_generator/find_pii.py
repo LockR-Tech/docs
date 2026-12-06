@@ -28,7 +28,9 @@ def used_images():
         d = json.load(open(os.path.join(ASSETS, "data", f"wf{n}.json"), encoding="utf-8"))
         for p in d["parts"]:
             for s in p["steps"]:
-                imgs.update(s["images"])
+                imgs.update(s.get("images", []))
+                for more in s.get("more", []):
+                    imgs.update(more["images"])
     imgs.update(["png/install/i05-admin-login.png", "png/install/i06-mobile-login.png", "png/install/i07-admin-otp.png",
                  "png/i01-github-release-apk.png", "png/i02-swagger-ui.png", "png/i03-github-actions-deploy.png"])
     return sorted(imgs)

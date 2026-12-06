@@ -158,7 +158,7 @@ paymentAppliesTheExtensionToTheDeadline|N|Extension pending|Extension paid|Deadl
 secondExtensionWaitsForThePreviousPayment|A|Extension pending|Extend again||SEND_EXTENSION_PENDING
 pendingExtensionOnPaidInitializedOrderStillAllowsDropOff|B|Order PAID, INITIALIZED;Extension pending|Drop parcel|Status STORING
 """),
-dict(cls="OrderServiceHandoverAndCompletionTest", req="Pick Up Parcel", target="OrderService", method="directHandover() / delegate()",
+dict(cls="OrderServiceHandoverAndCompletionTest", req="Pick Up Parcel", target="OrderService", method="directHandover()",
      desc="Hand over a parcel with the pickup code and publish completion once.", pre="Order STORING",
      tests="""
 handoverWithPickupPinCompletesAndPublishesCompletionOnce|N||Correct pickup PIN|Status COMPLETED;Completion event once
@@ -167,7 +167,6 @@ handoverWithoutCodeIsRefused|A||Code empty||HANDOVER_OTP_REQUIRED
 handoverWithWrongCodeIsRefused|A||Wrong code||INVALID_OTP
 handoverOfOrderWithoutActiveCodeCannotBeVerified|A|No active code|Any code||HANDOVER_OTP_UNAVAILABLE
 nonCompletingTransitionsDoNotPublishCompletion|B|Order INITIALIZED|Change status|No completion event
-delegationRecordsTheDelegateSeparately|N||Delegate phone|Delegate recorded separately
 """),
 dict(cls="OrderBenefitServiceTest", req="Apply Voucher and Points", target="OrderBenefitService", method="applyVouchers() / redeemPoints() / releaseBenefits()",
      desc="Apply vouchers then loyalty points to an order; release them on cancel.", pre="Order being created",
@@ -274,7 +273,7 @@ paymentResponseExposesContentAndTimestamps|N||Checkout|Transfer content + timest
 checkoutSelectsDroneReceiverOnlyForDroneDeliveryOrders|N|Drone order|Checkout SEPAY|Drone receiver account
 checkoutKeepsDefaultReceiverForLockerOrders|N|Rental order|Checkout SEPAY|Default receiver account
 cashStaysPendingWhenAutoCompleteIsTurnedOff|B|Auto-complete off|Checkout CASH|Payment PENDING
-refundOrderCreatesPendingRefundWithoutWalletCredit|N|Order paid|Refund order|Refund PENDING;Paid back by bank transfer
+refundOrderCreatesPendingBankRefund|N|Order paid|Refund order|Refund PENDING;Paid back by bank transfer
 refundOrderSkipsPaymentsAlreadyRefunded|B|Some payments refunded|Refund order|Only others refunded
 """),
 dict(cls="PaymentServiceMoneyRulesTest", req="Make Payment", target="PaymentService", method="handleSepayWebhook() / adminApproveRefund() / simulateTransfer()",
@@ -413,7 +412,7 @@ adminRecordedFailureGoesToTheSchedulesTechnicianNotTheAdmin|N|Caller ADMIN|One i
 aScheduleWaitingOnItsTicketCannotBeReinspected|A|Ticket of schedule open|Complete again||SCHEDULE_PENDING_REPORT
 resolvingThePendingTicketAdvancesTheDueDate|N|Ticket IN_PROGRESS|Resolve ticket|Due date advanced
 droneTechnicianCannotReadOrCompleteLockerSchedule|A|Caller DRONE_TECHNICIAN|Complete locker schedule||SCHEDULE_TARGET_FORBIDDEN
-droneScheduleFailureDoesNotOpenALockerTicket|N|Drone schedule|One item FAILED|No locker ticket
+droneScheduleFailureLinksPendingReportKeepsDueDateAndBlocksReinspection|N|Drone schedule|One item FAILED|Drone ticket linked;Due date kept;Re-inspection blocked
 legacyClientsStillSendAStatus|B||Status PASSED / MAYBE|PASSED accepted|INSPECTION_STATUS_INVALID
 checklistIsSplitByLinesOrSemicolons|N||Checklist text|Items split by line / ';'
 dueSchedulesAreRemindedOncePerPeriod|B|Schedule due|Run reminder twice|One reminder

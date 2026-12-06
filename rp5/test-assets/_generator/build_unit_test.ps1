@@ -23,12 +23,17 @@ try {
   SetV $c.Range('F5') ([double]$p.issue); $c.Range('F5').NumberFormat = 'dd/mm/yyyy'
   $c.Range('B6').Formula = '=B5&"_"&"Unit Test"&"_"&"v' + $p.version + '"'
   $c.Range('F6').NumberFormat = '@'; SetV $c.Range('F6') ([string]$p.version)
-  SetV $c.Range('A11') ([double]$p.issue); $c.Range('A11').NumberFormat = 'dd/mm/yyyy'
-  $c.Range('B11').NumberFormat = '@'; SetV $c.Range('B11') ([string]$p.version)
-  SetV $c.Range('C11') ('Whole document')
-  SetV $c.Range('D11') ('A')
-  SetV $c.Range('E11') ("Initial unit test document: $nf functions of the backend services, results of the JUnit 5 run on the main branch (commit 408d1fd).")
-  SetV $c.Range('F11') ('Report4_Software Design Document_LockR')
+  $r = 11
+  foreach ($x in $p.roc_unit) {
+    SetV $c.Cells.Item($r, 1) ([double]$x.date); $c.Cells.Item($r, 1).NumberFormat = 'dd/mm/yyyy'
+    $c.Cells.Item($r, 2).NumberFormat = '@'; SetV $c.Cells.Item($r, 2) ([string]$x.ver)
+    SetV $c.Cells.Item($r, 3) ([string]$x.item)
+    SetV $c.Cells.Item($r, 4) ([string]$x.kind)
+    SetV $c.Cells.Item($r, 5) ([string]$x.desc)
+    SetV $c.Cells.Item($r, 6) ([string]$x.ref)
+    $c.Rows($r).WrapText = $true
+    $r++
+  }
 
   # ---------------------------------------------------------------- Functions list
   $fl = $wb.Worksheets.Item('Functions')
