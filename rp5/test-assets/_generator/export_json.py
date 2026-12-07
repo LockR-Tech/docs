@@ -29,6 +29,10 @@ ROC_REPORT = [
      "(27/11); added 7 regression modules run on production with demo accounts on 06-07/12/2026 (drone delivery and "
      "pickup exceptions, rental, send, incident tickets, periodic inspection, drone maintenance).",
      "Report6_Software User Guides_LockR (WF-01 to WF-04)"),
+    (dt.date(2026, 12, 7), "1.2", "Test Statistics, Whole document", "M",
+     "Verified 53-module statistics against Report 5 template alignment and re-exported test statistics figure "
+     "(Trương Nguyễn Thái Bình).",
+     "Report5_Test Documentation_LockR"),
 ]
 ROC_UNIT = [
     (dt.date(2026, 11, 9), "1.0", "Whole document", "A",
@@ -42,6 +46,10 @@ ROC_UNIT = [
      "Results refreshed from the JUnit 5 run of 06/12/2026 on the backend main branch (commit 8968e8c, 1,803 tests in "
      "all services); test names updated to the current code after delegated pickup was removed.",
      "Report4_Software Design Document_LockR"),
+    (dt.date(2026, 12, 7), "1.2", "Statistics", "M",
+     "Fixed Statistics header wrapping, clarified backend service/module notes and exported full statistics figure "
+     "with pie charts (Trương Nguyễn Thái Bình).",
+     "Report5_Test Documentation_LockR"),
 ]
 
 

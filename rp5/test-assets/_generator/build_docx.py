@@ -1,5 +1,7 @@
-"""Assemble Report5 Test Documentation: keep the template cover / styles, body in the structure of the
-'V. Software Testing Documentation' chapter of the reference final report."""
+"""Assemble Report5 Test Documentation: keep the template cover / styles, follow the school template sections
+(I. Record of Changes; II. Testing Documentation: 1. Scope of Testing, 2. Test Strategy, 3. Test Plan,
+4. Test Cases, 5. Test Reports) and the structure of the reference capstone reports."""
+import datetime as dt
 import json
 import os
 import re
@@ -10,12 +12,14 @@ from xml.sax.saxutils import escape as xesc
 
 TEMPLATE, DATA, ASSETS, OUTPUT = sys.argv[1:5]
 D = json.load(open(DATA, encoding="utf-8"))
+UT_PATH = os.path.join(os.path.dirname(os.path.abspath(DATA)), "ut_results.json")
+UT_ALL = json.load(open(UT_PATH, encoding="utf-8")) if os.path.exists(UT_PATH) else []
 TW = 9050  # text width (dxa): A4 11906 - margins 1440 / 1416
 
 body, media = [], []
 
 
-def run(text, b=False, i=False, sz=None, color=None, font=None):
+def run(text, b=False, i=False, sz=None, color=None, font=None, shade=None):
     rp = ""
     if font:
         rp += f'<w:rFonts w:ascii="{font}" w:hAnsi="{font}" w:cs="{font}"/>'
@@ -27,7 +31,25 @@ def run(text, b=False, i=False, sz=None, color=None, font=None):
         rp += f'<w:color w:val="{color}"/>'
     if sz:
         rp += f'<w:sz w:val="{sz}"/><w:szCs w:val="{sz}"/>'
+    if shade:
+        rp += f'<w:shd w:val="clear" w:color="auto" w:fill="{shade}"/>'
     return f'<w:r>{"<w:rPr>" + rp + "</w:rPr>" if rp else ""}<w:t xml:space="preserve">{xesc(text)}</w:t></w:r>'
+
+
+def rich(text, **kw):
+    """`code` spans in Consolas, **bold** spans in bold."""
+    out = []
+    for part in re.split(r"(`[^`]+`|\*\*[^*]+\*\*)", text):
+        if not part:
+            continue
+        if part.startswith("`"):
+            out.append(run(part[1:-1], font="Consolas", sz=(kw.get("sz") or 21) - 2, shade="F2F2F2",
+                           **{k: v for k, v in kw.items() if k not in ("font", "sz")}))
+        elif part.startswith("**"):
+            out.append(run(part[2:-2], b=True, **{k: v for k, v in kw.items() if k != "b"}))
+        else:
+            out.append(run(part, **kw))
+    return "".join(out)
 
 
 def para(content, style=None, jc=None, extra=""):
@@ -40,7 +62,15 @@ def H(level, text):
 
 
 def P(text, **kw):
-    para(run(text, **kw), jc="both")
+    para(rich(text, **kw), jc="both", extra='<w:spacing w:before="40" w:after="80" w:line="260" w:lineRule="auto"/>')
+
+
+def bullet(text, level=0):
+    ind = 360 + level * 360
+    para(run("•\t") + rich(text), jc="both",
+         extra=f'<w:tabs><w:tab w:val="left" w:pos="{ind}"/></w:tabs>'
+               f'<w:spacing w:before="20" w:after="40" w:line="260" w:lineRule="auto"/>'
+               f'<w:ind w:left="{ind}" w:hanging="300"/>')
 
 
 def page_break():
@@ -70,7 +100,8 @@ def figure(png, caption):
            f'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="{2000 + k}" '
            f'name="td_{k}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="{rid}"/><a:stretch>'
            f'<a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/>'
-           f'</a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic>'
+           f'</a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:ln w="6350"><a:solidFill><a:srgbClr '
+           f'val="BFBFBF"/></a:solidFill></a:ln></pic:spPr></pic:pic></a:graphicData></a:graphic>'
            f'</wp:inline></w:drawing></w:r>')
     para(pic, jc="center", extra='<w:keepNext/><w:spacing w:before="120" w:after="60"/>')
     para(run(caption), "FigureCaption")
@@ -98,7 +129,7 @@ def table(headers, rows, widths, caption=None, center_cols=(), merge_first=False
         jc = '<w:jc w:val="center"/>' if head or center else ""
         ps = "".join(
             '<w:p><w:pPr><w:spacing w:before="40" w:after="40" w:line="240" w:lineRule="auto"/>'
-            + jc + "</w:pPr>" + (run(x, b=head, sz=20, font="Arial") if x else "") + "</w:p>" for x in lines)
+            + jc + "</w:pPr>" + (rich(x, b=head, sz=20, font="Arial") if x else "") + "</w:p>" for x in lines)
         return f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/>{gs}{vm}{shd}<w:vAlign w:val="center"/></w:tcPr>{ps}</w:tc>'
 
     for hr in (header_rows or [[(h, 1, None) for h in headers]]):
@@ -124,7 +155,46 @@ def table(headers, rows, widths, caption=None, center_cols=(), merge_first=False
     para("", extra='<w:spacing w:after="60"/>')
 
 
-# ====================================================================== content
+# ====================================================================== derived metrics
+n_funcs = len(D["funcs"])
+ut_total = sum(len(f["tests"]) for f in D["funcs"])
+ut_passed = sum(1 for f in D["funcs"] for t in f["tests"] if t["res"] == "P")
+ut_failed = sum(1 for f in D["funcs"] for t in f["tests"] if t["res"] == "F")
+ut_untested = sum(1 for f in D["funcs"] for t in f["tests"] if t["res"] == "")
+ut_n = sum(1 for f in D["funcs"] for t in f["tests"] if t["type"] == "N")
+ut_a = sum(1 for f in D["funcs"] for t in f["tests"] if t["type"] == "A")
+ut_b = sum(1 for f in D["funcs"] for t in f["tests"] if t["type"] == "B")
+ut_cov = (ut_passed + ut_failed) * 100 / ut_total
+ut_succ = ut_passed * 100 / ut_total
+
+ci_total = len(UT_ALL)
+ci_passed = sum(1 for r in UT_ALL if r["st"] == "P")
+ci_failed = sum(1 for r in UT_ALL if r["st"] == "F")
+ci_skipped = sum(1 for r in UT_ALL if r["st"] == "U")
+ci_mods = len({r["svc"] for r in UT_ALL})
+
+n_mods = len(D["modules"])
+st_total = sum(len(m["cases"]) for m in D["modules"])
+st_passed = sum(1 for m in D["modules"] for c in m["cases"] if c["res"] == "Passed")
+st_failed = sum(1 for m in D["modules"] for c in m["cases"] if c["res"] == "Failed")
+st_pending = sum(1 for m in D["modules"] for c in m["cases"] if c["res"] == "Pending")
+st_na = sum(1 for m in D["modules"] for c in m["cases"] if c["res"] == "N/A")
+st_cov = (st_passed + st_failed) * 100 / (st_total - st_na)
+st_succ = st_passed * 100 / (st_total - st_na)
+
+failed_cases = [[c["id"], m["name"], c["desc"], c["note"] or "Defect logged for follow-up."]
+                for m in D["modules"] for c in m["cases"] if c["res"] == "Failed"]
+pending_cases = [[c["id"], m["name"], c["desc"], c["note"] or "Pending environmental / hardware prerequisite."]
+                 for m in D["modules"] for c in m["cases"] if c["res"] == "Pending"]
+
+dates = sorted(c["date"] for m in D["modules"] for c in m["cases"] if c["date"])
+
+
+def fmt(oa):
+    return (dt.date(1899, 12, 30) + dt.timedelta(days=oa)).strftime("%d/%m/%Y")
+
+
+# ====================================================================== tables & data
 SCOPE = [
     ("Authentication", "Sign Up", "Guest", "Ensure the guest can create a CUSTOMER account with valid information or by phone OTP, and the system shows an error for invalid inputs."),
     ("Authentication", "Sign In with Password", "All Roles", "Check that the user can sign in with email / phone and password and is taken to the home page of the account's role."),
@@ -182,53 +252,107 @@ SCOPE = [
     ("Locker Installation", "Install and Commission Locker", "Locker Technician", "Ensure only the assigned technician can work on the record, the controller is paired by the kiosk QR, automatic steps are confirmed from cabinet data, manual steps need photos and submitting needs every step and 2 site photos."),
 ]
 
-TYPES = [
-    ("Verify and validate each individual code unit (service methods, controllers, listeners) in isolation with mocked dependencies.",
-     "Unit testing", "- All unit tests pass in CI on every pull request.\n- Every main service class of the backend is covered by tests."),
-    ("Check the requests, responses and error codes exchanged through the REST API, the API gateway rules and the MQTT / STOMP message contracts.",
-     "Interface testing", "- Requests and responses match the API contract (status codes, error codes, payload fields)."),
-    ("Check correct interaction among services, the PostgreSQL databases, RabbitMQ events and the payment webhook.",
-     "Integration testing", "- Data passed between services matches the expected schemas.\n- Repository queries pass on a real PostgreSQL database."),
-    ("Test the business flows end to end on the deployed system with the mobile app, kiosk, admin web, cabinet and drone, and repeat a regression round of the main workflows on production with demo accounts before each release.",
-     "End-to-end testing", "- Every test case of the test report is executed in round 1.\n- No open defect blocks a business flow.\n- Cases that cannot be run are kept Pending with the reason."),
-    ("Check that the Raspberry Pi controller drives relays, door sensors and the sliding lid of the real cabinet correctly.",
-     "Hardware testing", "- Every box of the cabinet opens on command and reports its door state."),
+STAGES = [
+    ("Unit Testing", "Developers (all 4 members)",
+     "After each service / controller implementation; re-run automatically on every PR and release build (`mvn -B test`).",
+     "Isolated service methods, domain rules, state transitions, validation and error handling with mocked repositories.",
+     "- All unit tests pass in CI (`0` failures).\n- Core backend functions cover Normal, Abnormal and Boundary cases (`>= 95%` executed)."),
+    ("Integration Testing", "Back-end & IoT developers",
+     "Iterations 1–4; triggered after integrating services, databases, brokers and the Pi controller.",
+     "Cross-service REST calls, PostgreSQL persistence, RabbitMQ events, MQTT commands and SePay webhook idempotency.",
+     "- Integrated workflows exchange valid payloads and persist consistent state.\n- Duplicate webhooks and unauthorized calls are rejected safely."),
+    ("System Testing", "All team members (led by Test Leader)",
+     "Round 1 (`03/11–09/11/2026`), F3-G12 (`11/11–30/11/2026`), Production Regression (`06–07/12/2026`).",
+     "End-to-end business workflows WF-01 to WF-04 across Mobile App, Kiosk, Admin Web, Back-end and Cabinet `CAB-TU01`.",
+     "- All planned modules are executed (`>= 95%` coverage).\n- Core business flows pass without blocking defects; remaining findings are documented."),
+    ("Acceptance Testing (UAT)", "Team & Supervisor review",
+     "Final pre-release verification (`06–07/12/2026`) on production with demo accounts.",
+     "Complete real-world user journeys (home pickup drone delivery, box rental/send, incident resolution, periodic & installation maintenance).",
+     "- All four main workflows demonstrate end-to-end readiness.\n- Known limitations and hardware/external constraints are clearly reported."),
 ]
 
-LEVELS = [("Unit testing", "X", "", "", ""), ("Interface testing", "X", "X", "", ""),
-          ("Integration testing", "", "X", "", ""), ("End-to-end testing", "", "", "X", "X"),
-          ("Hardware testing", "", "X", "X", "")]
+TYPES = [
+    ("Unit Testing",
+     "Verify and validate each individual code unit (service methods, controllers, event listeners) in isolation.",
+     "White-box testing using JUnit 5, Mockito, AssertJ, MockMvc and `flutter_test` (Normal / Abnormal / Boundary partitioning).",
+     "- Zero failed unit tests in CI on every PR.\n- Representative business functions achieve >= 95% execution coverage."),
+    ("Interface & API Testing",
+     "Check request/response schemas, HTTP status codes, validation errors, API gateway routing and MQTT / STOMP contracts.",
+     "Contract and schema verification via Swagger UI (OpenAPI), Postman and MockMvc.",
+     "- All endpoints return expected status codes, error keys and payload fields."),
+    ("Integration Testing",
+     "Verify correct interaction among microservices, PostgreSQL databases, RabbitMQ events, MQTT broker and SePay webhooks.",
+     "Service-to-database and broker integration scenarios (including Testcontainers PostgreSQL suites).",
+     "- Data remains consistent across services and idempotent on webhook / MQTT retries."),
+    ("System / End-to-End Testing",
+     "Validate complete business workflows WF-01 to WF-04 across Mobile App, Kiosk, Admin Web, Back-end and Cabinet.",
+     "Black-box scenario testing (Equivalence Partitioning, Boundary Value Analysis, Error Guessing) on production.",
+     "- All 53 modules executed; >= 90% pass rate with open findings logged and tracked."),
+    ("UI & Usability Testing",
+     "Verify screen layout, navigation, Vietnamese/English validation messages and responsive rendering across phone, 1024x600 kiosk and desktop/mobile admin web.",
+     "Manual UI checklist inspection and cross-screen verification on Android devices, Chromium kiosk and Chrome.",
+     "- Screens render without overflow; user feedback and error states are clear."),
+    ("Security & Access Control Testing",
+     "Verify authentication, Admin 2FA, role-based access control (RBAC), resource ownership, BLE signed tokens and pickup PIN lockout.",
+     "Negative access attempts across roles, expired OTP / token tests and brute-force lockout checks.",
+     "- Unauthorized requests are blocked (401/403); sensitive actions require valid ownership and 2FA/OTP."),
+    ("Regression Testing",
+     "Ensure bug fixes and recent feature updates (OTP kiosk login, direct PIN sharing, F3-G12, WF-03/WF-04 updates) do not break existing flows.",
+     "Re-execution of core end-to-end workflows with demo accounts on production (`06–07/12/2026`).",
+     "- All 7 regression modules executed; any newly exposed UI/timezone defects logged."),
+    ("Hardware Testing",
+     "Verify that the Raspberry Pi 5 controller drives lock relays, reads door sensors and operates the roof sliding lid on cabinet `CAB-TU01`.",
+     "Bench and live hardware verification using `debug_gpio.py` and the controller `/service` panel over MQTT.",
+     "- Every box opens reliably on command; physical sensor wiring gaps are documented."),
+]
 
-TOOLS = [("Unit testing (backend)", "JUnit 5, Mockito, AssertJ", "Open Source", "JUnit 5.12.2, Mockito 5.17.0, AssertJ 3.27.7"),
-         ("Integration testing (database)", "Testcontainers (PostgreSQL)", "Open Source", "1.21.4"),
-         ("Build and test runner", "Apache Maven, GitHub Actions", "Open Source / GitHub", "Maven 3.9.10"),
-         ("API testing", "Postman / Swagger UI (springdoc)", "Open Source", "Latest stable"),
-         ("Mobile app testing", "flutter_test", "Google (Open Source)", "Flutter 3.44"),
-         ("Cabinet hardware testing", "Pi service panel (/service)", "In-house", "1.0")]
+LEVELS = [
+    ("Unit Testing", "X", "", "", ""),
+    ("Interface & API Testing", "X", "X", "", ""),
+    ("Integration Testing", "", "X", "", ""),
+    ("System / End-to-End Testing", "", "", "X", "X"),
+    ("UI & Usability Testing", "", "", "X", "X"),
+    ("Security & Access Control Testing", "X", "X", "X", ""),
+    ("Regression Testing", "", "X", "X", "X"),
+    ("Hardware Testing", "", "X", "X", ""),
+]
 
-HR = [("Nguyễn Quốc Bảo Huy", "Leader", "Plan the testing, assign test functions to members, review test cases and verify test results."),
-      ("Trương Nguyễn Thái Bình", "Member", "Write and execute the test cases of accounts, locker send / rental, payment and admin web; prepare the test report."),
-      ("Lê Thị Yến Vi", "Member", "Write and execute the test cases of drone delivery and drone operation; write unit tests and report defects."),
-      ("Trần Kim Nhã", "Member", "Write and execute the test cases of technicians, kiosk, IoT devices and the cabinet controller; report defects.")]
+TOOLS = [
+    ("Unit Testing (Back-end)", "JUnit 5, Mockito, AssertJ", "Open Source", "JUnit 5.12.2, Mockito 5.17.0, AssertJ 3.27.7"),
+    ("Integration Testing (Database)", "Testcontainers (PostgreSQL)", "Open Source", "1.21.4"),
+    ("Build & CI Runner", "Apache Maven, GitHub Actions", "Apache / GitHub", "Maven 3.9.10"),
+    ("API Testing & Docs", "Postman, Swagger UI (springdoc)", "Postman / Open Source", "Latest stable"),
+    ("Mobile App Testing", "flutter_test, Android Studio", "Google (Open Source)", "Flutter 3.44.9"),
+    ("Web UI Inspection", "Chrome DevTools", "Google", "Latest stable"),
+    ("Cabinet Hardware Testing", "Pi Service Panel (`/service`), `debug_gpio.py`", "In-house", "1.0"),
+    ("Defect & Issue Tracking", "GitHub Issues, Report3 Project Tracking", "GitHub / Microsoft", "Excel (.xlsx)"),
+]
 
-ENV = [("Back-end server", "Azure virtual machine + Docker Compose", "Microsoft Azure", "Ubuntu 24.04"),
-       ("Database", "PostgreSQL, pgvector", "PostgreSQL Global Development Group", "16"),
-       ("Message broker", "RabbitMQ, Eclipse Mosquitto (MQTT)", "Broadcom, Eclipse Foundation", "RabbitMQ 3, Mosquitto 2"),
-       ("Admin web testing", "Google Chrome", "Google", "Latest stable"),
-       ("Mobile app testing", "Android phone", "Google", "Android 11 or later"),
-       ("Locker cabinet testing", "Raspberry Pi 5 with kiosk touch screen", "Raspberry Pi Ltd", "Raspberry Pi OS (64-bit)"),
-       ("Unit test execution", "Windows 11 PC, JDK", "Microsoft, Oracle", "Windows 11, JDK 21")]
+HR = [
+    ("Nguyễn Quốc Bảo Huy", "Test Leader", "Plan testing strategy and schedule, assign test modules to members, review test cases, execute unit/regression tests and approve test reports."),
+    ("Trương Nguyễn Thái Bình", "Member", "Write and execute integration/system test cases for accounts, locker send/rental, payment and admin web; compile the Excel test reports and statistics."),
+    ("Lê Thị Yến Vi", "Member (Project Leader)", "Write and execute test cases for drone delivery, home pickup and drone fleet operations; write backend unit tests and verify defect fixes."),
+    ("Trần Kim Nhã", "Member", "Write and execute test cases for locker/drone technicians, kiosk UI, Bluetooth open, locker installation (F3-G12) and Raspberry Pi cabinet hardware."),
+]
 
-dates = sorted(c["date"] for m in D["modules"] for c in m["cases"] if c["date"])
+ENV = [
+    ("Back-end Server", "Azure Virtual Machine + Docker Compose", "Microsoft Azure", "Ubuntu 24.04"),
+    ("Database", "PostgreSQL, pgvector (132 Flyway migrations)", "PostgreSQL Global Development Group", "16"),
+    ("Message Broker", "RabbitMQ, Eclipse Mosquitto (MQTT)", "Broadcom, Eclipse Foundation", "RabbitMQ 3, Mosquitto 2"),
+    ("Admin Web Testing", "Google Chrome (`admin.locker-drone.tech`)", "Google", "Latest stable"),
+    ("Mobile App Testing", "Android smartphones (BLE, GPS, Camera)", "Google", "Android 11–15"),
+    ("Locker Cabinet & Kiosk", "Raspberry Pi 5 + 7-inch touch screen (`CAB-TU01`)", "Raspberry Pi Ltd", "Raspberry Pi OS (64-bit)"),
+    ("Unit Test Execution", "Windows 11 PC, Temurin / Oracle JDK", "Microsoft, Oracle", "Windows 11, JDK 21"),
+]
 
-
-def fmt(oa):
-    import datetime as dt
-    return (dt.date(1899, 12, 30) + dt.timedelta(days=oa)).strftime("%d/%m/%Y")
-
-
-MILESTONES = [("Unit test", "13/09/2026", fmt(D["run_date"])),
-              ("Other Test Case (IT, ST, AT)", fmt(dates[0]), fmt(dates[-1]))]
+MILESTONES = [
+    ("Test Plan & Strategy Definition", "28/09/2026", "02/10/2026"),
+    ("Backend Unit Test Development & CI Runs", "13/09/2026", fmt(D["run_date"])),
+    ("Integration & System Test Design & Iterations 1–3", fmt(dates[0]), "02/11/2026"),
+    ("Full System & Hardware Execution (Round 1)", "03/11/2026", "09/11/2026"),
+    ("Locker Installation & Commissioning (F3-G12) Testing", "11/11/2026", "30/11/2026"),
+    ("Production Regression Round & Final Test Report", "06/12/2026", fmt(dates[-1])),
+]
 
 # ====================================================================== body
 para(run("Table of Contents"), "TOCHeading")
@@ -271,50 +395,191 @@ roc = [
      "Added the Locker Installation feature (F3-G12) to the scope of testing and integration / system test module 46 "
      "\"Locker Installation and Commissioning\" (12 test cases) in Report5_Test Report_LockR.xlsx; unit test functions "
      "F039 LockerInstallationService and F040 CabinetCommissioningService (29 test cases, all passed) in "
-     "Report5_Unit Test_LockR.xls; Figures 4.1 and 4.2 and the test milestones updated."],
+     "Report5_Unit Test_LockR.xls; statistics and milestones updated."],
     ["07/12/2026", "M", "Nguyễn Quốc Bảo Huy",
-     "Re-ran the backend unit tests (06/12/2026) and a regression round of the main workflows on production with "
-     "demo accounts (06-07/12/2026): kiosk login by OTP, Change PIN without delegation, 7 regression modules "
-     f"({len(D['modules'])} in total); updated scope, statistics, figures and milestones."],
+     f"Re-ran the backend unit tests (06/12/2026, {ci_total:,} tests across {ci_mods} modules) and a regression round "
+     f"of the main workflows on production with demo accounts (06–07/12/2026): kiosk OTP login, Change PIN without "
+     f"delegation, 7 regression modules ({n_mods} modules in total)."],
+    ["07/12/2026", "M", "Trương Nguyễn Thái Bình",
+     "Aligned Report 5 with the school template and reference capstone reports: added Out of Scope, Testing Stages & "
+     "Acceptance Criteria, Assumptions & Constraints, expanded Test Strategy & Milestones, Test Cases summary and "
+     "Section 5 Test Reports (with Unit Test & System Test statistics and defect analysis); fixed Unit Test Statistics "
+     "header wrapping and chart export."],
 ]
 table(["Date", "A*\nM, D", "In charge", "Change Description"], roc, [1300, 800, 2300, 4650], center_cols=(0, 1))
-# page break inside the footnote paragraph: a separate break paragraph would spill onto an empty page
 para(run("*A - Added M - Modified D - Deleted") + '<w:r><w:br w:type="page"/></w:r>', jc="both")
 
+# ---------------------------------------------------------------------- II.1
 H(1, "II. Testing Documentation")
 H(2, "1. Scope of Testing")
-table(["Feature", "Function", "Role", "Description"], [list(r) for r in SCOPE], [1700, 2100, 1550, 3700],
-      "Table 1: Scope of Testing", merge_first=True)
+P("This document defines the testing scope, strategy, test plan, test case workbooks and execution results for the "
+  "**Lock.R – Smart Locker System with Drone Delivery**. Testing validates that implemented features satisfy the "
+  "functional and non-functional requirements across the Flutter mobile application (Customer, Locker Technician, Drone "
+  "Technician), the React admin web portal (`admin.locker-drone.tech`), the cabinet kiosk UI, the Raspberry Pi cabinet "
+  "controller (`CAB-TU01`), and the Spring Boot microservices (`api.locker-drone.tech`).")
 
+H(3, "1.1 In-Scope Features and Functions")
+P(f"Functional testing covers **{len(SCOPE)} core functions** across 17 feature groups, spanning all user roles and "
+  "hardware/IoT interactions:")
+table(["Feature", "Function", "Role", "Description"], [list(r) for r in SCOPE], [1700, 2100, 1550, 3700],
+      "Table 1.1: Functional Scope of Testing", merge_first=True)
+P("In addition to functional behavior, testing covers the following **non-functional aspects**:")
+bullet("**User Interface & Usability:** Layout consistency, responsive rendering on Android smartphones, 1024×600 cabinet "
+       "touch-screen kiosks and desktop/mobile admin web views, plus Vietnamese/English validation messages.")
+bullet("**Security & Access Control:** JWT authentication, Admin two-factor authentication (2FA), role-based access "
+       "control (RBAC), resource ownership checks, signed one-time BLE open tokens (120 s TTL) and pickup PIN lockout "
+       "after 5 failed attempts.")
+bullet("**API Contract & Synchronization:** Consistent state transitions across REST APIs, PostgreSQL databases, "
+       "RabbitMQ domain events, MQTT cabinet/drone topics and idempotent SePay VietQR payment webhooks.")
+
+H(3, "1.2 Out of Scope")
+P("The following areas are excluded from Lock.R project testing:")
+bullet("Internal availability, banking core processing and SLA guarantees of third-party external providers (SePay bank "
+       "infrastructure, Firebase Auth/FCM, Resend email delivery, Cloudinary media CDN, Anthropic Claude, Voyage AI, "
+       "OpenStreetMap/OSRM and Open-Meteo).")
+bullet("Civil aviation regulatory certification and autonomous outdoor beyond-visual-line-of-sight (BVLOS) flight "
+       "certification; live drone missions in production testing use the built-in drone simulator alongside bench/tethered "
+       "hardware checks.")
+bullet("High-concurrency stress, load and penetration testing beyond functional system verification capacity.")
+bullet("Mobile devices running Android versions older than Android 7.0 (API 24), iOS builds, or legacy web browsers "
+       "outside Google Chrome and Microsoft Edge.")
+
+H(3, "1.3 Testing Stages and Acceptance Criteria")
+P("Testing is organized into four progressive stages from isolated code units to full system acceptance:")
+table(["Stage / Level", "In Charge", "Inputs & Timing", "Key Focuses", "Acceptance Criteria"],
+      [list(r) for r in STAGES], [1350, 1550, 1850, 2150, 2150],
+      "Table 1.2: Testing Stages and Acceptance Criteria")
+
+H(3, "1.4 Assumptions and Constraints")
+bullet("A dedicated deployed environment (`api.locker-drone.tech` on Azure VM, `admin.locker-drone.tech` on Cloudflare) "
+       "with PostgreSQL 16 schemas initialized by 132 Flyway migrations is available throughout testing.")
+bullet("Demo and role-specific test accounts (`CUSTOMER`, `LOCKER_TECHNICIAN`, `DRONE_TECHNICIAN`, `ADMIN`) and seeded "
+       "store, locker, box and drone records are prepared before each execution round.")
+bullet("Physical hardware testing relies on cabinet `CAB-TU01` (7 boxes + sliding roof lid); when physical hardware or a "
+       "second cabinet is unavailable, `simulate_demo_cabinet.py` simulates cabinet MQTT responses.")
+bullet("PostgreSQL Testcontainers integration suites (`*PostgresTest`, including `F038 DroneOrderBookingService`) require "
+       "a running Docker daemon on the local test runner; without Docker they are reported as `Untested`.")
+bullet("SMS OTP delivery on trial accounts is restricted to verified phone numbers, and real email OTP steps require an "
+       "accessible inbox rather than non-routable demo addresses.")
+
+# ---------------------------------------------------------------------- II.2
 H(2, "2. Test Strategy")
+P("The Lock.R test strategy combines automated unit testing in continuous integration with structured manual and "
+  "hardware-in-the-loop system testing on the deployed production stack. The testing lifecycle follows seven steps: "
+  "(1) review SRS/design specifications and identify test scope; (2) design unit test matrices and end-to-end test "
+  "scenarios; (3) prepare test accounts, seed data and hardware/simulator setup; (4) execute automated unit tests and "
+  "manual integration/system rounds; (5) log and track defects in GitHub Issues and `Report3_Project Tracking_LockR.xlsx`; "
+  "(6) verify fixes and run regression rounds; and (7) compile test statistics and final acceptance evidence.")
+
 H(3, "2.1 Testing Types")
-table(["Objective", "Technique", "Completion criteria"], [list(r) for r in TYPES], [3900, 1700, 3450],
-      "Table 2.1: Testing Types")
+table(["Testing Type", "Objective", "Technique", "Completion Criteria"], [list(r) for r in TYPES],
+      [1750, 2500, 2400, 2400], "Table 2.1: Testing Types")
+
 H(3, "2.2 Test Levels")
+P("Table 2.2 maps each testing type to the four test levels executed in the project (Unit, Integration, System, Acceptance):")
 w5 = [2650, 1600, 1600, 1600, 1600]
 table(None, [list(r) for r in LEVELS], w5, "Table 2.2: Test Levels", center_cols=(1, 2, 3, 4),
       header_rows=[[("Type of Tests", 1, "restart"), ("Test Level", 4, None)],
                    [("", 1, "cont"), ("Unit", 1, None), ("Integration", 1, None), ("System", 1, None), ("Acceptance", 1, None)]])
+
 H(3, "2.3 Supporting Tools")
-table(["Purpose", "Tool", "Vendor/In-house", "Version"], [list(r) for r in TOOLS], [2300, 2600, 1900, 2250],
+P("The following tools support test execution, API verification, hardware diagnostics and defect tracking:")
+table(["Purpose", "Tool", "Vendor / In-house", "Version"], [list(r) for r in TOOLS], [2100, 2700, 2000, 2250],
       "Table 2.3: Supporting Tools")
 
+# ---------------------------------------------------------------------- II.3
 H(2, "3. Test Plan")
 H(3, "3.1 Human Resources")
-table(["Worker/Doer", "Role", "Specific Responsibilities/Comments"], [list(r) for r in HR], [2400, 1100, 5550],
+table(["Worker / Doer", "Role", "Specific Responsibilities / Comments"], [list(r) for r in HR], [2300, 1300, 5450],
       "Table 3.1: Human Resources", center_cols=(1,))
+
 H(3, "3.2 Test Environment")
 table(["Purpose", "Tool", "Provider", "Version"], [list(r) for r in ENV], [2100, 2950, 2100, 1900],
       "Table 3.2: Test Environment")
+
 H(3, "3.3 Test Milestones")
-table(["Milestone Task", "Start Date", "End Date"], [list(r) for r in MILESTONES], [4250, 2400, 2400],
+table(["Milestone Task", "Start Date", "End Date"], [list(r) for r in MILESTONES], [4450, 2300, 2300],
       "Table 3.3: Test Milestones", center_cols=(1, 2))
 
+# ---------------------------------------------------------------------- II.4
 H(2, "4. Test Cases")
-para(run("Unit Test Cases: Report5_Unit Test_LockR.xls"), jc="both")
-figure("unit_test_statistics.png", "Figure 4.1: Unit test case")
-para(run("Test Cases and Test Reports: Report5_Test Report_LockR.xlsx"), jc="both")
-figure("test_statistics.png", "Figure 4.2: Test Statistic")
+P("Detailed test specifications and execution logs are maintained in two Microsoft Excel workbooks accompanying this "
+  "report:")
+bullet(f"**Unit Test Cases** (`Report5_Unit Test_LockR.xls`): Documents **{n_funcs} representative backend functions** "
+       f"(`F001`–`F040`) totaling **{ut_total} unit test cases** structured with Precondition, Input, Return, Exception and "
+       "Log Message matrices, classified into Normal (`N`), Abnormal (`A`) and Boundary (`B`) cases. Execution results are "
+       f"collected directly from Surefire XML reports of the full backend `mvn -B test` run ({ci_total:,} tests across "
+       f"{ci_mods} backend modules).")
+bullet(f"**Integration, System & Acceptance Test Cases** (`Report5_Test Report_LockR.xlsx`): Documents **{n_mods} feature "
+       f"and regression modules** totaling **{st_total} test cases**, each recording Test Case ID, Description, Procedure, "
+       "Expected Results, Pre-conditions, Execution Status (`Passed` / `Failed` / `Pending` / `N/A`), Test Date, Tester "
+       "and Defect/Observation Notes.")
+
+WORKBOOK_SUMMARY = [
+    ("Unit Test Workbook", "`Report5_Unit Test_LockR.xls`",
+     "Cover, Functions, Statistics, `F001`–`F040`",
+     f"{n_funcs} functions / {ut_total} UTCs (backed by {ci_total:,} CI JUnit tests)",
+     "Auth, User, Store, Order, Payment, Loyalty, Notification, Locker, IoT, Assistant & Commissioning"),
+    ("System & Integration Test Workbook", "`Report5_Test Report_LockR.xlsx`",
+     "Cover, Test Cases, Test Statistics, 53 Module Sheets",
+     f"{n_mods} modules / {st_total} TCs",
+     "Authentication, Locker Send/Rental, VietQR Payment, Drone Delivery & Fleet, Maintenance, Admin Web, AI Assistant, BLE/IoT, Installation & Regression"),
+]
+table(["Workbook", "File Name", "Sheets Included", "Total Scope", "Covered Areas"],
+      WORKBOOK_SUMMARY, [1550, 1950, 1750, 1650, 2150], "Table 4.1: Summary of Test Case Workbooks")
+
+# ---------------------------------------------------------------------- II.5
+H(2, "5. Test Reports")
+P("This section summarizes the latest test execution results as of **07/12/2026**, extracted from `Report5_Unit Test_LockR.xls` "
+  "and `Report5_Test Report_LockR.xlsx`.")
+
+H(3, "5.1 Unit Test Report")
+P(f"In the latest backend JUnit 5 run on commit `8968e8c` (`06/12/2026`), **{ci_total:,} automated tests** were collected "
+  f"across {ci_mods} backend modules (`{ci_passed:,}` passed, `{ci_failed}` failed, `{ci_skipped}` skipped Testcontainers "
+  f"PostgreSQL tests). Across the **{n_funcs} documented matrix functions** (`F001`–`F040`, **{ut_total} UTCs**): "
+  f"**{ut_passed} Passed**, **{ut_failed} Failed** and **{ut_untested} Untested**, achieving **{ut_cov:.2f}% test coverage** "
+  f"and **{ut_succ:.2f}% test successful coverage**.")
+UT_SUMMARY = [
+    ("Normal (`N`)", str(ut_n), f"{ut_n * 100 / ut_total:.2f}%"),
+    ("Abnormal (`A`)", str(ut_a), f"{ut_a * 100 / ut_total:.2f}%"),
+    ("Boundary (`B`)", str(ut_b), f"{ut_b * 100 / ut_total:.2f}%"),
+    ("Execution Summary (Passed / Failed / Untested)",
+     f"{ut_passed} / {ut_failed} / {ut_untested} (Total: {ut_total})",
+     f"Coverage: {ut_cov:.2f}% | Success: {ut_succ:.2f}%"),
+]
+table(["Metric / Case Type", "Count", "Ratio / Rate"], UT_SUMMARY, [3850, 2600, 2600],
+      "Table 5.1: Unit Test Summary", center_cols=(1, 2))
+figure("unit_test_statistics.png", "Figure 5.1: Unit Test Statistics (from Report5_Unit Test_LockR.xls)")
+para(rich("Note: All 14 untested cases belong to F038 (`DroneOrderBookingService` / `DroneHomePickupFlowPostgresTest`), "
+          "which runs against an ephemeral PostgreSQL instance via Testcontainers and is automatically skipped when Docker is "
+          "unavailable on the local test runner. Zero unit test failures occurred across all executed suites."),
+     jc="left", extra='<w:spacing w:before="40" w:after="80" w:line="260" w:lineRule="auto"/>')
+
+H(3, "5.2 Integration, System and Acceptance Test Report")
+P(f"Across the **{n_mods} functional and regression modules** in `Report5_Test Report_LockR.xlsx` (**{st_total} test cases**), "
+  f"**{st_passed} Passed**, **{st_failed} Failed**, **{st_pending} Pending** and **{st_na} N/A**, resulting in "
+  f"**{st_cov:.2f}% test coverage** and **{st_succ:.2f}% test successful coverage**. This includes the production regression "
+  "round conducted on `06–07/12/2026` across workflows WF-01 to WF-04 with demo accounts.")
+ST_SUMMARY = [
+    ("Modules 1–45 (Core Functional, Admin Web, AI, BLE & Cabinet Controller)", "45", "270", "258", "6", "6"),
+    ("Module 46 (Locker Installation & Commissioning – F3-G12)", "1", "12", "11", "0", "1"),
+    ("Modules 47–53 (Production Regression WF-01 to WF-04)", "7", "77", "72", "3", "2"),
+    ("Total", str(n_mods), str(st_total), str(st_passed), str(st_failed), str(st_pending)),
+]
+table(["Scope Group", "Modules", "Total TCs", "Passed", "Failed", "Pending"], ST_SUMMARY,
+      [4050, 1000, 1000, 1000, 1000, 1000], "Table 5.2: Integration and System Test Summary",
+      center_cols=(1, 2, 3, 4, 5))
+figure("test_statistics.png", "Figure 5.2: Integration and System Test Statistics (from Report5_Test Report_LockR.xlsx)")
+
+H(3, "5.3 Test Result and Defect Analysis")
+P("During the project lifecycle, 25 implementation defects were logged in `Report3_Project Tracking_LockR.xlsx` (Defects "
+  "sheet), of which **23 are Closed** via reviewed pull requests and **2 remain Pending** (active pickup PIN unique index "
+  "`F2-G10` and physical door sensor wiring on `CAB-TU01`). In the latest system and regression rounds, the following "
+  f"**{len(failed_cases)} Failed** test cases and **{len(pending_cases)} Pending** test cases remain open for follow-up:")
+table(["TC ID", "Module", "Test Case", "Observed Finding / Root Cause"], failed_cases,
+      [1100, 1900, 2250, 3800], "Table 5.3: Open Failed Test Cases and Findings", center_cols=(0,))
+table(["TC ID", "Module", "Test Case", "Reason Pending / Environmental Constraint"], pending_cases,
+      [1100, 1900, 2250, 3800], "Table 5.4: Pending Test Cases and Constraints", center_cols=(0,))
 
 # ====================================================================== package
 zin = zipfile.ZipFile(TEMPLATE)
