@@ -776,7 +776,7 @@ MODULES_2 = [
              ("Customer rates the technician",
               "1. In the resolved RPT-82 select 5 stars, add a comment.\n2. Tap 'Gửi đánh giá'.",
               "'Cảm ơn bạn đã gửi đánh giá!'; the selected stars are filled and 'Đánh giá của bạn về KTV' shows 5/5.", None, F,
-              "Defect (mobile web): the rating is saved as 5/5, but the star icons stay outlined before and after sending."),
+              "Defect: the rating is saved as 5/5, but the star icons stay outlined before and after sending (seen on the mobile web; the Android app uses the same widget)."),
              ("Admin reads the ticket record",
               "1. Admin web > 'Bảo trì & sự cố tủ' > 'Sự cố Kiosk', search RPT-82.\n2. Open 'Nhật ký'.",
               "'Hồ sơ xử lý' shows the details, photos grouped by stage and the 'Nhật ký KTV' tab with every action.", None, P),
