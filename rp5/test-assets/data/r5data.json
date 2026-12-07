@@ -4,10 +4,62 @@
   "code": "LockR",
   "creator": "binhtntse182370",
   "reviewer": "huynqbse180211",
-  "issue": 46335,
-  "version": "1.0"
+  "issue": 46363,
+  "version": "1.2",
+  "roc_report": [
+   {
+    "date": 46335,
+    "ver": "1.0",
+    "item": "Whole document",
+    "kind": "A",
+    "desc": "Initial test report: 45 modules, integration / system / acceptance test cases with round 1 results.",
+    "ref": "Report3_Software Requirement Specification_LockR; Report3_Project Tracking_LockR"
+   },
+   {
+    "date": 46356,
+    "ver": "1.1",
+    "item": "Test Cases, Test Statistics, Locker Installation",
+    "kind": "A",
+    "desc": "Added module 46 Locker Installation and Commissioning (F3-G12): 12 test cases, 11 passed in the production E2E run of 11/11/2026, 1 pending (second physical cabinet).",
+    "ref": "Report3_Software Requirement Specification_LockR (3.3.12, 3.5.3, 3.6.4)"
+   },
+   {
+    "date": 46363,
+    "ver": "1.2",
+    "item": "Kiosk OTP Login, Change PIN, modules 47-53",
+    "kind": "M",
+    "desc": "Kiosk login rewritten for the OTP sign-in (QR login removed 04/11) and delegated pickup removed from Change PIN (27/11); added 7 regression modules run on production with demo accounts on 06-07/12/2026 (drone delivery and pickup exceptions, rental, send, incident tickets, periodic inspection, drone maintenance).",
+    "ref": "Report6_Software User Guides_LockR (WF-01 to WF-04)"
+   }
+  ],
+  "roc_unit": [
+   {
+    "date": 46335,
+    "ver": "1.0",
+    "item": "Whole document",
+    "kind": "A",
+    "desc": "Initial unit test document: 38 functions of the backend services, results of the JUnit 5 run on the main branch (commit 408d1fd).",
+    "ref": "Report4_Software Design Document_LockR"
+   },
+   {
+    "date": 46356,
+    "ver": "1.1",
+    "item": "F039, F040, Functions, Statistics",
+    "kind": "A",
+    "desc": "Added F039 LockerInstallationService and F040 CabinetCommissioningService (F3-G12, locker installation and controller pairing): 29 unit test cases, all passed in the JUnit 5 run of 30/11/2026.",
+    "ref": "Report4_Software Design Document_LockR (3.22)"
+   },
+   {
+    "date": 46363,
+    "ver": "1.2",
+    "item": "All function sheets, Statistics",
+    "kind": "M",
+    "desc": "Results refreshed from the JUnit 5 run of 06/12/2026 on the backend main branch (commit 8968e8c, 1,803 tests in all services); test names updated to the current code after delegated pickup was removed.",
+    "ref": "Report4_Software Design Document_LockR"
+   }
+  ]
  },
- "run_date": 46335,
+ "run_date": 46362,
  "modules": [
   {
    "no": 1,
@@ -441,75 +493,108 @@
   },
   {
    "no": 6,
-   "name": "Kiosk Login by QR",
-   "sheet": "Kiosk QR Login",
-   "req": "Kiosk shows a login QR (expires after 2 minutes); customer scans it in the app and confirms; email OTP on the kiosk as alternative.",
-   "pre": "Kiosk of a locker is online; customer is logged in on the app.",
+   "name": "Kiosk Login by OTP",
+   "sheet": "Kiosk OTP Login",
+   "req": "A walk-in customer signs in at the kiosk with a one-time code sent to a phone number (Firebase SMS) or an email before renting a box; the kiosk QR login was removed on 04/11/2026.",
+   "pre": "Kiosk of locker HCM-Q10-01 (Vạn Hạnh Mall) online on the home screen.",
    "cases": [
     {
      "id": "TC06-01",
-     "desc": "Log in to the kiosk by scanning the QR",
-     "proc": "1. On the kiosk tap 'Đăng nhập'.\n2. In the app tap 'Quét QR' and scan the kiosk QR.\n3. Confirm in the app.",
-     "exp": "Kiosk switches to the customer's session (name shown) within a few seconds.",
-     "pre": "Kiosk of a locker is online; customer is logged in on the app.",
+     "desc": "Open the kiosk sign-in",
+     "proc": "1. On the kiosk home tap 'Gửi Đồ / Thuê Tủ'.",
+     "exp": "Screen 'Nhập thông tin' with the tabs 'Số điện thoại' and 'Email', the input field and 'Gửi mã OTP'.",
+     "pre": "Kiosk of locker HCM-Q10-01 (Vạn Hạnh Mall) online on the home screen.",
      "res": "Passed",
-     "date": 46322,
-     "tester": "nhatkse182290",
+     "date": 46363,
+     "tester": "huynqbse180211",
      "note": ""
     },
     {
      "id": "TC06-02",
-     "desc": "Type the session and confirmation codes instead of scanning",
-     "proc": "1. In the app choose 'Nhập mã'.\n2. Enter the session code and the confirmation code shown on the kiosk.",
-     "exp": "Kiosk is logged in to the customer's account.",
-     "pre": "Kiosk of a locker is online; customer is logged in on the app.",
+     "desc": "Phone number too short",
+     "proc": "1. On tab 'Số điện thoại' enter '12345'.\n2. Tap 'Gửi mã OTP'.",
+     "exp": "Inline message 'Vui lòng nhập số điện thoại hợp lệ'; no SMS is requested.",
+     "pre": "Kiosk of locker HCM-Q10-01 (Vạn Hạnh Mall) online on the home screen.",
      "res": "Passed",
-     "date": 46323,
-     "tester": "nhatkse182290",
+     "date": 46363,
+     "tester": "huynqbse180211",
      "note": ""
     },
     {
      "id": "TC06-03",
-     "desc": "Wrong confirmation code",
-     "proc": "1. Enter the session code and a wrong confirmation code.",
-     "exp": "Inline message 'Mã chưa đúng. Kiểm tra lại mã phiên và mã xác nhận đang hiện trên kiosk.' (MSG35).",
-     "pre": "Kiosk of a locker is online; customer is logged in on the app.",
-     "res": "Passed",
-     "date": 46324,
-     "tester": "nhatkse182290",
-     "note": ""
+     "desc": "Email with a wrong format",
+     "proc": "1. On tab 'Email' enter 'abc@'.\n2. Tap 'Gửi mã OTP'.",
+     "exp": "Inline message 'Vui lòng nhập email hợp lệ'; no OTP is created.",
+     "pre": "Kiosk of locker HCM-Q10-01 (Vạn Hạnh Mall) online on the home screen.",
+     "res": "Failed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": "Defect: 'abc@' is accepted and the kiosk opens 'Xác thực OTP' instead of showing 'Vui lòng nhập email hợp lệ'."
     },
     {
      "id": "TC06-04",
-     "desc": "QR expired after 2 minutes",
-     "proc": "1. Show the QR on the kiosk.\n2. Wait more than 2 minutes, then scan.",
-     "exp": "Kiosk shows 'Mã QR đã hết hạn.' (MSG23); login refused.",
-     "pre": "Kiosk of a locker is online; customer is logged in on the app.",
-     "res": "Passed",
-     "date": 46325,
-     "tester": "nhatkse182290",
-     "note": ""
+     "desc": "Send the OTP to an email",
+     "proc": "1. On tab 'Email' enter a valid email.\n2. Tap 'Gửi mã OTP'.\n3. Open the mailbox.",
+     "exp": "'Xác thực OTP' shows 'Mã OTP đã gửi đến {email}' and the spam hint; an e-mail with a 6-digit code arrives.",
+     "pre": "Kiosk of locker HCM-Q10-01 (Vạn Hạnh Mall) online on the home screen.",
+     "res": "Pending",
+     "date": null,
+     "tester": "",
+     "note": "Not run: the demo addresses have no mailbox. The send request was stubbed only to reach the OTP screen; needs a tester's own email."
     },
     {
      "id": "TC06-05",
-     "desc": "Too many QR requests",
-     "proc": "1. Request a new QR on the kiosk many times in a short time.",
-     "exp": "Kiosk shows 'Tạo mã quá nhiều lần. Vui lòng thử lại sau ít phút.' (MSG24).",
-     "pre": "Kiosk of a locker is online; customer is logged in on the app.",
+     "desc": "Wrong OTP code",
+     "proc": "1. On 'Xác thực OTP' enter '000000'.\n2. Tap 'Xác nhận'.",
+     "exp": "Inline message 'Mã OTP không đúng hoặc đã hết hạn'; the kiosk stays on the OTP screen.",
+     "pre": "Kiosk of locker HCM-Q10-01 (Vạn Hạnh Mall) online on the home screen.",
      "res": "Passed",
-     "date": 46326,
-     "tester": "nhatkse182290",
+     "date": 46363,
+     "tester": "huynqbse180211",
      "note": ""
     },
     {
      "id": "TC06-06",
-     "desc": "Log in to the kiosk with email OTP",
-     "proc": "1. On the kiosk choose email OTP, type the email with the on-screen keyboard.\n2. Enter the OTP received.",
-     "exp": "Kiosk is logged in; a wrong code shows 'Mã OTP không đúng. Vui lòng thử lại.' (MSG25).",
-     "pre": "Kiosk of a locker is online; customer is logged in on the app.",
+     "desc": "Resend countdown",
+     "proc": "1. On 'Xác thực OTP' look at the resend button.",
+     "exp": "'Gửi lại mã sau {s}s' counts down from 60 seconds before a new code can be requested.",
+     "pre": "Kiosk of locker HCM-Q10-01 (Vạn Hạnh Mall) online on the home screen.",
      "res": "Passed",
-     "date": 46321,
-     "tester": "nhatkse182290",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC06-07",
+     "desc": "Sign in with the correct email OTP",
+     "proc": "1. Enter the 6-digit code from the e-mail.\n2. Tap 'Xác nhận'.",
+     "exp": "The kiosk is signed in and opens 'Chọn ô tủ' (a new email first completes the registration).",
+     "pre": "OTP e-mail received.",
+     "res": "Pending",
+     "date": null,
+     "tester": "",
+     "note": "Pending: needs a real mailbox (see 'Send the OTP to an email')."
+    },
+    {
+     "id": "TC06-08",
+     "desc": "Sign in with a phone OTP",
+     "proc": "1. On tab 'Số điện thoại' enter a real phone number, tap 'Gửi mã OTP'.\n2. Enter the SMS code.",
+     "exp": "Firebase sends the SMS; the kiosk verifies the code and opens 'Chọn ô tủ'.",
+     "pre": "Kiosk of locker HCM-Q10-01 (Vạn Hạnh Mall) online on the home screen.",
+     "res": "Pending",
+     "date": null,
+     "tester": "",
+     "note": "Pending: no Firebase test phone number in this round, and SMS from the web kiosk still waits for reCAPTCHA Enterprise in the Firebase console."
+    },
+    {
+     "id": "TC06-09",
+     "desc": "Switch the kiosk language",
+     "proc": "1. On the home screen tap 'EN'.\n2. Tap 'Store Items / Rent a Locker'.\n3. Go back and tap 'VI'.",
+     "exp": "All texts switch to English ('Sign in', 'Phone number', 'Send code') and back to Vietnamese.",
+     "pre": "Kiosk of locker HCM-Q10-01 (Vạn Hạnh Mall) online on the home screen.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
      "note": ""
     }
    ]
@@ -1085,9 +1170,9 @@
   },
   {
    "no": 14,
-   "name": "Change PIN and Delegate Pickup",
-   "sheet": "Change PIN Delegate",
-   "req": "Sender regenerates the pickup PIN or delegates pickup of a STORING order to another phone; the old PIN stops working.",
+   "name": "Change Pickup PIN",
+   "sheet": "Change PIN",
+   "req": "The owner regenerates the pickup PIN of a STORING order and the old PIN stops working at once (delegated pickup was removed on 27/11/2026).",
    "pre": "SEND order is STORING.",
    "cases": [
     {
@@ -1114,45 +1199,12 @@
     },
     {
      "id": "TC14-03",
-     "desc": "Delegate pickup to another phone",
-     "proc": "1. Tap 'Uỷ quyền nhận hàng', enter a phone number, confirm.",
-     "exp": "PIN is regenerated; delegate sees the order in 'Đơn được uỷ quyền'.",
-     "pre": "SEND order is STORING.",
-     "res": "Passed",
-     "date": 46326,
-     "tester": "binhtntse182370",
-     "note": ""
-    },
-    {
-     "id": "TC14-04",
-     "desc": "Delegate opens the box from the app",
-     "proc": "1. Log in as the delegate.\n2. Open the delegated order and tap 'Mở ô'.",
-     "exp": "Box opens and the order is completed after pickup.",
-     "pre": "Order delegated to this account.",
-     "res": "Passed",
-     "date": 46321,
-     "tester": "binhtntse182370",
-     "note": ""
-    },
-    {
-     "id": "TC14-05",
-     "desc": "Delegate to an invalid phone",
-     "proc": "1. Enter phone '0123' as delegate.",
-     "exp": "Inline message 'Nhập số điện thoại hợp lệ' (MSG03).",
-     "pre": "SEND order is STORING.",
-     "res": "Passed",
-     "date": 46322,
-     "tester": "binhtntse182370",
-     "note": ""
-    },
-    {
-     "id": "TC14-06",
      "desc": "Change PIN of an order that is not STORING",
      "proc": "1. Try to change the PIN of a COMPLETED order.",
      "exp": "Action refused; button not shown.",
      "pre": "SEND order is STORING.",
      "res": "Passed",
-     "date": 46323,
+     "date": 46326,
      "tester": "binhtntse182370",
      "note": ""
     }
@@ -3515,6 +3567,925 @@
      "note": "Second TB6600 driver for axis 2 not installed yet."
     }
    ]
+  },
+  {
+   "no": 46,
+   "name": "Locker Installation and Commissioning",
+   "sheet": "Locker Installation",
+   "req": "Admin creates the installation record of a new locker (PLANNED, hidden from customers); the assigned locker technician starts it on site, pairs the Pi by scanning the kiosk QR LOCKR-PI:<MAC>, tests every box and the lid, confirms the manual steps with photos and submits (COMMISSIONING); the admin approves (ACTIVE), returns or cancels the record.",
+   "pre": "Admin and locker technician accounts; a new locker without held boxes; Pi controller online and not assigned (kiosk shows the pairing QR).",
+   "cases": [
+    {
+     "id": "TC46-01",
+     "desc": "Create the installation record",
+     "proc": "1. Admin web > Lockers > locker detail > tab 'Lắp đặt'.\n2. Choose the installing technician, schedule, site contact, power, network WIFI, cabinet model / serial.\n3. Save.",
+     "exp": "Record SCHEDULED with 8 PENDING steps; locker PLANNED; installer becomes the responsible technician; technician gets 'locker.installation.assigned'; locker no longer listed in the customer app and kiosk.",
+     "pre": "Admin and locker technician accounts; a new locker without held boxes; Pi controller online and not assigned (kiosk shows the pairing QR).",
+     "res": "Passed",
+     "date": 46334,
+     "tester": "binhtntse182370",
+     "note": ""
+    },
+    {
+     "id": "TC46-02",
+     "desc": "Record refused while the locker holds orders",
+     "proc": "1. Locker has a RESERVED or OCCUPIED box.\n2. Admin tries to create the installation record.",
+     "exp": "Error INSTALLATION_LOCKER_IN_USE listing the held boxes (MSG47); no record is created.",
+     "pre": "Locker with an active order.",
+     "res": "Passed",
+     "date": 46329,
+     "tester": "binhtntse182370",
+     "note": ""
+    },
+    {
+     "id": "TC46-03",
+     "desc": "Second open record refused",
+     "proc": "1. Locker already has an open record.\n2. Admin creates another one.",
+     "exp": "Error INSTALLATION_ALREADY_OPEN (409).",
+     "pre": "Locker with an open installation record.",
+     "res": "Passed",
+     "date": 46330,
+     "tester": "binhtntse182370",
+     "note": ""
+    },
+    {
+     "id": "TC46-04",
+     "desc": "Technician starts the installation",
+     "proc": "1. App > 'Lắp đặt tủ' > open the record 'Chờ lắp đặt'.\n2. Tap 'Bắt đầu lắp đặt'.",
+     "exp": "Toast 'Đã bắt đầu lắp đặt' (MSG44); record IN_PROGRESS ('Đang lắp đặt'); locker INSTALLING; another technician gets INSTALLATION_NOT_ASSIGNED.",
+     "pre": "Admin and locker technician accounts; a new locker without held boxes; Pi controller online and not assigned (kiosk shows the pairing QR).",
+     "res": "Passed",
+     "date": 46331,
+     "tester": "binhtntse182370",
+     "note": ""
+    },
+    {
+     "id": "TC46-05",
+     "desc": "Pair the controller by scanning the kiosk QR",
+     "proc": "1. On step 'Gán bộ điều khiển & cài sơ đồ ô' tap 'Gán bộ điều khiển' > 'Quét QR'.\n2. Scan the LOCKR-PI:<MAC> QR on the kiosk.",
+     "exp": "Toast 'Đã gán — tủ đang cài sơ đồ ô và mở thử từng ô' (MSG48); Pi receives the box layout and opens every box; NETWORK and CONTROLLER become PASSED by the system; kiosk switches to the customer home.",
+     "pre": "Admin and locker technician accounts; a new locker without held boxes; Pi controller online and not assigned (kiosk shows the pairing QR).",
+     "res": "Passed",
+     "date": 46332,
+     "tester": "binhtntse182370",
+     "note": ""
+    },
+    {
+     "id": "TC46-06",
+     "desc": "Pairing refused for a wrong code or busy controller",
+     "proc": "1. Scan a QR that is not LOCKR-PI:<MAC>.\n2. Choose a MAC that is offline or assigned to another locker.",
+     "exp": "MSG46 for the wrong QR; CONTROLLER_OFFLINE / CONTROLLER_ASSIGNED_ELSEWHERE for the controller; nothing is assigned.",
+     "pre": "Admin and locker technician accounts; a new locker without held boxes; Pi controller online and not assigned (kiosk shows the pairing QR).",
+     "res": "Passed",
+     "date": 46333,
+     "tester": "binhtntse182370",
+     "note": ""
+    },
+    {
+     "id": "TC46-07",
+     "desc": "Test every box and the lid",
+     "proc": "1. On 'Mở thử từng ô' tap 'Mở thử lần lượt các ô chưa đạt'.\n2. On 'Thử nắp trượt / bãi đáp' tap 'Mở nắp' then 'Đóng nắp' (or 'Không áp dụng' with a reason).",
+     "exp": "Each box chip turns green only after the cabinet confirms the open; BOX_TEST PASSED when every box passed; LID PASSED after open + close, or NOT_APPLICABLE with the reason.",
+     "pre": "Admin and locker technician accounts; a new locker without held boxes; Pi controller online and not assigned (kiosk shows the pairing QR).",
+     "res": "Passed",
+     "date": 46334,
+     "tester": "binhtntse182370",
+     "note": ""
+    },
+    {
+     "id": "TC46-08",
+     "desc": "Manual step needs a photo and automatic step cannot be ticked",
+     "proc": "1. Tap 'Xác nhận đạt' on 'Lắp đặt cố định & cấp điện' without a photo.\n2. Try to confirm an automatic step through the API.",
+     "exp": "INSTALLATION_PHOTO_REQUIRED for the manual step; INSTALLATION_CHECK_AUTO for the automatic step; after adding a photo the manual step can pass.",
+     "pre": "Admin and locker technician accounts; a new locker without held boxes; Pi controller online and not assigned (kiosk shows the pairing QR).",
+     "res": "Passed",
+     "date": 46329,
+     "tester": "binhtntse182370",
+     "note": ""
+    },
+    {
+     "id": "TC46-09",
+     "desc": "Submit with missing items",
+     "proc": "1. Leave a step pending and add fewer than 2 site photos.\n2. Tap 'Gửi duyệt nghiệm thu'.",
+     "exp": "Button shows 'Còn n mục chưa xong'; server answers INSTALLATION_INCOMPLETE with the list shown in 'Còn thiếu để gửi duyệt'.",
+     "pre": "Admin and locker technician accounts; a new locker without held boxes; Pi controller online and not assigned (kiosk shows the pairing QR).",
+     "res": "Passed",
+     "date": 46330,
+     "tester": "binhtntse182370",
+     "note": ""
+    },
+    {
+     "id": "TC46-10",
+     "desc": "Submit and approve the commissioning",
+     "proc": "1. Complete all steps and add 2 site photos, tap 'Gửi duyệt nghiệm thu'.\n2. Admin web tab 'Lắp đặt' > 'Duyệt nghiệm thu'.",
+     "exp": "Record SUBMITTED, locker COMMISSIONING (MSG45); after approval record APPROVED, locker ACTIVE and visible / bookable in the app and kiosk; technician notified.",
+     "pre": "Admin and locker technician accounts; a new locker without held boxes; Pi controller online and not assigned (kiosk shows the pairing QR).",
+     "res": "Passed",
+     "date": 46331,
+     "tester": "binhtntse182370",
+     "note": ""
+    },
+    {
+     "id": "TC46-11",
+     "desc": "Return and cancel the record",
+     "proc": "1. Admin taps 'Trả lại KTV' with a reason on a submitted record.\n2. Admin taps 'Huỷ hồ sơ' with a reason on another open record.",
+     "exp": "Returned record back to IN_PROGRESS with the reason shown in the app; cancelled record CANCELLED and the locker restored to its previous status.",
+     "pre": "Admin and locker technician accounts; a new locker without held boxes; Pi controller online and not assigned (kiosk shows the pairing QR).",
+     "res": "Passed",
+     "date": 46332,
+     "tester": "binhtntse182370",
+     "note": ""
+    },
+    {
+     "id": "TC46-12",
+     "desc": "Install on a second physical cabinet",
+     "proc": "1. Repeat the whole flow with a real Pi and a second physical cabinet.",
+     "exp": "Same results as with the simulated Pi.",
+     "pre": "Second physical cabinet available.",
+     "res": "Pending",
+     "date": null,
+     "tester": "",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "no": 47,
+   "name": "Drone Delivery Regression",
+   "sheet": "Drone Regression",
+   "req": "A customer books a drone delivery with home pickup; the nearest drone technician on shift collects, weighs and inspects the parcel, loads and launches a drone; the receiver opens the box at the kiosk with the PIN.",
+   "pre": "Demo customer, demo drone technician and demo lockers HCM-Q1-01 / Hutech on production. Payments of demo orders are confirmed with the SePay test simulation (no real transfer); demo drones fly with the flight simulator.",
+   "cases": [
+    {
+     "id": "TC47-01",
+     "desc": "Book and pay a drone delivery",
+     "proc": "1. Home > 'Giao hàng bằng drone'.\n2. Choose the pickup point, receiving locker and drone box, weight and receiver.\n3. Tap 'Tạo đơn và thanh toán' and pay by VietQR.",
+     "exp": "'Lộ trình và phí' shows the launch locker chosen by the system, the distances and the fee; the order is created (AWAITING_DISPATCH) with a VietQR sheet; after payment 'Theo dõi giao drone' shows 'Chờ kỹ thuật viên nhận lấy hàng' and the route weather.",
+     "pre": "Demo customer, demo drone technician and demo lockers HCM-Q1-01 / Hutech on production. Payments of demo orders are confirmed with the SePay test simulation (no real transfer); demo drones fly with the flight simulator.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC47-02",
+     "desc": "Pickup offer only to a technician on shift",
+     "proc": "1. Log in as a drone technician who is off shift.\n2. Tap 'Vào ca'.",
+     "exp": "Off shift the tab reads 'Chưa vào ca · chưa nhận việc lấy hàng'; after 'Vào ca' the paid order appears under 'Lời mời lấy hàng (1)' with the countdown 'Trả lời còn …'.",
+     "pre": "Demo customer, demo drone technician and demo lockers HCM-Q1-01 / Hutech on production. Payments of demo orders are confirmed with the SePay test simulation (no real transfer); demo drones fly with the flight simulator.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC47-03",
+     "desc": "Accept the pickup",
+     "proc": "1. Tap 'Nhận lấy hàng'.",
+     "exp": "The card moves to 'Đang đi lấy hàng' with the sender, instructions and 'Chỉ đường' (map inside the app); the customer sees 'Kỹ thuật viên đang tới lấy hàng'.",
+     "pre": "Demo customer, demo drone technician and demo lockers HCM-Q1-01 / Hutech on production. Payments of demo orders are confirmed with the SePay test simulation (no real transfer); demo drones fly with the flight simulator.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC47-04",
+     "desc": "Weigh, inspect and collect at the sender's home",
+     "proc": "1. Tap 'Đã lấy hàng'.\n2. Enter 1,020 g with a scale photo, mark the inspection, let the sender sign.\n3. Enter the 6-digit pickup code and confirm.",
+     "exp": "Order PICKED_UP; the card shows 'Đã lấy hàng · chờ nạp trực tiếp lên drone'; the mission detail keeps the weighing, signature and note.",
+     "pre": "Demo customer, demo drone technician and demo lockers HCM-Q1-01 / Hutech on production. Payments of demo orders are confirmed with the SePay test simulation (no real transfer); demo drones fly with the flight simulator.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC47-05",
+     "desc": "Assign a drone and confirm loading",
+     "proc": "1. At the launch locker tap 'Gán drone' and pick an idle drone.\n2. Tap 'Xác nhận nạp', enter the weight, tick the 3 checks and add the attachment photo.",
+     "exp": "Drone list shows battery (LR-DRN-04 · 64 %); loading saves a seal code (NP-…) and the card becomes 'Sẵn sàng phóng'.",
+     "pre": "Demo customer, demo drone technician and demo lockers HCM-Q1-01 / Hutech on production. Payments of demo orders are confirmed with the SePay test simulation (no real transfer); demo drones fly with the flight simulator.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC47-06",
+     "desc": "Launch and follow the flight",
+     "proc": "1. Tap 'Phóng'.\n2. Open 'Theo dõi'.",
+     "exp": "The card becomes 'Đang bay'; 'Tiến trình giao hàng' lists each stage with time, coordinates and duration until 'Sẵn sàng nhận hàng'.",
+     "pre": "Demo customer, demo drone technician and demo lockers HCM-Q1-01 / Hutech on production. Payments of demo orders are confirmed with the SePay test simulation (no real transfer); demo drones fly with the flight simulator.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": "Flight of a demo drone run by the simulator; the real drone flight is still Pending (Drone Tracking, Drone Launch Failure)."
+    },
+    {
+     "id": "TC47-07",
+     "desc": "Receiver opens the box at the kiosk",
+     "proc": "1. Receiver reads the PIN in 'Hàng chờ nhận'.\n2. At the kiosk of HCM-Q1-01 tap 'Mở Tủ / Nhận Đồ' and type the PIN.",
+     "exp": "'Đã mở khóa!' with the order and 'Ô #2'; after the door closes the order is COMPLETED for sender and receiver.",
+     "pre": "Demo customer, demo drone technician and demo lockers HCM-Q1-01 / Hutech on production. Payments of demo orders are confirmed with the SePay test simulation (no real transfer); demo drones fly with the flight simulator.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC47-08",
+     "desc": "Technician ends the shift",
+     "proc": "1. Tap 'Hết ca' and confirm 'Kết thúc ca'.",
+     "exp": "The card returns to 'NGOÀI CA' and the technician stops receiving pickup offers.",
+     "pre": "Demo customer, demo drone technician and demo lockers HCM-Q1-01 / Hutech on production. Payments of demo orders are confirmed with the SePay test simulation (no real transfer); demo drones fly with the flight simulator.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC47-09",
+     "desc": "Admin follows the journey",
+     "proc": "1. Admin web > 'Hành trình drone'.\n2. Open the order.",
+     "exp": "The journey is listed under 'Đã kết thúc'; the detail shows the home pickup record, attachment photo, tracking map and all stages.",
+     "pre": "Demo customer, demo drone technician and demo lockers HCM-Q1-01 / Hutech on production. Payments of demo orders are confirmed with the SePay test simulation (no real transfer); demo drones fly with the flight simulator.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "no": 48,
+   "name": "Drone Pickup Exceptions",
+   "sheet": "Drone Pickup Exceptions",
+   "req": "Booking is refused when no launch locker can serve the pickup point; during home pickup a parcel heavier than declared needs a surcharge; the technician can report a failed pickup or cancel before flight and returns the parcel.",
+   "pre": "Paid demo drone order accepted by a demo drone technician on shift. Payments confirmed with the SePay test simulation.",
+   "cases": [
+    {
+     "id": "TC48-01",
+     "desc": "Pickup point outside every pickup radius",
+     "proc": "1. In 'Gửi hàng bằng drone' place the pickup pin in Củ Chi.\n2. Fill the receiving locker and parcel.",
+     "exp": "'Lộ trình và phí' shows in red 'Vị trí ghim nằm ngoài bán kính lấy hàng của tủ gửi drone…'; 'Tạo đơn và thanh toán' stays disabled and no order is created.",
+     "pre": "Paid demo drone order accepted by a demo drone technician on shift. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC48-02",
+     "desc": "Open and close the failed-pickup dialog",
+     "proc": "1. On the accepted pickup tap 'Không lấy được'.\n2. Tap 'Quay lại'.",
+     "exp": "Dialog 'Không lấy được hàng' lists 'Không gặp được người gửi', 'Kiện không đúng khai báo', 'Không tìm thấy địa chỉ', 'Khác' and a note; 'Quay lại' closes it and the order does not change.",
+     "pre": "Paid demo drone order accepted by a demo drone technician on shift. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC48-03",
+     "desc": "Parcel heavier than declared",
+     "proc": "1. Tap 'Đã lấy hàng'.\n2. In '1. Cân kiện' enter 1,350 g for a parcel declared as 1,000 g.",
+     "exp": "'Nặng hơn khai báo: phụ phí 6.000đ…' with 'Đang chờ người gửi trả…', 'Người gửi không đồng ý trả' and 'Người gửi bớt hàng — cân lại'; 'Đã lấy hàng' stays disabled.",
+     "pre": "Paid demo drone order accepted by a demo drone technician on shift. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC48-04",
+     "desc": "Sender pays the surcharge",
+     "proc": "1. On the sender's tracking screen tap 'Trả thêm phí chênh'.\n2. Pay the VietQR.",
+     "exp": "The sender sees the measured and declared weights; after payment the technician's page shows 'Người gửi đã trả phụ phí 6.000đ.' by itself and the inspection continues.",
+     "pre": "Paid demo drone order accepted by a demo drone technician on shift. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC48-05",
+     "desc": "Collect after the surcharge",
+     "proc": "1. Inspect, let the sender sign, enter the pickup code.\n2. Tap 'Đã lấy hàng'.",
+     "exp": "Order PICKED_UP; card 'Đã lấy hàng · chờ nạp trực tiếp lên drone'.",
+     "pre": "Paid demo drone order accepted by a demo drone technician on shift. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC48-06",
+     "desc": "Cancel the mission before flight",
+     "proc": "1. Tap 'Hủy trước khi bay', pick a reason and add a note.\n2. Tap 'Xác nhận hủy'.",
+     "exp": "The order closes with a refund request and appears under 'Chờ trả kiện cho người gửi' with 'Kiện đang do đội bay giữ'.",
+     "pre": "Paid demo drone order accepted by a demo drone technician on shift. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC48-07",
+     "desc": "Confirm the parcel returned to the sender",
+     "proc": "1. Tap 'Xác nhận đã trả kiện', add a note, tap 'Đã trả kiện'.",
+     "exp": "The held box is released; the sender's tracking shows 'Đơn drone đã huỷ', 'Yêu cầu hoàn tiền đã được ghi nhận' and 'Kiện đã được trả lại cho người gửi lúc …'.",
+     "pre": "Paid demo drone order accepted by a demo drone technician on shift. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC48-08",
+     "desc": "Unpaid surcharge cancels the order",
+     "proc": "1. Leave a surcharge unpaid for 60 minutes.",
+     "exp": "The order is cancelled automatically with a full refund.",
+     "pre": "Paid demo drone order accepted by a demo drone technician on shift. Payments confirmed with the SePay test simulation.",
+     "res": "Pending",
+     "date": null,
+     "tester": "",
+     "note": "Not run: needs a 60-minute wait with an unpaid surcharge on a separate order."
+    }
+   ]
+  },
+  {
+   "no": 49,
+   "name": "Locker Rental Regression",
+   "sheet": "Rental Regression",
+   "req": "A customer rents a box in the app, drops items at the kiosk, reopens it with the PIN, pays an extension, ends the rental, and pays the overtime fee of an overdue rental before the box opens again.",
+   "pre": "Demo customer; kiosk of demo locker HCM-Q10-01 (Vạn Hạnh Mall) online. Payments confirmed with the SePay test simulation.",
+   "cases": [
+    {
+     "id": "TC49-01",
+     "desc": "Rent a box and pay",
+     "proc": "1. 'Thuê tủ' > Vạn Hạnh Mall > box 4, choose the hours.\n2. Tap 'Thuê ngay' and pay the VietQR.",
+     "exp": "Box RESERVED, VietQR sheet with amount and transfer content; after payment 'Thanh toán thành công!' and the order shows 'Đã thanh toán' with a multi-use 6-digit PIN.",
+     "pre": "Demo customer; kiosk of demo locker HCM-Q10-01 (Vạn Hạnh Mall) online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC49-02",
+     "desc": "Drop items with the PIN at the kiosk",
+     "proc": "1. Kiosk > 'Mở Tủ / Nhận Đồ', type the PIN.\n2. Tap 'Đã bỏ hàng xong'.",
+     "exp": "'Ô Tủ #4' opens with 'Đã bỏ hàng xong' and 'Để sau — xác nhận trên ứng dụng'; then 'Đã bỏ hàng!'; order STORING ('Đang trong tủ').",
+     "pre": "Demo customer; kiosk of demo locker HCM-Q10-01 (Vạn Hạnh Mall) online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC49-03",
+     "desc": "Order actions without delegated pickup",
+     "proc": "1. Open the rental in 'Đơn tủ' > 'Chi tiết'.",
+     "exp": "Actions 'Gia hạn thuê', 'Kết thúc thuê & lấy đồ', 'Đổi mã PIN', 'Báo ô lỗi', 'Chỉ đường tới tủ', 'Yêu cầu hoàn tiền'; 'Ủy quyền lấy hộ' is no longer shown.",
+     "pre": "Demo customer; kiosk of demo locker HCM-Q10-01 (Vạn Hạnh Mall) online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC49-04",
+     "desc": "Reopen and keep renting",
+     "proc": "1. Type the PIN again at the kiosk.\n2. Tap 'Chỉ lấy/cất đồ — tiếp tục thuê'.",
+     "exp": "Box opens; 'Vẫn đang thuê ô'; order stays STORING and the PIN still works.",
+     "pre": "Demo customer; kiosk of demo locker HCM-Q10-01 (Vạn Hạnh Mall) online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC49-05",
+     "desc": "Paid extension",
+     "proc": "1. Tap 'Gia hạn thuê', add 2 hours, tap 'Gia hạn'.\n2. Pay the VietQR.",
+     "exp": "The dialog explains the extension is paid first; after payment the detail shows 'Thời gian gia hạn thêm +2 giờ', the new total and payments 'Lần 1 · Thanh toán đơn' and 'Lần 2 · Thanh toán gia hạn thời gian đơn'.",
+     "pre": "Demo customer; kiosk of demo locker HCM-Q10-01 (Vạn Hạnh Mall) online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC49-06",
+     "desc": "End the rental at the kiosk",
+     "proc": "1. Type the PIN, take the items.\n2. Tap 'Lấy hết đồ & kết thúc thuê' > 'Kết thúc thuê'.",
+     "exp": "'Đã kết thúc thuê!'; order COMPLETED ('Hoàn tất') with points and payments; box AVAILABLE.",
+     "pre": "Demo customer; kiosk of demo locker HCM-Q10-01 (Vạn Hạnh Mall) online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC49-07",
+     "desc": "Overdue rental refused at the kiosk",
+     "proc": "1. Let a 1-hour rental pass its deadline.\n2. Type the PIN at the kiosk.",
+     "exp": "From the first full minute after the deadline the kiosk refuses: 'Đã hết thời gian thuê. Vui lòng thanh toán phí quá giờ trên ứng dụng để mở ô.'",
+     "pre": "Demo customer; kiosk of demo locker HCM-Q10-01 (Vạn Hạnh Mall) online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": "Within the first minute after the deadline the PIN still opened the box (the fee is counted in whole minutes)."
+    },
+    {
+     "id": "TC49-08",
+     "desc": "Pay the overtime fee in the app",
+     "proc": "1. Open the overdue order.\n2. Tap 'Thanh toán phí quá giờ (1.000đ) & Mở ô' and pay.",
+     "exp": "Sheet 'Thanh toán phí quá giờ' shows 'Hạn trả ban đầu', 'Thời gian quá hạn', rate and 'Cần thanh toán: 1.000đ'; after payment the open sheet says the fee is recorded and 'Dùng mã OTP' shows the QR and PIN.",
+     "pre": "Demo customer; kiosk of demo locker HCM-Q10-01 (Vạn Hạnh Mall) online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC49-09",
+     "desc": "Finish the overdue rental at the kiosk",
+     "proc": "1. Type the PIN after paying.\n2. Tap 'Lấy hết đồ & kết thúc thuê'.",
+     "exp": "Box opens; 'Đã kết thúc thuê!'; order COMPLETED, box AVAILABLE.",
+     "pre": "Demo customer; kiosk of demo locker HCM-Q10-01 (Vạn Hạnh Mall) online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "no": 50,
+   "name": "Send Parcel Regression",
+   "sheet": "Send Regression",
+   "req": "A sender creates a SEND order with storage time, pays, drops the parcel with the one-time PIN at the kiosk; the receiver (first sign-in accepts the terms) sees the parcel and opens the box with the new pickup code.",
+   "pre": "Demo sender and demo receiver accounts; kiosk of HCM-Q10-01 online. Payments confirmed with the SePay test simulation.",
+   "cases": [
+    {
+     "id": "TC50-01",
+     "desc": "Create a send order with 72 hours storage",
+     "proc": "1. Free box > 'Gửi hàng'.\n2. Enter the receiver phone, name, email and message, choose 72 hours.\n3. Tap 'Tạo đơn & lấy PIN bỏ hàng'.",
+     "exp": "'Tạm tính' includes the extra storage (22,500 VND for 72 h); the order is created and the VietQR sheet opens.",
+     "pre": "Demo sender and demo receiver accounts; kiosk of HCM-Q10-01 online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC50-02",
+     "desc": "Leave the payment screen",
+     "proc": "1. On the payment screen tap back.",
+     "exp": "Dialog with 'Ở lại thanh toán' and 'Quay lại sửa'; 'Quay lại sửa' returns to the form.",
+     "pre": "Demo sender and demo receiver accounts; kiosk of HCM-Q10-01 online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC50-03",
+     "desc": "Drop the parcel with the one-time PIN",
+     "proc": "1. Pay.\n2. At the kiosk type the drop-off PIN, put the parcel in, tap 'Đã bỏ hàng xong'.",
+     "exp": "'Bước 1 — Bỏ hàng vào ô' shows the drop-off PIN ('PIN bỏ hàng 1 lần'); the kiosk shows 'Đã bỏ hàng!'; order STORING with a new pickup code for the receiver.",
+     "pre": "Demo sender and demo receiver accounts; kiosk of HCM-Q10-01 online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC50-04",
+     "desc": "Sender no longer sees the pickup code",
+     "proc": "1. Open the send order after the drop-off.",
+     "exp": "'Mã mở tủ đã được bàn giao cho người nhận qua email…'; actions 'Đổi mã PIN', 'Gia hạn giữ hàng', 'Gửi lại thông tin cho người nhận', 'Báo ô lỗi', 'Chỉ đường tới tủ', 'Yêu cầu hoàn tiền'.",
+     "pre": "Demo sender and demo receiver accounts; kiosk of HCM-Q10-01 online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC50-05",
+     "desc": "Cancel the change-PIN dialog",
+     "proc": "1. Tap 'Đổi mã PIN'.\n2. Tap 'Hủy' in 'Đổi mã PIN?'.",
+     "exp": "The dialog explains that the current PIN stops working; 'Hủy' keeps the PIN unchanged.",
+     "pre": "Demo sender and demo receiver accounts; kiosk of HCM-Q10-01 online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC50-06",
+     "desc": "Accept the terms on first sign-in",
+     "proc": "1. Sign in with the receiver account for the first time.",
+     "exp": "Dialog 'Điều khoản dịch vụ' must be ticked and accepted ('Đồng ý và tiếp tục') before the app opens.",
+     "pre": "Demo sender and demo receiver accounts; kiosk of HCM-Q10-01 online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC50-07",
+     "desc": "Receiver sees the incoming parcel",
+     "proc": "1. 'Đơn tủ' > 'Hàng chờ nhận'.",
+     "exp": "The parcel is marked 'MỚI' with the sender, deadline, locker, box and pickup code; the tab has a badge.",
+     "pre": "Demo sender and demo receiver accounts; kiosk of HCM-Q10-01 online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC50-08",
+     "desc": "Receiver opens the box at the kiosk",
+     "proc": "1. Kiosk > 'Mở Tủ / Nhận Đồ', type the pickup code.",
+     "exp": "'Đã mở khóa!' with the order and box; the order becomes COMPLETED and the receiver sees 'Đã nhận hàng'.",
+     "pre": "Demo sender and demo receiver accounts; kiosk of HCM-Q10-01 online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC50-09",
+     "desc": "Admin finds the orders",
+     "proc": "1. Admin web > 'Đơn hàng', search the order code.\n2. Open the order.",
+     "exp": "The list shows type, sender, receiver, status and payment; the detail shows the customer timeline, parties, locker and box.",
+     "pre": "Demo sender and demo receiver accounts; kiosk of HCM-Q10-01 online. Payments confirmed with the SePay test simulation.",
+     "res": "Passed",
+     "date": 46362,
+     "tester": "huynqbse180211",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "no": 51,
+   "name": "Incident Ticket Regression",
+   "sheet": "Incident Regression",
+   "req": "A customer reports a faulty box with required photos; the locker technician on shift claims, extends the SLA, confirms on site, locks the box, logs steps and resolves or rejects the ticket; the customer follows and rates it; the admin monitors tickets and technicians.",
+   "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+   "cases": [
+    {
+     "id": "TC51-01",
+     "desc": "Report a faulty box with photos",
+     "proc": "1. 'Tiện ích' > 'Báo cáo' > 'Báo sự cố mới'.\n2. Enter title and description, choose the locker and box 5, attach 2 photos.\n3. Tap 'Gửi báo cáo'.",
+     "exp": "'Ảnh hiện trường sự cố (Bắt buộc)' requires a photo; ticket RPT-82 is listed 'Chờ tiếp nhận' with 'Đang điều phối KTV' and the SLA deadline.",
+     "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": "On the mobile web the photo previews in the form stay blank; the photos are uploaded and shown on the ticket."
+    },
+    {
+     "id": "TC51-02",
+     "desc": "Report a faulty box from an order",
+     "proc": "1. Open a rental that is 'Đang trong tủ'.\n2. Tap 'Báo ô lỗi'.",
+     "exp": "Form 'Báo cáo sự cố' with the order, locker and box fixed by the order; photos are optional here.",
+     "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC51-03",
+     "desc": "Kiosk report needs a sign-in",
+     "proc": "1. Kiosk home > 'Báo sự cố'.",
+     "exp": "'Đăng nhập để báo ô tủ hư' asks for a phone or email OTP before 'Báo ô tủ hư'.",
+     "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC51-04",
+     "desc": "Technician is notified and claims the ticket",
+     "proc": "1. Technician on shift opens the bell.\n2. Opens RPT-82 and taps 'Nhận việc ngay'.",
+     "exp": "Notification 'Phiếu sự cố mới cần xử lý'; 'Đã nhận việc thành công'; the ticket is IN_PROGRESS under 'Việc của tôi'.",
+     "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC51-05",
+     "desc": "Open the cabinet control sheet",
+     "proc": "1. In the ticket tap 'Điều khiển & nhật ký tủ'.",
+     "exp": "Sheet with the safe commands 'Nắp về gốc', 'Dừng nắp', 'Mở thử ô 5' and the cabinet log.",
+     "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC51-06",
+     "desc": "Extend the SLA",
+     "proc": "1. Tap 'Gia hạn SLA', choose +4 h and a reason.\n2. Tap 'Xác nhận gia hạn SLA'.",
+     "exp": "'Đã gia hạn SLA phiếu RPT-82 — hạn mới … (Đã gia hạn 1/2)'; the card shows '+4 h SLA · 1/2'.",
+     "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC51-07",
+     "desc": "Confirm the site with photos",
+     "proc": "1. Tap 'Xác nhận', add a photo and a note.\n2. Tap 'Lưu ảnh hiện trường'.",
+     "exp": "Photos saved as before-repair evidence; the card shows the photo count and 'Ảnh (+)'.",
+     "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC51-08",
+     "desc": "Lock the box for maintenance",
+     "proc": "1. 'Kiểm tra ô & Khóa sự cố tại Kiosk' > 'Xác nhận lỗi phần cứng & Khóa ô bảo trì (FAULT)'.\n2. Add the note, tap 'Xác nhận & Cập nhật hệ thống'.",
+     "exp": "'Đã cập nhật trạng thái ô tủ và xử lý sự cố thành công!'; box 5 is FAULT; log entry '[XÁC NHẬN & KHÓA Ô]'.",
+     "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC51-09",
+     "desc": "Log a repair step",
+     "proc": "1. 'Thêm bước xử lý / ghi chú nhanh...' > 'Thay thế linh kiện', send.",
+     "exp": "The step joins 'Nhật ký & Lịch sử xử lý của KTV' and the customer sees it in the ticket progress.",
+     "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC51-10",
+     "desc": "Return dialog can be cancelled",
+     "proc": "1. Tap 'Trả lại phiếu về hàng chờ'.\n2. Tap 'Hủy'.",
+     "exp": "Dialog 'Trả lại phiếu RPT-82' requires a reason; 'Hủy' keeps the ticket with the technician.",
+     "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC51-11",
+     "desc": "Resolve with acceptance photos",
+     "proc": "1. 'Nghiệm thu & Hoàn tất xử lý', add during/after photos and notes, turn on 'Mở thử ô sau sửa'.\n2. Confirm.",
+     "exp": "'Đã nghiệm thu và hoàn tất sự cố! Ô tủ đã hoạt động lại.'; RPT-82 RESOLVED ('Đã xong'); the customer is notified.",
+     "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC51-12",
+     "desc": "Reject a ticket that does not match",
+     "proc": "1. Claim RPT-83 (box 8).\n2. 'Không đúng mô tả — đóng phiếu & phản hồi', write feedback, add a site photo, close.",
+     "exp": "The site photo is required; 'Đã đóng phiếu RPT-83 và gửi phản hồi cho người báo.'; the customer sees 'Không xác nhận' with the feedback.",
+     "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC51-13",
+     "desc": "Customer rates the technician",
+     "proc": "1. In the resolved RPT-82 select 5 stars, add a comment.\n2. Tap 'Gửi đánh giá'.",
+     "exp": "'Cảm ơn bạn đã gửi đánh giá!'; the selected stars are filled and 'Đánh giá của bạn về KTV' shows 5/5.",
+     "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+     "res": "Failed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": "Defect (mobile web): the rating is saved as 5/5, but the star icons stay outlined before and after sending."
+    },
+    {
+     "id": "TC51-14",
+     "desc": "Admin reads the ticket record",
+     "proc": "1. Admin web > 'Bảo trì & sự cố tủ' > 'Sự cố Kiosk', search RPT-82.\n2. Open 'Nhật ký'.",
+     "exp": "'Hồ sơ xử lý' shows the details, photos grouped by stage and the 'Nhật ký KTV' tab with every action.",
+     "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC51-15",
+     "desc": "Admin views the technician's tickets",
+     "proc": "1. Admin web > 'Đội ngũ KTV' > Gia Bảo Phạm > tab 'Phiếu sự cố'.",
+     "exp": "Each ticket shows its current status: RPT-82 completed and RPT-83 not confirmed (rejected).",
+     "pre": "Demo customer and demo locker technician (on shift, in charge of the Hutech locker) on production; admin web.",
+     "res": "Failed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": "Defect: the rejected RPT-83 is shown as 'MỚI TIẾP NHẬN' on the technician detail page."
+    }
+   ]
+  },
+  {
+   "no": 52,
+   "name": "Locker Periodic Inspection Regression",
+   "sheet": "Inspection Regression",
+   "req": "The admin plans periodic inspections carried out by the device's technician; a failed item opens a ticket and the period is recorded when it is resolved; the admin acknowledges every inspection and can give one overdue period to another technician.",
+   "pre": "Demo locker technicians Gia Bảo Phạm and Minh Khoa Trương; demo lockers HCM-Q7-01 (Crescent Mall) and HCM-Q1-01; admin web.",
+   "cases": [
+    {
+     "id": "TC52-01",
+     "desc": "Create a locker inspection plan",
+     "proc": "1. Admin web > 'Bảo trì & sự cố tủ' > 'Lịch bảo trì & Nhật ký' > 'Thiết lập kế hoạch mới'.\n2. Choose Crescent Mall, every 7 days, start 07/12/2026, keep the 6 criteria, save.",
+     "exp": "'KTV phụ trách thiết bị' is filled from the cabinet ('Theo thiết bị') and cannot be changed; the plan is listed and the technician is notified.",
+     "pre": "Demo locker technicians Gia Bảo Phạm and Minh Khoa Trương; demo lockers HCM-Q7-01 (Crescent Mall) and HCM-Q1-01; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC52-02",
+     "desc": "Failed item opens a ticket",
+     "proc": "1. Technician > 'Định kỳ' > 'Kiểm tra'.\n2. Mark 'Khóa điện từ…' as 'Không đạt' with a note, choose box 3, tap 'Xác nhận hoàn thành'.",
+     "exp": "'Kiểm tra KHÔNG ĐẠT — đã mở phiếu RPT-84 giao cho bạn…'; the due date stays 07/12/2026 and the card offers only 'Xử lý phiếu RPT-84'.",
+     "pre": "Demo locker technicians Gia Bảo Phạm and Minh Khoa Trương; demo lockers HCM-Q7-01 (Crescent Mall) and HCM-Q1-01; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC52-03",
+     "desc": "Resolve the inspection ticket",
+     "proc": "1. Open RPT-84, log 'Thay thế linh kiện'.\n2. 'Nghiệm thu & Hoàn tất xử lý' with an after-repair photo.",
+     "exp": "RPT-84 RESOLVED; the schedule moves to 'Hạn: 14/12/2026' with 'Chờ QTV xác nhận'.",
+     "pre": "Demo locker technicians Gia Bảo Phạm and Minh Khoa Trương; demo lockers HCM-Q7-01 (Crescent Mall) and HCM-Q1-01; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC52-04",
+     "desc": "Admin acknowledges the inspection",
+     "proc": "1. Admin web > card 'Cần ghi nhận' > 'Ghi nhận kiểm tra'.\n2. Confirm every criterion, tap 'Xác nhận ghi nhận kiểm tra'.",
+     "exp": "The dialog shows the technician's ratings, RPT-84 with log and photos; 'Đã ghi nhận kết quả nghiệm thu kiểm tra định kỳ.'; the app card shows 'Chưa đến hạn'.",
+     "pre": "Demo locker technicians Gia Bảo Phạm and Minh Khoa Trương; demo lockers HCM-Q7-01 (Crescent Mall) and HCM-Q1-01; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC52-05",
+     "desc": "Change technician only for an overdue period",
+     "proc": "1. On an overdue schedule tap 'Đổi KTV'.\n2. Choose Gia Bảo Phạm, tap 'Giao kỳ này'.",
+     "exp": "'Đổi KTV' appears only on overdue periods; the device's technician stays on the schedule and is told who took this period.",
+     "pre": "Demo locker technicians Gia Bảo Phạm and Minh Khoa Trương; demo lockers HCM-Q7-01 (Crescent Mall) and HCM-Q1-01; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC52-06",
+     "desc": "Substitute inspects the overdue period",
+     "proc": "1. Gia Bảo opens 'Kỳ được giao kiểm tra thay (1)' > 'Kiểm tra'.\n2. Mark all items 'Đạt'.",
+     "exp": "Tag 'Kiểm tra thay 1 lần'; 'Đã ghi nhận ĐẠT … — hạn kế tiếp 21/12/2026.'; the next period returns to the device's technician.",
+     "pre": "Demo locker technicians Gia Bảo Phạm and Minh Khoa Trương; demo lockers HCM-Q7-01 (Crescent Mall) and HCM-Q1-01; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC52-07",
+     "desc": "IoT controller of the cabinet",
+     "proc": "1. Technician > 'Thiết bị IoT' > controller of HCM-Q7-01.",
+     "exp": "Device ID, cabinet, 'Tín hiệu cuối', 'Kết nối: Trực tuyến', restart / mark buttons and 'Nhật ký hoạt động'.",
+     "pre": "Demo locker technicians Gia Bảo Phạm and Minh Khoa Trương; demo lockers HCM-Q7-01 (Crescent Mall) and HCM-Q1-01; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC52-08",
+     "desc": "Time in the IoT activity log",
+     "proc": "1. Read the times in 'Nhật ký hoạt động'.",
+     "exp": "The time written in each log text matches the time of the record.",
+     "pre": "Demo locker technicians Gia Bảo Phạm and Minh Khoa Trương; demo lockers HCM-Q7-01 (Crescent Mall) and HCM-Q1-01; admin web.",
+     "res": "Failed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": "Defect: the time inside the log text is 7 hours behind the record time (UTC shown as local time)."
+    }
+   ]
+  },
+  {
+   "no": 53,
+   "name": "Drone Maintenance Regression",
+   "sheet": "Drone Maintenance Regression",
+   "req": "The drone technician inspects an overdue drone schedule and maintains the fleet; the admin reports a drone incident that goes directly to the drone's technician, who accepts, logs, extends the SLA and resolves it.",
+   "pre": "Demo drone technician Quốc Huy Đặng on shift; demo drones LR-DRN-08 and LR-DRN-03; admin web.",
+   "cases": [
+    {
+     "id": "TC53-01",
+     "desc": "Inspect an overdue drone schedule",
+     "proc": "1. 'Định kỳ' > LR-DRN-08 ('Quá hạn 2 ngày') > 'Kiểm tra'.\n2. Mark the 5 items 'Đạt', add the note, tap 'Xác nhận hoàn thành'.",
+     "exp": "'Đã ghi nhận bảo trì ĐẠT và cập nhật chu kỳ tiếp theo.'; the card shows 'Hạn: 21/12/2026' and 'Chờ QTV xác nhận'.",
+     "pre": "Demo drone technician Quốc Huy Đặng on shift; demo drones LR-DRN-08 and LR-DRN-03; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC53-02",
+     "desc": "Update the battery in the fleet",
+     "proc": "1. 'Đội bay' > LR-DRN-08 > 'Cập nhật pin %', enter 98, save.\n2. Open 'Nhật ký bảo trì'.",
+     "exp": "The fleet shows 98 % and the log adds 'Cập nhật pin 98%'.",
+     "pre": "Demo drone technician Quốc Huy Đặng on shift; demo drones LR-DRN-08 and LR-DRN-03; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC53-03",
+     "desc": "Admin creates a drone incident report",
+     "proc": "1. Admin web > 'Bảo trì & sự cố Drone' > 'Tạo báo cáo sự cố Drone'.\n2. Choose LR-DRN-03, title 'Cánh quạt số 3 nứt chân', description, create.",
+     "exp": "RPT-85 opens as waiting and appears under 'Gửi trực tiếp cho bạn' for the drone's technician.",
+     "pre": "Demo drone technician Quốc Huy Đặng on shift; demo drones LR-DRN-08 and LR-DRN-03; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC53-04",
+     "desc": "Accept the drone ticket",
+     "proc": "1. 'Sự cố' > RPT-85 > 'Nhận xử lý' > 'Xác nhận nhận việc'.",
+     "exp": "'Đã nhận xử lý phiếu Drone RPT-85'; status 'Đang xử lý'.",
+     "pre": "Demo drone technician Quốc Huy Đặng on shift; demo drones LR-DRN-08 and LR-DRN-03; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC53-05",
+     "desc": "Log a repair step",
+     "proc": "1. 'Cập nhật xử lý' > 'Thêm bước xử lý / ảnh tiến độ', type what was repaired, 'Lưu nhật ký'.",
+     "exp": "The step appears in 'Nhật ký & lịch sử xử lý của KTV' with the technician's name and time.",
+     "pre": "Demo drone technician Quốc Huy Đặng on shift; demo drones LR-DRN-08 and LR-DRN-03; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC53-06",
+     "desc": "Extend the drone SLA",
+     "proc": "1. 'Gia hạn SLA (0/2)', choose 4 hours, enter the reason, 'Gia hạn'.",
+     "exp": "Log '[GIA HẠN SLA] KTV gia hạn thêm +4 giờ (lần 1/2)'.",
+     "pre": "Demo drone technician Quốc Huy Đặng on shift; demo drones LR-DRN-08 and LR-DRN-03; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    },
+    {
+     "id": "TC53-07",
+     "desc": "Resolve the drone ticket",
+     "proc": "1. 'Nghiệm thu & hoàn tất sự cố', write 'Kết quả khắc phục', 'Xác nhận hoàn tất'.",
+     "exp": "RPT-85 'Đã xong' with '[NGHIỆM THU THÀNH CÔNG]'; the admin list shows 'Đã hoàn tất' and 'KTV đã xử lý xong'.",
+     "pre": "Demo drone technician Quốc Huy Đặng on shift; demo drones LR-DRN-08 and LR-DRN-03; admin web.",
+     "res": "Passed",
+     "date": 46363,
+     "tester": "huynqbse180211",
+     "note": ""
+    }
+   ]
   }
  ],
  "funcs": [
@@ -3527,7 +4498,7 @@
    "method": "changePassword()",
    "desc": "Set or change the password of an account; revoke other sessions.",
    "pre": "Auth account exists",
-   "loc": 731,
+   "loc": 772,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -3797,7 +4768,7 @@
    "method": "adminLogin() / verifyAdmin2fa() / updateAccountStatus()",
    "desc": "Two-step admin login, account status changes and identifier sync.",
    "pre": "Auth account exists",
-   "loc": 731,
+   "loc": 772,
    "creator": "nhatkse182290",
    "tests": [
     {
@@ -4345,7 +5316,7 @@
    "method": "deleteAccount()",
    "desc": "Delete an account, release its email / phone and revoke tokens.",
    "pre": "Auth account exists",
-   "loc": 731,
+   "loc": 772,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -4480,7 +5451,7 @@
    "method": "updateProfile() / changePassword()",
    "desc": "Customer updates own profile, phone, email and password.",
    "pre": "Customer signed in",
-   "loc": 461,
+   "loc": 488,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -4677,7 +5648,7 @@
    "method": "updateStatus() / growth()",
    "desc": "Admin updates user status, uniqueness checks and user growth statistics.",
    "pre": "Admin signed in",
-   "loc": 369,
+   "loc": 370,
    "creator": "viltyse182544",
    "tests": [
     {
@@ -4861,7 +5832,7 @@
    "method": "create() / update() / delete()",
    "desc": "Admin creates, updates and deletes stores.",
    "pre": "Admin signed in",
-   "loc": 218,
+   "loc": 234,
    "creator": "binhtntse182370",
    "tests": [
     {
@@ -5044,7 +6015,7 @@
    "method": "confirm() / markDropOpened()",
    "desc": "Sender opens the box, drops the parcel and confirms; PIN swapped to pickup PIN.",
    "pre": "SEND order exists",
-   "loc": 2845,
+   "loc": 2918,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -5196,7 +6167,7 @@
    "method": "createRental() / extendRental() / reorder()",
    "desc": "Create, confirm, extend and reorder hourly rentals with correct pricing.",
    "pre": "Customer signed in",
-   "loc": 2845,
+   "loc": 2918,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -5433,7 +6404,7 @@
    "method": "extendSend() / applyPaidSendExtension()",
    "desc": "Storage time of a SEND order: included 48 h, paid extension up to the maximum.",
    "pre": "SEND order exists",
-   "loc": 2845,
+   "loc": 2918,
    "creator": "binhtntse182370",
    "tests": [
     {
@@ -5580,10 +6551,10 @@
    "req": "Pick Up Parcel",
    "cls": "OrderService",
    "testcls": "OrderServiceHandoverAndCompletionTest",
-   "method": "directHandover() / delegate()",
+   "method": "directHandover()",
    "desc": "Hand over a parcel with the pickup code and publish completion once.",
    "pre": "Order STORING",
-   "loc": 2845,
+   "loc": 2918,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -5680,22 +6651,6 @@
      ],
      "ret": [
       "No completion event"
-     ],
-     "exc": [],
-     "log": [],
-     "res": "P"
-    },
-    {
-     "name": "delegationRecordsTheDelegateSeparately",
-     "type": "N",
-     "pre": [
-      "Order STORING"
-     ],
-     "inp": [
-      "Delegate phone"
-     ],
-     "ret": [
-      "Delegate recorded separately"
      ],
      "exc": [],
      "log": [],
@@ -6284,7 +7239,7 @@
    "method": "check()",
    "desc": "Decide who may open the box of an order over Bluetooth and for what purpose.",
    "pre": "Order in a box",
-   "loc": 110,
+   "loc": 113,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -6896,7 +7851,7 @@
    "method": "checkout() / refund()",
    "desc": "Create payments for orders with the enabled methods and refund paid orders.",
    "pre": "Customer signed in",
-   "loc": 1007,
+   "loc": 1045,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -7133,7 +8088,7 @@
      "res": "P"
     },
     {
-     "name": "refundOrderCreatesPendingRefundWithoutWalletCredit",
+     "name": "refundOrderCreatesPendingBankRefund",
      "type": "N",
      "pre": [
       "Customer signed in",
@@ -7178,7 +8133,7 @@
    "method": "handleSepayWebhook() / adminApproveRefund() / simulateTransfer()",
    "desc": "Money rules: SePay webhook, refunds, compensation and payment simulation.",
    "pre": "Pending payment exists",
-   "loc": 1007,
+   "loc": 1045,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -7426,7 +8381,7 @@
    "method": "transferContent() / verifyWebhook() / extractReferenceId()",
    "desc": "Build VietQR bank transfer data and verify SePay webhooks.",
    "pre": "SePay keys configured",
-   "loc": 341,
+   "loc": 335,
    "creator": "binhtntse182370",
    "tests": [
     {
@@ -8091,7 +9046,7 @@
    "method": "consumeDomainEvent() / markRead() / broadcast()",
    "desc": "Create, push and relay notifications; owner-only read / delete.",
    "pre": "Notification service running",
-   "loc": 427,
+   "loc": 485,
    "creator": "binhtntse182370",
    "tests": [
     {
@@ -8586,7 +9541,7 @@
    "method": "extendSlaAsTechnician() / releaseReport()",
    "desc": "Ticket SLA extension (max 2 x 24 h with reason) and returning a ticket to the queue.",
    "pre": "Ticket IN_PROGRESS",
-   "loc": 4328,
+   "loc": 6250,
    "creator": "nhatkse182290",
    "tests": [
     {
@@ -8836,7 +9791,7 @@
    "method": "completeSchedule()",
    "desc": "Periodic inspection checklist: pass advances the due date, fail opens a ticket.",
    "pre": "Inspection schedule exists",
-   "loc": 4328,
+   "loc": 6250,
    "creator": "nhatkse182290",
    "tests": [
     {
@@ -8993,7 +9948,7 @@
      "res": "P"
     },
     {
-     "name": "droneScheduleFailureDoesNotOpenALockerTicket",
+     "name": "droneScheduleFailureLinksPendingReportKeepsDueDateAndBlocksReinspection",
      "type": "N",
      "pre": [
       "Inspection schedule exists",
@@ -9003,7 +9958,9 @@
       "One item FAILED"
      ],
      "ret": [
-      "No locker ticket"
+      "Drone ticket linked",
+      "Due date kept",
+      "Re-inspection blocked"
      ],
      "exc": [],
      "log": [],
@@ -9072,7 +10029,7 @@
    "method": "createBox() / createBoxesBatch() / deleteBox()",
    "desc": "Admin creates and deletes boxes one by one or in batch.",
    "pre": "Locker exists",
-   "loc": 4328,
+   "loc": 6250,
    "creator": "viltyse182544",
    "tests": [
     {
@@ -9238,7 +10195,7 @@
    "method": "addByReporter() / addByStaff() / delete()",
    "desc": "Photos of incident reports: limits per role, stage rules and ownership.",
    "pre": "Incident report exists",
-   "loc": 261,
+   "loc": 391,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -9455,7 +10412,7 @@
    "method": "unlockWithCode() / confirmDropWithCode() / endRentalWithCode()",
    "desc": "Kiosk PIN / QR code: open the box, confirm drop, end rental and lock after wrong codes.",
    "pre": "Locker online",
-   "loc": 654,
+   "loc": 721,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -9900,7 +10857,7 @@
    "method": "openBox() / lid() / lidJog() / testOpenBox()",
    "desc": "Web control of a cabinet (open box, lid, jog) with scope and test-open rules.",
    "pre": "Locker exists",
-   "loc": 159,
+   "loc": 206,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -10191,7 +11148,7 @@
    "method": "sendUnlockCommandAsync() / messageArrived()",
    "desc": "MQTT contract with the Pi: commands, results, door status and heartbeats.",
    "pre": "MQTT client mocked",
-   "loc": 398,
+   "loc": 401,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -10434,7 +11391,7 @@
    "method": "offerPending() / busy()",
    "desc": "Offer home pickups to the nearest free drone technician on duty.",
    "pre": "Drone order AWAITING_DISPATCH",
-   "loc": 690,
+   "loc": 918,
    "creator": "nhatkse182290",
    "tests": [
     {
@@ -10550,7 +11507,7 @@
    "method": "refundCanceledOrder() / refundLatePayment()",
    "desc": "Refund paid drone (and locker) orders that were cancelled or failed.",
    "pre": "Order closed",
-   "loc": 109,
+   "loc": 250,
    "creator": "viltyse182544",
    "tests": [
     {
@@ -10752,7 +11709,7 @@
    "method": "assessJourney() / assessRoute()",
    "desc": "Check the forecast along the drone route (Open-Meteo, fallback MET Norway).",
    "pre": "Drone route known",
-   "loc": 423,
+   "loc": 429,
    "creator": "viltyse182544",
    "tests": [
     {
@@ -10902,7 +11859,7 @@
    "method": "ask()",
    "desc": "Answer questions from documents and the asker's own orders with citations.",
    "pre": "Customer signed in",
-   "loc": 268,
+   "loc": 314,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -11085,7 +12042,7 @@
    "method": "quote() / create()",
    "desc": "Home pickup drone flow on a real PostgreSQL database (Testcontainers).",
    "pre": "PostgreSQL container (Docker)",
-   "loc": 441,
+   "loc": 448,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -11323,6 +12280,556 @@
      "exc": [],
      "log": [],
      "res": ""
+    }
+   ]
+  },
+  {
+   "code": "F039",
+   "sheet": "F039 LockerInstallationService",
+   "req": "Locker Installation",
+   "cls": "LockerInstallationService",
+   "testcls": "LockerInstallationServiceTest",
+   "method": "create() / updateCheck() / submit() / approve()",
+   "desc": "Installation record of a new locker: plan, checklist confirmed by the technician or by cabinet data, submit, approve, return and cancel.",
+   "pre": "Repositories, IotClient and LockerService mocked",
+   "loc": 762,
+   "creator": "binhtntse182370",
+   "tests": [
+    {
+     "name": "createPlansLockerAssignsTechnicianAndSeedsEveryCheck",
+     "type": "N",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Locker without open record"
+     ],
+     "inp": [
+      "Create record for a technician"
+     ],
+     "ret": [
+      "Record SCHEDULED, locker PLANNED",
+      "8 PENDING checks, installer assigned"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "createRejectsWhenAnotherDossierIsOpen",
+     "type": "A",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Locker has an open record"
+     ],
+     "inp": [
+      "Create record"
+     ],
+     "ret": [],
+     "exc": [
+      "INSTALLATION_ALREADY_OPEN"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "createRejectsLockerStillHoldingOrders",
+     "type": "A",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Locker has an OCCUPIED box"
+     ],
+     "inp": [
+      "Create record"
+     ],
+     "ret": [],
+     "exc": [
+      "INSTALLATION_LOCKER_IN_USE"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "technicianCannotTickStepsTheSystemVerifies",
+     "type": "A",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS"
+     ],
+     "inp": [
+      "Confirm an automatic step"
+     ],
+     "ret": [],
+     "exc": [
+      "INSTALLATION_CHECK_AUTO"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "photoRequiredStepNeedsAPhotoBeforePassing",
+     "type": "A",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS"
+     ],
+     "inp": [
+      "Confirm MOUNTING without photo",
+      "Add photo, confirm again"
+     ],
+     "ret": [
+      "Step PASSED by TECHNICIAN"
+     ],
+     "exc": [
+      "INSTALLATION_PHOTO_REQUIRED"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "lidCanBeMarkedNotApplicableWithReasonAndSurvivesRefresh",
+     "type": "B",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS"
+     ],
+     "inp": [
+      "LID not applicable, blank then with reason",
+      "MOUNTING not applicable"
+     ],
+     "ret": [
+      "LID NOT_APPLICABLE after refresh"
+     ],
+     "exc": [
+      "INSTALLATION_CHECK_NOTE_REQUIRED",
+      "INSTALLATION_CHECK_NA_NOT_ALLOWED"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "technicianActionsReturnControllerSoAppKeepsBoxTestEnabled",
+     "type": "N",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS",
+      "Controller online, layout COMPLETED"
+     ],
+     "inp": [
+      "LID not applicable, blank then with reason"
+     ],
+     "ret": [
+      "Response keeps controller MAC"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "otherTechnicianCannotWorkOnTheDossier",
+     "type": "A",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS"
+     ],
+     "inp": [
+      "Another technician opens the record"
+     ],
+     "ret": [],
+     "exc": [
+      "INSTALLATION_NOT_ASSIGNED"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "autoChecksPassFromControllerConfigAndBoxTests",
+     "type": "N",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS",
+      "Controller online, layout COMPLETED"
+     ],
+     "inp": [
+      "Box and lid test commands"
+     ],
+     "ret": [
+      "Automatic steps PASSED",
+      "Latest result of each box used"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "latestBoxFailureFailsBoxTestAndMissingBoxKeepsItPending",
+     "type": "B",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS",
+      "Controller online, layout COMPLETED"
+     ],
+     "inp": [
+      "Latest box command TIMEOUT, box not tested"
+     ],
+     "ret": [
+      "BOX_TEST FAILED, then PENDING"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "failedLidCommandShowsControllerReason",
+     "type": "A",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS",
+      "Controller online, layout COMPLETED"
+     ],
+     "inp": [
+      "Lid command FAILED with reason"
+     ],
+     "ret": [
+      "LID FAILED with the controller reason"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "serverTimestampInNotesIsShownInVietnamTime",
+     "type": "N",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS",
+      "Controller online, layout COMPLETED"
+     ],
+     "inp": [
+      "Box and lid test commands"
+     ],
+     "ret": [
+      "Note time in Vietnam time"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "offlineOrUnsetControllerKeepsStepsPending",
+     "type": "B",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS"
+     ],
+     "inp": [
+      "Controller offline or not set"
+     ],
+     "ret": [
+      "Automatic steps stay PENDING"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "submitListsWhatIsMissing",
+     "type": "A",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS"
+     ],
+     "inp": [
+      "Submit with 1 site photo"
+     ],
+     "ret": [],
+     "exc": [
+      "INSTALLATION_INCOMPLETE"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "submitNeedsIotDataToVerify",
+     "type": "A",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS",
+      "Cabinet data not readable"
+     ],
+     "inp": [
+      "Submit"
+     ],
+     "ret": [],
+     "exc": [
+      "IOT_SERVICE_UNAVAILABLE"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "completeDossierIsSubmittedThenApproved",
+     "type": "N",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS",
+      "Controller online, layout COMPLETED"
+     ],
+     "inp": [
+      "Submit with 2 site photos",
+      "Admin approves"
+     ],
+     "ret": [
+      "Record SUBMITTED, locker COMMISSIONING",
+      "Record APPROVED, locker ACTIVE"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "returnSendsDossierBackWithReason",
+     "type": "N",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record SUBMITTED"
+     ],
+     "inp": [
+      "Admin returns with a reason"
+     ],
+     "ret": [
+      "Record IN_PROGRESS, locker INSTALLING"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "cancelRestoresPreviousLockerStatus",
+     "type": "B",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record open, previous status MAINTENANCE"
+     ],
+     "inp": [
+      "Admin cancels with a reason",
+      "Cancel again"
+     ],
+     "ret": [
+      "Locker back to MAINTENANCE"
+     ],
+     "exc": [
+      "INSTALLATION_CLOSED"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "deletingLastRequiredPhotoReopensTheStep",
+     "type": "B",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS"
+     ],
+     "inp": [
+      "Delete the only KIOSK photo"
+     ],
+     "ret": [
+      "KIOSK back to PENDING"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "duplicatePhotoIsRejected",
+     "type": "A",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS"
+     ],
+     "inp": [
+      "Add a photo already attached"
+     ],
+     "ret": [],
+     "exc": [
+      "ATTACHMENT_DUPLICATE"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "approveAssignsTechnicianWhenLockerUnassignedAndHistoryRemainsReadable",
+     "type": "N",
+     "pre": [
+      "Repositories, IotClient and LockerService mocked",
+      "Record IN_PROGRESS",
+      "Controller online, layout COMPLETED",
+      "Locker without technician"
+     ],
+     "inp": [
+      "Submit with 2 site photos",
+      "Admin approves"
+     ],
+     "ret": [
+      "Record APPROVED, locker ACTIVE",
+      "Installer assigned to the locker",
+      "Latest record readable by technicians"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    }
+   ]
+  },
+  {
+   "code": "F040",
+   "sheet": "F040 CabinetCommissioningServic",
+   "req": "Pair Controller by Kiosk QR",
+   "cls": "CabinetCommissioningService",
+   "testcls": "CabinetCommissioningServiceTest",
+   "method": "bind() / candidates() / status()",
+   "desc": "Technician pairs the Pi with the locker being installed from the kiosk QR; commissioning data read by locker-service.",
+   "pre": "GatewayDeviceRepository, provisioning and cabinet control mocked",
+   "loc": 108,
+   "creator": "binhtntse182370",
+   "tests": [
+    {
+     "name": "qrFromTheKioskBindsTheControllerAndStartsTheSetupWithDoorTest",
+     "type": "N",
+     "pre": [
+      "GatewayDeviceRepository, provisioning and cabinet control mocked",
+      "Pi announced, online and free"
+     ],
+     "inp": [
+      "QR LOCKR-PI:<MAC>"
+     ],
+     "ret": [
+      "Controller assigned, setup with box open test"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "invalidMacIsRejectedBeforeLookingUpDevices",
+     "type": "A",
+     "pre": [
+      "GatewayDeviceRepository, provisioning and cabinet control mocked"
+     ],
+     "inp": [
+      "Text that is not a MAC"
+     ],
+     "ret": [
+      "No device lookup"
+     ],
+     "exc": [
+      "CONTROLLER_MAC_INVALID"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "controllerNeverDiscoveredCannotBeBound",
+     "type": "A",
+     "pre": [
+      "GatewayDeviceRepository, provisioning and cabinet control mocked",
+      "Pi never announced"
+     ],
+     "inp": [
+      "Valid MAC"
+     ],
+     "ret": [],
+     "exc": [
+      "CONTROLLER_NOT_DISCOVERED"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "controllerOfAnotherLockerIsNotTakenOver",
+     "type": "A",
+     "pre": [
+      "GatewayDeviceRepository, provisioning and cabinet control mocked",
+      "Pi assigned to another locker"
+     ],
+     "inp": [
+      "Valid MAC"
+     ],
+     "ret": [],
+     "exc": [
+      "CONTROLLER_ASSIGNED_ELSEWHERE"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "offlineControllerIsNotBound",
+     "type": "A",
+     "pre": [
+      "GatewayDeviceRepository, provisioning and cabinet control mocked",
+      "Pi offline"
+     ],
+     "inp": [
+      "Valid MAC"
+     ],
+     "ret": [],
+     "exc": [
+      "CONTROLLER_OFFLINE"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "technicianOutsideTheLockerScopeCannotBind",
+     "type": "A",
+     "pre": [
+      "GatewayDeviceRepository, provisioning and cabinet control mocked",
+      "Technician not in charge of the locker"
+     ],
+     "inp": [
+      "Valid MAC"
+     ],
+     "ret": [
+      "No device lookup"
+     ],
+     "exc": [
+      "CABINET_FORBIDDEN"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "candidatesAreOnlineControllersFreeOrAlreadyOnThisLocker",
+     "type": "B",
+     "pre": [
+      "GatewayDeviceRepository, provisioning and cabinet control mocked",
+      "Online, offline and assigned Pis"
+     ],
+     "inp": [
+      "List candidates"
+     ],
+     "ret": [
+      "Only online free Pis or the Pi of this locker"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "statusCarriesControllerHardwareApplyAndTestCommandsSinceTheStart",
+     "type": "N",
+     "pre": [
+      "GatewayDeviceRepository, provisioning and cabinet control mocked",
+      "Pi assigned, configuration applied"
+     ],
+     "inp": [
+      "Status since the start time"
+     ],
+     "ret": [
+      "Controller, apply status and test commands since start"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
     }
    ]
   }

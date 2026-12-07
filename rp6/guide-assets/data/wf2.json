@@ -4,7 +4,7 @@
  "purpose": "This workflow lets a customer rent a smart-locker box for a chosen time or send a parcel to another person through a locker. The customer books and pays in the mobile app, or directly at the kiosk, by VietQR bank transfer that SePay confirms automatically, then opens the box with a PIN at the kiosk or with the app over Bluetooth. The order ends when the items are collected and the box is released, or it expires after the overdue period. The admin follows the orders and the revenue on the admin web.",
  "actors": [
   "Customer (mobile app, kiosk)",
-  "Receiver or delegate (kiosk; mobile app if registered)",
+  "Receiver (kiosk; mobile app if registered)",
   "Locker Controller (cabinet controller and kiosk screen)",
   "System Scheduler (backend jobs for payment timeout and overdue orders)",
   "Admin (admin web, monitoring)"
@@ -47,12 +47,11 @@
      "caption": "VietQR Payment Sheet (mobile app)"
     },
     {
-     "text": "When the admin has enabled payment simulation for testing, \"Giả lập thanh toán (test)\" (Simulate payment) opens \"Giả lập đã chuyển khoản\" (Simulate transfer received) with the amount, and \"Giả lập\" (Simulate) marks it as received without moving any real money. The app then shows \"Thanh toán thành công!\" (Payment successful) with the amount, and \"Hoàn tất\" (Done) closes it.",
+     "text": "When SePay confirms the transfer, the sheet closes by itself and the app shows \"Thanh toán thành công!\" (Payment successful) with the amount; \"Hoàn tất\" (Done) closes it.",
      "images": [
-      "png/wf2/s06-simulate-payment.png",
       "png/wf2/s07-payment-success.png"
      ],
-     "caption": "Simulate Payment Dialog and Payment Successful (mobile app)"
+     "caption": "Payment Successful (mobile app)"
     },
     {
      "text": "The paid order shows \"Đã thanh toán\" (Paid), \"Chuyển khoản (SePay)\" (Bank transfer via SePay), the transaction code, the loyalty points to be added and a 6-digit PIN with \"Chạm để sao chép\" (Tap to copy) that can be used many times during the rental. While the order is \"Chờ bỏ đồ\" (Awaiting drop-off), the customer enters the PIN at the kiosk or taps \"Mở Ô số 4 để bỏ đồ\" (Open box 4 to drop items), and \"Tôi đã bỏ đồ vào ô\" (I have put my items in) confirms the drop-off from the app.",
@@ -95,7 +94,7 @@
      "caption": "Drop-off Confirmed Screen (kiosk)"
     },
     {
-     "text": "In the app, \"Đơn tủ\" (Locker orders) > \"Đơn của tôi\" (My orders) lists the rental as \"Đang trong tủ\" (In locker) with its \"Hạn lấy\" (Pickup deadline), and \"Chi tiết\" (Details) opens the order. Below the PIN it offers \"Mở Ô số 4 để trả tủ & lấy đồ\" (Open box 4 to return & take items), \"Gia hạn thuê\" (Extend rental), \"Kết thúc thuê & lấy đồ\" (End rental & take items), \"Ủy quyền lấy hộ\" (Authorize pickup), \"Đổi mã PIN\" (Change PIN), \"Báo ô lỗi\" (Report faulty box), \"Chỉ đường tới tủ\" (Directions) and \"Yêu cầu hoàn tiền\" (Request refund), followed by \"Mốc thời gian\" (Timeline) and \"Lịch sử trạng thái\" (Status history).",
+     "text": "In the app, \"Đơn tủ\" (Locker orders) > \"Đơn của tôi\" (My orders) lists the rental as \"Đang trong tủ\" (In locker) with its \"Hạn lấy\" (Pickup deadline), and \"Chi tiết\" (Details) opens the order. Below the PIN it offers \"Mở Ô số 4 để trả tủ & lấy đồ\" (Open box 4 to return & take items), \"Gia hạn thuê\" (Extend rental), \"Kết thúc thuê & lấy đồ\" (End rental & take items), \"Đổi mã PIN\" (Change PIN), \"Báo ô lỗi\" (Report faulty box), \"Chỉ đường tới tủ\" (Directions, on the map inside the app) and \"Yêu cầu hoàn tiền\" (Request refund), followed by \"Mốc thời gian\" (Timeline) and \"Lịch sử trạng thái\" (Status history).",
      "images": [
       "png/wf2/s13-orders-storing.png",
       "png/wf2/s14-rental-actions.png"
@@ -125,12 +124,13 @@
      "caption": "Rental Continues after Reopening (kiosk)"
     },
     {
-     "text": "If more time is needed, \"Gia hạn thuê\" (Extend rental) opens a dialog where the customer adds hours with a slider, up to 24 hours per extension, and taps \"Gia hạn\" (Extend). The new deadline and total appear at once with \"Còn phải trả\" (Still to pay), and \"Thanh toán 2.000đ\" (Pay) settles the extra amount by VietQR exactly as in part A; afterwards the order lists both payments (\"Lần 1\", \"Lần 2\").",
+     "text": "If more time is needed, \"Gia hạn thuê\" (Extend rental) opens a dialog where the customer adds hours with a slider, up to 24 hours per extension; \"Phí thêm\" (Extra fee) shows the price and the note explains that for a paid order the extension is paid right after this step and the deadline moves only once it is paid. \"Gia hạn\" (Extend) opens the VietQR sheet \"Thanh toán chuyển khoản · 2.000đ\" exactly as in part A. When SePay confirms the transfer the order detail shows \"Thời gian ban đầu\" (Initial time), \"Thời gian gia hạn thêm\" (+2 giờ), \"Tổng thời gian thuê\" (Total rental time), the new total and both payments, \"Lần 1 · Thanh toán đơn\" (Payment 1: order) and \"Lần 2 · Thanh toán gia hạn thời gian đơn\" (Payment 2: extension); transaction codes are blurred in the figures.",
      "images": [
       "png/wf2/s19-extend-dialog.png",
-      "png/wf2/s20-extended-balance.png"
+      "png/wf2/s20-extend-payment.png",
+      "png/wf2/s20b-extended-detail.png"
      ],
-     "caption": "Extend Rental Dialog and Amount Still to Pay (mobile app)"
+     "caption": "Extend Rental: Dialog, Payment and Extended Order (mobile app)"
     },
     {
      "text": "To finish from the app, \"Kết thúc thuê & lấy đồ\" opens \"Lấy đồ tại kiosk\" (Collect at the kiosk) with the PIN and \"Mở ô số 4 trên điện thoại (GPS/QR)\" (Open box 4 on the phone); after emptying the box and closing the door the customer taps \"Đã lấy đồ và đóng tủ\" (I took my items and closed the box).",
@@ -181,7 +181,7 @@
      "caption": "VietQR Payment Screen for a Send Order (mobile app)"
     },
     {
-     "text": "After payment the screen shows \"Bước 1 — Bỏ hàng vào ô\" (Step 1 — Put the parcel in the box) with \"Đã thanh toán\" (Paid) and the drop-off PIN, and the \"Người nhận\" (Receiver) card lists the name, phone, email, message and whether the receiver has a Lock.R account (\"Đã có — PIN gửi thẳng vào app\", Has an account — the PIN goes straight to the app). \"Mở ô để bỏ hàng\" (Open box to drop parcel) opens the box over Bluetooth with the same fallback sheet as in part B, and \"Tôi đã bỏ hàng vào ô\" (I have put the parcel in) confirms the drop-off from the app.",
+     "text": "After payment the screen shows \"Bước 1 — Bỏ hàng vào ô\" (Step 1 — Put the parcel in the box) with \"Đã thanh toán\" (Paid) and the drop-off PIN, which works once (\"PIN bỏ hàng 1 lần\": after the drop-off is confirmed a new code is sent to the receiver). The \"Người nhận\" (Receiver) card lists the name, phone, email, note and whether the receiver has a Lock.R account (\"Đã có — OTP gửi vào app & email sau khi bỏ hàng\", Has an account — the code goes to the app and email after the drop-off). \"Mở ô để bỏ hàng\" (Open box to drop parcel) opens the box over Bluetooth with the same fallback sheet as in part B, and \"Tôi đã bỏ hàng vào ô\" (I have put the parcel in) confirms the drop-off from the app.",
      "images": [
       "png/wf2/s33-send-paid-pin.png",
       "png/wf2/s34-send-receiver-info.png"
@@ -196,12 +196,12 @@
      "caption": "Send Drop-off Box Opened (kiosk)"
     },
     {
-     "text": "After the drop-off the box is OCCUPIED, the order is STORING (\"Đang trong tủ\") with a pickup deadline that matches the chosen storage time, and the detail shows a new pickup code under \"Gửi mã cho người nhận\" (Send code to receiver). \"Chia sẻ mã cho người nhận\" (Share code with receiver) opens the phone's share sheet with a ready-made message for Zalo, Messenger or SMS (not available on the web build), and \"Sao chép tin nhắn\" (Copy message) copies it with the notice \"Đã sao chép tin nhắn…\" (Message copied); the receiver also gets the code by email.",
+     "text": "After the drop-off the box is OCCUPIED and the order is STORING (\"Đang trong tủ\") with a pickup deadline that matches the chosen storage time. A new pickup code is issued for the receiver and sent by email (and to the receiver's app when the receiver has an account). The sender no longer sees this code: the detail says \"Mã mở tủ đã được bàn giao cho người nhận qua email. Bạn chỉ có thể xem chi tiết, gia hạn giữ hàng hoặc gửi lại email — không thể tự mở ô.\" (The box code was handed to the receiver by email; you can only view the details, extend the holding time or resend the email — you cannot open the box yourself). Its actions are \"Đổi mã PIN\" (Change PIN), \"Gia hạn giữ hàng\" (Extend holding time), \"Gửi lại thông tin cho người nhận\" (Resend the details to the receiver), \"Báo ô lỗi\", \"Chỉ đường tới tủ\" and \"Yêu cầu hoàn tiền\".",
      "images": [
-      "png/wf2/s36-send-pickup-code.png",
-      "png/wf2/s37-share-copied.png"
+      "png/wf2/s36-send-handed-over.png",
+      "png/wf2/s37-send-sender-actions.png"
      ],
-     "caption": "Pickup Code and Share Message (mobile app)"
+     "caption": "Send Order After Drop-off: Code Handed Over and Sender Actions (mobile app)"
     }
    ]
   },
@@ -209,7 +209,7 @@
    "heading": "D. Receiver picks up the parcel",
    "steps": [
     {
-     "text": "A receiver whose Lock.R account has the same phone number sees the parcel under \"Đơn tủ\" > \"Hàng chờ nhận\" (Incoming parcels), marked with a badge, with the sender, the deadline, the box, the pickup code and \"Mở ô số 7 lấy hàng\" (Open box 7 to collect), which opens the box over Bluetooth in the Android and iOS app.",
+     "text": "A receiver whose Lock.R account has the same phone number or email sees the parcel under \"Đơn tủ\" > \"Hàng chờ nhận\" (Incoming parcels), marked \"MỚI\" (New) with a badge on the tab, with the sender, the deadline, the locker and box, the pickup code (\"Chạm để sao chép\", tap to copy) and \"Mở ô số 6 lấy hàng\" (Open box 6 to collect), which opens the box over Bluetooth in the Android and iOS app.",
      "images": [
       "png/wf2/s40-incoming-parcels.png"
      ],
@@ -242,12 +242,11 @@
      "caption": ""
     },
     {
-     "text": "While the order is STORING, the owner can tap \"Ủy quyền lấy hộ\" (Authorize pickup), enter another person's phone number, optional name and message and tap \"Ủy quyền\" (Authorize); the current PIN is replaced and the delegate finds the order and its new code in \"Đơn ủy quyền\" (Delegated orders) in the app. If a code has leaked, \"Đổi mã PIN\" followed by \"Đổi mã\" (Change code) in the \"Đổi mã PIN?\" dialog invalidates the old PIN at once and shows a new one.",
+     "text": "If a code has leaked while the order is STORING, the owner taps \"Đổi mã PIN\" and confirms \"Đổi mã\" (Change code) in \"Đổi mã PIN?\": the current PIN stops working at once and a new one is issued. For a send order the receiver needs the new code, so the sender then taps \"Gửi lại thông tin cho người nhận\" to email it again.",
      "images": [
-      "png/wf2/s45-delegate-dialog.png",
       "png/wf2/s46-change-pin-dialog.png"
      ],
-     "caption": "Authorize Pickup and Change PIN Dialogs (mobile app)"
+     "caption": "Change PIN Dialog (mobile app)"
     }
    ]
   },
@@ -255,14 +254,14 @@
    "heading": "E. Overdue rental and overtime fee",
    "steps": [
     {
-     "text": "When the rental deadline has passed, the kiosk refuses the PIN with \"Đã hết thời gian thuê. Vui lòng thanh toán phí quá giờ trên ứng dụng để mở ô.\" (The rental time is over. Please pay the overtime fee in the app to open the box.)",
+     "text": "When the rental deadline has passed and an overtime fee is due (it is counted per started hour from the first full minute after the deadline), the kiosk refuses the PIN with \"Đã hết thời gian thuê. Vui lòng thanh toán phí quá giờ trên ứng dụng để mở ô.\" (The rental time is over. Please pay the overtime fee in the app to open the box.)",
      "images": [
       "png/demo/c51_rental_expired.png"
      ],
      "caption": "Expired Rental PIN Refused (kiosk)"
     },
     {
-     "text": "In the app the overdue order offers \"Thanh toán phí quá giờ (…) & Mở ô\" (Pay overtime fee & open box) and \"Thanh toán (…) & Lấy đồ hoàn tất\" (Pay & finish pickup), with the fee in brackets. The \"Thanh toán phí quá giờ\" sheet lists the original deadline, overdue time, hourly overtime rate and fee, and its pay button leads to the same VietQR transfer confirmed automatically by SePay.",
+     "text": "In the app the overdue order offers \"Thanh toán (1.000đ) & Lấy đồ hoàn tất\" (Pay & finish pickup) and \"Thanh toán phí quá giờ (1.000đ) & Mở ô\" (Pay overtime fee & open box), with the fee in brackets, above the usual actions. The sheet \"Thanh toán phí quá giờ\" (Pay overtime fee) shows the locker and box, \"Hạn trả ban đầu\" (Original deadline), \"Thời gian quá hạn\" (Time overdue), \"Đơn giá quá giờ\" (Overtime rate per hour), \"Phí quá giờ\" and \"Cần thanh toán\" (Amount due); \"Thanh toán 1.000đ\" leads to the same VietQR transfer confirmed automatically by SePay, and \"Để sau\" (Later) closes it.",
      "images": [
       "png/demo/a41_overdue_actions.png",
       "png/demo/a42_overtime_pay.png"
@@ -302,7 +301,7 @@
      "caption": "Walk-in Sign-in Screen (kiosk)"
     },
     {
-     "text": "On \"Xác thực OTP\" (Verify OTP) the customer types the 6-digit code and taps \"Xác nhận\" (Confirm); \"Gửi lại mã\" (Resend code) becomes available after a countdown, and a phone number or email that has no account yet continues to \"Đăng ký nhanh\" (Quick sign-up).",
+     "text": "On \"Xác thực OTP\" (Verify OTP) the kiosk shows where the code was sent and, for an email, the hint \"Chưa thấy mã? Xem mục Nội dung cập nhật hoặc Spam.\" (No code yet? Check the Updates or Spam folder). The customer types the 6-digit code and taps \"Xác nhận\" (Confirm); \"Gửi lại mã\" (Resend code) becomes available after a countdown, and a phone number or email that has no account yet continues to \"Đăng ký nhanh\" (Quick sign-up).",
      "images": [
       "png/wf2/s61-kiosk-walkin-otp.png"
      ],
@@ -314,7 +313,7 @@
      "caption": ""
     },
     {
-     "text": "The kiosk then shows \"Chuyển khoản VietQR\" (VietQR transfer) with the QR code, \"Số tiền\" (Amount), \"Nội dung chuyển khoản\" (Transfer content), a payment countdown and \"Huỷ & Trả lại ô tủ\" (Cancel & release box); \"Giả lập thanh toán (test)\" appears only when payment simulation is enabled. When SePay confirms the transfer, the kiosk shows \"Đã nhận thanh toán cho đơn …\" (Payment received) with the PIN and opens the box by itself (\"Mở ô tủ #…\" retries if needed), and the drop-off continues as in part B.",
+     "text": "The kiosk then shows \"Chuyển khoản VietQR\" (VietQR transfer) with the QR code, \"Số tiền\" (Amount), \"Nội dung chuyển khoản\" (Transfer content), a payment countdown and \"Huỷ & Trả lại ô tủ\" (Cancel & release box), and reminds the customer to keep the amount and content unchanged and not to cancel after transferring. When SePay confirms the transfer, the kiosk shows \"Đã nhận thanh toán cho đơn …\" (Payment received) with the PIN, opens the box by itself (\"Mở ô tủ #…\" retries if needed) and emails the code and the rental details; the drop-off continues as in part B.",
      "images": [],
      "caption": ""
     }

@@ -497,5 +497,23 @@
 3
 ]
 ]
+},
+"LockerInstallationServiceTest": {
+"file": "locker-service/src/test/java/com/huynqb/laundrylocker/locker/service/LockerInstallationServiceTest.java",
+"authors": [
+[
+"binhtntse182370",
+3
+]
+]
+},
+"CabinetCommissioningServiceTest": {
+"file": "iot-service/src/test/java/com/huynqb/laundrylocker/iot/service/CabinetCommissioningServiceTest.java",
+"authors": [
+[
+"binhtntse182370",
+1
+]
+]
 }
 }

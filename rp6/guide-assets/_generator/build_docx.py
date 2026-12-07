@@ -283,6 +283,20 @@ ROC = [
      "Re-captured every screenshot of the installation guides and the four workflows on the current production "
      "build (mobile app, kiosk, admin web) and updated the step descriptions to the new screens; new workflow "
      "diagram for Workflow 1; personal data in screenshots pixelated."],
+    ["30/11/2026", "A", "Trần Kim Nhã",
+     "User Manual: Workflow 4 part I – installing and commissioning a new cabinet (installation record, controller "
+     "pairing, acceptance checklist and approval)."],
+    ["06/12/2026", "M", "Nguyễn Quốc Bảo Huy",
+     "Updated the release package to the 06/12/2026 state (commits, Android build 142, 132 Flyway scripts, 699 "
+     "merged pull requests). Re-captured Workflow 1 on production with demo accounts for the new pickup flow (weighing, "
+     "inspection and signature at the sender's home, weight surcharge, live camera panel, sender no longer sees the "
+     "PIN) and Workflow 2 for paid extensions, the hand-over of the pickup code to the receiver and the removal of "
+     "pickup delegation; testing-only controls such as payment simulation are hidden in all figures."],
+    ["07/12/2026", "M", "Nguyễn Quốc Bảo Huy",
+     "Re-captured Workflow 3 (required photos when reporting, new technician tabs, cabinet control sheet, rejection "
+     "with a site photo) and Workflow 4 (the schedule's technician follows the device, admin acknowledgement of "
+     "inspections, a substitute technician for an overdue period, directions on the in-app map, drone incident "
+     "report by the admin) on production with demo accounts."],
 ]
 table(["Date", "A*\nM, D", "In charge", "Change Description"], ROC, [1300, 800, 2300, 4650], center_cols=(0, 1))
 P("*A - Added M - Modified D - Deleted")
@@ -291,7 +305,7 @@ page_break()
 # ------------------------------------------------------------------------------------------------ II.1
 H(1, "II. Release Package & User Guides")
 H(2, "1. Deliverable Package")
-P("The release delivered with this report is the state of the six Lock.R repositories on 14/11/2026. All "
+P("The release delivered with this report is the state of the six Lock.R repositories on 06/12/2026. All "
   "repositories belong to the GitHub organization **LockR-Tech** (https://github.com/LockR-Tech). Every change "
   "reaches the `main` branch through a reviewed pull request, and merging to `main` deploys the change to "
   "production automatically (Section 2.2.7).")
@@ -303,18 +317,18 @@ DELIV = [
     ["2", "Project Backlog",
      "Gap lists of the four business flows in docs/02-flows (IDs F1-Gxx … F4-Gxx). Each gap is "
      "implemented on a branch named after its ID and merged by a pull request with the footer `Refs: <gap ID>` "
-     "(548 merged pull requests across the repositories)."],
+     "(699 merged pull requests across the repositories)."],
     ["3", "Source Codes",
-     "Public GitHub repositories (commit on 14/11/2026):\n"
-     "• backend – 12 Spring Boot 3.5.14 microservices + common-lib, Java 21 (38f3cee)\n"
-     "• frontend – admin web (React 19, Vite 7) + landing page (7a7a040)\n"
-     "• mobile – Flutter 3.44 app for customers and technicians, version 1.0.0 (8b0ad34)\n"
-     "• iot – Raspberry Pi cabinet controller (Python 3.13), kiosk UI (React), simulators (f7bc145)\n"
+     "Public GitHub repositories (latest commit on `main`, 06/12/2026):\n"
+     "• backend – 12 Spring Boot 3.5.14 microservices + common-lib, Java 21 (8968e8c)\n"
+     "• frontend – admin web (React 19, Vite 7) + landing page (531ac27)\n"
+     "• mobile – Flutter 3.44 app for customers and technicians, version 1.0.0 (ed82c95)\n"
+     "• iot – Raspberry Pi cabinet controller (Python 3.13), kiosk UI (React), simulators (8fc3596)\n"
      "• docs – reports, business flows, diagrams, ADRs, runbooks (this report)\n"
-     "• legal – privacy policy and terms of service pages (df4c316)\n"
+     "• legal – privacy policy and terms of service pages (ea260c1)\n"
      "Tag `review-2` marks the Review 2 baseline in every repository."],
     ["4", "Database Script(s)",
-     "PostgreSQL 16, one database per service. Schemas are created by 119 Flyway migration scripts "
+     "PostgreSQL 16, one database per service. Schemas are created by 132 Flyway migration scripts "
      "(backend/<service>/src/main/resources/db/migration, V1…Vn) that run automatically when a service "
      "starts. Seed scripts for local and demo data are in backend/scripts (seed-local-complete.sql, "
      "seed-demo-accounts-ms.sql). The ERDs are in Report 4."],
@@ -333,7 +347,7 @@ DELIV = [
      "priority, owner and dates) and the risk table in docs/STATUS.md § 2."],
     ["9", "Slide", "Review presentation slides designed with Canva."],
     ["10", "Release Builds",
-     "• Android app: Lock.R 1.0.0 (build 102), GitHub Release apk-1.0.0-102 of the mobile repository "
+     "• Android app: Lock.R 1.0.0 (build 142), GitHub Release apk-1.0.0-142 of the mobile repository "
      "(LockR-latest.apk always points to the newest build)\n"
      "• Admin web: https://admin.locker-drone.tech · Landing page: https://locker-drone.tech\n"
      "• Back-end API: https://api.locker-drone.tech (Swagger UI at /swagger-ui/index.html)\n"
@@ -382,7 +396,7 @@ SW = [
     ["Locker controller", "PostgreSQL (local buffer) · Chromium (kiosk)", "From Raspberry Pi OS"],
     ["All", "Git · Visual Studio Code · Google Chrome", "Latest stable"],
     ["External services", "Firebase (phone / Google sign-in, push), SePay (VietQR), Cloudinary (images), "
-     "Gmail SMTP, Anthropic Claude + Voyage AI (assistant), OpenStreetMap / OSRM, Open-Meteo", "Accounts / API keys"],
+     "SMTP e-mail (Resend), Anthropic Claude + Voyage AI (assistant), OpenStreetMap / OSRM, Open-Meteo", "Accounts / API keys"],
 ]
 table(["Purpose", "Software", "Version"], SW, [2000, 4850, 2200], "Software requirements", "2.1")
 
@@ -589,13 +603,14 @@ SUMMARY = [
         "or rejects it with feedback; the customer follows the progress and rates the work.",
         "The administrator monitors tickets, SLA and technicians on the admin web."]),
     ("Workflow 4: Maintenance of Lockers and Drones", [
-        "The administrator creates an inspection schedule with a checklist for a locker or a drone and assigns a "
-        "technician.",
+        "The administrator creates an inspection schedule with a checklist for a locker or a drone; it is carried "
+        "out by the technician in charge of that device.",
         "When the schedule is due the technician is notified, inspects every item and submits the result with "
         "photos.",
-        "A failed item opens a repair ticket automatically; the drone technician also keeps the drone fleet status, "
-        "battery and maintenance log up to date.",
-        "The administrator follows schedules, tickets and devices on the admin web."]),
+        "A failed item opens a repair ticket automatically and the due date moves only when it is resolved; the drone "
+        "technician also keeps the drone fleet status, battery and maintenance log up to date.",
+        "The administrator acknowledges each recorded inspection, can give an overdue period to another technician "
+        "once, and follows schedules, tickets and devices on the admin web."]),
 ]
 for title, items in SUMMARY:
     sub(title)
@@ -627,6 +642,8 @@ for n, wf in enumerate(WFS, 1):
             step(f"Step {k}:", st["text"])
             if st.get("images"):
                 figure(st["images"], st.get("caption") or "Screen", sec)
+            for more in st.get("more", []):  # a step with a second figure
+                figure(more["images"], more.get("caption") or "Screen", sec)
 
 # ================================================================================================ package
 zin = zipfile.ZipFile(TEMPLATE)
@@ -635,7 +652,7 @@ b0 = doc.index("<w:body>") + len("<w:body>")
 b1 = doc.rindex("<w:sectPr")
 head, inner, tail = doc[:b0], doc[b0:b1], doc[b1:]
 cover = inner[:inner.index("<w:sdt>")]
-cover = re.sub(r"Hanoi, August 2019", "Ho Chi Minh City, November 2026", cover)
+cover = re.sub(r"Hanoi, August 2019", "Ho Chi Minh City, December 2026", cover)
 assert "Ho Chi Minh City" in cover
 tail = re.sub(r"(<w:sectPr[^>]*>)", r'\1<w:footerReference w:type="default" r:id="rIdUgFooter"/>', tail, count=1)
 new_doc = head + cover + "".join(body) + tail

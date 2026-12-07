@@ -1,4 +1,4 @@
-"""Swimlane workflow diagram of WF-01 (drone delivery with home pickup) as it runs in the code on 2026-11-10
+"""Swimlane workflow diagram of WF-01 (drone delivery with home pickup) as it runs in the code (updated 2026-12-06)
 (docs/02-flows/flow-1-drone-delivery.md § 3). The SRS activity diagram 06c still shows the older flow where the
 sender drops the parcel at the launch locker, so Report 6 uses this one.
 Writes guide-assets/png/wf1-workflow.svg and .png (rendered with Playwright / Chrome).
@@ -21,11 +21,11 @@ NODES = [
     ("x", 0, 2, "Booking refused\n(message shown)", "alt"),
     ("3", 0, 3, "Pay by VietQR (SePay)\n→ order PAID, 6-digit pickup code", "step"),
     ("4", 1, 4, "Offer the pickup to the nearest\ndrone technician on shift (180 s)", "step"),
-    ("5", 2, 5, "Accept, meet the sender, enter the\npickup code + photo → PICKED_UP", "step"),
+    ("5", 2, 5, "Accept; weigh + photo, inspect, sender\nsigns, enter pickup code → PICKED_UP", "step"),
     ("6", 2, 6, "Assign an idle drone at the launch\nlocker (battery > 20 %)", "step"),
     ("7", 2, 7, "Confirm loading: weight, seal code,\n3 checks; then Launch", "step"),
     ("8", 3, 8, "Fly to the receiver locker; ArUco read,\nlid opens, servo releases, lid closes", "step"),
-    ("9", 1, 9, "Box OCCUPIED, READY_FOR_PICKUP;\nPIN sent to the receiver", "step"),
+    ("9", 1, 9, "Box OCCUPIED, READY_FOR_PICKUP;\nPIN emailed to the receiver", "step"),
     ("10", 4, 10, "Enter the PIN at the kiosk\n(or open by Bluetooth) → take parcel", "step"),
     ("11", 1, 11, "Order COMPLETED, box released;\nadmin sees order and revenue", "step"),
     ("e", 1, 12, "End", "end"),

@@ -14,7 +14,35 @@ from ut_data import FUNCS  # noqa: E402
 UT_RESULTS, UT_AUTHORS, BE_ROOT, OUT = sys.argv[1:5]
 
 PROJECT = dict(name="Lock.R - Smart Locker System with Drone Delivery", code="LockR", creator="binhtntse182370",
-               reviewer="huynqbse180211", issue=dt.date(2026, 11, 9), version="1.0")
+               reviewer="huynqbse180211", issue=dt.date(2026, 12, 7), version="1.2")
+# Record of change on the Cover sheets: (date, version, change item, A/M/D, description, reference)
+ROC_REPORT = [
+    (dt.date(2026, 11, 9), "1.0", "Whole document", "A",
+     "Initial test report: 45 modules, integration / system / acceptance test cases with round 1 results.",
+     "Report3_Software Requirement Specification_LockR; Report3_Project Tracking_LockR"),
+    (dt.date(2026, 11, 30), "1.1", "Test Cases, Test Statistics, Locker Installation", "A",
+     "Added module 46 Locker Installation and Commissioning (F3-G12): 12 test cases, 11 passed in the production E2E "
+     "run of 11/11/2026, 1 pending (second physical cabinet).",
+     "Report3_Software Requirement Specification_LockR (3.3.12, 3.5.3, 3.6.4)"),
+    (dt.date(2026, 12, 7), "1.2", "Kiosk OTP Login, Change PIN, modules 47-53", "M",
+     "Kiosk login rewritten for the OTP sign-in (QR login removed 04/11) and delegated pickup removed from Change PIN "
+     "(27/11); added 7 regression modules run on production with demo accounts on 06-07/12/2026 (drone delivery and "
+     "pickup exceptions, rental, send, incident tickets, periodic inspection, drone maintenance).",
+     "Report6_Software User Guides_LockR (WF-01 to WF-04)"),
+]
+ROC_UNIT = [
+    (dt.date(2026, 11, 9), "1.0", "Whole document", "A",
+     "Initial unit test document: 38 functions of the backend services, results of the JUnit 5 run on the main branch "
+     "(commit 408d1fd).", "Report4_Software Design Document_LockR"),
+    (dt.date(2026, 11, 30), "1.1", "F039, F040, Functions, Statistics", "A",
+     "Added F039 LockerInstallationService and F040 CabinetCommissioningService (F3-G12, locker installation and "
+     "controller pairing): 29 unit test cases, all passed in the JUnit 5 run of 30/11/2026.",
+     "Report4_Software Design Document_LockR (3.22)"),
+    (dt.date(2026, 12, 7), "1.2", "All function sheets, Statistics", "M",
+     "Results refreshed from the JUnit 5 run of 06/12/2026 on the backend main branch (commit 8968e8c, 1,803 tests in "
+     "all services); test names updated to the current code after delegated pickup was removed.",
+     "Report4_Software Design Document_LockR"),
+]
 
 
 def oadate(d):
@@ -22,7 +50,8 @@ def oadate(d):
 
 
 # ------------------------------------------------------------------ system tests
-WINDOWS = {1: dt.date(2026, 9, 28), 2: dt.date(2026, 10, 12), 3: dt.date(2026, 10, 26), 4: dt.date(2026, 11, 3)}
+WINDOWS = {1: dt.date(2026, 9, 28), 2: dt.date(2026, 10, 12), 3: dt.date(2026, 10, 26), 4: dt.date(2026, 11, 3),
+           5: dt.date(2026, 12, 6)}
 NOTES = {
     "Pickup PIN is unique among active orders": "Defect F2-G10: no unique index on the PIN of active orders (Pending).",
     "Door state is reported after pickup": "Defect: most door sensors of CAB-TU01 are not read by the Pi (Pending).",
@@ -38,11 +67,13 @@ modules = []
 for mi, m in enumerate(MODULES_1 + MODULES_2, 1):
     start = WINDOWS[m["it"]]
     cases = []
-    for ci, (desc, proc, exp, pre, res) in enumerate(m["cases"], 1):
-        day = start + dt.timedelta(days=(mi + ci) % 6)
+    for ci, (desc, proc, exp, pre, res, *note) in enumerate(m["cases"], 1):
+        # modules re-run on production in December carry their real run date ("run")
+        day = dt.date.fromisoformat(m["run"]) if m.get("run") else start + dt.timedelta(days=(mi + ci) % 6)
         cases.append(dict(id=f"TC{mi:02d}-{ci:02d}", desc=desc, proc=proc, exp=exp, pre=pre or m["pre"], res=res,
                           date=oadate(day) if res != "Pending" else None,
-                          tester=m["tester"] if res != "Pending" else "", note=NOTES.get(desc, "")))
+                          tester=m["tester"] if res != "Pending" else "",
+                          note=note[0] if note else NOTES.get(desc, "")))
     modules.append(dict(no=mi, name=m["name"], sheet=m["sheet"], req=m["req"], pre=m["pre"], cases=cases))
 
 # ------------------------------------------------------------------ unit tests
@@ -82,7 +113,12 @@ for fi, f in enumerate(FUNCS, 1):
                       testcls=f["cls"], method=f["method"], desc=f["desc"], pre=f["pre"], loc=loc_of(f["target"]),
                       creator=a[0][0] if a else PROJECT["creator"], tests=tests))
 
-json.dump(dict(project=dict(PROJECT, issue=oadate(PROJECT["issue"])), run_date=oadate(dt.date(2026, 11, 9)),
+def roc(rows):
+    return [dict(date=oadate(d), ver=v, item=i, kind=k, desc=x, ref=r) for d, v, i, k, x, r in rows]
+
+
+json.dump(dict(project=dict(PROJECT, issue=oadate(PROJECT["issue"]), roc_report=roc(ROC_REPORT), roc_unit=roc(ROC_UNIT)),
+               run_date=oadate(dt.date(2026, 12, 6)),
                modules=modules, funcs=funcs), open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("modules", len(modules), "cases", sum(len(m["cases"]) for m in modules),
       "| funcs", len(funcs), "tests", sum(len(f["tests"]) for f in funcs),

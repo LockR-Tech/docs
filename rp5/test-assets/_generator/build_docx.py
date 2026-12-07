@@ -132,7 +132,7 @@ SCOPE = [
     ("Authentication", "Sign In with Email OTP", "All Roles", "Ensure the 6-digit email OTP is accepted when correct and rejected when wrong or expired (300 s)."),
     ("Authentication", "Reset Password", "All Roles", "Test the password-reset flow: request the OTP by email, verify it and set a new password."),
     ("Authentication", "Admin Login with 2FA", "Admin", "Ensure the admin needs the password and the email OTP, and the session is closed after 5 wrong OTPs."),
-    ("Authentication", "Log in to Kiosk by QR", "Customer", "Ensure the customer can scan the kiosk QR (valid 2 minutes) and confirm, and expired or reused sessions are refused."),
+    ("Authentication", "Log in to Kiosk by OTP", "Customer", "Ensure a walk-in customer signs in at the kiosk with a phone or email one-time code, and wrong inputs or codes are refused."),
     ("Profile Management", "Update Profile", "All Roles", "Ensure all users can update their personal information and avatar."),
     ("Profile Management", "Change Password", "All Roles", "Verify a registered user can change the password and the other sessions are revoked."),
     ("Profile Management", "Delete Account", "Customer", "Ensure the account is deleted, its email / phone are released and it can no longer sign in."),
@@ -140,7 +140,7 @@ SCOPE = [
     ("Store & Locker Search", "View Locker Box Map", "Customer", "Check that the real box layout shows the state of every box and only free boxes can be booked."),
     ("Locker Send", "Send Parcel", "Customer", "Ensure the customer can create a SEND order with receiver, voucher and points, and the box is held until payment."),
     ("Locker Send", "Drop Parcel and Share Pickup Code", "Customer", "Ensure the sender can open the paid box, confirm the drop and share the pickup code; the receiver receives the code."),
-    ("Locker Send", "Change PIN and Delegate Pickup", "Customer", "Ensure the sender can regenerate the PIN or delegate the pickup and the old PIN stops working."),
+    ("Locker Send", "Change Pickup PIN", "Customer", "Ensure the owner can regenerate the PIN of a stored order and the old PIN stops working at once."),
     ("Locker Send", "Pick Up Parcel at Kiosk", "Receiver", "Ensure the receiver opens the box with the PIN or QR, and the box is locked after 5 wrong attempts."),
     ("Locker Rental", "Rent Locker", "Customer", "Ensure the customer can rent a box by the hour, pay and reopen it with the rental PIN."),
     ("Locker Rental", "Extend and End Rental", "Customer", "Ensure the customer can extend a rental (only the difference is charged) and end it."),
@@ -158,10 +158,13 @@ SCOPE = [
     ("Drone Delivery", "Drone Home Pickup", "Customer, Drone Technician", "Ensure the pickup is offered to the nearest technician on duty and fails with a refund when not served in time."),
     ("Drone Operation", "Dispatch and Confirm Loading", "Drone Technician", "Ensure the technician accepts an order with an idle drone (battery >= 20 %) and confirms weight, seal code and checklist."),
     ("Drone Operation", "Launch and Report Flight Failure", "Drone Technician", "Ensure launch respects flight hours and suspensions, and a failed flight puts the order in refund."),
+    ("Drone Operation", "Handle Pickup Exceptions", "Drone Technician, Customer", "Ensure a heavier parcel needs a paid surcharge, and a failed pickup or a cancellation before flight refunds the sender and records the parcel return."),
     ("Drone Operation", "Manage Drone Fleet", "Drone Technician", "Ensure the technician can claim drones, change status with reason and update battery and maintenance notes."),
     ("Maintenance", "Manage Shift", "Locker Technician, Drone Technician", "Ensure only technicians on shift with location on receive tickets, offers and missions."),
     ("Maintenance", "Handle Incident Ticket", "Locker Technician", "Ensure the technician can claim, extend the SLA (max 2 x 24 h), return and resolve tickets with photos."),
-    ("Maintenance", "Perform Periodic Inspection", "Locker Technician", "Ensure passing all items advances the due date and a failed item opens a ticket automatically."),
+    ("Maintenance", "Perform Periodic Inspection", "Locker Technician, Drone Technician", "Ensure the device's technician inspects it, passing all items advances the due date and a failed item opens a ticket automatically."),
+    ("Maintenance", "Acknowledge Inspection and Substitute Technician", "Admin", "Ensure the admin confirms each recorded inspection criterion and can give only an overdue period to another technician once."),
+    ("Maintenance", "Handle Drone Incident Ticket", "Drone Technician, Admin", "Ensure an admin drone report goes to the drone's technician, who accepts, logs, extends the SLA (max 2 times) and resolves it."),
     ("Maintenance", "Emergency Open and IoT Devices", "Locker Technician", "Ensure the technician can open boxes, control the lid and restart controllers only of assigned lockers."),
     ("Administration", "View Dashboard and Revenue Report", "Admin", "Check that the dashboard and the revenue report use the money actually collected and refunds are deducted."),
     ("Administration", "Manage Accounts", "Admin", "Ensure the admin can search users, create staff, lock / unlock and delete accounts."),
@@ -175,6 +178,8 @@ SCOPE = [
     ("AI Assistant", "Manage Knowledge Base", "Admin", "Ensure uploaded documents are indexed with their allowed roles and the retrieval evaluation can be run."),
     ("IoT Locker", "Open Box via Bluetooth", "Customer", "Ensure only granted accounts get a one-time signed token valid for 120 s to open a box over Bluetooth."),
     ("IoT Locker", "Execute Cabinet Command", "Locker Controller", "Ensure the Pi executes open / lid / restart commands over MQTT and reports heartbeats, door states and results."),
+    ("Locker Installation", "Manage Locker Installation", "Admin", "Ensure the admin can create the installation record only for a locker without held boxes and without another open record, and that approving makes the locker ACTIVE while returning or cancelling keeps it hidden from customers."),
+    ("Locker Installation", "Install and Commission Locker", "Locker Technician", "Ensure only the assigned technician can work on the record, the controller is paired by the kiosk QR, automatic steps are confirmed from cabinet data, manual steps need photos and submitting needs every step and 2 site photos."),
 ]
 
 TYPES = [
@@ -184,8 +189,8 @@ TYPES = [
      "Interface testing", "- Requests and responses match the API contract (status codes, error codes, payload fields)."),
     ("Check correct interaction among services, the PostgreSQL databases, RabbitMQ events and the payment webhook.",
      "Integration testing", "- Data passed between services matches the expected schemas.\n- Repository queries pass on a real PostgreSQL database."),
-    ("Test the five business flows end to end on the deployed system with the mobile app, kiosk, admin web, cabinet and drone.",
-     "End-to-end testing", "- Every test case of the test report is executed in round 1.\n- No open defect blocks a business flow."),
+    ("Test the business flows end to end on the deployed system with the mobile app, kiosk, admin web, cabinet and drone, and repeat a regression round of the main workflows on production with demo accounts before each release.",
+     "End-to-end testing", "- Every test case of the test report is executed in round 1.\n- No open defect blocks a business flow.\n- Cases that cannot be run are kept Pending with the reason."),
     ("Check that the Raspberry Pi controller drives relays, door sensors and the sliding lid of the real cabinet correctly.",
      "Hardware testing", "- Every box of the cabinet opens on command and reports its door state."),
 ]
@@ -260,12 +265,21 @@ roc = [
      "and Raspberry Pi cabinet controller; updated test milestones."],
     ["09/11/2026", "M", "Trương Nguyễn Thái Bình",
      "Initial software test documentation finalised with Report 3 and Report 4 alignment: scope of testing, "
-     f"test strategy, test plan, unit test cases ({len(D['funcs'])} functions) and integration / system test "
-     f"cases ({len(D['modules'])} modules) with their statistics."],
+     "test strategy, test plan, unit test cases (38 functions) and integration / system test "
+     "cases (45 modules) with their statistics."],
+    ["30/11/2026", "A", "Trần Kim Nhã",
+     "Added the Locker Installation feature (F3-G12) to the scope of testing and integration / system test module 46 "
+     "\"Locker Installation and Commissioning\" (12 test cases) in Report5_Test Report_LockR.xlsx; unit test functions "
+     "F039 LockerInstallationService and F040 CabinetCommissioningService (29 test cases, all passed) in "
+     "Report5_Unit Test_LockR.xls; Figures 4.1 and 4.2 and the test milestones updated."],
+    ["07/12/2026", "M", "Nguyễn Quốc Bảo Huy",
+     "Re-ran the backend unit tests (06/12/2026) and a regression round of the main workflows on production with "
+     "demo accounts (06-07/12/2026): kiosk login by OTP, Change PIN without delegation, 7 regression modules "
+     f"({len(D['modules'])} in total); updated scope, statistics, figures and milestones."],
 ]
 table(["Date", "A*\nM, D", "In charge", "Change Description"], roc, [1300, 800, 2300, 4650], center_cols=(0, 1))
-P("*A - Added M - Modified D - Deleted")
-page_break()
+# page break inside the footnote paragraph: a separate break paragraph would spill onto an empty page
+para(run("*A - Added M - Modified D - Deleted") + '<w:r><w:br w:type="page"/></w:r>', jc="both")
 
 H(1, "II. Testing Documentation")
 H(2, "1. Scope of Testing")
@@ -309,7 +323,7 @@ b0 = doc.index("<w:body>") + len("<w:body>")
 b1 = doc.rindex("<w:sectPr")
 head, inner, tail = doc[:b0], doc[b0:b1], doc[b1:]
 cover = inner[:inner.index("<w:sdt>")]
-cover = re.sub(r"Hanoi, August 2019", "Ho Chi Minh City, November 2026", cover)
+cover = re.sub(r"Hanoi, August 2019", "Ho Chi Minh City, December 2026", cover)
 assert "Ho Chi Minh City" in cover
 new_doc = head + cover + "".join(body) + tail.replace(
     "<w:sectPr>", '<w:sectPr><w:footerReference w:type="default" r:id="rIdTdFooter"/>', 1)
