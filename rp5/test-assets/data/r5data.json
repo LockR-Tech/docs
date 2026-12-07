@@ -4278,7 +4278,7 @@
      "res": "Failed",
      "date": 46363,
      "tester": "huynqbse180211",
-     "note": "Defect (mobile web): the rating is saved as 5/5, but the star icons stay outlined before and after sending."
+     "note": "Defect: the rating is saved as 5/5, but the star icons stay outlined before and after sending (seen on the mobile web; the Android app uses the same widget)."
     },
     {
      "id": "TC51-14",

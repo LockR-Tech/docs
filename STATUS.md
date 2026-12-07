@@ -106,6 +106,7 @@ Các nút thắt vận hành hiện có:
 | `APP_SMS_TWILIO_FROM_NUMBER` | Có SID + Auth Token rồi, thiếu số gửi ⇒ SMS chỉ ghi log |
 | `SPRING_MAIL_*` · `FIREBASE_CREDENTIALS_JSON` | Chưa kiểm chứng; thiếu thì mất kênh email và push |
 | `SEPAY_API_KEY` · `SEPAY_BANK_BIN` · `SEPAY_BANK_ACCOUNT_NO` · `SEPAY_ACCOUNT_NAME` | Khoá webhook SePay + tài khoản nhận của mã VietQR và `bankTransfer` (backend #65). Từ #65 compose truyền vào `payment-service`, không còn giá trị mặc định; ba biến đầu **bắt buộc** — thiếu thì deploy dừng ở `docker compose config` ⇒ **đặt trước khi merge #65** — [runbook § 10](04-engineering/cau-hinh-dich-vu-ngoai.md#10-sepay-chuyển-khoản-vietqr) |
+| **Sửa 4 lỗi từ đợt kiểm thử Report 5**: sao đánh giá KTV, phiếu bị từ chối hiện "MỚI TIẾP NHẬN" ở chi tiết KTV, giờ trong nhật ký IoT chậm 7 tiếng, ô ảnh xem trước trống trên web — [flow-3 F3-G21](02-flows/flow-3-roles-maintenance.md) | F3-G21 | Claude Code · `fix/f3-g21-loi-kiem-thu-12-2026` (backend, frontend, mobile, docs) | Đã sửa ở máy, test xanh; chưa commit / PR — chờ "merge" |
 
 ✅ **`CLOUDINARY_URL` đã nạp 16/09/2026** — cả bốn service (`user`, `order`, `locker`,
 `store`) ghi `Cloudinary media storage enabled` lúc khởi động. Upload ảnh dùng được trên

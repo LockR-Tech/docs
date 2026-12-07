@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-07
 
+- flow-3 F3-G21, STATUS § 3: sửa 4 lỗi từ đợt kiểm thử Report 5 (sao đánh giá KTV, phiếu bị từ chối ở chi tiết KTV, giờ nhật ký IoT, ô ảnh xem trước trên web) — đã sửa ở máy, chờ merge; rp5: ghi chú lỗi sao nói rõ app Android dùng chung widget.
 - rp6 Report 6: chụp lại ảnh WF-01 → WF-04 trên production bằng tài khoản demo theo giao diện hiện tại (ẩn nút giả lập thanh toán khi chụp), viết lại các bước WF-03/WF-04 (ảnh bắt buộc khi báo sự cố, điều khiển & nhật ký tủ, KTV theo thiết bị, admin ghi nhận kiểm tra, KTV thay thế kỳ quá hạn, báo cáo sự cố drone từ admin), dựng lại docx + PDF 128 trang. rp5 Report 5: chạy lại unit test backend 06/12 (1.803 test), module đăng nhập kiosk đổi sang OTP, bỏ ca ủy quyền lấy hộ, thêm 7 module hồi quy chạy thật 06–07/12 (359 ca: 341 đạt, 9 lỗi, 9 chờ) (F3-G13, F3-G15, F3-G19, F3-G20).
 
 ## 2026-12-05
