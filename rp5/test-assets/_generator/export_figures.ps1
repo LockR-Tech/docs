@@ -6,16 +6,26 @@ $xl.Visible = $false; $xl.DisplayAlerts = $false
 
 function Snap($ws, $addr, $png) {
   $rng = $ws.Range($addr)
-  for ($try = 1; $try -le 5; $try++) {        # clipboard can be busy for a moment
-    try { $rng.CopyPicture(1, 2) | Out-Null; break } catch { if ($try -eq 5) { throw }; Start-Sleep -Milliseconds 800 }
-  }
   $w = $rng.Width; $h = $rng.Height
-  $co = $ws.ChartObjects().Add(0, 0, $w, $h)
-  $co.Activate() | Out-Null
-  $co.Chart.ChartArea.Format.Line.Visible = 0
-  $co.Chart.Paste() | Out-Null
-  $co.Chart.Export($png, 'PNG') | Out-Null
-  $co.Delete()
+  for ($try = 1; $try -le 5; $try++) {
+    try {
+      $rng.CopyPicture(1, 2) | Out-Null
+      Start-Sleep -Milliseconds 350
+      $co = $ws.ChartObjects().Add(0, 0, $w, $h)
+      $co.Activate() | Out-Null
+      $co.Chart.ChartArea.Format.Line.Visible = 0
+      $co.Chart.Paste() | Out-Null
+      Start-Sleep -Milliseconds 350
+      $co.Chart.Export($png, 'PNG') | Out-Null
+      $co.Delete()
+      if ((Get-Item $png).Length -gt 20000) { return }
+    } catch {
+      if ($co) { try { $co.Delete() } catch {} }
+      if ($try -eq 5) { throw }
+    }
+    Start-Sleep -Milliseconds 700
+  }
+  throw "Snap produced an empty image for $png"
 }
 
 function LastRow($ws, $col, $text) {
@@ -26,7 +36,12 @@ function LastRow($ws, $col, $text) {
 $wb = $xl.Workbooks.Open($unitXls, 0, $true)
 $ws = $wb.Worksheets.Item('Statistics')
 $r = LastRow $ws 2 'Boundary case'
-Snap $ws "A2:I$r" (Join-Path $outDir 'unit_test_statistics.png')
+$maxChartRow = $r
+for ($ci = 1; $ci -le $ws.ChartObjects().Count; $ci++) {
+  $br = $ws.ChartObjects($ci).BottomRightCell.Row
+  if ($br -gt $maxChartRow) { $maxChartRow = $br }
+}
+Snap $ws "A2:I$maxChartRow" (Join-Path $outDir 'unit_test_statistics.png')
 $wb.Close($false)
 
 $wb = $xl.Workbooks.Open($reportXlsx, 0, $true)

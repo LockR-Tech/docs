@@ -143,12 +143,15 @@ try {
 
   # ---------------------------------------------------------------- Statistics
   $st = $wb.Worksheets.Item('Statistics')
-  $st.Range('F4').Value2 | Out-Null
+  $st.Range('B4:C4').WrapText = $true
+  $st.Rows(4).RowHeight = 28
   SetV $st.Range('F4') ([string]$p.creator)
   SetV $st.Range('F5') ([string]$p.reviewer)
   $st.Range('B6').Formula = '=B5&"_"&"Unit Test"&"_"&"v' + $p.version + '"'
   SetV $st.Range('F6') ([double]$p.issue); $st.Range('F6').NumberFormat = 'dd/mm/yyyy'
-  SetV $st.Range('B7') ("Release 1 includes $nf functions of 11 backend services (auth, user, store, order, payment, loyalty, notification, locker, iot, assistant). Untested = PostgreSQL tests skipped because Docker was not available on the test machine.")
+  SetV $st.Range('B7') ("Release 1 includes $nf functions across 10 backend services (auth, user, store, order, payment, loyalty, notification, locker, iot, assistant; 1,803 JUnit tests across 12 modules). Untested = PostgreSQL Testcontainers tests skipped when Docker is unavailable.")
+  $st.Range('B7:I7').WrapText = $true
+  $st.Rows(7).RowHeight = 44
   if ($nf -gt 3) { $st.Range("A15:A$(11 + $nf)").EntireRow.Insert() | Out-Null }
   $st.Rows(12).Copy($st.Range("A13:A$(11 + $nf)").EntireRow) | Out-Null
   for ($i = 0; $i -lt $nf; $i++) {
