@@ -33,6 +33,18 @@ Trường hợp này phải tick **"Không ảnh hưởng hướng dẫn — lý
 
 Thêm màn hình mới thì thêm nhóm mới, có `order` đúng khoảng của khu. Chỉ đặt cờ `intro` cho nhóm tổng quan. Màn hình không dẫn được bằng tour (trước khi đăng nhập, cần đơn thật) thì đặt `manualOnly`. Màn hình cần dữ liệu thật mà không chụp được thì đặt `noImage`.
 
+### Sơ đồ quy trình xử lý (F3-G24)
+
+Trang "Quy trình xử lý" (web `/admin/quy-trinh`; app: Tài khoản / Hồ sơ KTV / bảng Hướng dẫn) vẽ sơ đồ từng tình huống theo vai trò từ **một file**: `frontend/fe/public/onboarding/processes.json`. Mỗi bước ghi ai làm, màn hình nào (`screens[].web` / `screens[].mobile`) và nhóm hướng dẫn nào (`tour`). Định dạng: đầu file `fe/src/onboarding/processes.ts`.
+
+Phải sửa `processes.json` và **tăng `version` của quy trình** trong cùng PR khi:
+
+- đổi luồng nghiệp vụ mà một sơ đồ mô tả (thêm / bỏ bước, điều kiện, giới hạn, trạng thái, phí, thời gian);
+- đổi tên nút / tab / màn hình mà sơ đồ trích dẫn;
+- đổi hoặc xoá route, nhóm hướng dẫn mà sơ đồ trỏ tới (test sẽ đỏ).
+
+Nguồn nội dung là kho tri thức `backend/scripts/knowledge/*.md` (trường `sources`); sửa tài liệu đó thì xem lại sơ đồ dùng nó. App: chạy `bash tool/sync_onboarding.sh` để chép bản kèm. Test: `tests/processes-content.test.mjs` (fe) và `test/onboarding/process_content_test.dart` (mobile) kiểm cấu trúc, chữ vi/en, route, nhóm hướng dẫn, và mọi nút "Xem quy trình xử lý" (`<ProcessLink process="…">`, `ProcessLinkButton(process: '…')`) trỏ tới quy trình có thật.
+
 ## 3. Ai nhắc, nhắc ở đâu
 
 | Lúc | Cơ chế | Chặn hay chỉ nhắc |
