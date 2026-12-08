@@ -22,7 +22,8 @@ FIXC = json.loads((RESULTS / "product_fix.json").read_text(encoding="utf-8"))
 FIXED_UNIT = UNIT["with candidate fix"]
 AFTER_UNIT = UNIT["product after the fix of the PIN rule (backend cd68147)"]
 PROD = json.loads((RESULTS / "prod_lockout.json").read_text(encoding="utf-8"))
-API = json.loads((RESULTS / "api_latency.json").read_text(encoding="utf-8"))
+FL = json.loads((RESULTS / "field_flight.json").read_text(encoding="utf-8"))
+API =json.loads((RESULTS / "api_latency.json").read_text(encoding="utf-8"))
 JAVA = json.loads((RESULTS / "java_manifest.json").read_text(encoding="utf-8"))
 E1M = json.loads((RESULTS / "e1_manifest.json").read_text(encoding="utf-8"))
 FIG = HERE.parent / "figures"
@@ -41,15 +42,19 @@ def P(i):
 
 
 # ---------------------------------------------------------------- title page, record of changes
-set_text(P(20), "– Ho Chi Minh, November 2026 –")
+set_text(P(20), "– Ho Chi Minh, December 2026 –")
 rec = Table(body[24], doc)
 first = ("30/11/2026", "A", "Nguyễn Quốc Bảo Huy",
          "First complete version: sections 1–6 following the SEP490 Research Component template and the supervisor's R3' "
          "guideline; laboratory results of challenges C1–C5 on PostgreSQL 16, field record of CAB-TU01, fixes measured first on a copy of the code, then adopted in the product on 30/11/2026 and measured again.")
-for c, t in zip(rec.rows[1].cells, first):
-    p = c.paragraphs[0]
-    r = p.add_run(t)
-    r.font.size = Pt(8.5)
+second = ("08/12/2026", "M", "Nguyễn Quốc Bảo Huy",
+          "Field delivery of 04/12/2026 (order #251) added to sections 5.2.2 and 5.2.3 from the production log; statements on the field "
+          "flight and on telemetry over the mobile network in 5.4, 6.3 and 6.5 aligned with that record.")
+for i, row in ((1, first), (2, second)):
+    for c, t in zip(rec.rows[i].cells, row):
+        p = c.paragraphs[0]
+        r = p.add_run(t)
+        r.font.size = Pt(8.5)
 for row in list(rec.rows)[6:]:
     delete(row._tr)
 from docx.shared import Cm
@@ -83,7 +88,7 @@ w = writer(H["2"])
 w.para(f"This component follows the applied-research orientation set by the supervisor: it does not propose a new algorithm. It "
        f"identifies integration problems met while building the Drone Delivery and Smart Locker Management System (DDSLMS, product "
        f"name Lock.R), selects solutions from the literature, implements them in the product and measures them. Sections 1–4 are "
-       f"the proposal, whose confirmation by the supervisor is pending; sections 5–6 report the results available on 30/11/2026. Cells marked **To be measured** are not filled with "
+       f"the proposal, whose confirmation by the supervisor is pending; sections 5–6 report the results available on 30/11/2026 and the field delivery of 04/12/2026. Cells marked **To be measured** are not filled with "
        f"expected values.")
 w.h3("1.1 Research Background")
 w.para(f"Unmanned aerial vehicles are increasingly used in parcel delivery; a 2025 review of seven domains finds promising emission and "
@@ -321,7 +326,7 @@ w.table("Evaluation design", ["Item", "Content"], [
     ["Alternatives (version, key parameters)", f"Product code as built: iot `{E1M['iot_commit']}`, backend `{JAVA['backend_commit']}`; after the fixes: iot `{FIXC['iot']}`, backend `{FIXC['backend_pin']}` (PIN) and `{FIXC['backend_webhook']}` (webhook). C1: FULL, NO_ID, NO_POSITION, NO_EXPIRY, NONE. C2: confirmed release; timer = 1.2 × nominal travel. C4: as built; unique index only; after the fix. C1 and C5: also after the fix of section 4.4."],
     ["Baseline", "C1: NONE (no guard). C2: timer release. C4: as built. C3, C5: explicit criteria below."],
     ["Metrics (name, formula, unit)", "Extra activations = activations − expected; correct-sequence rate = correct runs / runs; delivery ratio = distinct sequence numbers received / produced; latency = arrival − `observedAt` (ms), mean and P95; recovery time (s); duplicate records = completed records − bank transactions; unauthorised openings = openings − allowed; wrong codes tried = wrong codes that did not meet the lock."],
-    ["Data or test scenario", "E1 eight scenarios, E2 seven, E3 five, E4 nine, E5 thirteen + six + one + three (Tables 13–21). Expected behaviour is written in each table."],
+    ["Data or test scenario", "E1 eight scenarios, E2 seven, E3 five, E4 nine, E5 thirteen + six + one + three (Tables 13–14 and 16–22; Table 15 is the field delivery of 04/12/2026). Expected behaviour is written in each table."],
     ["Tuning / evaluation split", "No parameter is tuned: product defaults are used. Scenarios and expected behaviour were coded before the runs; debugging runs with 1–2 repetitions were seen before this table was written and were then overwritten. The criteria below were not confirmed by the supervisor before the runs; if they change, everything can be re-run."],
     ["Environment (machine, versions, number of runs)", f"Laptop, Windows 11, Python {E1M['python']}, JDK 21; loopback network; simulated GPIO, autopilot, order service and RabbitMQ; {JAVA['database']} for E4 and E5b–E5d. 30 runs per cell (E1, E2, E4), 100 (E5), 300 s or 5–10 events (E3)."],
     ["Decision criterion (link NFR)", "C1: 0 extra activations in T1–T4, the scenarios of the supervisor guideline (T5–T8 are added and reported one by one). C2: 0 premature releases, 100 % correct order (guideline 5.2.2). C3 (proposed): delivery ratio ≥ 0.99 in normal operation, interval ≤ 2 s, every outage recovered. C4: N4 and no transaction recorded twice (guideline 5.2.4). C5: N5, lock after 5 wrong PINs, 100 % of reused tokens rejected."],
@@ -330,7 +335,8 @@ w.table("Evaluation design", ["Item", "Content"], [
 w.h3("4.6 Data Collection Methods")
 w.para("Each experiment writes one CSV row per run and a manifest with the commit of the product repository, the library and interpreter versions and a hash of every script; `run_all.sh` repeats everything. In E1–E5 "
        "all time stamps come from one computer, so no clock synchronisation is needed. The field record takes its times from the server log (one clock, resolution 10 ms); only the instant at which the servo "
-       "opened comes from the drone computer, synchronised by NTP, so the interval between lid and servo is given with that reservation, while the order of events is checked on the server clock alone.")
+       "opened comes from the drone computer, synchronised by NTP, so the interval between lid and servo is given with that reservation, while the order of events is checked on the server clock alone. For the delivery of 04/12/2026 the time stamps that the cabinet and the drone write into their "
+       "messages are also used; a delay from a device to the server includes the offset between the two clocks.")
 
 # ================================================================ 5. Results
 w = writer(H["6"], w)
@@ -401,10 +407,41 @@ w.para(f"**F. Results.** {T['premature']} premature releases in {T['runs']} runs
        f"{F['full_travel_at_final_speed']['median_s']} s from request to confirmation (n = {F['full_travel_at_final_speed']['n']}, {F['full_travel_at_final_speed']['min_s']}–{F['full_travel_at_final_speed']['max_s']} s); "
        f"{F['already_open_answers']} sessions (04/11, lid tests without a parcel) were answered at once because the recorded position was already open, although for two of them the last logged movement was a full closing, so the lid was moved outside this log or the record was wrong; and {F['from_2026_11_04'] - F['full_travel_at_final_speed']['n'] - F['already_open_answers']} used other test speeds or a partial travel.")
 w.figure(FIG / "fig10-field.png", "Field record – lid sessions of CAB-TU01", 13.4)
+c2s, dd, st_ = FL["cabinet_to_server_s"], FL["drone_to_server_s"], FL["simulated_stages"]
+cs = next(c for c in FL["cabinet_sessions"] if c["order_mode"] == "DEMO") if len(FL["cabinet_sessions"]) == 1 else None
+assert cs, "the wording of 5.4 and 6.3 assumes that every session at the cabinet belongs to a demonstration order"
+w.para(f"_Delivery of {FL['date'][8:10]}/{FL['date'][5:7]}/{FL['date'][:4]}_ (Table 15): in production, order #{FL['order_id']} brought a {FL['parcel_g']} g parcel with drone {FL['drone']} to CAB-TU01. "
+       f"The drone's camera found marker #1 at {FL['marker']['distance_m']:.2f} m and the server sent the open command {FL['marker_to_open_command_s']} s later. The cabinet accepted it {FL['command_to_accepted_device_s']} s after it was sent and "
+       f"reported the lid fully open {FL['lid_open_travel_device_s']} s later ({FL['revolutions']:.0f} revolutions, {FL['confirmation']}), but these two answers reached the server only {c2s['LID_OPEN_ACCEPTED']:.1f} s and {c2s['LID_OPENED']:.1f} s after the cabinet "
+       f"sent them, while the server repeated the command {FL['open_commands'] - 1} times. The server ordered the release when it recorded the open lid, and the servo opened {FL['server_open_to_servo_s']} s after that record "
+       f"({FL['release_order_to_servo_s']} s after the order), within the range of the earlier servo sessions; on the cabinet's clock the lid had then been open for {FL['device_open_to_servo_s']:.1f} s. "
+       f"The release came after the opening on both clocks, and the parcel was released {FL['marker_to_servo_s']:.1f} s after the marker was found. Messages from the drone reached the server "
+       f"{dd['min']}–{dd['max']} s after their time stamp (median {dd['median']} s, n = {dd['n']}). The order was a demonstration order: the stages from launch to approach were advanced by the server's simulator "
+       f"{st_[0]['after_launch_s']:.0f}–{st_[-1]['after_launch_s']:.0f} s after the launch command, not by the drone, and none of the {FL['track_points']} points of its flight track comes from the drone (section 5.2.3).", keep=True)
+fl_label = {
+    "launch": "Launch command",
+    "simulated stages": "Stages departed / en route / approaching, simulated (+" + " / +".join(f"{s['after_launch_s']:.1f}" for s in st_) + " s)",
+    "marker": f"Marker #1 found ({FL['marker']['distance_m']:.2f} m, {FL['marker']['stable_frames']} stable frames)",
+    "open command": f"Open command (first of {FL['open_commands']})",
+    "cabinet accepted": "Cabinet accepted, lid moving",
+    "lid fully open": f"Lid fully open ({FL['revolutions']:.0f} revolutions, {FL['confirmation']})",
+    "release ordered": "Release ordered",
+    "servo opened": "Servo opened (time reported with the completion)",
+    "close command": f"Close command (first of {FL['close_commands']})",
+    "lid closed": "Lid closed",
+    "box opened for the receiver": "Box opened for the receiver",
+}
+fl_by = {"server": "Server", "server simulator": "Server simulator", "drone": "Drone", "cabinet": "Cabinet"}
+w.table(f"Field delivery of {FL['date'][8:10]}/{FL['date'][5:7]}/{FL['date'][:4]} (order #{FL['order_id']}): time line on the server clock and on the device clocks (UTC+7)",
+        ["Step", "Recorded by", "Device time", "Server time", "Device → server, s"],
+        [[fl_label[r["step"]], fl_by[r["recorded_by"]], r["device"] or "–", r["server"], "–" if r["delay_s"] is None else f"{r['delay_s']:.2f}"] for r in FL["timeline"]],
+        [6.4, 2.4, 2.4, 2.4, 2.4], size=8.5, center=(2, 3, 4),
+        shade=lambda ri, ci, v: MID if ci == 4 and v != "–" and float(v) > 10 else None)
 w.para(f"**G. Analysis.** The criterion is met in the laboratory and in the field record. Waiting for confirmation costs up to about one loop period (1 s) plus message time in normal operation, which is small against 21 s of travel; a lost result (S4) or a slow back end (S5) delays the release but never advances it. The six sessions before "
        f"04/11 show why confirmation is needed: {F['before_opened_without_confirmation']} reported an open lid in under 0.8 s and {F['before_2026_11_04']['LID_OPEN_FAILED']} failed. Since the back end now discards results without confirmation, "
        f"such a report no longer releases a parcel ({UNIT['DroneLockerCommunicationServiceTest']} unit tests of the orchestration pass). Remaining limit: **STEP_COUNT proves that the motor was commanded, not that the lid moved**; a blocked lid or a "
-       f"slipping motor would still be reported open until a limit switch is wired.")
+       f"slipping motor would still be reported open until a limit switch is wired. The delivery of {FL['date'][8:10]}/{FL['date'][5:7]}/{FL['date'][:4]} is a field case of S5: the cabinet's answers arrived about "
+       f"{c2s['LID_OPENED']:.0f} s late, which postponed the release by that time and did not advance it; why they were late is not recorded.")
 
 # ---- C3
 w.h4("5.2.3 Drone telemetry integration (C3)")
@@ -424,7 +461,13 @@ w.para(f"**F. Results.** Normal operation: {n1['received']} of {n1['produced']} 
        f"{float(n2['delivery_ratio']) * 100:.1f} %, P95 latency {n2['lat_p95_ms']} ms. All {sum(v['events'] for v in R3.values())} events recovered; the longest recovery was {max(v['max'] for v in R3.values())} s.")
 w.para("**G. Analysis.** The criterion is met under the tested conditions. Loss is limited to the time without a connection because messages are not queued: after an outage the operator sees a fresh position instead of a backlog. The "
        "interval of about 1 s is shorter than the 3–5 s asked for in the original registration. The loss of the autopilot is detected by the 5 s heartbeat rule, and the last values are marked stale rather than repeated as current. These figures contain no radio link, "
-       "TLS handshake or real broker; the field measurement with the drone on a mobile network is **to be measured**.")
+       "TLS handshake or real broker.")
+ta = FL["track_all"][0]
+w.para(f"_Field record._ In the delivery of {FL['date'][8:10]}/{FL['date'][5:7]}/{FL['date'][:4]} (Table 15) the drone's event messages reached the server {dd['min']}–{dd['max']} s after their time stamp (median {dd['median']} s, n = {dd['n']}, "
+       f"two clocks synchronised by NTP). No position telemetry of that flight was stored: the order was a demonstration order, for which the server advances the flight stages with its simulator and does not record the drone's telemetry, "
+       f"and all {FL['track_points']} points of its flight track come from the simulator. In the whole production database {FL['track_all_from_drone']} of the {sum(t['n'] for t in FL['track_all'])} stored track points "
+       f"({ta['orders']} orders, {ta['first'][8:10]}/{ta['first'][5:7]} to {ta['last'][8:10]}/{ta['last'][5:7]}/{ta['last'][:4]}) come from a drone. The delivery ratio, latency and recovery of telemetry over the mobile network therefore remain **to be measured**, "
+       f"with an order that is not a demonstration order.")
 
 # ---- C4
 w.h4("5.2.4 Duplicate payment webhook (C4)")
@@ -522,18 +565,19 @@ w.table("Results against the requirements", ["Requirement", "Target (source)", "
     ["Duplicate lid command", "No repeated activation (proposed)", f"{core['FULL']['runs_with_extra']} of {core['FULL']['runs']} runs (T1–T4); T6 and T8 after the fix: {f6['runs_with_extra']}/30 and {f8['runs_with_extra']}/30", "Pass (after the fix)"],
     ["PIN lockout", "Lock after 5 wrong codes (N5)", f"As first built {on['locked']}/{on['runs']} boxes locked through the product's client; after the fix of 30/11/2026 {fx['locked']}/{fx['runs']}, kiosk caller stopped after 5 codes in {d1_stop}/300 runs; deployed system: stopped at the {PROD['stopped_at']}th code", "Pass (after the fix)"],
     ["Bluetooth token reuse", "100 % rejected (N5)", f"{B['A2 token reused']['runs'] - B['A2 token reused']['unauthorised']}/100 rejected; after a restart {a12['unauthorised']}/100 accepted as built, {b12['unauthorised']}/100 after the fix", "Pass (after the fix)"],
-    ["Premature parcel release", "0 (proposed)", f"{T['premature']} of {T['runs']} runs; field 0 of {F['servo_sessions']} servo releases", "Pass"],
+    ["Premature parcel release", "0 (proposed)", f"{T['premature']} of {T['runs']} runs; field 0 of {F['servo_sessions']} servo releases to 29/11/2026 and {0 if FL['release_after_open'] else 1} of 1 on {FL['date'][8:10]}/{FL['date'][5:7]}/{FL['date'][:4]}", "Pass"],
 ], [3.3, 4.0, 5.7, 2.9], size=8.5, bold_first=True,
     shade=lambda ri, ci, v: None if ci != 3 else (BAD if v == "Fail" else OK if v.startswith("Pass (") or v == "Pass" else MID if v not in ("–", "Recorded") else None))
 w.para("The thresholds of the original registration (300 ms, 2 s, 3–5 s, 95 %) were replaced by N1–N6 in registration v2.0; both are shown. The proposed criteria need the supervisor's confirmation.")
 w.h3("5.4 Summary of Experimental Findings")
-w.bullets(["**Targets met:** C1 in T1–T4, C2 in all scenarios, C3 under the tested faults, N4 for replays, N5 for token reuse; after the fixes of 30/11/2026 also T5–T8, simultaneous webhooks, token reuse after a restart and the PIN lockout.",
+w.bullets(["**Targets met:** C1 in T1–T4, C2 in all scenarios and in the field delivery of 04/12/2026, C3 under the tested faults, N4 for replays, N5 for token reuse; after the fixes of 30/11/2026 also T5–T8, simultaneous webhooks, token reuse after a restart and the PIN lockout.",
            "**Not met as first built:** the PIN lockout of N5 (wrong codes were not counted, E5c, confirmed by the acceptance test of 25/11); simultaneous webhooks (W3, W4); T6, T8 and token reuse after a restart (A12). All were fixed and deployed on 30/11/2026; the PIN lockout was also checked on the deployed system.",
            f"**Measured effect of a deployed solution:** guards of C1 ({core['NONE']['runs_with_extra']} → {core['FULL']['runs_with_extra']} of {core['FULL']['runs']} runs with an extra activation) confirmation in C2 ({T['timer_premature']} → {T['premature']} of {T['runs']} premature releases) and the PIN fix (boxes locked after seven wrong codes {on['locked']} → {fx['locked']} of 100; codes checked per kiosk run 20 → 5).",
            f"**Measured effect of the fixes of 30/11/2026:** T6 {t6['runs_with_extra']} → {f6['runs_with_extra']} and T8 {t8['runs_with_extra']} → {f8['runs_with_extra']} of 30 runs; repeated completion event {w3['runs_dup_events'] + w4['runs_dup_events']} → {x3['runs_dup_events'] + x4['runs_dup_events']} and double record {w3['runs_dup_records'] + w4['runs_dup_records']} → {x3['runs_dup_records'] + x4['runs_dup_records']} of 60 runs; "
            f"token accepted after a restart {a12['unauthorised']} → {b12['unauthorised']} of 100.",
-           "**Still open:** no limit switch on the lid; the fixes of 30/11/2026 have not yet been exercised on CAB-TU01.",
-           "**Conditions:** simulated actuators and loopback network in the laboratory; one cabinet, one drone and no flight with a parcel in the field."])
+           f"**Still open:** no limit switch on the lid; the fixes of 30/11/2026 have not yet been exercised on CAB-TU01; on 04/12/2026 the cabinet's answers reached the server {c2s['LID_OPENED']:.0f}–{c2s['LID_OPEN_ACCEPTED']:.0f} s late, for a reason not recorded; telemetry over the mobile network is not measured.",
+           f"**Conditions:** simulated actuators and loopback network in the laboratory; in the field one cabinet and one drone, and all {cs['sessions']} drone sessions at the cabinet in production, the latest on 04/12/2026, "
+           "belong to demonstration orders, whose flight stages the server simulated and whose telemetry it did not store."])
 
 # ================================================================ 6. Discussion
 w = writer(H["refs"], w)
@@ -555,7 +599,9 @@ w.bullets(["An idempotency key needs a place to live: RAM is enough for resends,
            "Race conditions must be measured on the database engine of the product: H2 showed 38 double records in 60 runs, PostgreSQL 1."])
 w.h3("6.3 Research Limitations")
 w.bullets(["One cabinet and one drone; in two lid tests of 04/11 the recorded position and the movement log disagree and the cause is unknown.",
-           "No outdoor flight with a parcel; field sessions were bench demonstrations with the drone held or placed above the lid.",
+           f"The flight is not in the production record. All {cs['sessions']} drone sessions at CAB-TU01 that belong to an order ({cs['first'][8:10]}/{cs['first'][5:7]} to {cs['last'][8:10]}/{cs['last'][5:7]}/{cs['last'][:4]}) are demonstration orders, "
+           f"including the delivery of {FL['date'][8:10]}/{FL['date'][5:7]}/{FL['date'][:4]} in Table 15 (order #{FL['order_id']}, {FL['parcel_g']} g); for these the server simulates the stages from launch to approach and stores no telemetry, "
+           "so the record covers the arrival over the box, the lid and the release. The field sessions up to 29/11/2026 were bench demonstrations with the drone held or placed above the lid.",
            "Laboratory actuators, autopilot, broker and neighbouring services are stand-ins (simulated GPIO, synthetic MAVLink, in-process MQTT broker, stubbed services); network and TLS effects are absent.",
            "Lid confirmation is a step count; the physical lid position was not measured independently.",
            "Back-end code was exercised as two services and unit tests, not as the deployed whole (E5b shows what this can hide); N1, N2, N3 and N6 are measured only in part.",
@@ -563,13 +609,14 @@ w.bullets(["One cabinet and one drone; in two lid tests of 04/11 the recorded po
            "Concurrency results depend on thread timing; the counts show that the failure exists, not how often it happens in production."])
 w.h3("6.4 Conclusion")
 w.para(f"The integration of a drone, a smart locker and a cloud platform was studied on a working prototype. Five challenges were addressed with command identity, freshness and state checks, confirmed release, a telemetry bridge, idempotent webhook processing and layered access control. "
-       f"Measured on the product code, the lid never moved an extra time for a resent, expired or redundant command ({core['FULL']['runs']} runs of T1–T4), the parcel was never released before the lid was open ({T['runs']} laboratory runs, {F['servo_sessions']} real releases), and no telemetry outage went unrecovered. "
+       f"Measured on the product code, the lid never moved an extra time for a resent, expired or redundant command ({core['FULL']['runs']} runs of T1–T4), the parcel was never released before the lid was open ({T['runs']} laboratory runs, {F['servo_sessions']} real releases up to 29/11/2026 and one in the field delivery of 04/12/2026, where the cabinet's late answers delayed the release but did not advance it), and no telemetry outage went unrecovered in the laboratory. "
        f"Sequential webhook replays were never counted twice, whereas simultaneous copies repeated the completion event and in one run the money. The PIN lockout did not work as first built. For each gap a small change closed the failing scenarios in the laboratory, and all of them were adopted and deployed on 30/11/2026. **RQ1:** seven challenges, one pattern. **RQ2:** existing solutions suffice if their memory, atomicity and confirmation are designed explicitly. "
        f"**RQ3:** effective for retries, delays and disconnections as first built, and for concurrency, restarts and the PIN lockout after the fixes of 30/11/2026.")
 w.h3("6.5 Future Work")
 w.bullets(["Have a second team member review the fixes of 30/11/2026 and exercise them on CAB-TU01 (restart during a lid movement, repeated door command, Bluetooth token after a restart); repeat the PIN test on the deployed system after every change of the gateway or nginx.",
            "Wire limit switches on both lids and compare STEP_COUNT with LIMIT_SWITCH over at least 50 openings.",
-           "Repeat E2 and E3 with the real drone, TLS and the production broker over a mobile network; measure N1–N3 and N6.",
+           "Fly a delivery as an order that is not a demonstration order, so that the server stores the drone's telemetry, and measure E3 over the mobile network with TLS and the production broker; "
+           "repeat the field timing of E2 over more deliveries and find why the cabinet's answers of 04/12/2026 arrived late; measure N1–N3 and N6.",
            "Experiments with more cabinets and drones; energy-aware assignment only after that."])
 w.h3("6.6 Effect on the Product")
 w.table("Links to the product", ["Finding", "Decision affected", "Integration (Report 4)", "Test case (Report 5)"], [
@@ -600,20 +647,21 @@ w.table("From result to raw data", ["Result", "Script", "Raw data (experiments/r
     ["E1, Table 13", "`e1_duplicate_command.py`", "`e1_runs.csv`, `e1_runs_fixed.csv`", "iot: `locker_service.py`, `lid_controller.py`"],
     ["E2, Table 14, Figure 6", "`e2_release_sync.py`", "`e2_runs.csv`", "iot: the above, `drone-iot/lockr_drone`"],
     ["Field record, Figure 7", "`field_query.sql`, `field_analysis.py`", "`field_cab_tu01.csv`, `field_summary.json`", "Deployed system, CAB-TU01"],
-    ["E3, Tables 15–16, Figure 8", "`e3_telemetry.py`", "`e3_summary.csv`, `e3_recovery.csv`, `e3_messages.csv`", "iot: `drone-iot/main.py`"],
-    ["E4, Table 17, Figure 9", "`run_java.sh`, `E4WebhookExperiment.java`", "`e4_runs.csv`, `e4_runs_unique.csv`, `e4_runs_fixed.csv`", "backend: payment-service"],
-    ["E5a, Table 18", "`e5_ble_token.py`", "`e5a_attempts.csv`, `e5a_attempts_fixed.csv`", "iot: `ble_open_token.py`"],
-    ["E5b–E5d, Tables 19–21", "`run_java.sh`, `E5PinLockoutExperiment.java`, `E5cWrongCodeThroughFeign.java`, `E5dKioskCode.java`", "`e5b_attempts*.csv`, `e5c_runs*.csv`, `e5d_runs*.csv`, `prod_lockout.json`", "backend: iot-service"],
-    ["Table 22", "`api_latency.py`, `availability_probe.py`, `field_latency.py`", "`api_latency.json`, `availability.csv`, `field_latency.json`", "Deployed system"],
+    ["Field delivery of 04/12/2026, Table 15", "`field_query_flight.sql`, `field_flight.py`", "`field_flight.json`", "Deployed system, CAB-TU01, DRONE-S550-07"],
+    ["E3, Tables 16–17, Figure 8", "`e3_telemetry.py`", "`e3_summary.csv`, `e3_recovery.csv`, `e3_messages.csv`", "iot: `drone-iot/main.py`"],
+    ["E4, Table 18, Figure 9", "`run_java.sh`, `E4WebhookExperiment.java`", "`e4_runs.csv`, `e4_runs_unique.csv`, `e4_runs_fixed.csv`", "backend: payment-service"],
+    ["E5a, Table 19", "`e5_ble_token.py`", "`e5a_attempts.csv`, `e5a_attempts_fixed.csv`", "iot: `ble_open_token.py`"],
+    ["E5b–E5d, Tables 20–22", "`run_java.sh`, `E5PinLockoutExperiment.java`, `E5cWrongCodeThroughFeign.java`, `E5dKioskCode.java`", "`e5b_attempts*.csv`, `e5c_runs*.csv`, `e5d_runs*.csv`, `prod_lockout.json`", "backend: iot-service"],
+    ["Table 23", "`api_latency.py`, `availability_probe.py`, `field_latency.py`", "`api_latency.json`, `availability.csv`, `field_latency.json`", "Deployed system"],
 ], [3.0, 4.6, 4.8, 3.6], size=8.5, bold_first=True)
 w.h4("B. Environment and repetition")
 w.para(f"Repositories `iot` ({E1M['iot_commit']}) and `backend` ({JAVA['backend_commit']}, after the PIN fix {JAVA['backend_commit_after']}) next to `docs`; Python 3.12 with `requirements.txt`, JDK 21, Maven, Node, Docker. `bash run_all.sh` repeats all laboratory experiments in about 1.5 hours and rebuilds the charts; `build_report.py` and `build_report_vi.py` rebuild the two language versions of this report. "
        f"Every number of section 5 is read from `results/summary.json`. {UNIT['summary'] if 'summary' in UNIT else ''}Nothing in the laboratory touches the cabinet, the drone or production; the field queries are read-only.")
 w.h4("C. Physical evidence")
 w.figure(HERE.parent / "figures" / "photo-cab-tu01.jpg", "Electrical compartment of CAB-TU01 during assembly: A relay inputs, B relay jumpers, C and D terminal blocks, E stepper driver TB6600, F power supply, G Raspberry Pi 5", 6.4)
-w.para("Further evidence kept by the team: the lid sessions in the production log (Figure 7), the acceptance test sheet of 25/11/2026 with screenshots, and the demonstration videos of November 2026.")
+w.para("Further evidence kept by the team: the lid sessions in the production log (Figure 7), the record of the delivery of 04/12/2026 in the production log (Table 15), the acceptance test sheet of 25/11/2026 with screenshots, and the demonstration videos of November 2026.")
 w.h4("D. Use of AI tools")
-w.para("To be confirmed by the team and copied to Report 2 section 8 and Report 7 section VIII.3. An AI assistant (Claude, Anthropic) was used on 30/11/2026 to search and summarise literature, to write and run the laboratory experiments and candidate fixes, to write the product fixes of 30/11/2026 (merged through pull requests with the product tests), to query the production log read-only, and to draft and translate the text and figures of this report. "
+w.para("To be confirmed by the team and copied to Report 2 section 8 and Report 7 section VIII.3. An AI assistant (Claude, Anthropic) was used on 30/11/2026 and 08/12/2026 to search and summarise literature, to write and run the laboratory experiments and candidate fixes, to write the product fixes of 30/11/2026 (merged through pull requests with the product tests), to query the production log read-only, and to draft and translate the text and figures of this report. "
        "It was not used to produce data: every number comes from a script run or a log named in Appendix A. The physical sessions on CAB-TU01 were carried out by the team. The team remains responsible for reading the sources, reviewing the code and confirming the conclusions.")
 
 missing = [k for k in REFS if k not in cite.order]

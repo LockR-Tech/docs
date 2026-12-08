@@ -1,7 +1,7 @@
 # Experiments of the Research Component (C1–C5)
 
 Re-run everything: `bash run_all.sh` (about 1.5 h). Nothing here touches the real cabinet, the drone or production, except
-`api_latency.py` (300 GET requests to public endpoints) and `field_query.sql` (read-only, run by hand by the team).
+`api_latency.py` (300 GET requests to public endpoints) and the `field_query*.sql` files (read-only, run by hand on the production database).
 
 | Script | Challenge | Product code under test | Output in `results/` |
 |---|---|---|---|
@@ -16,6 +16,7 @@ Re-run everything: `bash run_all.sh` (about 1.5 h). Nothing here touches the rea
 | `candidate_fix.py`, `java/apply_candidate_fix.py` | C1, C4, C5 token | laboratory versions of the fixes (first measurement). The product fixes of 30/11/2026 replaced them: files ending in `_fixed` now come from the product (`product_fix.json`) | `e1_*fixed*`, `e4_runs_fixed.csv`, `e5a_*fixed*` |
 | `field_query.sql`, `field_analysis.py` | C2 | log of CAB-TU01 | `field_cab_tu01.csv`, `field_summary.json` |
 | `field_query_latency.sql`, `field_latency.py` | N2, N3 (parts) | deployed system | `field_latency.csv`, `field_latency.json` |
+| `field_query_flight.sql`, `field_flight.py` | C2, C3 | one delivery to CAB-TU01 in production (order #251, 04/12/2026); no coordinates selected | `field_flight.json` |
 | `api_latency.py`, `availability_probe.py` | N1, N6 (parts) | deployed API | `api_latency.*`, `availability.csv` |
 | by hand, 30/11/2026 | C5 | deployed kiosk path after the fix (six made-up codes at a demonstration locker) | `prod_lockout.json` |
 | `analysis.py` | – | – | `summary.json`, charts in `../figures` and `../figures/vi` |

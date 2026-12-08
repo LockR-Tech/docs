@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-08
+
+- research: báo cáo Research Component (EN + VI, bản M 08/12/2026) thêm chuyến giao drone ngày 04/12/2026 (đơn #251) vào hồ sơ thực địa mục 5.2.2 (Bảng 15: nắp mở → servo, tin trả lời của tủ tới trễ) và 5.2.3 (tin của drone; đơn DEMO nên không có telemetry thật); sửa 5.4, 6.3, 6.5 cho khớp; số liệu từ `field_query_flight.sql` (chỉ đọc, không lấy toạ độ) qua `field_flight.py`.
+
 ## 2026-12-07
 
 - flow-3 F3-G23, STATUS § 5: ô chọn "Trạm Kiosk" trong biểu mẫu tạo kế hoạch kiểm tra (web admin › Bảo trì & sự cố tủ Kiosk) có ô tìm theo tên, mã tủ hoặc địa chỉ, gõ không dấu; hộp thoại "Chi tiết & Lịch sử" có nút "Ghi nhận kiểm tra" ở lượt kiểm tra mới nhất đang chờ ghi nhận — đã lên production ([frontend #150](https://github.com/LockR-Tech/frontend/pull/150)).
