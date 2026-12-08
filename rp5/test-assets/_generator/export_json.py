@@ -33,6 +33,9 @@ ROC_REPORT = [
      "Verified 53-module statistics against Report 5 template alignment and re-exported test statistics figure "
      "(Trương Nguyễn Thái Bình).",
      "Report5_Test Documentation_LockR"),
+    (dt.date(2026, 12, 8), "1.2", "Kiosk Pickup, Test Cases", "M",
+     "Kiosk Pickup: requirement and expected results of TC15-03 and TC15-04 updated to the PIN lockout fixed on 30/11/2026 (after 5 wrong codes the kiosk is stopped for 15 minutes, the box is not locked), checked on the deployed kiosk path on 30/11/2026 (Lê Thị Yến Vi).",
+     "Research Component Report (C5, E5d)"),
 ]
 ROC_UNIT = [
     (dt.date(2026, 11, 9), "1.0", "Whole document", "A",
