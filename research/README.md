@@ -29,6 +29,7 @@ Code thí nghiệm viết cho `iot` `9eb7098` và `backend` `5fd0c30` (bản đ�
 | C1 khởi động lại khi mất vị trí (T6), cửa ô nhận lệnh lặp (T8) | bản đầu 30/30 mỗi loại; sau khi sửa 0/30 | `results/e1_runs*.csv` |
 | C2 servo mở trước khi nắp mở hết | 0/210 lượt; chờ cố định thì 94/210 thả sớm | `results/e2_runs.csv` |
 | C2 trên tủ CAB-TU01 từ 04/11 | 23/23 phiên đúng thứ tự; 8 lần servo thật | `results/field_cab_tu01.csv` |
+| C2, C3 chuyến giao 04/12/2026 (đơn #251, đơn DEMO) | servo nhả 1.87 s sau khi máy chủ ghi nắp mở; tin trả lời của tủ tới trễ 41–62 s nên kiện chờ, không thả sớm; tin của drone tới máy chủ 0.24–1.43 s; không có điểm telemetry thật nào (139/139 điểm do bộ mô phỏng) | `results/field_flight.json` |
 | C3 telemetry khi bình thường / mạng chập chờn / broker tắt | 298/298 · 284/297 · 50/150; 38 sự kiện mất kết nối đều phục hồi | `results/e3_*.csv` |
 | C4 webhook gửi lại lần lượt | 0/100 bị ghi hai lần | `results/e4_runs.csv` |
 | C4 webhook trùng đến cùng lúc (PostgreSQL 16) | bản đầu: tiền ghi hai lần 1/60, sự kiện lặp 30/60; sau khi sửa 0 và 0 | `results/e4_runs*.csv` |
@@ -36,4 +37,4 @@ Code thí nghiệm viết cho `iot` `9eb7098` và `backend` `5fd0c30` (bản đ�
 | C5 khoá PIN, trước bản sửa | 0/100 ô bị khoá sau 7 mã sai; ở kiosk mọi mã đều được tra | `results/e5c_runs.csv`, `e5d_runs.csv` |
 | C5 khoá PIN, sau bản sửa ([backend #159](https://github.com/LockR-Tech/backend/pull/159)) | 100/100 ô; kiosk dừng sau 5 mã ở 300/300 lượt; production: dừng ở mã thứ 5 | `results/e5c_runs_fixed.csv`, `e5d_runs_fixed.csv`, `prod_lockout.json` |
 
-Các số đo một phần N1, N2, N3, N6 nằm ở bảng 22 của báo cáo; chúng **chưa phải** kết quả của yêu cầu phi chức năng tương ứng.
+Các số đo một phần N1, N2, N3, N6 nằm ở bảng 23 của báo cáo; chúng **chưa phải** kết quả của yêu cầu phi chức năng tương ứng.

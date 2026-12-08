@@ -1,0 +1,193 @@
+{
+ "date": "2026-12-04",
+ "order_id": 251,
+ "order_code": "ORD-20261204-MQS6C0",
+ "fulfillment_mode": "DEMO",
+ "order_status": "COMPLETED",
+ "drone": "DRONE-S550-07",
+ "parcel_g": 500,
+ "battery_at_launch": 100,
+ "locker_id": 7,
+ "session_mode": "INDOOR_ARUCO_DEMO",
+ "timeline": [
+  {
+   "step": "launch",
+   "recorded_by": "server",
+   "device": "",
+   "server": "10:46:37.55",
+   "delay_s": null
+  },
+  {
+   "step": "simulated stages",
+   "recorded_by": "server simulator",
+   "device": "",
+   "server": "10:46:42.89",
+   "delay_s": null
+  },
+  {
+   "step": "marker",
+   "recorded_by": "drone",
+   "device": "10:49:35.95",
+   "server": "10:49:36.35",
+   "delay_s": 0.4
+  },
+  {
+   "step": "open command",
+   "recorded_by": "server",
+   "device": "",
+   "server": "10:49:36.98",
+   "delay_s": null
+  },
+  {
+   "step": "cabinet accepted",
+   "recorded_by": "cabinet",
+   "device": "10:49:37.13",
+   "server": "10:50:39.15",
+   "delay_s": 62.02
+  },
+  {
+   "step": "lid fully open",
+   "recorded_by": "cabinet",
+   "device": "10:49:58.39",
+   "server": "10:50:39.58",
+   "delay_s": 41.19
+  },
+  {
+   "step": "release ordered",
+   "recorded_by": "server",
+   "device": "",
+   "server": "10:50:39.80",
+   "delay_s": null
+  },
+  {
+   "step": "servo opened",
+   "recorded_by": "drone",
+   "device": "10:50:41.45",
+   "server": "10:50:47.79",
+   "delay_s": null
+  },
+  {
+   "step": "close command",
+   "recorded_by": "server",
+   "device": "",
+   "server": "10:50:48.18",
+   "delay_s": null
+  },
+  {
+   "step": "lid closed",
+   "recorded_by": "cabinet",
+   "device": "10:51:21.95",
+   "server": "10:51:22.19",
+   "delay_s": 0.24
+  },
+  {
+   "step": "box opened for the receiver",
+   "recorded_by": "cabinet",
+   "device": "10:52:09.73",
+   "server": "10:52:10.12",
+   "delay_s": 0.39
+  }
+ ],
+ "simulated_stages": [
+  {
+   "stage": "DEPARTED",
+   "after_launch_s": 5.34
+  },
+  {
+   "stage": "EN_ROUTE",
+   "after_launch_s": 10.4
+  },
+  {
+   "stage": "APPROACHING",
+   "after_launch_s": 15.46
+  }
+ ],
+ "launch_to_marker_s": 178.8,
+ "marker": {
+  "distance_m": 0.716,
+  "stable_frames": 16,
+  "stable_s": 0.63
+ },
+ "marker_to_open_command_s": 0.63,
+ "open_commands": 4,
+ "close_commands": 2,
+ "command_to_accepted_device_s": 0.15,
+ "lid_open_travel_device_s": 21.26,
+ "lid_close_travel_device_s": 21.27,
+ "revolutions": 36.0,
+ "confirmation": "STEP_COUNT",
+ "cabinet_to_server_s": {
+  "LID_OPEN_ACCEPTED": 62.02,
+  "LID_OPENED": 41.19,
+  "LID_OPEN_RESULT": 0.85,
+  "LID_CLOSE_ACCEPTED": 0.62,
+  "LID_CLOSED": 0.24,
+  "LID_CLOSE_RESULT": 4.68
+ },
+ "cabinet_log_open_delay_s": 40.59,
+ "server_open_to_servo_s": 1.87,
+ "release_order_to_servo_s": 1.66,
+ "device_open_to_servo_s": 43.06,
+ "release_after_open": true,
+ "release_duration_s": 6.83,
+ "release_method": "SERVO",
+ "marker_to_servo_s": 65.1,
+ "drone_to_server_s": {
+  "n": 6,
+  "min": 0.24,
+  "median": 0.38,
+  "max": 1.43
+ },
+ "ready_to_collected_s": 47.69,
+ "track": [
+  {
+   "source": "DRONE_SIMULATED",
+   "stage": "DEPARTED",
+   "n": 3,
+   "with_altitude": 0,
+   "with_battery": 0
+  },
+  {
+   "source": "DRONE_SIMULATED",
+   "stage": "EN_ROUTE",
+   "n": 2,
+   "with_altitude": 0,
+   "with_battery": 0
+  },
+  {
+   "source": "DRONE_SIMULATED",
+   "stage": "APPROACHING",
+   "n": 81,
+   "with_altitude": 0,
+   "with_battery": 0
+  },
+  {
+   "source": "DRONE_SIMULATED",
+   "stage": "ARRIVED",
+   "n": 53,
+   "with_altitude": 0,
+   "with_battery": 0
+  }
+ ],
+ "track_points": 139,
+ "track_points_from_drone": 0,
+ "track_all": [
+  {
+   "source": "DRONE_SIMULATED",
+   "n": 6433,
+   "orders": 86,
+   "first": "2026-10-22",
+   "last": "2026-12-06"
+  }
+ ],
+ "track_all_from_drone": 0,
+ "cabinet_sessions": [
+  {
+   "order_mode": "DEMO",
+   "sessions": 21,
+   "delivered": 18,
+   "first": "2026-10-24",
+   "last": "2026-12-04"
+  }
+ ]
+}
