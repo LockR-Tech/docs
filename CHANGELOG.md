@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-08
 
+- flow-2 F2-G13 (mới): app hiện hình drone cho đơn "Gửi hàng" ở tủ thường — chỉ đơn `DRONE_DELIVERY` dùng hình drone. PR mở, chờ merge.
 - flow-3 F3-G25, STATUS § 3 → § 5: màn "Báo ô tủ hư" ở kiosk hiện đúng trạng thái từng ô, ô đang bảo trì không chọn được; backend từ chối phiếu của khách cho ô đang ngưng dùng / vệ sinh (`BOX_UNDER_MAINTENANCE`) — đã lên production ([backend #181](https://github.com/LockR-Tech/backend/pull/181), [iot #59](https://github.com/LockR-Tech/iot/pull/59), [frontend #153](https://github.com/LockR-Tech/frontend/pull/153), [mobile #172](https://github.com/LockR-Tech/mobile/pull/172)).
 - research: báo cáo Research Component (EN + VI, bản M 08/12/2026) thêm chuyến giao drone ngày 04/12/2026 (đơn #251) vào hồ sơ thực địa mục 5.2.2 (Bảng 15: nắp mở → servo, tin trả lời của tủ tới trễ) và 5.2.3 (tin của drone; đơn DEMO nên không có telemetry thật); sửa 5.4, 6.3, 6.5 cho khớp; số liệu từ `field_query_flight.sql` (chỉ đọc, không lấy toạ độ) qua `field_flight.py`.
 
