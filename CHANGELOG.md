@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-08
 
+- flow-3 F3-G25, STATUS § 3: màn "Báo ô tủ hư" ở kiosk hiện đúng trạng thái từng ô, ô đang bảo trì không chọn được; backend từ chối phiếu của khách cho ô đang ngưng dùng / vệ sinh (`BOX_UNDER_MAINTENANCE`) — code xong ở máy, chưa PR.
 - research: báo cáo Research Component (EN + VI, bản M 08/12/2026) thêm chuyến giao drone ngày 04/12/2026 (đơn #251) vào hồ sơ thực địa mục 5.2.2 (Bảng 15: nắp mở → servo, tin trả lời của tủ tới trễ) và 5.2.3 (tin của drone; đơn DEMO nên không có telemetry thật); sửa 5.4, 6.3, 6.5 cho khớp; số liệu từ `field_query_flight.sql` (chỉ đọc, không lấy toạ độ) qua `field_flight.py`.
 
 ## 2026-12-07
