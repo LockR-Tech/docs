@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-10
+
+- flow-1 F1-G22 (mới), F1-G21 → đã lên production, § 3.6, STATUS § 3 / § 5: rà soát luồng đơn drone — người gửi cho người khác không bị mời ra tủ ở màn theo dõi và chi tiết đơn quá hạn, bản đồ app mở từ lúc khởi phóng tới hết chặng bay về (drone hiện ngay, đậu ở trạm), web admin bỏ bản tin vị trí cũ / sai chặng, nhật ký hành trình có icon drone (cả *Đơn hàng › Lịch sử trạng thái*), người nhận có tài khoản nhận bản tin `/user/queue/orders`, thông báo chặng về loại `DRONE_RETURN_FLIGHT` cho KTV drone, đơn đã hoàn tất vẫn ở tab Điều phối tới khi drone về, đơn DEMO có Pi tắt không còn quá hạn giả. Code + test xong trên nhánh `fix/f1-g22-ra-soat-luong-drone`, chưa PR.
+
 ## 2026-12-09
 
 - flow-1 F1-G21 (mới), § 3.5 (15a), § 3.6, STATUS § 3: drone bay về trạm hiện trên mọi bản đồ đơn drone (vị trí trực tiếp hoặc ước theo thời gian, đậu ở trạm khi đã xác nhận về), người gửi cho người khác không thấy sheet / thông báo "vui lòng ra nhận" (thông báo trung tính `audience = SENDER`), nhật ký hành trình admin lấy ghi chú làm tiêu đề, mốc chặng về ghi `DRONE_RETURN` (V46 sửa dòng cũ), "Chi tiết đơn nhận" và "Hàng chờ nhận" tự cập nhật. Code + test xong trên nhánh `fix/f1-g21-drone-bay-ve-va-thong-bao`, chưa PR.
