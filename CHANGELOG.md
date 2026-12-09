@@ -4,7 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-09
 
-- flow-2 F2-G14 (mới), STATUS § 3: gửi hàng — bỏ hàng xong chỉ người nhận xem được mã lấy hàng và mở ô (người gửi không nhận mã qua API, "Đổi mã PIN", thông báo; không chốt "đã lấy" thay người nhận); không cho tạo đơn gửi cho chính mình (`SEND_TO_SELF`) — code xong ở máy, chưa PR.
+- flow-2 F2-G14 (mới), STATUS § 5: gửi hàng — bỏ hàng xong chỉ người nhận xem được mã lấy hàng và mở ô (người gửi không nhận mã qua API, "Đổi mã PIN", thông báo; không chốt "đã lấy" thay người nhận); không cho tạo đơn gửi cho chính mình (`SEND_TO_SELF`) — đã lên production (backend #183, frontend #154, mobile #173).
 
 ## 2026-12-08
 
