@@ -36,6 +36,9 @@ ROC_REPORT = [
     (dt.date(2026, 12, 8), "1.2", "Kiosk Pickup, Test Cases", "M",
      "Kiosk Pickup: requirement and expected results of TC15-03 and TC15-04 updated to the PIN lockout fixed on 30/11/2026 (after 5 wrong codes the kiosk is stopped for 15 minutes, the box is not locked), checked on the deployed kiosk path on 30/11/2026 (Lê Thị Yến Vi).",
      "Research Component Report (C5, E5d)"),
+    (dt.date(2026, 12, 9), "1.2", "Kiosk Pickup, Test Cases", "M",
+     "Kiosk Pickup: requirement and expected result of TC15-04 updated to F2-G15 (backend #184, 09/12/2026): during the 15-minute stop after 5 wrong codes the kiosk still checks codes, one per 20 seconds after a wrong one, and the correct code opens the box (Nguyễn Quốc Bảo Huy).",
+     "Research Component Report (C5); docs flow-2 F2-G15"),
 ]
 ROC_UNIT = [
     (dt.date(2026, 11, 9), "1.0", "Whole document", "A",
