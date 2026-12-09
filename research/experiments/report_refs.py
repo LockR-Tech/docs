@@ -22,8 +22,8 @@ REFS = {
     "juluri2023": ("abstract", 'K. Juluri and S. Nune, "Semantic Idempotency for Exactly-Once Business Effects in At-Least-Once Distributed Messaging Systems," _The Eastasouth Journal of Information System and Computer Science_, vol. 1, no. 1, pp. 207–218, Aug. 2023, doi: 10.58812/esiscs.v1i01.1223.'),
     "desai2026": ("full", 'J. B. Desai, "Reliable Event-Driven Processing in Distributed Systems: Stage-Aware Retries, Idempotency, and Exactly-Once Semantics," _Journal of Information Systems Engineering and Management_, vol. 11, no. 2s, pp. 1449–1461, Feb. 2026, doi: 10.52783/jisem.v11i2s.14608.'),
     "mavlink": ("doc", 'MAVLink, "Protocol Overview," MAVLink Developer Guide. [Online]. Available: https://mavlink.io/en/about/overview.html (accessed Nov. 30, 2026).'),
-    "rfc8032": ("doc", 'S. Josefsson and I. Liusvaara, "Edwards-Curve Digital Signature Algorithm (EdDSA)," IETF RFC 8032, Jan. 2017.'),
-    "rfc6455": ("doc", 'I. Fette and A. Melnikov, "The WebSocket Protocol," IETF RFC 6455, Dec. 2011.'),
+    "rfc8032": ("doc", 'S. Josefsson and I. Liusvaara, "Edwards-Curve Digital Signature Algorithm (EdDSA)," IETF RFC 8032, Jan. 2017. [Online]. Available: https://www.rfc-editor.org/rfc/rfc8032'),
+    "rfc6455": ("doc", 'I. Fette and A. Melnikov, "The WebSocket Protocol," IETF RFC 6455, Dec. 2011. [Online]. Available: https://www.rfc-editor.org/rfc/rfc6455'),
 }
 
 

@@ -90,7 +90,11 @@ third = ("08/12/2026", "M", "Lê Thị Yến Vi",
          "Gộp RQ2 và RQ3 thành một câu hỏi (hướng dẫn yêu cầu 1–2); các yêu cầu mới đo một phần được nêu ở Bảng 23 và mục 6.3 thay cho ô chưa đo; "
          "công việc nghiên cứu nối với WBS 9 của Report 2 và việc dùng AI với Report 2 mục 7; Bảng 24 dẫn tới test case của Report 5; "
          "backend ghi là 10 dịch vụ nghiệp vụ sau API gateway và service discovery.")
-for i, row in ((1, first), (2, second), (3, third)):
+fourth = ("09/12/2026", "M", "Trương Nguyễn Thái Bình",
+          "Cập nhật thay đổi khoá PIN ngày 09/12/2026 (backend #184: vẫn kiểm mã chậm lại khi đang khoá để mã đúng vẫn mở) ở mục 4.4, 5.2.5 và 6.6; "
+          "kiểm tra lại toàn bộ 19 tài liệu tham khảo trên Crossref, arXiv và URL gốc; gắn liên kết bấm mở tab cho mọi DOI, arXiv và URL ở mục Tài liệu tham khảo (kể cả RFC 6455 và RFC 8032); "
+          "bổ sung đầy đủ mã commit các bản sửa ở Phụ lục B.")
+for i, row in ((1, first), (2, second), (3, third), (4, fourth)):
     for c, t in zip(rec.rows[i].cells, row):
         r = c.paragraphs[0].add_run(t)
         r.font.size = Pt(8.5)
@@ -651,7 +655,7 @@ w.table("Từ kết quả tới dữ liệu thô", ["Kết quả", "Script", "D�
     ["Bảng 23", "`api_latency.py`, `availability_probe.py`, `field_latency.py`", "`api_latency.json`, `availability.csv`, `field_latency.json`", "Hệ thống đã triển khai"],
 ], [3.0, 4.6, 4.8, 3.6], size=8.5, bold_first=True)
 w.h4("B. Môi trường và cách chạy lại")
-w.para(f"Repo `iot` ({E1M['iot_commit']}) và `backend` ({JAVA['backend_commit']}, sau khi sửa PIN {JAVA['backend_commit_after']}) đặt cạnh `docs`; Python 3.12 với `requirements.txt`, JDK 21, Maven, Node, Docker. `bash run_all.sh` chạy lại mọi thí nghiệm phòng thí nghiệm trong khoảng 1.5 giờ và dựng lại biểu đồ; `build_report.py` và `build_report_vi.py` dựng lại hai bản ngôn ngữ của báo cáo. "
+w.para(f"Repo `iot` ({E1M['iot_commit']}; sau các bản sửa 30/11/2026 `{FIXC['iot']}`) và `backend` ({JAVA['backend_commit']}; sau các bản sửa 30/11/2026 `{JAVA['backend_commit_after']}` cho PIN và `{FIXC['backend_webhook']}` cho webhook; bản cập nhật kiểm tra PIN chậm ngày 09/12/2026: `#184`) đặt cạnh `docs`; Python 3.12 với `requirements.txt`, JDK 21, Maven, Node, Docker. `bash run_all.sh` chạy lại mọi thí nghiệm phòng thí nghiệm trong khoảng 1.5 giờ và dựng lại biểu đồ; `build_report.py` và `build_report_vi.py` dựng lại hai bản ngôn ngữ của báo cáo. "
        f"Mọi con số ở mục 5 đọc từ `results/summary.json`. Phòng thí nghiệm không chạm vào tủ, drone hay production; các truy vấn thực địa chỉ đọc.")
 w.h4("C. Bằng chứng vật lý")
 w.figure(HERE.parent / "figures" / "photo-cab-tu01.jpg", "Khoang điện của CAB-TU01 khi lắp: A đầu vào relay, B jumper relay, C và D cầu đấu, E driver bước TB6600, F nguồn, G Raspberry Pi 5", 6.4)

@@ -54,7 +54,11 @@ third = ("08/12/2026", "M", "Lê Thị Yến Vi",
          "RQ2 and RQ3 merged into one question (the guideline asks for 1–2); requirements measured only in part named in Table 23 "
          "and section 6.3 instead of cells to be measured; research tasks linked to WBS 9 of Report 2 and the use of AI to Report 2 section 7; "
          "Table 24 refers to the test cases of Report 5; back end described as 10 business services behind a gateway and service discovery.")
-for i, row in ((1, first), (2, second), (3, third)):
+fourth = ("09/12/2026", "M", "Trương Nguyễn Thái Bình",
+          "Added the 09/12/2026 PIN lock update (backend #184: slow-rate code verification during lock so valid codes still open) to sections 4.4, 5.2.5 and 6.6; "
+          "verified all 19 references against Crossref, arXiv and primary URLs; added clickable hyperlinks for every DOI, arXiv ID and URL in References (including RFC 6455 and RFC 8032); "
+          "updated Appendix B with all product fix commits.")
+for i, row in ((1, first), (2, second), (3, third), (4, fourth)):
     for c, t in zip(rec.rows[i].cells, row):
         p = c.paragraphs[0]
         r = p.add_run(t)
@@ -661,7 +665,7 @@ w.table("From result to raw data", ["Result", "Script", "Raw data (experiments/r
     ["Table 23", "`api_latency.py`, `availability_probe.py`, `field_latency.py`", "`api_latency.json`, `availability.csv`, `field_latency.json`", "Deployed system"],
 ], [3.0, 4.6, 4.8, 3.6], size=8.5, bold_first=True)
 w.h4("B. Environment and repetition")
-w.para(f"Repositories `iot` ({E1M['iot_commit']}) and `backend` ({JAVA['backend_commit']}, after the PIN fix {JAVA['backend_commit_after']}) next to `docs`; Python 3.12 with `requirements.txt`, JDK 21, Maven, Node, Docker. `bash run_all.sh` repeats all laboratory experiments in about 1.5 hours and rebuilds the charts; `build_report.py` and `build_report_vi.py` rebuild the two language versions of this report. "
+w.para(f"Repositories `iot` ({E1M['iot_commit']}; after the 30/11/2026 fixes `{FIXC['iot']}`) and `backend` ({JAVA['backend_commit']}; after the 30/11/2026 fixes `{JAVA['backend_commit_after']}` for PIN and `{FIXC['backend_webhook']}` for webhook; PIN slow-check update on 09/12/2026: `#184`) next to `docs`; Python 3.12 with `requirements.txt`, JDK 21, Maven, Node, Docker. `bash run_all.sh` repeats all laboratory experiments in about 1.5 hours and rebuilds the charts; `build_report.py` and `build_report_vi.py` rebuild the two language versions of this report. "
        f"Every number of section 5 is read from `results/summary.json`. {UNIT['summary'] if 'summary' in UNIT else ''}Nothing in the laboratory touches the cabinet, the drone or production; the field queries are read-only.")
 w.h4("C. Physical evidence")
 w.figure(HERE.parent / "figures" / "photo-cab-tu01.jpg", "Electrical compartment of CAB-TU01 during assembly: A relay inputs, B relay jumpers, C and D terminal blocks, E stepper driver TB6600, F power supply, G Raspberry Pi 5", 6.4)
