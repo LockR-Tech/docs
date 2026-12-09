@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-09
+
+- flow-2 F2-G14 (mới), STATUS § 5: gửi hàng — bỏ hàng xong chỉ người nhận xem được mã lấy hàng và mở ô (người gửi không nhận mã qua API, "Đổi mã PIN", thông báo; không chốt "đã lấy" thay người nhận); không cho tạo đơn gửi cho chính mình (`SEND_TO_SELF`) — đã lên production (backend #183, frontend #154, mobile #173).
+
 ## 2026-12-08
 
 - rp5: TC15-03, TC15-04 và yêu cầu module 15 "Pick Up Parcel at Kiosk" theo bản sửa khoá PIN ngày 30/11/2026 — sai 5 mã thì chặn nơi nhập (kiosk, theo địa chỉ gọi) 15 phút, kể cả mã đúng, không khoá ô; cột Note ghi lý do sửa và lần kiểm trên hệ thống thật ngày 30/11. Sửa ở Excel, Test Documentation (Bảng 1.1, Record of Changes, PDF), generator và `r5data.json`; kết quả, ngày, người test giữ nguyên.
