@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-09
 
+- flow-2 F2-G15 (mới), STATUS § 3: kiosk / ô đang tạm khoá vì nhập sai 5 lần — mã vẫn được kiểm nhưng chậm lại (một mã mỗi lúc, đợi 20 giây sau mỗi lần sai), mã đúng vẫn mở; trước đây từ chối cả mã đúng tới hết thời gian khoá — code xong ở máy, chưa PR.
 - flow-2 F2-G14 (mới), STATUS § 5: gửi hàng — bỏ hàng xong chỉ người nhận xem được mã lấy hàng và mở ô (người gửi không nhận mã qua API, "Đổi mã PIN", thông báo; không chốt "đã lấy" thay người nhận); không cho tạo đơn gửi cho chính mình (`SEND_TO_SELF`) — đã lên production (backend #183, frontend #154, mobile #173).
 
 ## 2026-12-08
