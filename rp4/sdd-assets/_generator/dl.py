@@ -68,13 +68,13 @@ class Diagram:
 
 
 # ---------------------------------------------------------------- packages
-PKG_FRAME = ("shape=folder;tabWidth=120;tabHeight=28;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#dae8fc;"
-             "strokeColor=#6c8ebf;verticalAlign=top;fontStyle=1;fontSize=18;spacingTop=34;")
-PKG_GROUP = ("shape=folder;tabWidth=50;tabHeight=20;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#fff2cc;"
-             "strokeColor=#d6b656;verticalAlign=top;fontStyle=1;fontSize=13;spacingTop=22;")
-PKG = ("shape=folder;tabWidth=32;tabHeight=14;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#fff2cc;"
-       "strokeColor=#d6b656;fontStyle=1;fontSize=12;spacingTop=12;")
-DEP = ("edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endSize=9;strokeColor=#333333;"
+PKG_FRAME = ("shape=folder;tabWidth=120;tabHeight=28;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#e6e6e6;"
+             "strokeColor=#000000;verticalAlign=top;fontStyle=1;fontSize=18;spacingTop=34;")
+PKG_GROUP = ("shape=folder;tabWidth=50;tabHeight=20;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#f2f2f2;"
+             "strokeColor=#333333;verticalAlign=top;fontStyle=1;fontSize=13;spacingTop=22;")
+PKG = ("shape=folder;tabWidth=32;tabHeight=14;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#ffffff;"
+       "strokeColor=#333333;fontStyle=1;fontSize=12;spacingTop=12;")
+DEP = ("edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endSize=9;strokeColor=#000000;"
        "jettySize=auto;orthogonalLoop=1;")
 
 # UML notation: a package that shows its contents carries its name in the tab; a package shown without
@@ -84,14 +84,14 @@ TAB_H, TAB_H_FRAME = 22, 30
 
 def pkg_tab_style(label, frame=False):
     size, th = (16, TAB_H_FRAME) if frame else (13, TAB_H)
-    fill, stroke = ("#dae8fc", "#6c8ebf") if frame else ("#fff2cc", "#d6b656")
+    fill, stroke = ("#e6e6e6", "#000000") if frame else ("#f2f2f2", "#333333")
     tab = int(tw(label, size, True) + 22)
     return (f"shape=folder;tabWidth={tab};tabHeight={th};tabPosition=left;html=1;whiteSpace=nowrap;fillColor={fill};"
             f"strokeColor={stroke};verticalAlign=top;align=left;spacingLeft=9;spacingTop={2 if frame else 1};"
             f"fontStyle=1;fontSize={size};")
 
 
-ELEM = ("rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#d6b656;fontSize=12;")
+ELEM = ("rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#333333;fontSize=12;")
 
 
 def package_diagram(name, title, groups, singles, deps, cell_w=150, cell_h=56):
@@ -126,7 +126,7 @@ def package_diagram(name, title, groups, singles, deps, cell_w=150, cell_h=56):
 
 
 # ---------------------------------------------------------------- classes
-CLS_BLUE = "#94B6E7"        # one colour for every class box
+CLS_HEAD_GREY = "#E6E6E6"   # monochrome UML class box: light grey header, white body
 STEREO = {"controller": "Controller", "service": "Service", "interface": "Interface", "repository": "Repository",
           "entity": "Entity", "client": "FeignClient", "external": "External", "component": "Component", "dto": "DTO"}
 CLS_HEAD = 40
@@ -159,7 +159,7 @@ def class_box(d, name, kind, attrs, methods, x, y, w=None):
     w = w or w0
     st = (f"swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize={CLS_HEAD};"
           f"horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;"
-          f"fillColor={CLS_BLUE};swimlaneFillColor={CLS_BLUE};strokeColor=#36393d;fontSize=12;")
+          f"fillColor={CLS_HEAD_GREY};swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=12;")
     cid = d.v(f"&lt;&lt;{STEREO[kind]}&gt;&gt;<br><b>{esc(name)}</b>", x, y, w, h, st)
     txt = ("text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;"
            "overflow=hidden;rotatable=0;html=1;whiteSpace=nowrap;fontSize=11;")
@@ -380,104 +380,28 @@ class _Router:
         return [(pts[k], pts[k + 1]) for k in range(len(pts) - 1)]
 
 
-def class_diagram(name, rows, classes, edges, hgap=60, vgap=90, max_w=1700):
-    """rows: list of lists of class names; classes: name -> (kind, attrs, methods); edges: (a, b, kind, label)"""
+def _class_box_lines(d, name, kind, la, lm, x, y, w):
+    """Class box with already wrapped attribute / method lines (see cls_layout)."""
+    import cls_layout as CL
+    _, h, ha, hm = CL.box_size(name, la, lm)
+    st = (f"swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize={CLS_HEAD};"
+          f"horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;"
+          f"fillColor={CLS_HEAD_GREY};swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=12;")
+    cid = d.v(f"&lt;&lt;{STEREO[kind]}&gt;&gt;<br><b>{esc(name)}</b>", x, y, w, h, st)
+    txt = ("text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;"
+           "overflow=hidden;rotatable=0;html=1;whiteSpace=nowrap;fontSize=11;")
+    d.v("<br>".join(esc(s) for s in la), 0, CLS_HEAD, w, ha, txt, parent=cid)
+    d.v("", 0, CLS_HEAD + ha, w, 8, "line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;"
+        "spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;", parent=cid)
+    d.v("<br>".join(esc(s) for s in lm), 0, CLS_HEAD + ha + 8, w, hm, txt, parent=cid)
+    return cid
+
+
+def class_diagram(name, rows, classes, edges):
+    """Tiered UML class diagram (cls_grid); `rows` of the feature definitions are no longer used."""
+    import cls_grid as CG
     d = Diagram(name)
-    size = {n: class_size(n, a, m)[:2] for n, (k, a, m) in classes.items()}
-    wrapped = []                                 # a row wider than max_w continues on the next line
-    for row in rows:
-        cur, wsum = [], 0
-        for n in row:
-            if cur and wsum + hgap + size[n][0] > max_w:
-                wrapped.append(cur)
-                cur, wsum = [], 0
-            wsum += (hgap if cur else 0) + size[n][0]
-            cur.append(n)
-        wrapped.append(cur)
-    rows = wrapped
-    rowof = {n: r for r, row in enumerate(rows) for n in row}
-    nb = {n: set() for n in rowof}
-    for a, b, _, _ in edges:
-        nb[a].add(b)
-        nb[b].add(a)
-    # vertical positions
-    rowtop, y = [], 0
-    for row in rows:
-        rowtop.append(y)
-        y += max(size[n][1] for n in row) + vgap
-    # horizontal positions: start packed, then pull every box towards the boxes it is connected to
-    cx = {}
-    for row in rows:
-        tot = sum(size[n][0] for n in row) + hgap * (len(row) - 1)
-        x = -tot / 2
-        for n in row:
-            cx[n] = x + size[n][0] / 2
-            x += size[n][0] + hgap
-    for it in range(12):
-        for row in (rows if it % 2 == 0 else rows[::-1]):
-            want = {n: sum(cx[m] for m in nb[n]) / len(nb[n]) for n in row if nb[n]}
-            xs, prev = {}, None
-            for n in row:
-                w = size[n][0]
-                left = (want[n] if n in want else (cx[n])) - w / 2
-                if prev is not None:
-                    left = max(left, prev + hgap)
-                xs[n] = left + w / 2
-                prev = left + w
-            if want:                             # shift the row back so that it sits around its targets
-                sh = sum(want[n] - xs[n] for n in want) / len(want)
-                xs = {n: v + sh for n, v in xs.items()}
-            cx.update(xs)
-    # close empty vertical strips (e.g. between two groups of classes that are not connected)
-    while True:
-        iv = sorted((cx[n] - size[n][0] / 2, cx[n] + size[n][0] / 2) for n in rowof)
-        reach, cut = iv[0][1], None
-        for x0, x1 in iv[1:]:
-            if x0 - reach > hgap + 1:
-                cut = (reach, x0)
-                break
-            reach = max(reach, x1)
-        if not cut:
-            break
-        for n in rowof:
-            if cx[n] > cut[1]:
-                cx[n] -= cut[1] - cut[0] - hgap
-    minx = min(cx[n] - size[n][0] / 2 for n in rowof)
-    geo, ids = {}, {}
-    for r, row in enumerate(rows):
-        for n in row:
-            w, h = size[n]
-            x0 = cx[n] - w / 2 - minx + 20
-            kind, attrs, methods = classes[n]
-            ids[n], w, h = class_box(d, n, kind, attrs, methods, x0, rowtop[r] + 20, w)
-            geo[n] = (x0, rowtop[r] + 20, w, h)
-    rowbot = [max(geo[n][1] + geo[n][3] for n in row) for row in rows]
-    bands = [(rowbot[r], rowtop[r + 1] + 20) for r in range(len(rows) - 1)] + [(rowbot[-1], rowbot[-1] + vgap)]
-    total_w = max(g[0] + g[2] for g in geo.values())
-    router = _Router(geo)
-    # short / straight edges first so that they get the best places
-    order = sorted(edges, key=lambda e: (abs(rowof[e[0]] - rowof[e[1]]),
-                                         abs(geo[e[0]][0] + geo[e[0]][2] / 2 - geo[e[1]][0] - geo[e[1]][2] / 2)))
-    corridor = 0
-    for a, b, kind, label in order:
-        segs = router.route(a, b, bands)
-        assert segs, f"{name}: no route for {a} -> {b}"
-        router.segs += segs
-        (sx, sy), (tx, ty) = segs[0][0], segs[-1][1]
-        ax, ay, aw, ah = geo[a]
-        bx, by, bw, bh = geo[b]
-        st = EDGE[kind] + (f"exitX={(sx - ax) / aw:.4f};exitY={(sy - ay) / ah:.4f};exitDx=0;exitDy=0;exitPerimeter=0;"
-                           f"entryX={(tx - bx) / bw:.4f};entryY={(ty - by) / bh:.4f};entryDx=0;entryDy=0;entryPerimeter=0;")
-        pts = [s[1] for s in segs[:-1]]
-        if kind == "assoc" and " .. " in label:     # multiplicities at the two ends of the association
-            eid = d.e(ids[a], ids[b], st, "", pts=pts)
-            for txt, pos in zip(label.split(" .. "), (-0.75, 0.75)):
-                d.cells.append(
-                    f'<mxCell id="{d.nid()}" value="{esc(txt.strip())}" style="edgeLabel;html=1;resizable=0;'
-                    f'labelBackgroundColor=#ffffff;fontSize=11;" vertex="1" connectable="0" parent="{eid}">'
-                    f'<mxGeometry x="{pos}" relative="1" as="geometry"><mxPoint y="-9" as="offset"/></mxGeometry></mxCell>')
-        else:
-            d.e(ids[a], ids[b], st, "" if label in HIDDEN_LABELS else label, pts=pts)
+    CG.class_diagram(d, name, classes, edges, _class_box_lines)
     d.save()
     return d
 
@@ -490,13 +414,13 @@ def table_box(d, title, rows, x, y, w, more=0):
     n = len(rows) + (1 if more else 0)
     h = head + n * rh + 10
     st = ("swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=28;collapsible=0;html=1;"
-          "whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;swimlaneFillColor=#ffffff;fontSize=12;")
+          "whiteSpace=wrap;fillColor=#e6e6e6;strokeColor=#333333;swimlaneFillColor=#ffffff;fontSize=12;")
     cid = d.v(title, x, y, w, h, st)
     body = []
     for key, name, typ in rows:
         k = f"<b>{key}</b>" if key else ""
         nm = f"<u>{esc(name)}</u>" if "PK" in key else (f"<i>{esc(name)}</i>" if "FK" in key else esc(name))
-        body.append(f'<tr><td style="width:30px;color:#C00000;padding:0">{k}</td><td style="padding:0 8px 0 0">{nm}</td>'
+        body.append(f'<tr><td style="width:30px;color:#000000;padding:0">{k}</td><td style="padding:0 8px 0 0">{nm}</td>'
                     f'<td style="color:#555555;text-align:right;white-space:nowrap;padding:0">{esc(typ)}</td></tr>')
     if more:
         body.append(f'<tr><td style="padding:0"></td><td colspan="2" style="color:#777777;padding:0"><i>… {more} more columns</i></td></tr>')
@@ -653,9 +577,9 @@ def sequence(name, parts, steps):
                   "collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;size=40;fontSize=12;labelBackgroundColor=#ffffff;whiteSpace=nowrap;")
             d.v(lbl, xs[i] - 20, top, 40, bottom - top, st)
         else:
-            fill = {"db": "#dae8fc", "ext": "#f5f5f5", "mq": "#ffe6cc", "device": "#d5e8d4"}.get(kind, "#ffffff")
+            fill = {"db": "#e6e6e6", "ext": "#f0f0f0", "mq": "#e6e6e6", "device": "#e6e6e6"}.get(kind, "#ffffff")
             st = ("shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;"
-                  f"recursiveResize=0;outlineConnect=0;size=40;fontSize=12;fillColor={fill};")
+                  f"recursiveResize=0;outlineConnect=0;size=40;fontSize=12;fillColor={fill};strokeColor=#000000;")
             d.v(lbl, xs[i] - w / 2, top, w, bottom - top, st)
     # activation bars (one per participant, first..last involvement)
     for i, p in enumerate(pid):

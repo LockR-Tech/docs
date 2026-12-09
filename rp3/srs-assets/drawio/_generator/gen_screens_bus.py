@@ -7,23 +7,15 @@ from dio import Diagram
 from geom import seg_box, polylines_cross
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the drawio/ folder
-GREEN = "rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#000000;fontSize=18;"
-BLUE = "rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontColor=#000000;fontSize=18;"
-EDGE = "edgeStyle=none;rounded=0;html=1;strokeColor=#82B366;strokeWidth=1.6;endArrow=classic;endFill=1;endSize=8;"
-BOTH = "startArrow=classic;startFill=1;startSize=8;"
-W, H = 160, 80                 # every screen box (the reference boxes are about 2 : 1)
-TRUNK, DX = 16, 32             # trunk offset inside the parent, indent of the children
-BUS, ARR, ROWGAP, GX, DOWN = 16, 24, 14, 22, 36
+# Pure monochrome: white regular screens, subtle grey for main/home hub screens, black directional arrows
+SCREEN = "rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=18;"
+HUB = "rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#E0E0E0;strokeColor=#000000;fontColor=#000000;fontSize=18;fontStyle=1;"
+EDGE = "edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;startArrow=none;endArrow=classic;endFill=1;endSize=9;"
+W, H = 160, 80                 # every screen box (2 : 1)
+TRUNK, DX = 16, 48             # trunk offset inside parent; horizontal stub = DX - TRUNK = 32px (clear, never stubby)
+BUS, ARR, ROWGAP, GX, DOWN = 20, 32, 18, 24, 38
 A4 = (16.0, 24.7)              # usable width × height (cm) of a portrait A4 page in the report
-# navigation that does not come back to the previous screen (everything else is two-way: back / close)
-ONE_WAY = {("Splash Screen", "Login Screen"), ("Login Screen", "Home (Main Navigation)"),
-           ("Login Screen", "Technician Home"), ("Login Screen", "Drone Technician Home"),
-           ("Admin Login", "2FA Email OTP"), ("2FA Email OTP", "Admin Sidebar Menu"),
-           ("Phone OTP (dialog)", "Complete Profile (dialog)"), ("Drone Locker Picker (sheet)", "Drone Booking"),
-           ("Drone Booking", "Drone Tracking"), ("Location Services (sheet)", "Send Parcel"),
-           ("Location Services (sheet)", "Rent Locker"), ("More Services (sheet)", "Create Report"),
-           ("More Services (sheet)", "My Reports"), ("More Services (sheet)", "Favorite Stores"),
-           ("Technician Profile", "Logout (dialog)")}
+HOME_SHADED = {"Home (Main Navigation)", "Home (tab)", "Technician Home", "Drone Technician Home", "Admin Sidebar Menu"}
 
 
 def T(name, *kids):
@@ -96,12 +88,12 @@ def header(pg, hub, chain):
         if prev:
             pg.edges.append((prev, t[0], ("right",)))
         prev = t[0]
-        x += w + 70
+        x += w + 56
     if pg is not None:
         pg.boxes[hub] = (x, y0, W, H)
         if prev:
             pg.edges.append((prev, hub, ("right",)))
-    return bottom + BUS + 6, x + W
+    return bottom + BUS + 8, x + W
 
 
 def plan(blocks, slots_per_col):
@@ -163,7 +155,7 @@ def build(page_id, title, hub, chain, blocks):
 
     d = Diagram(page_id)
     d.vertex(title, 40, 34, 1200, 40, "text;html=1;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#000000;")
-    ids = {n: d.vertex(n, *b, BLUE if n == hub else GREEN) for n, b in pg.boxes.items()}
+    ids = {n: d.vertex(n, *b, HUB if (n == hub or n in HOME_SHADED) else SCREEN) for n, b in pg.boxes.items()}
     polys = []
     for a, b, kind in pg.edges:
         ax, ay, aw, ah = pg.boxes[a]
@@ -183,8 +175,7 @@ def build(page_id, title, hub, chain, blocks):
         polys.append((a, b, pts))
         ex = f"exitX={(pts[0][0] - ax) / aw:.4f};exitY={(pts[0][1] - ay) / ah:.4f};exitDx=0;exitDy=0;exitPerimeter=0;"
         en = f"entryX={(pts[-1][0] - bx) / bw:.4f};entryY={(pts[-1][1] - by) / bh:.4f};entryDx=0;entryDy=0;entryPerimeter=0;"
-        style = EDGE + ("" if (a, b) in ONE_WAY else BOTH)
-        d.edge(ids[a], ids[b], style + ex + en, points=pts[1:-1])
+        d.edge(ids[a], ids[b], EDGE + ex + en, points=pts[1:-1])
     thru = [(a, b, n) for a, b, pts in polys for n, bx in pg.boxes.items() if n not in (a, b)
             for q in range(len(pts) - 1) if seg_box(pts[q], pts[q + 1], bx, 0)]
     cross = [(p[0], p[1], q[0], q[1]) for i, p in enumerate(polys) for q in polys[i + 1:]
@@ -197,7 +188,6 @@ def build(page_id, title, hub, chain, blocks):
 AUTH_KIDS = [T("Phone OTP (dialog)", T("Complete Profile (dialog)")), T("Forgot Password"),
              T("Terms &amp; Policy")]
 HOME_TAB = T("Home (tab)",
-             T("QR Scan / Kiosk Login", T("Kiosk Login Confirm (sheet)"), T("Manual Kiosk Code (sheet)")),
              T("Notifications"),
              T("Promotions", T("Promotion Detail")),
              T("More Services (sheet)", T("Create Report"), T("My Reports"), T("Favorite Stores")),
@@ -214,7 +204,8 @@ AI_TAB = T("AI Assistant (tab)", T("Assistant History"))
 ORDERS_TAB = T("Orders (tab)",
                T("My Order Detail",
                  T("Unlock Locker (sheet)", T("Locker QR Scanner")), T("Delegate Pickup (dialog)"), T("Extend Rental (dialog)"),
-                 T("Pay Overtime (sheet)"), T("Reset PIN (dialog)"), T("Report Problem (dialog)")),
+                 T("Pay Overtime (sheet)"), T("Reset PIN (dialog)"), T("Report Problem (dialog)"),
+                 T("Counter Pickup", T("Counter Directions Map"))),
                T("Incoming Order Detail"),
                T("Locker Reports", T("Report Detail (sheet)")))
 PROFILE_TAB = T("Profile (tab)",
@@ -224,7 +215,7 @@ PROFILE_TAB = T("Profile (tab)",
                 T("Loyalty"),
                 T("My Vouchers", T("Voucher Detail")),
                 T("Transactions", T("Transaction Detail (sheet)")),
-                T("My Delegations"), T("Bluetooth Open Test"), T("Location Permission"))
+                T("My Delegations"), T("Location Permission"))
 
 TECH_LOGIN = T("Login Screen", T("Forgot Password"))
 SHIFT = T("Shift Card (Start / End)", T("Location Permission (sheet)"), T("End Shift Confirm (dialog)"))
@@ -250,7 +241,10 @@ PAGES = {
                       T("Seal to Hub"), T("Quick Fix"), T("Lock Only")),
                     T("Resolve Verification (sheet)"), T("Reject Ticket (dialog)"), T("Return Ticket (dialog)"),
                     T("Extend SLA (sheet)"), T("Report Logs &amp; Photos"))),
-                T("My Tasks (tab)", T("My Ticket Detail (sheet)")),
+                T("My Tasks (tab)", T("My Ticket Detail (sheet)"),
+                  T("Overdue Parcel Retrieval (sheet)",
+                    T("Confirm Retrieved (photo)"), T("Confirm Placed in Storage (photo)"),
+                    T("Request Transfer (dialog)"))),
                 T("Parcel Recovery (tab)",
                   T("Recovery Detail (sheet)", T("Accept Recovery Mission"), T("Record Search Result"),
                     T("Confirm Hub Handover"), T("GPS Fallback (dialog)"))),
@@ -275,10 +269,10 @@ PAGES = {
                 T("Incidents (tab)",
                   T("Drone Report Detail (sheet)", T("Claim (dialog)"), T("Resolve (sheet)"), T("Extend SLA (dialog)"),
                     T("Return Ticket (dialog)"), T("Orders by Ticket")),
-                  T("Parcel Incident (sheet)", T("Recovery Detail"))),
+                  T("Parcel Incident (sheet)", T("Recovery Detail")), T("Report Drone Fault (sheet)")),
                 T("My Tasks (tab)", T("My Report Detail (sheet)"), T("My Drone Order (sheet)")),
                 T("Periodic (tab)", T("Schedule Detail (sheet)", T("Drone Inspection Checklist (sheet)"))),
-                T("Flight Tools (tab)", T("Mission Planner", T("Waypoint Edit (sheet)")), T("Flight Data"))]),
+                T("Finished Orders (tab)", T("Status Filter"), T("Finished Order Detail (sheet)"))]),
     "03d-screen-flow-admin-web": dict(
         title="Screen Flow — Admin Web", hub="Admin Sidebar Menu", chain=[T("Admin Login"), T("2FA Email OTP")],
         blocks=[T("Dashboard"),
@@ -286,14 +280,15 @@ PAGES = {
                 T("Stores", T("Store Create / Edit (modal)"),
                   T("Store Detail", T("Add Locker (modal)"), T("Box Settings (modal)"), T("Locker Settings (modal)"))),
                 T("Lockers",
+                  T("Open Box by QR"),
                   T("Locker Layout", T("Cell Actions (dialog)"), T("Edit Box (modal)"), T("Box QR (modal)"),
                     T("Kiosk Screen (modal)"), T("Locker Location (modal)"), T("Assign Controller (dialog)"),
-                    T("Bluetooth Test Panel"), T("Add Box Preview"), T("Locker Logs Panel"),
-                    T("Installation Tab", T("Installation Record (modal)"), T("Return / Cancel Installation (dialog)"))),
-                  T("Open Box by QR")),
+                    T("Add Box Preview"), T("Locker Logs Panel"),
+                    T("Installation Tab", T("Installation Record (modal)"), T("Return / Cancel Installation (dialog)")))),
                 T("Cabinet Control"), T("Services"),
                 T("Maintenance", T("Assign Report (dialog)"), T("Resolve Report (dialog)"), T("Repair Log (dialog)"),
-                  T("Schedules (create / edit / inspect)")),
+                  T("Schedules (create / edit / inspect)", T("Change Technician of Overdue Period (dialog)"),
+                    T("Record Inspection Result (modal)"))),
                 T("Technicians", T("Technician Detail", T("Extend SLA (dialog)"), T("Edit Phone (dialog)"))),
                 T("Drones", T("Add Drone (dialog)"),
                   T("Drone Detail", T("Rename / Battery / Decommission"), T("Drone IoT Logs Panel"))),
@@ -302,6 +297,8 @@ PAGES = {
                   T("Recovery Dispatch Map (modal)"), T("Drone Incident Detail")),
                 T("Drone Logs"),
                 T("Orders", T("Order Status Update (modal)"), T("Order Detail")),
+                T("Stored Parcels", T("Confirm Stored (dialog)"), T("Reassign Retrieval (dialog)"),
+                  T("Hand Over Stored Parcel (dialog)")),
                 T("Payments", T("Payment Detail (modal)")),
                 T("Refunds", T("Refund Detail (dialog)"), T("Approve Refund (dialog)"), T("Reject Refund (dialog)")),
                 T("Revenue", T("Revenue Orders (modal)"), T("Revenue Detail")),

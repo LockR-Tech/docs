@@ -2,6 +2,13 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-09
+
+- rp4 Report 4 (bản chính; xoá bản v2, v3): thêm mục 1.2 IoT Hardware Wiring Design, vẽ theo phong cách bản "Sơ đồ tổng quan tủ CAB-TU01" (`sdd-assets/_generator/gen_iot_svg.py`, chữ tiếng Anh, Pi tủ = Pi 4): sơ đồ khối có màn kiosk nối Pi qua HDMI + USB, bố trí ô có màn kiosk ở ô không khoá, header 40 chân, khoá + relay, mạch kích C1815, breadboard mạch transistor, driver TB6600 + NEMA 17, nối dây Pi 5 trên drone (Pixhawk, camera, servo MG996R), mỗi hình kèm một bảng; Package Diagram đổi số 1.2 → 1.3; PDF 133 trang.
+- rp4 Report 4: 27 class diagram dàn lại theo tầng cố định (`sdd-assets/_generator/cls_grid.py`): Controller/Scheduler → Service → Service phụ → Repository/Client/Interface → Entity, hai microservice đặt thành hai cụm; mỗi mũi tên thẳng hoặc gấp đúng 1 lần, không chồng, không chạm (assistant còn 1 chỗ cắt bắt buộc); PDF 127 trang.
+- rp4 Report 4: Logical ERD → Physical ERD, sinh lại 10 ERD từ Flyway migration thật (PGlite, `sdd-assets/_generator/erd/gen_erd.py`): thêm bảng/cột ràng buộc bảo trì (start/end date, KTV thay thế, nghiệm thu admin) và lưu kho (`storage_handovers`, giai đoạn lưu kho, OTP phiếu), các bảng mới của hệ thống, sửa ảnh locker_db bị cắt; bảng mô tả sinh lại khoá từ schema. Class diagram vẽ lại theo tầng (`cls_layout.py`): ký hiệu UML (association / dependency / realization), mũi tên giữa ô, không chồng, chữ ký dài xuống dòng; PDF 128 trang.
+- rp4 Report 4: sơ đồ kiến trúc 1.1 về lại màu logo như bản cũ (giữ bố cục); sơ đồ package mobile + Table 1.2.3 bỏ `delegations`, thêm `onboarding`; bỏ Conceptual ERD (đánh lại số 2.1); Detailed Design sinh lại theo code hiện tại — bỏ Kiosk Login by QR, thay "Delegate Pickup" (đã gỡ ở F3-G15) bằng "Reset PIN and Send Pickup Code to Receiver", viết lại Periodic Inspection (ràng buộc lập lịch, admin nghiệm thu / leo thang, KTV thay thế kỳ quá hạn), Locker Incident Ticket chặn khách báo ô đang bảo trì (F3-G25), thêm 3.27 Overdue Parcel Retrieval, Storage and Handover (F2.09); chú thích hình/bảng nghiêng xám như rp1–3, đoạn căn trái → căn đều (trừ cột Method và cột người phụ trách), "Lock.R" → DDSLMS; dựng lại docx + PDF 115 trang.
+
 ## 2026-12-07
 
 - flow-3 F3-G23, STATUS § 5: ô chọn "Trạm Kiosk" trong biểu mẫu tạo kế hoạch kiểm tra (web admin › Bảo trì & sự cố tủ Kiosk) có ô tìm theo tên, mã tủ hoặc địa chỉ, gõ không dấu; hộp thoại "Chi tiết & Lịch sử" có nút "Ghi nhận kiểm tra" ở lượt kiểm tra mới nhất đang chờ ghi nhận — đã lên production ([frontend #150](https://github.com/LockR-Tech/frontend/pull/150)).

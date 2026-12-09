@@ -164,84 +164,6 @@
   ]
  },
  {
-  "id": "kioskqr",
-  "title": "Kiosk Login by QR",
-  "intro": "A customer signs in at the locker kiosk by scanning a QR code with the mobile app. The kiosk creates a short-lived session, the logged-in app confirms it with the short code, and the kiosk polls until it receives a kiosk-scoped login grant.",
-  "class_image": "cls_kioskqr",
-  "classes": [
-   {
-    "name": "KioskQrLoginController",
-    "kind": "controller"
-   },
-   {
-    "name": "KioskQrLoginService",
-    "kind": "service"
-   },
-   {
-    "name": "AuthService",
-    "kind": "service"
-   },
-   {
-    "name": "KioskQrLoginService.Session",
-    "kind": "dto"
-   }
-  ],
-  "specs": [
-   {
-    "cls": "KioskQrLoginController",
-    "methods": [
-     [
-      "create(request: CreateRequest): SessionCreated",
-      "Kiosk opens a QR login session for its locker."
-     ],
-     [
-      "poll(sessionId: String, pollToken: String): SessionStatus",
-      "Kiosk polls the session; returns tokens once confirmed."
-     ],
-     [
-      "confirm(sessionId: String, userId: Long, request: ConfirmRequest): ConfirmResult",
-      "Logged-in app confirms the session with the confirm code."
-     ],
-     [
-      "cancel(sessionId: String, pollToken: String): SessionStatus",
-      "Kiosk cancels the session."
-     ]
-    ]
-   },
-   {
-    "cls": "KioskQrLoginService",
-    "methods": [
-     [
-      "create(lockerId: Long, clientIp: String): SessionCreated",
-      "Rate-limits per locker and creates an in-memory session with a random poll token (stored hashed) and a confirm code."
-     ],
-     [
-      "poll(sessionId: String, pollToken: String): SessionStatus",
-      "Checks the poll token, expires old sessions and, when CONFIRMED, issues the kiosk login once."
-     ],
-     [
-      "confirm(sessionId: String, userId: Long, confirmCode: String): ConfirmResult",
-      "Matches the confirm code, requires an active account and binds the user to the session."
-     ],
-     [
-      "cancel(sessionId: String, pollToken: String): SessionStatus",
-      "Ends the session as CANCELLED."
-     ],
-     [
-      "cleanup(): void",
-      "Scheduled removal of expired sessions."
-     ]
-    ]
-   }
-  ],
-  "seqs": [
-   {
-    "title": "Kiosk Login by QR",
-    "image": "seq_kioskqr_1"
-   }
-  ]
- },
- {
   "id": "users",
   "title": "Profile and User Management",
   "intro": "Every user keeps a profile (name, email, phone, avatar) in user-service. Images are uploaded straight to Cloudinary with a signature issued by the backend and verified before the URL is stored. Administrators create users and technicians, lock accounts and change roles; credential changes are pushed to auth-service through Feign.",
@@ -388,11 +310,11 @@
     "cls": "StoreController",
     "methods": [
      [
-      "list(latitude: Double, longitude: Double, radiusKm: Double): List<StoreResponse>",
+      "list(latitude: Double, longitude: Double, radiusKm: Double, userId: Long, roles: String): List<StoreResponse>",
       "Lists active stores."
      ],
      [
-      "nearby(latitude: Double, longitude: Double, radiusKm: Double): List<StoreResponse>",
+      "nearby(latitude: Double, longitude: Double, radiusKm: Double, userId: Long, roles: String): List<StoreResponse>",
       "Lists active stores within a radius ordered by distance."
      ],
      [
@@ -429,7 +351,7 @@
       "Loads one store."
      ],
      [
-      "delete(id: Long): void",
+      "delete(id: Long, reason: String, actorUserId: Long): void",
       "Deletes a store after checking with locker-service that no locker still belongs to it."
      ],
      [
@@ -510,7 +432,7 @@
       "Admin adds several boxes to a locker grid."
      ],
      [
-      "listLockers(storeId: Long): List<LockerResponse>",
+      "listLockers(storeId: Long, userId: Long, roles: String): List<LockerResponse>",
       "Lists lockers (optionally of a store) with free-box counts."
      ],
      [
@@ -869,19 +791,19 @@
     "cls": "IotController",
     "methods": [
      [
-      "verifyAccess(request: VerifyPinRequest): VerifyPinResponse",
+      "verifyAccess(request: VerifyPinRequest, callerIp: String): VerifyPinResponse",
       "Checks a PIN / QR code for a box (public kiosk route)."
      ],
      [
-      "unlockWithCode(request: UnlockWithCodeRequest): Map<String, Object>",
+      "unlockWithCode(request: UnlockWithCodeRequest, callerIp: String): Map<String, Object>",
       "Opens the box of the order identified by the code."
      ],
      [
-      "confirmDropWithCode(request: UnlockWithCodeRequest): Map<String, Object>",
+      "confirmDropWithCode(request: UnlockWithCodeRequest, callerIp: String): Map<String, Object>",
       "Confirms the parcel was dropped after the door was opened."
      ],
      [
-      "endRentalWithCode(request: UnlockWithCodeRequest): Map<String, Object>",
+      "endRentalWithCode(request: UnlockWithCodeRequest, callerIp: String): Map<String, Object>",
       "Ends a rental after the customer took the items."
      ]
     ]
@@ -891,7 +813,7 @@
     "methods": [
      [
       "unlockWithCode(request: UnlockWithCodeRequest): Map<String, Object>",
-      "Looks up the order by access code, verifies the box and code, sends the unlock command and records the access."
+      "Looks up the order by access code (customer PIN/QR or technician retrieval OTP for an EXPIRED order), verifies the box and code, sends the unlock command and records the access."
      ],
      [
       "verifyAccess(boxId: Long, code: String): VerifyPinResponse",
@@ -1023,10 +945,10 @@
   ]
  },
  {
-  "id": "delegate",
-  "title": "Delegate Pickup and Reset PIN",
-  "intro": "The owner of an order may hand the pickup over to another person (phone, name, note) or request a new PIN. A new PIN is generated, the old one stops working, and the delegate is notified when the phone belongs to an account.",
-  "class_image": "cls_delegate",
+  "id": "pin",
+  "title": "Reset PIN and Send Pickup Code to Receiver",
+  "intro": "The sender of an order can replace the pickup PIN while the code is still usable, and can e-mail the order information to the receiver. When the parcel is already in the box the e-mail carries the new code and the pickup deadline; before that it only announces the coming parcel.",
+  "class_image": "cls_pin",
   "classes": [
    {
     "name": "OrderController",
@@ -1035,14 +957,6 @@
    {
     "name": "OrderService",
     "kind": "service"
-   },
-   {
-    "name": "QrTokenService",
-    "kind": "component"
-   },
-   {
-    "name": "UserClient",
-    "kind": "client"
    },
    {
     "name": "NotificationClient",
@@ -1062,16 +976,12 @@
     "cls": "OrderController",
     "methods": [
      [
-      "delegate(orderId: Long, request: DelegateOrderRequest, userId: Long): OrderResponse",
-      "Delegates pickup to another person."
-     ],
-     [
       "resetPin(orderId: Long, userId: Long): OrderResponse",
       "Issues a new PIN for the order."
      ],
      [
-      "delegatedToMe(userId: Long, activeOnly: boolean, limit: Integer): List<ReceiverOrderResponse>",
-      "Orders delegated to the current user."
+      "sendReceiverEmail(orderId: Long, userId: Long, request: Map<String, Object>): ReceiverOrderEmailResponse",
+      "Saves the receiver e-mail and sends the order information or the pickup code."
      ]
     ]
    },
@@ -1079,33 +989,24 @@
     "cls": "OrderService",
     "methods": [
      [
-      "delegate(id: Long, userId: Long, request: DelegateOrderRequest): OrderResponse",
-      "Checks owner and status, stores delegate data, generates a new PIN, writes history and notifies both sides."
+      "resetPin(id: Long, userId: Long): OrderResponse",
+      "Owner only; order INITIALIZED, STORING or RETURNED with a PIN (not a drone order). Generates a new PIN; a send order already in the box e-mails the new code to the receiver."
      ],
      [
-      "resetPin(id: Long, userId: Long): OrderResponse",
-      "Checks owner and status and generates a new PIN."
-     ]
-    ]
-   },
-   {
-    "cls": "QrTokenService",
-    "methods": [
-     [
-      "issue(orderId: Long, pinCode: String): String",
-      "Signs the QR token that encodes the order access."
+      "sendReceiverEmail(id: Long, userId: Long, email: String): ReceiverOrderEmailResponse",
+      "Owner only; stores a new receiver e-mail, saves it only while the order is unpaid, sends at most once per cooldown (RECEIVER_EMAIL_TOO_SOON)."
      ]
     ]
    }
   ],
   "seqs": [
    {
-    "title": "Delegate Pickup",
-    "image": "seq_delegate_1"
+    "title": "Reset PIN",
+    "image": "seq_pin_1"
    },
    {
-    "title": "Reset PIN",
-    "image": "seq_delegate_2"
+    "title": "Send Pickup Code to Receiver",
+    "image": "seq_pin_2"
    }
   ]
  },
@@ -1170,7 +1071,7 @@
     "cls": "AdminFeedbackController",
     "methods": [
      [
-      "list(page: int, size: int, minRating: Integer, maxRating: Integer, isResolved: Boolean, userId: Long): PageResponse<FeedbackResponse>",
+      "list(page: int, size: int, minRating: Integer, maxRating: Integer, isResolved: Boolean, userId: Long, from: LocalDate, to: LocalDate, orderType: String): PageResponse<FeedbackResponse>",
       "Admin lists ratings and complaints."
      ],
      [
@@ -1986,7 +1887,7 @@
  {
   "id": "ticket",
   "title": "Locker Incident Ticket",
-  "intro": "A customer who cannot use a box reports it from the order. The box goes to PENDING_CHECK, a ticket is created and routed to the technician responsible for the locker, and the order is paused (no overtime). The technician claims the ticket within the SLA, adds notes and before / after photos, then resolves (box returns to service) or rejects it.",
+  "intro": "A customer who cannot use a box reports it from the order (or at the kiosk). A box that staff already took out of service (OUT_OF_SERVICE / CLEANING) cannot be reported by a customer. The box goes to PENDING_CHECK, a ticket is created and routed to the technician responsible for the locker, and the order is paused (no overtime). The technician claims the ticket within the SLA, adds notes and before / after photos, then resolves (box returns to service) or rejects it.",
   "class_image": "cls_ticket",
   "classes": [
    {
@@ -2044,11 +1945,15 @@
     "cls": "LockerController",
     "methods": [
      [
+      "report(id: Long, request: LockerReportRequest, userId: Long, roles: String): LockerReportResponse",
+      "Reports a box or the whole locker from the kiosk or the app."
+     ],
+     [
       "markFaultInternal(id: Long, body: BoxFaultRequest, userId: Long): CellResponse",
       "Internal: opens a ticket for a box."
      ],
      [
-      "maintenanceReports(mine: boolean, routed: boolean, all: boolean, userId: Long): List<LockerReportResponse>",
+      "maintenanceReports(mine: boolean, routed: boolean, all: boolean, userId: Long, roles: String): List<LockerReportResponse>",
       "Technician ticket queue."
      ],
      [
@@ -2082,6 +1987,10 @@
     "cls": "LockerService",
     "methods": [
      [
+      "report(lockerId: Long, request: LockerReportRequest, headerUserId: Long, rolesHeader: String): LockerReportResponse",
+      "Customers may not report a box that is OUT_OF_SERVICE or CLEANING (409 BOX_UNDER_MAINTENANCE); only the locker technician or an admin may block the whole locker. A box with an open ticket is merged into that ticket."
+     ],
+     [
       "markFault(boxId: Long, reason: String, userId: Long, attachments: List<ReportAttachmentRequest>, rolesHeader: String): CellResponse",
       "Sets the box PENDING_CHECK, creates the LockerReport, routes it to the locker technician and publishes locker.report.routed."
      ],
@@ -2110,7 +2019,7 @@
  {
   "id": "inspection",
   "title": "Periodic Inspection",
-  "intro": "Administrators plan periodic inspections of a locker or a drone (checklist, interval, time slot, technician). A scheduler reminds the technician when an inspection is due; the technician records Pass / Fail for each item with photos, and failed items create a ticket.",
+  "intro": "Administrators plan periodic or one-time inspections of one locker or one drone (checklist, start and end date, interval, time slot). The technician of the schedule is always the technician of the device. The plan is rejected when the checklist has duplicate items, the end date is before the start date, the interval is longer than the date range, or every drone of a station with two or more drones would be in maintenance on the same day. A daily job reminds the technician when a cycle is due. The technician can complete only a due, not ended cycle with every checklist item rated, and not while the ticket of a failed cycle is still open; a failed item opens a ticket and keeps the due date. The administrator then reviews the record: a rejection needs a reason and opens a new ticket, and the second rejection escalates it to an emergency ticket. An overdue cycle can be given to a substitute technician for that cycle only.",
   "class_image": "cls_inspection",
   "classes": [
    {
@@ -2134,11 +2043,19 @@
     "kind": "repository"
    },
    {
+    "name": "MaintenanceScheduleSubstitutionRepository",
+    "kind": "repository"
+   },
+   {
     "name": "MaintenanceInspectionLogRepository",
     "kind": "repository"
    },
    {
     "name": "MaintenanceSchedule",
+    "kind": "entity"
+   },
+   {
+    "name": "MaintenanceScheduleSubstitution",
     "kind": "entity"
    },
    {
@@ -2152,19 +2069,31 @@
     "methods": [
      [
       "adminCreateSchedule(request: MaintenanceScheduleRequest): MaintenanceScheduleResponse",
-      "Admin creates an inspection plan."
+      "Admin creates an inspection plan for a locker or a drone."
      ],
      [
-      "assignTechnicianToSchedule(id: Long, request: AssignTechnicianScheduleRequest): MaintenanceScheduleResponse",
-      "Admin assigns the technician."
+      "adminUpdateSchedule(id: Long, request: MaintenanceScheduleRequest): MaintenanceScheduleResponse",
+      "Admin edits the plan with the same checks."
      ],
      [
-      "maintenanceSchedules(mine: boolean, target: String, userId: Long, roles: String): List<MaintenanceScheduleResponse>",
-      "Technician's due inspections."
+      "adminDeleteSchedule(id: Long, reason: String, userId: Long): void",
+      "Soft-deletes the plan; a reason is required."
+     ],
+     [
+      "droneStationAllocation(droneUnitId: Long, startDate: LocalDate, endDate: LocalDate, intervalDays: Integer, excludeScheduleId: Long): StationDroneAllocationResponse",
+      "Shows which drones of the station may be planned on the chosen days."
+     ],
+     [
+      "assignTechnicianToSchedule(id: Long, request: AssignTechnicianScheduleRequest, actorUserId: Long, roles: String): MaintenanceScheduleResponse",
+      "Admin only: gives the overdue cycle to a substitute technician."
+     ],
+     [
+      "maintenanceSchedulesPaged(target: String, status: String, technicianId: Long, lockerId: Long, droneUnitId: Long, search: String, page: int, size: int, roles: String): PagedMaintenanceSchedulesResponse",
+      "Paged list with due today / overdue filters and counters."
      ],
      [
       "maintenanceCompleteSchedule(id: Long, body: CompleteScheduleRequest, actorUserId: Long, roles: String): MaintenanceScheduleResponse",
-      "Technician submits the inspection result."
+      "Technician submits the inspection record; called by an admin it records the review."
      ]
     ]
    },
@@ -2172,12 +2101,28 @@
     "cls": "LockerService",
     "methods": [
      [
-      "createSchedule(request: MaintenanceScheduleRequest): MaintenanceScheduleResponse",
-      "Validates the target and technician role, saves the plan and notifies the technician."
+      "createSchedule(request: MaintenanceScheduleRequest, actorUserId: Long, rolesHeader: String): MaintenanceScheduleResponse",
+      "Checks exactly one target, takes the device technician, validates checklist, dates, interval and station drone capacity, saves the plan, puts the locker / drone into maintenance when asked and notifies the technician."
      ],
      [
-      "completeSchedule(id: Long, req: CompleteScheduleRequest, actorUserId: Long): MaintenanceScheduleResponse",
-      "Saves the inspection log, moves next due date and creates a ticket for failed items."
+      "updateSchedule(id: Long, request: MaintenanceScheduleRequest): MaintenanceScheduleResponse",
+      "Same checks as creation; the technician cannot be changed while the device has one."
+     ],
+     [
+      "deleteSchedule(id: Long, actorUserId: Long, reason: String): void",
+      "Requires a reason, cancels the substitution of the current cycle."
+     ],
+     [
+      "assignSubstituteTechnician(id: Long, technicianId: Long, reason: String, actorUserId: Long): MaintenanceScheduleResponse",
+      "Only for an active, overdue cycle that is not being inspected and a different technician; saves the substitution and notifies the substitute, the device technician and the replaced one."
+     ],
+     [
+      "completeSchedule(id: Long, req: CompleteScheduleRequest, actorUserId: Long, admin: boolean): MaintenanceScheduleResponse",
+      "Technician: checks due, end date, performer and open ticket, rates every item, saves the log, moves the due date or opens a ticket. Admin: reviews the latest log, a rejection needs a reason, opens a ticket and escalates at the 2nd rejection."
+     ],
+     [
+      "remindDueSchedules(): int",
+      "Publishes locker.schedule.due to the technician who performs each due cycle."
      ]
     ]
    },
@@ -2186,15 +2131,23 @@
     "methods": [
      [
       "remindDueSchedules(): void",
-      "Scheduled: publishes locker.schedule.due for plans that became due."
+      "Runs every day at 07:00 (Asia/Ho_Chi_Minh)."
      ]
     ]
    }
   ],
   "seqs": [
    {
-    "title": "Plan and Perform a Periodic Inspection",
+    "title": "Plan an Inspection with Constraint Checks",
     "image": "seq_inspection_1"
+   },
+   {
+    "title": "Perform an Inspection and Admin Review",
+    "image": "seq_inspection_2"
+   },
+   {
+    "title": "Assign a Substitute Technician for an Overdue Cycle",
+    "image": "seq_inspection_3"
    }
   ]
  },
@@ -2331,6 +2284,173 @@
   ]
  },
  {
+  "id": "installation",
+  "title": "Locker Installation and Commissioning",
+  "intro": "A new locker is not shown to customers until it passes an installation record. The administrator creates the record (installer, schedule, site, power, network, cabinet) and the locker becomes PLANNED; the assigned locker technician starts it on site (INSTALLING), pairs the Raspberry Pi by scanning the LOCKR-PI:<MAC> QR shown on the kiosk, tests every box and the lid, confirms the manual steps with photos and submits (COMMISSIONING). Steps the machine can check are confirmed by locker-service from the commissioning data of iot-service; the administrator approves the record (ACTIVE), returns it or cancels it.",
+  "class_image": "cls_installation",
+  "classes": [
+   {
+    "name": "LockerInstallationController",
+    "kind": "controller"
+   },
+   {
+    "name": "LockerInstallationService",
+    "kind": "service"
+   },
+   {
+    "name": "CabinetCommissioningService",
+    "kind": "service"
+   },
+   {
+    "name": "IotClient",
+    "kind": "client"
+   },
+   {
+    "name": "LockerService",
+    "kind": "service"
+   },
+   {
+    "name": "GatewayProvisioningService",
+    "kind": "service"
+   },
+   {
+    "name": "LockerInstallationRepository",
+    "kind": "repository"
+   },
+   {
+    "name": "LockerInstallationCheckRepository",
+    "kind": "repository"
+   },
+   {
+    "name": "LockerInstallationPhotoRepository",
+    "kind": "repository"
+   },
+   {
+    "name": "LockerInstallation",
+    "kind": "entity"
+   },
+   {
+    "name": "LockerInstallationCheck",
+    "kind": "entity"
+   },
+   {
+    "name": "LockerInstallationPhoto",
+    "kind": "entity"
+   }
+  ],
+  "specs": [
+   {
+    "cls": "LockerInstallationController",
+    "methods": [
+     [
+      "create(lockerId: Long, body: InstallationRequest, userId: Long): InstallationResponse",
+      "Admin creates the installation record of a locker."
+     ],
+     [
+      "approve(id: Long, userId: Long): InstallationResponse",
+      "Admin approves a submitted record; the locker becomes ACTIVE."
+     ],
+     [
+      "returnToTechnician(id: Long, body: InstallationReasonRequest, userId: Long): InstallationResponse",
+      "Admin returns a submitted record with a reason."
+     ],
+     [
+      "cancel(id: Long, body: InstallationReasonRequest, userId: Long): InstallationResponse",
+      "Admin cancels an open record with a reason."
+     ],
+     [
+      "listForTechnician(userId: Long, includeClosed: boolean): List<InstallationResponse>",
+      "Records assigned to the technician."
+     ],
+     [
+      "start(id: Long, userId: Long, roles: String): InstallationResponse",
+      "Technician starts the installation on site."
+     ],
+     [
+      "updateCheck(id: Long, item: String, body: InstallationCheckRequest, userId: Long, roles: String): InstallationResponse",
+      "Technician confirms, fails or marks a manual step not applicable."
+     ],
+     [
+      "addPhotos(id: Long, body: InstallationPhotosRequest, userId: Long, roles: String): InstallationResponse",
+      "Adds step or site photos (INSTALLATION_PHOTO)."
+     ],
+     [
+      "submit(id: Long, userId: Long, roles: String): InstallationResponse",
+      "Technician submits the checklist for approval."
+     ]
+    ]
+   },
+   {
+    "cls": "LockerInstallationService",
+    "methods": [
+     [
+      "create(lockerId: Long, request: InstallationRequest, adminId: Long): InstallationResponse",
+      "Refuses a second open record or a locker with RESERVED / OCCUPIED boxes, makes the installer the responsible technician, creates the 8 PENDING checks, sets the locker PLANNED and notifies the technician."
+     ],
+     [
+      "start(id: Long, actorId: Long, admin: boolean): InstallationResponse",
+      "Only the assigned technician; SCHEDULED -> IN_PROGRESS, locker INSTALLING."
+     ],
+     [
+      "updateCheck(id: Long, itemValue: String, request: InstallationCheckRequest, actorId: Long, admin: boolean): InstallationResponse",
+      "Rejects automatic steps, requires a reason for FAILED / NOT_APPLICABLE and a photo for MOUNTING / KIOSK."
+     ],
+     [
+      "addPhotos(id: Long, request: InstallationPhotosRequest, actorId: Long, admin: boolean): InstallationResponse",
+      "Verifies the signed upload, refuses duplicates and more than 60 photos per record."
+     ],
+     [
+      "submit(id: Long, actorId: Long, admin: boolean): InstallationResponse",
+      "Refreshes the automatic steps and lists what is missing; IN_PROGRESS -> SUBMITTED, locker COMMISSIONING."
+     ],
+     [
+      "approve(id: Long, adminId: Long): InstallationResponse",
+      "Re-checks the cabinet data; SUBMITTED -> APPROVED, locker ACTIVE."
+     ],
+     [
+      "returnToTechnician(id: Long, reason: String, adminId: Long): InstallationResponse",
+      "SUBMITTED -> IN_PROGRESS with the reason, locker INSTALLING."
+     ],
+     [
+      "cancel(id: Long, reason: String, adminId: Long): InstallationResponse",
+      "Closes the record and restores the previous locker status."
+     ],
+     [
+      "refreshAuto(installation: LockerInstallation): IotClient.CommissioningStatus",
+      "Reads the commissioning data from iot-service and updates NETWORK, CONTROLLER, HARDWARE_CONFIG, BOX_TEST and LID."
+     ]
+    ]
+   },
+   {
+    "cls": "CabinetCommissioningService",
+    "methods": [
+     [
+      "status(lockerId: Long, since: LocalDateTime): CommissioningStatusResponse",
+      "Controller, applied hardware configuration and box / lid test commands since the start."
+     ],
+     [
+      "candidates(lockerId: Long, userId: Long, roles: String): List<GatewayDeviceResponse>",
+      "Online controllers not assigned to another locker."
+     ],
+     [
+      "bind(lockerId: Long, rawMac: String, userId: Long, roles: String): GatewayDeviceResponse",
+      "Accepts LOCKR-PI:<MAC> or a MAC, checks the Pi announced itself, is online and free, then assigns it like the admin web."
+     ]
+    ]
+   }
+  ],
+  "seqs": [
+   {
+    "title": "Pair the Controller by Scanning the Kiosk QR",
+    "image": "seq_installation_1"
+   },
+   {
+    "title": "Submit and Approve the Commissioning",
+    "image": "seq_installation_2"
+   }
+  ]
+ },
+ {
   "id": "notify",
   "title": "Notifications and Realtime Updates",
   "intro": "Services publish domain events to the RabbitMQ topic exchange laundry.events or call notification-service directly. notification-service stores in-app notifications, sends FCM push to registered devices and pushes STOMP messages over /ws so that the app and admin web refresh orders, catalog and maintenance screens in real time.",
@@ -2374,11 +2494,11 @@
     "cls": "NotificationController",
     "methods": [
      [
-      "getCurrentUser(userId: Long): List<NotificationResponse>",
+      "getCurrentUser(userId: Long, role: String): List<NotificationResponse>",
       "Notifications of the user."
      ],
      [
-      "unreadCount(userId: Long): Long",
+      "unreadCount(userId: Long, role: String): Long",
       "Unread badge."
      ],
      [
@@ -2489,7 +2609,7 @@
     "cls": "AssistantController",
     "methods": [
      [
-      "ask(request: AskRequest, userId: Long, roles: String): AskResponse",
+      "ask(request: AskRequest, userId: Long, accountId: String, roles: String, language: String): AskResponse",
       "Asks a question in a new or existing conversation."
      ],
      [
@@ -2594,15 +2714,15 @@
     "cls": "BusinessSettingsController",
     "methods": [
      [
-      "list(): List<SettingView>",
+      "list(language: String): List<SettingView>",
       "All settings of the service scope."
      ],
      [
-      "update(request: UpdateSettingsRequest, userId: Long): List<SettingView>",
+      "update(request: UpdateSettingsRequest, userId: Long, language: String): List<SettingView>",
       "Updates several settings."
      ],
      [
-      "reset(key: String, userId: Long): List<SettingView>",
+      "reset(key: String, userId: Long, language: String): List<SettingView>",
       "Returns a setting to its default."
      ],
      [
@@ -2753,6 +2873,10 @@
     "kind": "client"
    },
    {
+    "name": "LockerTaskClient",
+    "kind": "client"
+   },
+   {
     "name": "NotificationClient",
     "kind": "client"
    },
@@ -2779,7 +2903,7 @@
      ],
      [
       "releaseOverdueOrders(): void",
-      "Moves overdue parcels to storage (EXPIRED) and frees their boxes."
+      "Moves overdue parcels to storage (EXPIRED, AWAITING_RETRIEVAL) and creates technician retrieval tickets with one-time OTP; boxes stay held until retrieved."
      ],
      [
       "reconcileBoxStates(): void",
@@ -2813,6 +2937,191 @@
    {
     "title": "Expire Overdue Orders",
     "image": "seq_scheduler_1"
+   }
+  ]
+ },
+ {
+  "id": "storage",
+  "title": "Overdue Parcel Retrieval, Storage and Handover",
+  "intro": "When a parcel stays in the box too long after the pickup deadline, the order becomes EXPIRED (see System Scheduled Jobs): the overtime fee is frozen, the customer code stops working and the box stays held. A STORAGE_RETRIEVAL ticket with a one-time OTP is given to the technician of the locker (deadline from the business settings, 12 hours by default). The technician opens the box with the OTP at the kiosk, confirms \"Taken out\" with a photo (the box is released, stage IN_TRANSIT) and then \"Put into storage\" with a photo at the counter (ticket closed, stage DELIVERED). Before taking the parcel out the technician may ask for a transfer; the administrator then gives the ticket to another technician with a new deadline and a new OTP. The administrator confirms the parcel is in storage (stage IN_STORAGE), the customer and the receiver are told to come to the counter, and the parcel is handed over only after the phone of the person is checked, a photo is taken and any amount due is collected; the order is then COMPLETED.",
+  "class_image": "cls_storage",
+  "classes": [
+   {
+    "name": "LockerController",
+    "kind": "controller"
+   },
+   {
+    "name": "LockerService",
+    "kind": "service"
+   },
+   {
+    "name": "OrderClient",
+    "kind": "client"
+   },
+   {
+    "name": "AdminOrderController",
+    "kind": "controller"
+   },
+   {
+    "name": "StorageHandoverService",
+    "kind": "service"
+   },
+   {
+    "name": "OrderService",
+    "kind": "service"
+   },
+   {
+    "name": "LockerTaskClient",
+    "kind": "client"
+   },
+   {
+    "name": "LockerReportRepository",
+    "kind": "repository"
+   },
+   {
+    "name": "LockerOrderRepository",
+    "kind": "repository"
+   },
+   {
+    "name": "StorageHandoverRepository",
+    "kind": "repository"
+   },
+   {
+    "name": "LockerReport",
+    "kind": "entity"
+   },
+   {
+    "name": "LockerOrder",
+    "kind": "entity"
+   },
+   {
+    "name": "StorageHandover",
+    "kind": "entity"
+   }
+  ],
+  "specs": [
+   {
+    "cls": "LockerController",
+    "methods": [
+     [
+      "internalStorageRetrievalTask(request: StorageRetrievalTaskRequest): LockerReportResponse",
+      "Internal: creates the retrieval ticket (idempotent per order)."
+     ],
+     [
+      "maintenanceStorageRetrieved(id: Long, body: StorageRetrievedRequest, userId: Long, roles: String): LockerReportResponse",
+      "Step 1: parcel taken out of the box."
+     ],
+     [
+      "maintenanceStorageDelivered(id: Long, body: StorageRetrievedRequest, userId: Long, roles: String): LockerReportResponse",
+      "Step 2: parcel put into storage at the counter."
+     ],
+     [
+      "maintenanceStorageTransferRequest(id: Long, body: StorageRetrievalTransferRequest, userId: Long): LockerReportResponse",
+      "Technician asks for a transfer."
+     ],
+     [
+      "maintenanceStorageRetrievalCode(id: Long, userId: Long, roles: String): LockerReportResponse",
+      "New OTP when the old one expired."
+     ],
+     [
+      "adminStorageRetrievalAssign(id: Long, body: StorageRetrievalAssignRequest, adminId: Long): LockerReportResponse",
+      "Admin gives the ticket to another technician."
+     ]
+    ]
+   },
+   {
+    "cls": "LockerService",
+    "methods": [
+     [
+      "createStorageRetrievalTask(request: StorageRetrievalTaskRequest): LockerReportResponse",
+      "Returns the open ticket of the order if any; otherwise creates it with the OTP and deadline, assigns the locker technician (or routes it to all locker technicians) and notifies."
+     ],
+     [
+      "completeStorageRetrieval(reportId: Long, userId: Long, request: StorageRetrievedRequest, admin: boolean): LockerReportResponse",
+      "Assigned technician only, ticket IN_PROGRESS, photo required; releases the box, clears the OTP and the transfer request and tells order-service."
+     ],
+     [
+      "completeStorageDelivery(reportId: Long, userId: Long, request: StorageRetrievedRequest, admin: boolean): LockerReportResponse",
+      "Requires step 1 and a photo; closes the ticket (RESOLVED) and tells order-service."
+     ],
+     [
+      "requestStorageRetrievalTransfer(reportId: Long, userId: Long, reason: String): LockerReportResponse",
+      "Only before the parcel is taken out; records the reason and notifies the administrators. The deadline still counts."
+     ],
+     [
+      "assignStorageRetrieval(reportId: Long, technicianId: Long, adminId: Long): LockerReportResponse",
+      "Only before the parcel is taken out and to a locker technician; new deadline and new OTP, notifies both technicians."
+     ],
+     [
+      "renewStorageRetrievalCode(reportId: Long, userId: Long, admin: boolean): LockerReportResponse",
+      "New OTP while the parcel is still in the box; the ticket deadline does not change."
+     ]
+    ]
+   },
+   {
+    "cls": "AdminOrderController",
+    "methods": [
+     [
+      "storageReceived(id: Long, request: StorageReceivedRequest, adminId: Long): OrderResponse",
+      "Admin confirms the parcel is in storage."
+     ],
+     [
+      "storageHandover(id: Long, request: StorageHandoverRequest, adminId: Long): OrderResponse",
+      "Admin hands the parcel over at the counter and closes the order."
+     ]
+    ]
+   },
+   {
+    "cls": "StorageHandoverService",
+    "methods": [
+     [
+      "receive(orderId: Long, request: StorageReceivedRequest, adminId: Long): OrderResponse",
+      "Verifies the optional photo and marks the parcel received."
+     ],
+     [
+      "handOver(orderId: Long, request: StorageHandoverRequest, adminId: Long): OrderResponse",
+      "Order must be EXPIRED and IN_STORAGE; checks the last 4 phone digits of the sender / receiver / delegate (or name, phone and reason for another person), the collected amount when money is due and the photo; checks out the order and saves the handover record."
+     ]
+    ]
+   },
+   {
+    "cls": "OrderService",
+    "methods": [
+     [
+      "markStorageRetrieved(id: Long, notice: StorageRetrievedNotice): OrderResponse",
+      "AWAITING_RETRIEVAL -> IN_TRANSIT, clears the code and the box references, notifies customer and receiver."
+     ],
+     [
+      "markStorageDelivered(id: Long, notice: StorageRetrievedNotice): OrderResponse",
+      "IN_TRANSIT -> DELIVERED (waiting for the admin)."
+     ],
+     [
+      "renewStorageRetrievalCode(id: Long, expiresAt: LocalDateTime): Map<String, Object>",
+      "New OTP only while the parcel is still in the box."
+     ],
+     [
+      "markStorageReceived(id: Long, adminId: Long, photoUrl: String, note: String): OrderResponse",
+      "IN_TRANSIT / DELIVERED -> IN_STORAGE; notifies by app and e-mail with the counter address and the amount due."
+     ],
+     [
+      "checkout(id: Long, staffId: Long, note: String): OrderResponse",
+      "Closes the order (COMPLETED)."
+     ]
+    ]
+   }
+  ],
+  "seqs": [
+   {
+    "title": "Technician Takes an Overdue Parcel to Storage",
+    "image": "seq_storage_1"
+   },
+   {
+    "title": "Transfer Request and Reassignment",
+    "image": "seq_storage_2"
+   },
+   {
+    "title": "Confirm Storage and Hand Over at the Counter",
+    "image": "seq_storage_3"
    }
   ]
  }

@@ -156,72 +156,6 @@
   "findByProviderAndProviderUserId(provider: String, providerUserId: String): Optional<SocialIdentity>"
  ],
  [
-  "kioskqr",
-  "KioskQrLoginController",
-  "create(request: CreateSessionRequest): ApiResponse<SessionCreated>",
-  "create(request: CreateRequest): SessionCreated"
- ],
- [
-  "kioskqr",
-  "KioskQrLoginController",
-  "poll(sessionId: String, pollToken: String): ApiResponse<SessionStatus>",
-  "poll(sessionId: String, pollToken: String): SessionStatus"
- ],
- [
-  "kioskqr",
-  "KioskQrLoginController",
-  "confirm(sessionId: String, request: ConfirmRequest): ApiResponse<ConfirmResult>",
-  "confirm(sessionId: String, userId: Long, request: ConfirmRequest): ConfirmResult"
- ],
- [
-  "kioskqr",
-  "KioskQrLoginController",
-  "cancel(sessionId: String, pollToken: String): ApiResponse<SessionStatus>",
-  "cancel(sessionId: String, pollToken: String): SessionStatus"
- ],
- [
-  "kioskqr",
-  "KioskQrLoginService",
-  "create(lockerId: Long, clientIp: String): SessionCreated",
-  "create(lockerId: Long, clientIp: String): SessionCreated"
- ],
- [
-  "kioskqr",
-  "KioskQrLoginService",
-  "poll(sessionId: String, pollToken: String): SessionStatus",
-  "poll(sessionId: String, pollToken: String): SessionStatus"
- ],
- [
-  "kioskqr",
-  "KioskQrLoginService",
-  "confirm(sessionId: String, userId: Long, code: String): ConfirmResult",
-  "confirm(sessionId: String, userId: Long, confirmCode: String): ConfirmResult"
- ],
- [
-  "kioskqr",
-  "KioskQrLoginService",
-  "cancel(sessionId: String, pollToken: String): SessionStatus",
-  "cancel(sessionId: String, pollToken: String): SessionStatus"
- ],
- [
-  "kioskqr",
-  "KioskQrLoginService",
-  "cleanup(): void",
-  "cleanup(): void"
- ],
- [
-  "kioskqr",
-  "AuthService",
-  "requireActiveAccount(userId: Long): void",
-  "requireActiveAccount(userId: Long): void"
- ],
- [
-  "kioskqr",
-  "AuthService",
-  "issueKioskLogin(userId: Long): KioskLoginGrant",
-  "issueKioskLogin(userId: Long): KioskLoginGrant"
- ],
- [
   "users",
   "UserController",
   "profile(userId: Long): ApiResponse<UserProfileView>",
@@ -345,13 +279,13 @@
   "stores",
   "StoreController",
   "list(): ApiResponse<List<StoreResponse>>",
-  "list(latitude: Double, longitude: Double, radiusKm: Double): List<StoreResponse>"
+  "list(latitude: Double, longitude: Double, radiusKm: Double, userId: Long, roles: String): List<StoreResponse>"
  ],
  [
   "stores",
   "StoreController",
   "nearby(lat: Double, lng: Double, radiusKm: Double): ApiResponse<List<StoreResponse>>",
-  "nearby(latitude: Double, longitude: Double, radiusKm: Double): List<StoreResponse>"
+  "nearby(latitude: Double, longitude: Double, radiusKm: Double, userId: Long, roles: String): List<StoreResponse>"
  ],
  [
   "stores",
@@ -399,7 +333,7 @@
   "stores",
   "StoreService",
   "delete(id: Long): void",
-  "delete(id: Long): void"
+  "delete(id: Long, reason: String, actorUserId: Long): void"
  ],
  [
   "stores",
@@ -459,7 +393,7 @@
   "lockers",
   "LockerController",
   "listLockers(storeId: Long): ApiResponse<List<LockerResponse>>",
-  "listLockers(storeId: Long): List<LockerResponse>"
+  "listLockers(storeId: Long, userId: Long, roles: String): List<LockerResponse>"
  ],
  [
   "lockers",
@@ -807,25 +741,25 @@
   "kiosk",
   "IotController",
   "verifyAccess(request: VerifyAccessRequest): ApiResponse<VerifyPinResponse>",
-  "verifyAccess(request: VerifyPinRequest): VerifyPinResponse"
+  "verifyAccess(request: VerifyPinRequest, callerIp: String): VerifyPinResponse"
  ],
  [
   "kiosk",
   "IotController",
   "unlockWithCode(request: UnlockWithCodeRequest): ApiResponse<Map>",
-  "unlockWithCode(request: UnlockWithCodeRequest): Map<String, Object>"
+  "unlockWithCode(request: UnlockWithCodeRequest, callerIp: String): Map<String, Object>"
  ],
  [
   "kiosk",
   "IotController",
   "confirmDropWithCode(request: UnlockWithCodeRequest): ApiResponse<Map>",
-  "confirmDropWithCode(request: UnlockWithCodeRequest): Map<String, Object>"
+  "confirmDropWithCode(request: UnlockWithCodeRequest, callerIp: String): Map<String, Object>"
  ],
  [
   "kiosk",
   "IotController",
   "endRentalWithCode(request: UnlockWithCodeRequest): ApiResponse<Map>",
-  "endRentalWithCode(request: UnlockWithCodeRequest): Map<String, Object>"
+  "endRentalWithCode(request: UnlockWithCodeRequest, callerIp: String): Map<String, Object>"
  ],
  [
   "kiosk",
@@ -1026,61 +960,43 @@
   "save(entity: LockerOrder): LockerOrder"
  ],
  [
-  "delegate",
-  "OrderController",
-  "delegate(orderId: Long, request: DelegateOrderRequest, userId: Long): ApiResponse<OrderResponse>",
-  "delegate(orderId: Long, request: DelegateOrderRequest, userId: Long): OrderResponse"
- ],
- [
-  "delegate",
+  "pin",
   "OrderController",
   "resetPin(orderId: Long, userId: Long): ApiResponse<OrderResponse>",
   "resetPin(orderId: Long, userId: Long): OrderResponse"
  ],
  [
-  "delegate",
+  "pin",
   "OrderController",
-  "delegatedToMe(userId: Long): ApiResponse<List<OrderResponse>>",
-  "delegatedToMe(userId: Long, activeOnly: boolean, limit: Integer): List<ReceiverOrderResponse>"
+  "sendReceiverEmail(orderId: Long, userId: Long, request: Map): ApiResponse<ReceiverOrderEmailResponse>",
+  "sendReceiverEmail(orderId: Long, userId: Long, request: Map<String, Object>): ReceiverOrderEmailResponse"
  ],
  [
-  "delegate",
-  "OrderService",
-  "delegate(orderId: Long, userId: Long, request: DelegateOrderRequest): OrderResponse",
-  "delegate(id: Long, userId: Long, request: DelegateOrderRequest): OrderResponse"
- ],
- [
-  "delegate",
+  "pin",
   "OrderService",
   "resetPin(orderId: Long, userId: Long): OrderResponse",
   "resetPin(id: Long, userId: Long): OrderResponse"
  ],
  [
-  "delegate",
-  "QrTokenService",
-  "issue(order: LockerOrder): String",
-  "issue(orderId: Long, pinCode: String): String"
+  "pin",
+  "OrderService",
+  "sendReceiverEmail(orderId: Long, userId: Long, email: String): ReceiverOrderEmailResponse",
+  "sendReceiverEmail(id: Long, userId: Long, email: String): ReceiverOrderEmailResponse"
  ],
  [
-  "delegate",
-  "UserClient",
-  "getUserByPhone(phone: String): UserSummary",
-  "getUserByPhone(phone: String): UserSummary"
- ],
- [
-  "delegate",
+  "pin",
   "NotificationClient",
-  "requestNotification(request: NotificationRequest): void",
-  "requestNotification(request: NotificationRequest): void"
+  "notifyGuest(request: GuestNotification.Request): GuestNotification.Result",
+  "notifyGuest(request: GuestNotification.Request): GuestNotification.Result"
  ],
  [
-  "delegate",
+  "pin",
   "LockerOrderRepository",
   "findById(id: Long)",
   "findById(id: Long): Optional<LockerOrder>"
  ],
  [
-  "delegate",
+  "pin",
   "LockerOrderRepository",
   "save(order: LockerOrder)",
   "save(entity: LockerOrder): LockerOrder"
@@ -1101,7 +1017,7 @@
   "feedback",
   "AdminFeedbackController",
   "list(filters): ApiResponse<PageResponse>",
-  "list(page: int, size: int, minRating: Integer, maxRating: Integer, isResolved: Boolean, userId: Long): PageResponse<FeedbackResponse>"
+  "list(page: int, size: int, minRating: Integer, maxRating: Integer, isResolved: Boolean, userId: Long, from: LocalDate, to: LocalDate, orderType: String): PageResponse<FeedbackResponse>"
  ],
  [
   "feedback",
@@ -1940,6 +1856,12 @@
  [
   "ticket",
   "LockerController",
+  "report(id: Long, request: LockerReportRequest, userId: Long, roles: String): ApiResponse<LockerReportResponse>",
+  "report(id: Long, request: LockerReportRequest, userId: Long, roles: String): LockerReportResponse"
+ ],
+ [
+  "ticket",
+  "LockerController",
   "markFaultInternal(id: Long, request: BoxFaultRequest): ApiResponse<CellResponse>",
   "markFaultInternal(id: Long, body: BoxFaultRequest, userId: Long): CellResponse"
  ],
@@ -1947,7 +1869,7 @@
   "ticket",
   "LockerController",
   "maintenanceReports(userId: Long): ApiResponse<List<LockerReportResponse>>",
-  "maintenanceReports(mine: boolean, routed: boolean, all: boolean, userId: Long): List<LockerReportResponse>"
+  "maintenanceReports(mine: boolean, routed: boolean, all: boolean, userId: Long, roles: String): List<LockerReportResponse>"
  ],
  [
   "ticket",
@@ -1978,6 +1900,12 @@
   "OrderService",
   "reportBoxFault(orderId, userId, reason, attachments): OrderResponse",
   "reportBoxFault(id: Long, userId: Long, reason: String, attachments: List<Object>): OrderResponse"
+ ],
+ [
+  "ticket",
+  "LockerService",
+  "report(lockerId: Long, request: LockerReportRequest, headerUserId: Long, rolesHeader: String): LockerReportResponse",
+  "report(lockerId: Long, request: LockerReportRequest, headerUserId: Long, rolesHeader: String): LockerReportResponse"
  ],
  [
   "ticket",
@@ -2054,32 +1982,74 @@
  [
   "inspection",
   "LockerController",
-  "assignTechnicianToSchedule(id: Long, request): ApiResponse",
-  "assignTechnicianToSchedule(id: Long, request: AssignTechnicianScheduleRequest): MaintenanceScheduleResponse"
+  "adminUpdateSchedule(id: Long, request: MaintenanceScheduleRequest): ApiResponse<MaintenanceScheduleResponse>",
+  "adminUpdateSchedule(id: Long, request: MaintenanceScheduleRequest): MaintenanceScheduleResponse"
  ],
  [
   "inspection",
   "LockerController",
-  "maintenanceSchedules(userId: Long): ApiResponse<List>",
-  "maintenanceSchedules(mine: boolean, target: String, userId: Long, roles: String): List<MaintenanceScheduleResponse>"
+  "adminDeleteSchedule(id: Long, reason: String, userId: Long): ApiResponse",
+  "adminDeleteSchedule(id: Long, reason: String, userId: Long): void"
  ],
  [
   "inspection",
   "LockerController",
-  "maintenanceCompleteSchedule(id: Long, request: CompleteScheduleRequest, userId: Long): ApiResponse",
+  "droneStationAllocation(...): ApiResponse<StationDroneAllocationResponse>",
+  "droneStationAllocation(droneUnitId: Long, startDate: LocalDate, endDate: LocalDate, intervalDays: Integer, excludeScheduleId: Long): StationDroneAllocationResponse"
+ ],
+ [
+  "inspection",
+  "LockerController",
+  "assignTechnicianToSchedule(id: Long, request: AssignTechnicianScheduleRequest, actorUserId: Long, roles: String): ApiResponse<MaintenanceScheduleResponse>",
+  "assignTechnicianToSchedule(id: Long, request: AssignTechnicianScheduleRequest, actorUserId: Long, roles: String): MaintenanceScheduleResponse"
+ ],
+ [
+  "inspection",
+  "LockerController",
+  "maintenanceSchedulesPaged(...): ApiResponse<PagedMaintenanceSchedulesResponse>",
+  "maintenanceSchedulesPaged(target: String, status: String, technicianId: Long, lockerId: Long, droneUnitId: Long, search: String, page: int, size: int, roles: String): PagedMaintenanceSchedulesResponse"
+ ],
+ [
+  "inspection",
+  "LockerController",
+  "maintenanceCompleteSchedule(id: Long, body: CompleteScheduleRequest, actorUserId: Long, roles: String): ApiResponse<MaintenanceScheduleResponse>",
   "maintenanceCompleteSchedule(id: Long, body: CompleteScheduleRequest, actorUserId: Long, roles: String): MaintenanceScheduleResponse"
  ],
  [
   "inspection",
   "LockerService",
-  "createSchedule(request): MaintenanceScheduleResponse",
-  "createSchedule(request: MaintenanceScheduleRequest): MaintenanceScheduleResponse"
+  "createSchedule(request: MaintenanceScheduleRequest, actorUserId: Long, rolesHeader: String): MaintenanceScheduleResponse",
+  "createSchedule(request: MaintenanceScheduleRequest, actorUserId: Long, rolesHeader: String): MaintenanceScheduleResponse"
  ],
  [
   "inspection",
   "LockerService",
-  "completeSchedule(id, userId, request): MaintenanceScheduleResponse",
-  "completeSchedule(id: Long, req: CompleteScheduleRequest, actorUserId: Long): MaintenanceScheduleResponse"
+  "updateSchedule(id: Long, request: MaintenanceScheduleRequest): MaintenanceScheduleResponse",
+  "updateSchedule(id: Long, request: MaintenanceScheduleRequest): MaintenanceScheduleResponse"
+ ],
+ [
+  "inspection",
+  "LockerService",
+  "deleteSchedule(id: Long, actorUserId: Long, reason: String): void",
+  "deleteSchedule(id: Long, actorUserId: Long, reason: String): void"
+ ],
+ [
+  "inspection",
+  "LockerService",
+  "assignSubstituteTechnician(id: Long, technicianId: Long, reason: String, actorUserId: Long): MaintenanceScheduleResponse",
+  "assignSubstituteTechnician(id: Long, technicianId: Long, reason: String, actorUserId: Long): MaintenanceScheduleResponse"
+ ],
+ [
+  "inspection",
+  "LockerService",
+  "completeSchedule(id: Long, req: CompleteScheduleRequest, actorUserId: Long, admin: boolean): MaintenanceScheduleResponse",
+  "completeSchedule(id: Long, req: CompleteScheduleRequest, actorUserId: Long, admin: boolean): MaintenanceScheduleResponse"
+ ],
+ [
+  "inspection",
+  "LockerService",
+  "remindDueSchedules(): int",
+  "remindDueSchedules(): int"
  ],
  [
   "inspection",
@@ -2096,26 +2066,38 @@
  [
   "inspection",
   "MaintenanceScheduleRepository",
-  "findByActiveTrueAndLastDueNotifiedAtIsNullAndNextDueAtBefore(t)",
+  "findByActiveTrueAndLastDueNotifiedAtIsNullAndNextDueAtBefore(cutoff: LocalDateTime)",
   "findByActiveTrueAndLastDueNotifiedAtIsNullAndNextDueAtBefore(cutoff: LocalDateTime): List<MaintenanceSchedule>"
  ],
  [
   "inspection",
   "MaintenanceScheduleRepository",
-  "save(s)",
+  "save(s: MaintenanceSchedule)",
   "save(entity: MaintenanceSchedule): MaintenanceSchedule"
  ],
  [
   "inspection",
-  "MaintenanceInspectionLogRepository",
-  "save(log)",
-  "save(entity: MaintenanceInspectionLog): MaintenanceInspectionLog"
+  "MaintenanceScheduleSubstitutionRepository",
+  "findByScheduleIdAndStatusOrderByCreatedAtDesc(scheduleId: Long, status: String)",
+  "findByScheduleIdAndStatusOrderByCreatedAtDesc(scheduleId: Long, status: String): List<MaintenanceScheduleSubstitution>"
+ ],
+ [
+  "inspection",
+  "MaintenanceScheduleSubstitutionRepository",
+  "save(s: MaintenanceScheduleSubstitution)",
+  "save(entity: MaintenanceScheduleSubstitution): MaintenanceScheduleSubstitution"
  ],
  [
   "inspection",
   "MaintenanceInspectionLogRepository",
-  "findByScheduleIdOrderByCreatedAtDesc(id)",
-  "findByScheduleIdOrderByCreatedAtDesc(scheduleId: Long): List<MaintenanceInspectionLog>"
+  "findFirstByScheduleIdOrderByCreatedAtDesc(scheduleId: Long)",
+  "findFirstByScheduleIdOrderByCreatedAtDesc(scheduleId: Long): Optional<MaintenanceInspectionLog>"
+ ],
+ [
+  "inspection",
+  "MaintenanceInspectionLogRepository",
+  "save(log: MaintenanceInspectionLog)",
+  "save(entity: MaintenanceInspectionLog): MaintenanceInspectionLog"
  ],
  [
   "iotctl",
@@ -2250,16 +2232,190 @@
   "save(entity: GatewayDevice): GatewayDevice"
  ],
  [
+  "installation",
+  "LockerInstallationController",
+  "create(lockerId: Long, body: InstallationRequest, userId: Long): ApiResponse<InstallationResponse>",
+  "create(lockerId: Long, body: InstallationRequest, userId: Long): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationController",
+  "approve(id: Long, userId: Long): ApiResponse<InstallationResponse>",
+  "approve(id: Long, userId: Long): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationController",
+  "returnToTechnician(id: Long, body: InstallationReasonRequest, userId: Long): ApiResponse<InstallationResponse>",
+  "returnToTechnician(id: Long, body: InstallationReasonRequest, userId: Long): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationController",
+  "cancel(id: Long, body: InstallationReasonRequest, userId: Long): ApiResponse<InstallationResponse>",
+  "cancel(id: Long, body: InstallationReasonRequest, userId: Long): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationController",
+  "listForTechnician(userId: Long, includeClosed: boolean): ApiResponse<List<InstallationResponse>>",
+  "listForTechnician(userId: Long, includeClosed: boolean): List<InstallationResponse>"
+ ],
+ [
+  "installation",
+  "LockerInstallationController",
+  "start(id: Long, userId: Long, roles: String): ApiResponse<InstallationResponse>",
+  "start(id: Long, userId: Long, roles: String): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationController",
+  "updateCheck(id: Long, item: String, body: InstallationCheckRequest, userId: Long, roles: String): ApiResponse<InstallationResponse>",
+  "updateCheck(id: Long, item: String, body: InstallationCheckRequest, userId: Long, roles: String): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationController",
+  "addPhotos(id: Long, body: InstallationPhotosRequest, userId: Long, roles: String): ApiResponse<InstallationResponse>",
+  "addPhotos(id: Long, body: InstallationPhotosRequest, userId: Long, roles: String): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationController",
+  "submit(id: Long, userId: Long, roles: String): ApiResponse<InstallationResponse>",
+  "submit(id: Long, userId: Long, roles: String): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationService",
+  "create(lockerId: Long, request: InstallationRequest, adminId: Long): InstallationResponse",
+  "create(lockerId: Long, request: InstallationRequest, adminId: Long): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationService",
+  "start(id: Long, actorId: Long, admin: boolean): InstallationResponse",
+  "start(id: Long, actorId: Long, admin: boolean): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationService",
+  "updateCheck(id: Long, itemValue: String, request: InstallationCheckRequest, actorId: Long, admin: boolean): InstallationResponse",
+  "updateCheck(id: Long, itemValue: String, request: InstallationCheckRequest, actorId: Long, admin: boolean): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationService",
+  "addPhotos(id: Long, request: InstallationPhotosRequest, actorId: Long, admin: boolean): InstallationResponse",
+  "addPhotos(id: Long, request: InstallationPhotosRequest, actorId: Long, admin: boolean): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationService",
+  "submit(id: Long, actorId: Long, admin: boolean): InstallationResponse",
+  "submit(id: Long, actorId: Long, admin: boolean): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationService",
+  "approve(id: Long, adminId: Long): InstallationResponse",
+  "approve(id: Long, adminId: Long): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationService",
+  "returnToTechnician(id: Long, reason: String, adminId: Long): InstallationResponse",
+  "returnToTechnician(id: Long, reason: String, adminId: Long): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationService",
+  "cancel(id: Long, reason: String, adminId: Long): InstallationResponse",
+  "cancel(id: Long, reason: String, adminId: Long): InstallationResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationService",
+  "refreshAuto(installation: LockerInstallation): CommissioningStatus",
+  "refreshAuto(installation: LockerInstallation): IotClient.CommissioningStatus"
+ ],
+ [
+  "installation",
+  "CabinetCommissioningService",
+  "status(lockerId: Long, since: LocalDateTime): CommissioningStatusResponse",
+  "status(lockerId: Long, since: LocalDateTime): CommissioningStatusResponse"
+ ],
+ [
+  "installation",
+  "CabinetCommissioningService",
+  "candidates(lockerId: Long, userId: Long, roles: String): List<GatewayDeviceResponse>",
+  "candidates(lockerId: Long, userId: Long, roles: String): List<GatewayDeviceResponse>"
+ ],
+ [
+  "installation",
+  "CabinetCommissioningService",
+  "bind(lockerId: Long, rawMac: String, userId: Long, roles: String): GatewayDeviceResponse",
+  "bind(lockerId: Long, rawMac: String, userId: Long, roles: String): GatewayDeviceResponse"
+ ],
+ [
+  "installation",
+  "IotClient",
+  "commissioning(lockerId: Long, since: String): ApiResponse<CommissioningStatus>",
+  "commissioning(lockerId: Long, since: String): CommissioningStatus"
+ ],
+ [
+  "installation",
+  "LockerService",
+  "applyInstallationStatus(lockerId: Long, status: String): void",
+  "applyInstallationStatus(lockerId: Long, status: String): void"
+ ],
+ [
+  "installation",
+  "LockerService",
+  "assignLockerTechnician(lockerId: Long, technicianId: Long): void",
+  "assignLockerTechnician(lockerId: Long, technicianId: Long): LockerResponse"
+ ],
+ [
+  "installation",
+  "GatewayProvisioningService",
+  "assign(id: Long, request: AssignGatewayRequest): GatewayDeviceResponse",
+  "assign(id: Long, request: AssignGatewayRequest): GatewayDeviceResponse"
+ ],
+ [
+  "installation",
+  "LockerInstallationRepository",
+  "existsByLockerIdAndStatusIn(lockerId, statuses): boolean",
+  "existsByLockerIdAndStatusIn(lockerId: Long, statuses: Collection<InstallationStatus>): boolean"
+ ],
+ [
+  "installation",
+  "LockerInstallationRepository",
+  "findByTechnicianIdAndStatusInOrderByScheduledAtAscIdAsc(technicianId, statuses)",
+  "findByTechnicianIdAndStatusInOrderByScheduledAtAscIdAsc(technicianId: Long, statuses: Collection<InstallationStatus>): List<LockerInstallation>"
+ ],
+ [
+  "installation",
+  "LockerInstallationCheckRepository",
+  "findByInstallationIdOrderByIdAsc(installationId: Long)",
+  "findByInstallationIdOrderByIdAsc(installationId: Long): List<LockerInstallationCheck>"
+ ],
+ [
+  "installation",
+  "LockerInstallationPhotoRepository",
+  "countByInstallationId(installationId: Long): long",
+  "countByInstallationId(installationId: Long): long"
+ ],
+ [
   "notify",
   "NotificationController",
   "getCurrentUser(userId: Long): ApiResponse<List<NotificationResponse>>",
-  "getCurrentUser(userId: Long): List<NotificationResponse>"
+  "getCurrentUser(userId: Long, role: String): List<NotificationResponse>"
  ],
  [
   "notify",
   "NotificationController",
   "unreadCount(userId: Long): ApiResponse<Long>",
-  "unreadCount(userId: Long): Long"
+  "unreadCount(userId: Long, role: String): Long"
  ],
  [
   "notify",
@@ -2373,7 +2529,7 @@
   "assistant",
   "AssistantController",
   "ask(userId: Long, roles: List<String>, request: AskRequest): ApiResponse<AskResponse>",
-  "ask(request: AskRequest, userId: Long, roles: String): AskResponse"
+  "ask(request: AskRequest, userId: Long, accountId: String, roles: String, language: String): AskResponse"
  ],
  [
   "assistant",
@@ -2493,19 +2649,19 @@
   "settings",
   "BusinessSettingsController",
   "list(): ApiResponse<List<SettingView>>",
-  "list(): List<SettingView>"
+  "list(language: String): List<SettingView>"
  ],
  [
   "settings",
   "BusinessSettingsController",
   "update(request: UpdateSettingsRequest, adminId: Long): ApiResponse<List<SettingView>>",
-  "update(request: UpdateSettingsRequest, userId: Long): List<SettingView>"
+  "update(request: UpdateSettingsRequest, userId: Long, language: String): List<SettingView>"
  ],
  [
   "settings",
   "BusinessSettingsController",
   "reset(key: String, adminId: Long): ApiResponse<List<SettingView>>",
-  "reset(key: String, userId: Long): List<SettingView>"
+  "reset(key: String, userId: Long, language: String): List<SettingView>"
  ],
  [
   "settings",
@@ -2791,6 +2947,12 @@
  ],
  [
   "scheduler",
+  "LockerTaskClient",
+  "createStorageRetrievalTask(command: StorageRetrievalTaskCommand)",
+  "createStorageRetrievalTask(command: StorageRetrievalTaskCommand): Map<String, Object>"
+ ],
+ [
+  "scheduler",
   "NotificationClient",
   "requestNotification(request)",
   "requestNotification(request: NotificationRequest): void"
@@ -2806,5 +2968,185 @@
   "LockerOrderRepository",
   "save(o)",
   "save(entity: LockerOrder): LockerOrder"
+ ],
+ [
+  "storage",
+  "LockerController",
+  "internalStorageRetrievalTask(request: StorageRetrievalTaskRequest): ApiResponse<LockerReportResponse>",
+  "internalStorageRetrievalTask(request: StorageRetrievalTaskRequest): LockerReportResponse"
+ ],
+ [
+  "storage",
+  "LockerController",
+  "maintenanceStorageRetrieved(id: Long, body: StorageRetrievedRequest, userId: Long, roles: String): ApiResponse<LockerReportResponse>",
+  "maintenanceStorageRetrieved(id: Long, body: StorageRetrievedRequest, userId: Long, roles: String): LockerReportResponse"
+ ],
+ [
+  "storage",
+  "LockerController",
+  "maintenanceStorageDelivered(id: Long, body: StorageRetrievedRequest, userId: Long, roles: String): ApiResponse<LockerReportResponse>",
+  "maintenanceStorageDelivered(id: Long, body: StorageRetrievedRequest, userId: Long, roles: String): LockerReportResponse"
+ ],
+ [
+  "storage",
+  "LockerController",
+  "maintenanceStorageTransferRequest(id: Long, body: StorageRetrievalTransferRequest, userId: Long): ApiResponse<LockerReportResponse>",
+  "maintenanceStorageTransferRequest(id: Long, body: StorageRetrievalTransferRequest, userId: Long): LockerReportResponse"
+ ],
+ [
+  "storage",
+  "LockerController",
+  "maintenanceStorageRetrievalCode(id: Long, userId: Long, roles: String): ApiResponse<LockerReportResponse>",
+  "maintenanceStorageRetrievalCode(id: Long, userId: Long, roles: String): LockerReportResponse"
+ ],
+ [
+  "storage",
+  "LockerController",
+  "adminStorageRetrievalAssign(id: Long, body: StorageRetrievalAssignRequest, adminId: Long): ApiResponse<LockerReportResponse>",
+  "adminStorageRetrievalAssign(id: Long, body: StorageRetrievalAssignRequest, adminId: Long): LockerReportResponse"
+ ],
+ [
+  "storage",
+  "LockerService",
+  "createStorageRetrievalTask(request: StorageRetrievalTaskRequest): LockerReportResponse",
+  "createStorageRetrievalTask(request: StorageRetrievalTaskRequest): LockerReportResponse"
+ ],
+ [
+  "storage",
+  "LockerService",
+  "completeStorageRetrieval(reportId: Long, userId: Long, request: StorageRetrievedRequest, admin: boolean): LockerReportResponse",
+  "completeStorageRetrieval(reportId: Long, userId: Long, request: StorageRetrievedRequest, admin: boolean): LockerReportResponse"
+ ],
+ [
+  "storage",
+  "LockerService",
+  "completeStorageDelivery(reportId: Long, userId: Long, request: StorageRetrievedRequest, admin: boolean): LockerReportResponse",
+  "completeStorageDelivery(reportId: Long, userId: Long, request: StorageRetrievedRequest, admin: boolean): LockerReportResponse"
+ ],
+ [
+  "storage",
+  "LockerService",
+  "requestStorageRetrievalTransfer(reportId: Long, userId: Long, reason: String): LockerReportResponse",
+  "requestStorageRetrievalTransfer(reportId: Long, userId: Long, reason: String): LockerReportResponse"
+ ],
+ [
+  "storage",
+  "LockerService",
+  "assignStorageRetrieval(reportId: Long, technicianId: Long, adminId: Long): LockerReportResponse",
+  "assignStorageRetrieval(reportId: Long, technicianId: Long, adminId: Long): LockerReportResponse"
+ ],
+ [
+  "storage",
+  "LockerService",
+  "renewStorageRetrievalCode(reportId: Long, userId: Long, admin: boolean): LockerReportResponse",
+  "renewStorageRetrievalCode(reportId: Long, userId: Long, admin: boolean): LockerReportResponse"
+ ],
+ [
+  "storage",
+  "OrderClient",
+  "storageRetrieved(id: Long, notice: StorageRetrievedNotice)",
+  "storageRetrieved(id: Long, notice: StorageRetrievedNotice): Map<String, Object>"
+ ],
+ [
+  "storage",
+  "OrderClient",
+  "storageDelivered(id: Long, notice: StorageRetrievedNotice)",
+  "storageDelivered(id: Long, notice: StorageRetrievedNotice): Map<String, Object>"
+ ],
+ [
+  "storage",
+  "OrderClient",
+  "renewStorageRetrievalCode(id: Long, renewal: StorageRetrievalCodeRenewal)",
+  "renewStorageRetrievalCode(id: Long, renewal: StorageRetrievalCodeRenewal): Map<String, Object>"
+ ],
+ [
+  "storage",
+  "AdminOrderController",
+  "storageReceived(id: Long, request: StorageReceivedRequest, adminId: Long): ApiResponse<OrderResponse>",
+  "storageReceived(id: Long, request: StorageReceivedRequest, adminId: Long): OrderResponse"
+ ],
+ [
+  "storage",
+  "AdminOrderController",
+  "storageHandover(id: Long, request: StorageHandoverRequest, adminId: Long): ApiResponse<OrderResponse>",
+  "storageHandover(id: Long, request: StorageHandoverRequest, adminId: Long): OrderResponse"
+ ],
+ [
+  "storage",
+  "StorageHandoverService",
+  "receive(orderId: Long, request: StorageReceivedRequest, adminId: Long): OrderResponse",
+  "receive(orderId: Long, request: StorageReceivedRequest, adminId: Long): OrderResponse"
+ ],
+ [
+  "storage",
+  "StorageHandoverService",
+  "handOver(orderId: Long, request: StorageHandoverRequest, adminId: Long): OrderResponse",
+  "handOver(orderId: Long, request: StorageHandoverRequest, adminId: Long): OrderResponse"
+ ],
+ [
+  "storage",
+  "OrderService",
+  "markStorageRetrieved(id: Long, notice: StorageRetrievedNotice): OrderResponse",
+  "markStorageRetrieved(id: Long, notice: StorageRetrievedNotice): OrderResponse"
+ ],
+ [
+  "storage",
+  "OrderService",
+  "markStorageDelivered(id: Long, notice: StorageRetrievedNotice): OrderResponse",
+  "markStorageDelivered(id: Long, notice: StorageRetrievedNotice): OrderResponse"
+ ],
+ [
+  "storage",
+  "OrderService",
+  "renewStorageRetrievalCode(id: Long, expiresAt: LocalDateTime): Map",
+  "renewStorageRetrievalCode(id: Long, expiresAt: LocalDateTime): Map<String, Object>"
+ ],
+ [
+  "storage",
+  "OrderService",
+  "markStorageReceived(id: Long, adminId: Long, photoUrl: String, note: String): OrderResponse",
+  "markStorageReceived(id: Long, adminId: Long, photoUrl: String, note: String): OrderResponse"
+ ],
+ [
+  "storage",
+  "OrderService",
+  "checkout(id: Long, staffId: Long, note: String): OrderResponse",
+  "checkout(id: Long, staffId: Long, note: String): OrderResponse"
+ ],
+ [
+  "storage",
+  "LockerTaskClient",
+  "createStorageRetrievalTask(command: StorageRetrievalTaskCommand)",
+  "createStorageRetrievalTask(command: StorageRetrievalTaskCommand): Map<String, Object>"
+ ],
+ [
+  "storage",
+  "LockerReportRepository",
+  "findById(id: Long)",
+  "findById(id: Long): Optional<LockerReport>"
+ ],
+ [
+  "storage",
+  "LockerReportRepository",
+  "save(r: LockerReport)",
+  "save(entity: LockerReport): LockerReport"
+ ],
+ [
+  "storage",
+  "LockerOrderRepository",
+  "findByIdForUpdate(id: Long)",
+  "findByIdForUpdate(id: Long): Optional<LockerOrder>"
+ ],
+ [
+  "storage",
+  "LockerOrderRepository",
+  "save(o: LockerOrder)",
+  "save(entity: LockerOrder): LockerOrder"
+ ],
+ [
+  "storage",
+  "StorageHandoverRepository",
+  "save(h: StorageHandover)",
+  "save(entity: StorageHandover): StorageHandover"
  ]
 ]

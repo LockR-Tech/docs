@@ -85,8 +85,8 @@ def _sync_sig(F, cls, sig):
     raise SystemExit(f"{F['id']} {cls}: no method for {sig}")
 
 
-# features that are no longer part of the system (wallet removed, BLE open test not documented)
-REMOVED = {"wallet", "ble"}
+# features that are no longer part of the system (wallet removed, BLE open test and kiosk QR login not documented)
+REMOVED = {"wallet", "ble", "kioskqr"}
 feat_common.FEATURES[:] = [f for f in feat_common.FEATURES if f["id"] not in REMOVED]
 
 SIG_MAP = []
