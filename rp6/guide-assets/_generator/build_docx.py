@@ -297,6 +297,11 @@ ROC = [
      "with a site photo) and Workflow 4 (the schedule's technician follows the device, admin acknowledgement of "
      "inspections, a substitute technician for an overdue period, directions on the in-app map, drone incident "
      "report by the admin) on production with demo accounts."],
+    ["09/12/2026", "M", "Trần Kim Nhã",
+     "Removed the context, workflow and activity diagrams from the User Manual. Added the process guides (overview), the "
+     "drone return to station (Workflow 1, part G), the close-the-door reminder, the slowed code checking and the refusal "
+     "of sending to oneself (Workflow 2) and the door-left-open ticket (Workflow 3, part G), captured on production with "
+     "demo accounts; Workflow 1 notes the server address lookup of the pickup point."],
 ]
 table(["Date", "A*\nM, D", "In charge", "Change Description"], ROC, [1300, 800, 2300, 4650], center_cols=(0, 1))
 P("*A - Added M - Modified D - Deleted")
@@ -358,7 +363,7 @@ table(["No.", "Deliverable Item", "Description"], DELIV, [700, 2000, 6350], "Del
 
 # ------------------------------------------------------------------------------------------------ II.2
 H(2, "2. Installation Guides")
-P("Lock.R has four installable parts: the back-end on a Linux server, the admin web in the browser, the mobile "
+P("DDSLMS has four installable parts: the back-end on a Linux server, the admin web in the browser, the mobile "
   "app on Android phones, and the locker controller with its kiosk screen on a Raspberry Pi inside each cabinet. "
   "End users only need Section 2.2.1 (mobile app) or 2.2.2 (admin web); the other sections are for developers "
   "and operators who build the system from source.")
@@ -547,13 +552,12 @@ page_break()
 # ------------------------------------------------------------------------------------------------ II.3
 H(2, "3. User Manual")
 H(3, "3.1 Overview")
-P("**Lock.R** is a smart locker system with drone delivery. Customers send parcels to receivers through "
+P("The **Drone Delivery and Smart Locker Management System (DDSLMS)** is a smart locker system with drone delivery. Customers send parcels to receivers through "
   "self-service lockers, rent a box by the hour to keep their belongings, or book a drone that picks a parcel up at "
   "home and flies it to the receiver’s locker. Boxes are opened with a 6-digit PIN on the kiosk screen of the "
   "cabinet, with the “Mở ô” (Open box) button of the app over Bluetooth, or with a QR code. Payment is a VietQR "
   "bank transfer confirmed automatically. Locker and drone technicians keep the cabinets and drones working, and "
   "the administrator manages the whole system on the admin web.")
-figure("rp3/srs-assets/drawio/01-context-diagram.png", "Context diagram of the Lock.R system", "3.1")
 ROLES = [
     ["Customer", "Mobile app, kiosk", "Rent a box, send a parcel, book a drone delivery, pay by VietQR, open boxes, "
      "report a faulty box, request a refund, earn points, ask the AI assistant"],
@@ -569,6 +573,15 @@ ROLES = [
      "heartbeats, verifies Bluetooth open codes"],
 ]
 table(["Role", "Application", "Main functions"], ROLES, [2000, 2200, 4850], "Roles and applications", "3.1")
+P("Every role also has the page **\u201cQuy tr\u00ecnh x\u1eed l\u00fd\u201d (Process guides)**: on the admin web it is a menu "
+  "item (with a \u201cXem quy tr\u00ecnh x\u1eed l\u00fd\u201d button on the maintenance, refunds, flight control and drone incident "
+  "pages), in the app it is under \u201cT\u00e0i kho\u1ea3n\u201d (Account) for customers and under the technician profile. Each "
+  "situation is drawn as a vertical diagram: every step names who acts (you, the system, the admin, a technician, the "
+  "customer) and on which screen, and the lettered decision points list the choices with the recommended one. Tapping a "
+  "step opens that screen or its step-by-step guide; the admin sees the diagrams of every role and can print them on A4.")
+figure(["rp3/srs-assets/admin-web/a12-processes.png"], "Process Guides Page (admin web)", "3.1")
+figure(["rp3/srs-assets/mobile-customer/c30-processes.png", "rp3/srs-assets/mobile-customer/c30b-process-flow.png"],
+       "Process Guides List and Diagram (mobile app)", "3.1")
 P("The user manual follows the four main workflows of the system:")
 
 WFS = []
@@ -633,9 +646,6 @@ for n, wf in enumerate(WFS, 1):
     sub("Actors")
     for a in wf.get("actors", []):
         bullet(a)
-    diagrams = wf.get("diagrams") or ([wf["diagram"]] if wf.get("diagram") else [])
-    for dg in diagrams:
-        figure(dg["path"], dg["caption"], sec, max_h=4.6)
     for part in wf["parts"]:
         sub(part["heading"])
         for k, st in enumerate(part["steps"], 1):

@@ -9,16 +9,7 @@
   "System Scheduler (backend jobs for payment timeout and overdue orders)",
   "Admin (admin web, monitoring)"
  ],
- "diagrams": [
-  {
-   "path": "rp3/srs-assets/drawio/06b-activity-rent-locker.png",
-   "caption": "Activity diagram of renting a locker box"
-  },
-  {
-   "path": "rp3/srs-assets/drawio/06a-activity-send-parcel.png",
-   "caption": "Activity diagram of sending a parcel via locker"
-  }
- ],
+ "diagrams": [],
  "parts": [
   {
    "heading": "A. Rent a box in the mobile app",
@@ -124,6 +115,13 @@
      "caption": "Rental Continues after Reopening (kiosk)"
     },
     {
+     "text": "While the door sensor still reads open, the end screen stops its countdown and shows \"Vui lòng đóng cửa ô #4\" (Please close the door of box 4) with a short beep and \"Đang chờ đóng cửa ô…\" (Waiting for the door to close). Once the door is closed it shows \"Đã đóng cửa ô #4. Cảm ơn bạn!\" and returns to the home screen; if the door stays open longer than the time set by the admin (2 minutes by default), the kiosk says the technician has been told and goes back to the home screen as before.",
+     "images": [
+      "rp3/srs-assets/kiosk/k02j-door-reminder.png"
+     ],
+     "caption": "Close-the-Door Reminder (kiosk)"
+    },
+    {
      "text": "If more time is needed, \"Gia hạn thuê\" (Extend rental) opens a dialog where the customer adds hours with a slider, up to 24 hours per extension; \"Phí thêm\" (Extra fee) shows the price and the note explains that for a paid order the extension is paid right after this step and the deadline moves only once it is paid. \"Gia hạn\" (Extend) opens the VietQR sheet \"Thanh toán chuyển khoản · 2.000đ\" exactly as in part A. When SePay confirms the transfer the order detail shows \"Thời gian ban đầu\" (Initial time), \"Thời gian gia hạn thêm\" (+2 giờ), \"Tổng thời gian thuê\" (Total rental time), the new total and both payments, \"Lần 1 · Thanh toán đơn\" (Payment 1: order) and \"Lần 2 · Thanh toán gia hạn thời gian đơn\" (Payment 2: extension); transaction codes are blurred in the figures.",
      "images": [
       "png/wf2/s19-extend-dialog.png",
@@ -172,6 +170,13 @@
       "png/wf2/s31-send-form-filled.png"
      ],
      "caption": "Send Parcel Form with Storage Time (mobile app)"
+    },
+    {
+     "text": "A send order is always for another person: if the receiver's email or phone belongs to the sender's own account, \"Tạo đơn gửi hàng\" (Create send order) is refused with \"Email / số điện thoại người nhận là tài khoản của chính bạn. Gửi hàng là gửi cho người khác — muốn giữ đồ cho mình, hãy dùng Thuê ô.\" (The receiver is your own account; to keep your own items, rent a box instead) and nothing is reserved.",
+     "images": [
+      "rp3/srs-assets/mobile-customer/c07n-send-to-self.png"
+     ],
+     "caption": "Sending to One's Own Account Is Refused (mobile app)"
     },
     {
      "text": "The order is created and the sender pays on the \"Quét mã VietQR để thanh toán\" screen exactly as in part A; the note under it says that the drop-off code appears automatically after payment.",
@@ -237,12 +242,14 @@
      "caption": "Received Parcel in Incoming Parcels (mobile app)"
     },
     {
-     "text": "If a wrong code is entered, the kiosk shows an error and counts the attempt; after too many wrong attempts (5 by default) the box is locked against code entry for a while (15 minutes by default), and the owner can issue a new PIN in the app.",
-     "images": [],
-     "caption": ""
+     "text": "If a wrong code is entered, the kiosk shows \"Mã không hợp lệ hoặc đã hết hạn\" (Invalid or expired code) and counts the attempt. After 5 wrong codes (by default) the kiosk does not stop accepting codes: for 15 minutes it checks them slowly, one at a time and 20 seconds after each wrong code, and shows \"Nhập sai mã quá 5 lần nên mã đang được kiểm chậm lại. Mã đúng vẫn mở được — vui lòng đợi khoảng N giây rồi nhập lại.\" (Codes are checked slowly; the correct code still opens — please wait about N seconds). The receiver with the correct code only waits and then opens the box.",
+     "images": [
+      "rp3/srs-assets/kiosk/k01d-code-slowed.png"
+     ],
+     "caption": "Slowed Code Checking after Wrong Codes (kiosk)"
     },
     {
-     "text": "If a code has leaked while the order is STORING, the owner taps \"Đổi mã PIN\" and confirms \"Đổi mã\" (Change code) in \"Đổi mã PIN?\": the current PIN stops working at once and a new one is issued. For a send order the receiver needs the new code, so the sender then taps \"Gửi lại thông tin cho người nhận\" to email it again.",
+     "text": "If a code has leaked while the order is STORING, the owner taps \"Đổi mã PIN\" and confirms \"Đổi mã\" (Change code) in \"Đổi mã PIN?\": the current PIN stops working at once and a new one is issued. For a send order the new code is not shown to the sender: the app says that it has been sent to the receiver's email.",
      "images": [
       "png/wf2/s46-change-pin-dialog.png"
      ],

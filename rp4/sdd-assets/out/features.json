@@ -489,7 +489,7 @@
  {
   "id": "send",
   "title": "Send Parcel",
-  "intro": "A customer chooses a locker and a box size, enters the receiver (phone, name, optional email), applies vouchers or loyalty points and creates a SEND order. order-service reserves a box in locker-service, generates the order code and the 6-digit PIN, records the status history and notifies the sender and, when the receiver has an account, the receiver.",
+  "intro": "A customer chooses a locker and a box size, enters the receiver (phone, name, optional email), applies vouchers or loyalty points and creates a SEND order. order-service reserves a box in locker-service, generates the order code and the 6-digit PIN, records the status history and notifies the sender and, when the receiver has an account, the receiver. A send order is always for another person: when the receiver e-mail or phone belongs to the sender account the order is refused (SEND_TO_SELF) and the app suggests renting a box. Once the parcel is in the box (STORING) only the receiver sees the pickup code: the responses to the sender carry no PIN / QR, the sender notification has no code and the sender cannot mark the order picked up; the kiosk completes it for the receiver after the box is opened with the code.",
   "class_image": "cls_send",
   "classes": [
    {
@@ -551,7 +551,11 @@
      ],
      [
       "get(id: Long, userId: Long, roles: String): OrderResponse",
-      "Order detail with PIN / QR for the owner."
+      "Order detail; PIN / QR hidden from the sender of a send order already in the box."
+     ],
+     [
+      "pickedUpAtLocker(id: Long): OrderResponse",
+      "Internal: iot-service completes the order after the box was opened with the code."
      ],
      [
       "myOrders(userId: Long): List<OrderResponse>",
@@ -569,6 +573,14 @@
      [
       "createSend(request: SendOrderRequest, userId: Long): OrderResponse",
       "Finds a free cell when no box is given, creates the order with the SEND base fee and links the receiver account."
+     ],
+     [
+      "assertNotSendingToSelf(receiverUserId: Long, senderId: Long): void",
+      "Refuses SEND_TO_SELF when the receiver account is the sender (also when the receiver e-mail is changed)."
+     ],
+     [
+      "completeAfterLockerPickup(id: Long): OrderResponse",
+      "Completes a send order picked up with the code at the locker without the sender check."
      ],
      [
       "create(request: CreateOrderRequest, serverPrice: BigDecimal): OrderResponse",
@@ -746,7 +758,7 @@
  {
   "id": "kiosk",
   "title": "Drop and Pick Up Parcel at the Kiosk",
-  "intro": "At the locker the sender enters the order PIN / scans the QR to open the reserved box and drop the parcel; the receiver uses the PIN sent by SMS / email to open the box and take it. iot-service validates the code against order-service, enforces the wrong-PIN lockout, sends the open command over MQTT to the Raspberry Pi and waits for the result before updating the order and the box.",
+  "intro": "At the locker the sender enters the order PIN / scans the QR to open the reserved box and drop the parcel; the receiver uses the code received in the app or by e-mail to open the box and take it. iot-service validates the code against order-service, sends the open command over MQTT to the Raspberry Pi and waits for the result before updating the order and the box. After 5 wrong codes the kiosk (by caller address) or the box is locked for 15 minutes, but codes are still checked slowly: one code at a time and 20 seconds after each wrong code, so a correct code still opens the box. A pickup by code completes the order through the internal pickedUp call.",
   "class_image": "cls_kiosk",
   "classes": [
    {
@@ -759,6 +771,10 @@
    },
    {
     "name": "LockerMqttService",
+    "kind": "component"
+   },
+   {
+    "name": "CodeGuessGuard",
     "kind": "component"
    },
    {
@@ -839,6 +855,19 @@
      [
       "messageArrived(topic: String, message: MqttMessage): void",
       "Handles results, heartbeats and door status from the Pi."
+     ]
+    ]
+   },
+   {
+    "cls": "CodeGuessGuard",
+    "methods": [
+     [
+      "start(callerIp: String): Attempt",
+      "Counts wrong codes per caller; past 5 wrong codes the caller is locked and only enters the slowed check."
+     ],
+     [
+      "enterLockedBox(boxId: Long): PausedRetryGate.Pass",
+      "Slowed check of a locked box: one code at a time, 20 s after a wrong code (PausedRetryGate)."
      ]
     ]
    }
@@ -1475,6 +1504,56 @@
   ]
  },
  {
+  "id": "geocode",
+  "title": "Pickup Address Lookup",
+  "intro": "When the customer pins the pickup point of a drone delivery on the map, or types an address, the app asks order-service for the address. order-service calls Photon and then Nominatim (at most one request per second with an identified User-Agent), keeps Vietnamese places only and caches the answers (24 hours for a point, 1 hour for a search). When the server cannot be reached the app calls the services directly; when nothing is found it shows \"Try again\" and lets the customer type the address, and the address of the previous pin is cleared.",
+  "class_image": "cls_geocode",
+  "classes": [
+   {
+    "name": "DroneGeocodingController",
+    "kind": "controller"
+   },
+   {
+    "name": "DroneGeocodingService",
+    "kind": "service"
+   }
+  ],
+  "specs": [
+   {
+    "cls": "DroneGeocodingController",
+    "methods": [
+     [
+      "reverse(lat: double, lng: double): GeoPlaceResponse",
+      "Address of a pinned point."
+     ],
+     [
+      "search(query: String): List<GeoPlaceResponse>",
+      "Address suggestions while typing."
+     ]
+    ]
+   },
+   {
+    "cls": "DroneGeocodingService",
+    "methods": [
+     [
+      "reverse(latitude: Double, longitude: Double): Optional<GeoPlaceResponse>",
+      "Photon first, then Nominatim (at most one request per second, identified User-Agent); cached 24 hours."
+     ],
+     [
+      "search(query: String): List<GeoPlaceResponse>",
+      "Vietnamese places only; cached 1 hour."
+     ]
+    ]
+   }
+  ],
+  "seqs": [
+   {
+    "title": "Look Up the Address of the Pickup Point",
+    "image": "seq_geocode_1"
+   }
+  ]
+ },
+ {
   "id": "dronepickup",
   "title": "Drone Home Pickup",
   "intro": "When a drone order that starts at the customer's address is paid, a pickup is opened and offered to the nearest on-duty drone technician who is not busy. The technician accepts (or declines, then the next one is offered), meets the customer, checks the pickup code and takes a photo; the parcel is then ready to load.",
@@ -1775,6 +1854,118 @@
   ]
  },
  {
+  "id": "dronereturn",
+  "title": "Drone Return to Station",
+  "intro": "When the parcel is in the receiving box, the drone does not become free at once: order-service starts the return leg of the mission (return_status RETURNING, home station = the locker the drone belongs to) and locker-service moves the drone IN_FLIGHT -> RETURNING, so it cannot take a new order. The customer order is not changed. The leg ends when the drone technician who launched the flight presses \"Drone returned to station\" with the battery level (the administrator can confirm instead), when telemetry shows the drone on the ground inside the landing radius of the station, or, for a DEMO order without a Pi, after three simulated stages. The drone then becomes IDLE, or CHARGING when the battery is at or below the pre-flight minimum. A job every 30 seconds repeats a missed IN_FLIGHT -> RETURNING change and, after drone-return-timeout-minutes (30 minutes by default), marks the leg OVERDUE: the drone becomes FAULT with an incident ticket and the technician and the administrators are told; a late confirmation is still recorded.",
+  "class_image": "cls_dronereturn",
+  "classes": [
+   {
+    "name": "OrderController",
+    "kind": "controller"
+   },
+   {
+    "name": "DroneMissionProgressService",
+    "kind": "service"
+   },
+   {
+    "name": "DroneReturnFlightService",
+    "kind": "service"
+   },
+   {
+    "name": "DroneTelemetryService",
+    "kind": "service"
+   },
+   {
+    "name": "LockerDroneClient",
+    "kind": "client"
+   },
+   {
+    "name": "NotificationClient",
+    "kind": "client"
+   },
+   {
+    "name": "DroneMissionRepository",
+    "kind": "repository"
+   },
+   {
+    "name": "DroneMission",
+    "kind": "entity"
+   }
+  ],
+  "specs": [
+   {
+    "cls": "OrderController",
+    "methods": [
+     [
+      "confirmDroneReturnByTechnician(orderId: Long, request: ConfirmDroneReturnRequest, userId: Long): DroneDeliveryOrderResponse",
+      "Drone technician who launched the flight confirms the return with the battery level."
+     ],
+     [
+      "confirmDroneReturnByAdmin(orderId: Long, request: ConfirmDroneReturnRequest, adminId: Long): DroneDeliveryOrderResponse",
+      "Administrator confirms instead when the technician is off shift."
+     ]
+    ]
+   },
+   {
+    "cls": "DroneMissionProgressService",
+    "methods": [
+     [
+      "advance(order: LockerOrder, mission: DroneMission, actorUserId: Long, note: String): void",
+      "Moves the delivery stage; when the parcel reaches the box it issues the pickup code and starts the return leg."
+     ]
+    ]
+   },
+   {
+    "cls": "DroneReturnFlightService",
+    "methods": [
+     [
+      "start(order: LockerOrder, mission: DroneMission): void",
+      "Sets return_status RETURNING, the home station and the start time, asks locker-service for IN_FLIGHT -> RETURNING (a failure is retried by the sweep) and tells the technician."
+     ],
+     [
+      "confirmByTechnician(orderId: Long, userId: Long, batteryPercent: Integer, note: String): void",
+      "Only the technician who launched the flight; battery 0-100 is required."
+     ],
+     [
+      "confirmByAdmin(orderId: Long, adminUserId: Long, batteryPercent: Integer, note: String): void",
+      "Same confirmation by an administrator."
+     ],
+     [
+      "onTelemetry(droneCode: String, frame: DroneTelemetryFrame): void",
+      "STANDARD orders: drone on the ground inside the landing radius of the home station confirms the return automatically."
+     ],
+     [
+      "sweep(): void",
+      "Every 30 s: repeats a missed IN_FLIGHT -> RETURNING, closes the leg when the drone was changed elsewhere, completes DEMO returns and marks overdue legs."
+     ]
+    ]
+   },
+   {
+    "cls": "DroneTelemetryService",
+    "methods": [
+     [
+      "ingest(droneCode: String, frame: DroneTelemetryFrame): void",
+      "Stores the verified frame and passes it to the return leg."
+     ]
+    ]
+   }
+  ],
+  "seqs": [
+   {
+    "title": "Parcel in the Box: Drone Starts Flying Back",
+    "image": "seq_dronereturn_1"
+   },
+   {
+    "title": "Technician Confirms the Drone Is Back",
+    "image": "seq_dronereturn_2"
+   },
+   {
+    "title": "Return Overdue: Drone Marked Faulty",
+    "image": "seq_dronereturn_3"
+   }
+  ]
+ },
+ {
   "id": "droneincident",
   "title": "Drone Parcel Drop Incident",
   "intro": "If a parcel falls during a flight the technician reports a drop incident with location, telemetry and photos. The drone is grounded, incident tickets are created, a return-to-launch is requested, a recovery technician is assigned, and the admin proposes free redelivery or compensation that the customer accepts or disputes.",
@@ -2013,6 +2204,105 @@
    {
     "title": "Technician Claims and Resolves a Ticket",
     "image": "seq_ticket_2"
+   }
+  ]
+ },
+ {
+  "id": "doorleftopen",
+  "title": "Door Left Open Alert and Ticket",
+  "intro": "After a box is opened at the kiosk the completion screen watches the door sensor of that box in the locker layout every 3 seconds: while the door is open the countdown stops and the kiosk asks the customer to close box N with a beep; an empty box whose door is open is shown \"Door open\" and cannot be chosen. iot-service keeps the time the door became OPEN (open_since) and a job every 30 seconds reports each opening that lasts longer than the business setting \"Report a door left open after\" (app.iot.door-left-open-alert-seconds, 120 seconds by default) once. locker-service then opens a DOOR_LEFT_OPEN ticket reported by the system (user 0) for a non-drone box: it is given to the technician of the locker (IN_PROGRESS) or, when the locker has none, left OPEN for every locker technician, and the technicians and all administrators are notified. An empty box becomes PENDING_CHECK so it is not given to a new customer; a box holding a parcel keeps its state and the order goes on. When the box already has an open ticket a line is added to it instead. The technician closes the door, checks the box and completes the ticket without a photo; the door must read closed.",
+  "class_image": "cls_doorleftopen",
+  "classes": [
+   {
+    "name": "DoorLeftOpenAlertJob",
+    "kind": "component"
+   },
+   {
+    "name": "BoxHardwareStatusRepository",
+    "kind": "repository"
+   },
+   {
+    "name": "LockerClient",
+    "kind": "client"
+   },
+   {
+    "name": "LockerController",
+    "kind": "controller"
+   },
+   {
+    "name": "LockerService",
+    "kind": "service"
+   },
+   {
+    "name": "OrderClient",
+    "kind": "client"
+   },
+   {
+    "name": "LockerReportRepository",
+    "kind": "repository"
+   },
+   {
+    "name": "RabbitTemplate",
+    "kind": "external"
+   },
+   {
+    "name": "BoxHardwareStatus",
+    "kind": "entity"
+   },
+   {
+    "name": "LockerReport",
+    "kind": "entity"
+   }
+  ],
+  "specs": [
+   {
+    "cls": "DoorLeftOpenAlertJob",
+    "methods": [
+     [
+      "alertDoorsLeftOpen(): int",
+      "Every 30 s: OPEN doors older than the threshold and not yet reported; claims the alert of this opening, calls locker-service and releases the claim when the call fails."
+     ]
+    ]
+   },
+   {
+    "cls": "LockerController",
+    "methods": [
+     [
+      "doorLeftOpen(id: Long, body: Map<String, Object>): Map<String, Object>",
+      "Internal: a door stayed open longer than the threshold."
+     ],
+     [
+      "maintenanceResolve(id: Long, body: ResolveReportRequest, userId: Long, roles: String): LockerReportResponse",
+      "Technician completes the ticket."
+     ]
+    ]
+   },
+   {
+    "cls": "LockerService",
+    "methods": [
+     [
+      "notifyDoorLeftOpen(boxId: Long, openSeconds: Long): Map<String, Object>",
+      "Skips drone boxes; adds a log line to an open ticket of the box or creates the DOOR_LEFT_OPEN ticket, holds an empty box (PENDING_CHECK) and notifies the technicians, the administrators and the customer holding the box."
+     ],
+     [
+      "resolveReportAndClearFault(reportId: Long, userId: Long, request: ResolveReportRequest, admin: boolean): LockerReportResponse",
+      "For a DOOR_LEFT_OPEN ticket: assigned technician, door must read closed (BOX_DOOR_STILL_OPEN), no photo required; restores the box."
+     ]
+    ]
+   }
+  ],
+  "seqs": [
+   {
+    "title": "Kiosk Reminds the Customer to Close the Door",
+    "image": "seq_doorleftopen_1"
+   },
+   {
+    "title": "Door Left Open: Ticket for the Locker Technician",
+    "image": "seq_doorleftopen_2"
+   },
+   {
+    "title": "Technician Closes the Door and Completes the Ticket",
+    "image": "seq_doorleftopen_3"
    }
   ]
  },

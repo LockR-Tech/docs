@@ -163,7 +163,7 @@ side("Customer", 185, [
     ("Locker Search Criteria", True), ("Lockers &amp; Available Boxes", False),
     ("Send &amp; Rental Order Details", True), ("Drone Delivery Order Details", True), ("VietQR Payment Information", False),
     ("Pickup PIN &amp; QR Code", False), ("Order Status &amp; Drone Position", False), ("Counter Pickup Status &amp; Map", False),
-    ("Pickup Delegation &amp; PIN Change", True),
+    ("Pickup PIN Change", True),
     ("Fault Report", True), ("Refund Request", True), ("Loyalty Points &amp; Vouchers", False), ("Assistant Question", True),
     ("Answer with Citations", False), ("Rating &amp; Complaint", True),
 ], left=True)

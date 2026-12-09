@@ -221,7 +221,8 @@ renterOpensARentalWhileStoring|N|Rental STORING;Caller renter|Open|RENTAL_ACCESS
 expiredRentalKeepsItsBlockReason|A|Rental expired|Open|RENTAL_EXPIRED
 receiverHoldingTheCodePicksUpFromTheReceiveBox|N|Order STORING;Caller receiver|Open (pickup)|PICKUP allowed
 onDelegatedOrderOnlyTheDelegatePicksUp|A|Order delegated;Caller receiver|Open (pickup)|BLE_ORDER_FORBIDDEN
-senderPicksUpOnlyWhenSendingToThemselves|B|Sender = receiver|Open (pickup)|PICKUP allowed
+senderNeverOpensAHandedOverSendOrder|A|Send order STORING;Caller is the sender|Open (pickup)|PICKUP refused
+droneOrderToYourselfIsPickedUpByTheOwner|B|Drone order;Sender = receiver|Open (pickup)|PICKUP allowed
 returnedParcelGoesBackToTheSender|N|Order RETURNED;Caller sender|Open|PICKUP allowed
 droneParcelOpensOnlyOnceInTheCell|B|Drone order READY_FOR_PICKUP|Open twice|Second: BLE_ORDER_NOT_OPENABLE
 finishedOrderIsNotOpenableForParticipantsAndForbiddenForOthers|A|Order COMPLETED|Open|BLE_ORDER_NOT_OPENABLE / FORBIDDEN
@@ -618,5 +619,99 @@ offlineControllerIsNotBound|A|Pi offline|Valid MAC||CONTROLLER_OFFLINE
 technicianOutsideTheLockerScopeCannotBind|A|Technician not in charge of the locker|Valid MAC|No device lookup|CABINET_FORBIDDEN
 candidatesAreOnlineControllersFreeOrAlreadyOnThisLocker|B|Online, offline and assigned Pis|List candidates|Only online free Pis or the Pi of this locker
 statusCarriesControllerHardwareApplyAndTestCommandsSinceTheStart|N|Pi assigned, configuration applied|Status since the start time|Controller, apply status and test commands since start
+"""),
+
+dict(cls="DroneReturnFlightServiceTest", req="Drone Return to Station", target="DroneReturnFlightService",
+     method="start() / confirmByTechnician() / confirmByAdmin() / sweep() / onTelemetry()",
+     desc="Return leg of a drone after the parcel is in the receiving box: confirmation with battery level, overdue and sweep.",
+     pre="Drone order with a mission",
+     tests="""
+parcelInLockerStartsReturnFlightToHomeStationAndTellsTechnician|N|Parcel put into the receiving box|Start return|return_status RETURNING;Drone IN_FLIGHT -> RETURNING;Technician notified
+startStillRecordsReturnWhenLockerServiceIsDown|A|locker-service unavailable|Start return|RETURNING kept on the mission (sweep retries)
+startIsIdempotent|B|Return already started|Start return again|Nothing changed
+technicianConfirmsWithBatteryAndDroneBecomesIdle|N|Mission RETURNING|Launching technician;Battery 80 %|RETURNED;Drone IDLE
+lowBatteryOnReturnSendsDroneToCharging|B|Mission RETURNING|Battery at the minimum|RETURNED;Drone CHARGING
+onlyTheLaunchingTechnicianCanConfirm|A|Mission RETURNING|Other technician||DRONE_MISSION_NOT_ASSIGNED_TO_USER
+batteryIsRequired|A|Mission RETURNING|No battery level||DRONE_RETURN_BATTERY_REQUIRED
+secondConfirmationIsRejected|A|Mission RETURNED|Confirm again||DRONE_RETURN_NOT_PENDING
+adminConfirmsOnBehalfAndTechnicianIsNotified|N|Mission RETURNING|Admin confirms with battery|RETURNED by ADMIN;Technician notified
+confirmationFailsWhenDroneStatusCannotBeUpdated|A|locker-service rejects the status change|Confirm|Return still pending|BusinessException
+confirmationAcceptsDroneAlreadyMovedElsewhere|B|Drone already IDLE|Confirm|RETURNED
+overdueReturnFaultsDroneWithIncidentAndAlerts|N|RETURNING past the deadline|Sweep|OVERDUE;Drone FAULT with ticket;Technician and admins notified
+notOverdueBeforeTimeoutAndNeverWhenTimeoutDisabled|B|Before deadline / timeout 0|Sweep|Still RETURNING
+lateConfirmationAfterOverdueKeepsDroneFaulted|B|Mission OVERDUE|Technician confirms|RETURNED;Drone stays FAULT
+sweepClosesReturnWhenDroneWasMovedElsewhere|N|Drone changed to MAINTENANCE|Sweep|CLOSED
+sweepRetriesMissedSwitchToReturning|N|Drone still IN_FLIGHT|Sweep|Drone RETURNING
+demoOrderWithoutPiReturnsBySimulatorAfterThreeStages|N|DEMO order without telemetry|Sweep after 3 stage delays|RETURNED by SIMULATOR
+telemetryLandingAtStationConfirmsReturn|N|Mission RETURNING|Landed telemetry inside the station radius|RETURNED by TELEMETRY
+telemetryLandingFarFromStationIsIgnored|B|Mission RETURNING|Landed telemetry far from the station|Still RETURNING
+"""),
+dict(cls="DroneGeocodingServiceTest", req="Pickup Address Lookup", target="DroneGeocodingService", method="reverse() / search()",
+     desc="Address of the pinned pickup point and address search through Photon, then Nominatim, with a cache.",
+     pre="Photon and Nominatim mocked",
+     tests="""
+reverseUsesPhotonAndRemembersTheAnswer|N|Point in Vietnam|Reverse twice|Photon address;Second call from cache
+reverseFallsBackToNominatimWhenPhotonFails|A|Photon fails|Reverse|Nominatim address
+reverseIsEmptyWhenBothSourcesFailAndRetriesNextTime|A|Both sources fail|Reverse twice|Empty answer;Not cached
+pointsOutsideVietnamAreIgnored|B|Point outside Vietnam|Reverse|Empty answer
+invalidPointIsRejected|A||Latitude 200||BusinessException
+searchEncodesVietnameseQueryDedupesAndCapsResults|N||Vietnamese query|Encoded query;Duplicates removed;At most N results
+shortQueryDoesNotCallAnyService|B||Query of 1-2 characters|Empty list;No call
+"""),
+dict(cls="LockerServiceDoorLeftOpenTest", req="Door Left Open Ticket", target="LockerService",
+     method="notifyDoorLeftOpen() / resolveReport() / reserveBox()",
+     desc="Ticket and notifications when a box door is left open; completing the ticket; boxes with an open door not reserved.",
+     pre="Locker with boxes",
+     tests="""
+occupiedBoxLeftOpenOpensATicketForTheLockerTechnicianAndTellsAdminAndCustomer|N|Occupied box, locker technician assigned|Door left open|DOOR_LEFT_OPEN ticket IN_PROGRESS;Technician, admins and customer notified
+emptyBoxLeftOpenIsHeldForCheckAndTheTicketWaitsForAnyTechnicianWhenNoneAssigned|N|Empty box, no technician|Door left open|Ticket OPEN;Box PENDING_CHECK
+boxWithAnOpenTicketGetsALogLineInsteadOfASecondTicket|B|Box has an open ticket|Door left open|Log line added;No second ticket
+repeatedCallRightAfterTheTicketWasOpenedIsIgnored|B|Ticket opened seconds ago|Door left open again|Ignored
+boxReturnedByTheOrderWhileADoorTicketIsOpenWaitsForTheTechnician|N|Door ticket open|Order releases the box|Box PENDING_CHECK
+technicianCompletesTheDoorTicketWithoutAPhotoAndTheBoxIsBackInService|N|Door closed|Resolve without photo|Ticket RESOLVED;Box AVAILABLE
+technicianCannotCompleteWhileTheSensorStillSaysTheDoorIsOpenButAdminCan|A|Door sensor OPEN|Technician resolves;Admin resolves|Admin closes the ticket|BOX_DOOR_STILL_OPEN
+droneCellsAreNotReported|B|Drone box|Door left open|Ignored
+boxWithOpenDoorIsNotReserved|A|Free box, door open|Reserve the box||BOX_DOOR_OPEN
+reserveStillWorksWhenDoorStateIsUnknown|B|iot-service unavailable|Reserve|Box reserved
+autoPickSkipsBoxesWithOpenDoor|N|First free box has the door open|Auto pick a box|Next free box chosen
+occupiedBoxLeftOpenTooLongIsAnAnomalyButBrieflyOpenIsNot|B|Occupied boxes open long / briefly|Box anomalies|Only the long one listed
+hardwareStatusFromIotServiceDeserializesWithDoorFields|N||Box status JSON with openSince|openSince and doorAlertSentAt read
+"""),
+dict(cls="DoorLeftOpenAlertJobTest", req="Door Left Open Alert", target="DoorLeftOpenAlertJob", method="alertDoorsLeftOpen()",
+     desc="Every 30 s finds doors open past the admin threshold and asks locker-service once per opening.",
+     pre="Box hardware status stored",
+     tests="""
+reportsDoorOpenPastThresholdOnce|N|Door open past the threshold|Run job twice|locker-service called once
+cutoffUsesAdminThreshold|B|Threshold 300 s|Run job|Cut-off = now - 300 s
+skipsWhenDoorClosedOrAlreadyClaimed|B|Door closed / alert already sent|Run job|No call
+releasesClaimWhenLockerServiceFails|A|locker-service fails|Run job|Claim released for the next run
+openSinceIsSetOnlyOnTransitionAndClearedWhenDoorCloses|N|Door CLOSED -> OPEN -> CLOSED|Door reports|open_since set then cleared
+"""),
+dict(cls="CodeGuessGuardTest", req="Slowed Code Checking", target="CodeGuessGuard", method="start() / secondsLeft()",
+     desc="Guard against guessing pickup codes: after the allowed wrong codes, codes are checked slowly but a correct code still opens.",
+     pre="Lockout 5 codes / 15 min, retry 20 s",
+     tests="""
+locksAtTheConfiguredCountAndOpensAfterTheConfiguredTime|N|5 wrong codes|Wait 15 min|Locked;Unlocked after the time
+rightCodeStillOpensWhileLockedAfterAShortWait|N|Locked|Right code after the wait|Code accepted
+whileLockedGuessingIsSlowedToOneCodePerWait|B|Locked|Code before 20 s||E_IOT_PIN_LOCKED
+whileLockedOnlyOneCodeIsCheckedAtATime|B|Locked|Two codes at once|Second one busy
+wrongCodeWhileLockedExtendsTheLock|A|Locked|Wrong code|Lock restarted
+occasionalMistakesOutsideTheWindowDoNotLock|B|Wrong codes far apart|Wrong code|Not locked
+rightCodeDoesNotResetTheCount|B|4 wrong codes|Right code then wrong code|Locked
+callWithoutAddressIsNotLimited|B|No caller address|Many codes|Not limited
+parallelAttemptsCannotExceedTheAllowedCount|B|Parallel calls|Wrong codes in parallel|Count not exceeded
+"""),
+dict(cls="OrderServiceSendStorageTest", req="Send Order Code Protection", target="OrderService",
+     method="createSend() / status() / completeAfterLockerPickup()",
+     desc="A send order cannot target the sender; after drop-off only the receiver gets the pickup code.",
+     pre="Customer account",
+     tests="""
+sendingToYourOwnAccountIsRejectedBeforeAnythingIsReserved|A|Receiver email = own email|Create send order|No box reserved|SEND_TO_SELF
+receiverPhoneOfYourOwnAccountIsRejectedToo|A|Receiver phone = own phone|Create send order||SEND_TO_SELF
+receiverEmailCannotBeChangedToTheSendersOwnAccount|A|Send order|Change receiver email to own email||SEND_TO_SELF
+senderNoLongerSeesThePickupCodeAfterDropOff|N|Send order STORING|Sender reads the order|No PIN / QR in the answer
+senderCannotCompleteAParcelHandedOverToTheReceiver|A|Send order STORING|Sender marks picked up||BusinessException
+parcelPickedUpAtTheLockerWithTheCodeClosesTheOrderEvenWithoutAReceiverAccount|N|Receiver without account|Picked up at the locker|Order COMPLETED
+reopeningARentalAtTheLockerDoesNotEndTheRental|B|Rental STORING|Box reopened with the code|Rental still STORING
 """),
 ]

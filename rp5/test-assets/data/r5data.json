@@ -54,6 +54,14 @@
     "kind": "M",
     "desc": "Kiosk Pickup: requirement and expected result of TC15-04 updated to F2-G15 (backend #184, 09/12/2026): during the 15-minute stop after 5 wrong codes the kiosk still checks codes, one per 20 seconds after a wrong one, and the correct code opens the box (Nguyễn Quốc Bảo Huy).",
     "ref": "Research Component Report (C5); docs flow-2 F2-G15"
+   },
+   {
+    "date": 46365,
+    "ver": "1.2",
+    "item": "Modules 54-57, Test Statistics",
+    "kind": "A",
+    "desc": "Added modules 54-57 for the flows of 09/12/2026: door left open alert and ticket, drone return to station, send order code protection and slowed code checking, process guides and pickup address lookup; 13 cases run on production with demo accounts on 09/12/2026, 7 not run yet (Pending) (Trần Kim Nhã).",
+    "ref": "Report3_Software Requirement Specification_LockR (3.2.7, 3.3.4, 3.4.1, 3.5.1, 3.6.12)"
    }
   ],
   "roc_unit": [
@@ -88,6 +96,14 @@
     "kind": "M",
     "desc": "Fixed Statistics header wrapping, clarified backend service/module notes and exported full statistics figure with pie charts (Trương Nguyễn Thái Bình).",
     "ref": "Report5_Test Documentation_LockR"
+   },
+   {
+    "date": 46365,
+    "ver": "1.2",
+    "item": "F041-F046, Functions, Statistics",
+    "kind": "A",
+    "desc": "Added F041 DroneReturnFlightService, F042 DroneGeocodingService, F043 LockerService (door left open), F044 DoorLeftOpenAlertJob, F045 CodeGuessGuard and F046 OrderService (send order code protection): results of the JUnit 5 run of 09/12/2026 on the backend main branch (commit 9407b1a), all passed (Trần Kim Nhã).",
+    "ref": "Report4_Software Design Document_LockR (3.14, 3.18, 3.21)"
    }
   ]
  },
@@ -4518,6 +4534,262 @@
      "note": ""
     }
    ]
+  },
+  {
+   "no": 54,
+   "name": "Door Left Open Alert and Ticket",
+   "sheet": "Door Left Open",
+   "req": "A box door left open longer than the configured time makes the kiosk remind the customer, opens a DOOR_LEFT_OPEN ticket for the locker technician and holds an empty box until the technician completes the ticket with the door closed (F3-G26, F3-G27).",
+   "pre": "Production, demo locker HCM-Q1-01 / HCM-Q10-01 with a simulated controller; demo locker technician Minh Khoa Trương; admin web.",
+   "cases": [
+    {
+     "id": "TC54-01",
+     "desc": "Kiosk reminds the customer to close the door",
+     "proc": "1. At the kiosk of HCM-Q10-01 enter the rental code, choose 'Chỉ lấy/cất đồ — tiếp tục thuê'.\n2. Keep the door of box #4 open.",
+     "exp": "The countdown stops, 'Vui lòng đóng cửa ô #4' is shown with 'Đang chờ đóng cửa ô…' (MSG23).",
+     "pre": "Production, demo locker HCM-Q1-01 / HCM-Q10-01 with a simulated controller; demo locker technician Minh Khoa Trương; admin web.",
+     "res": "Passed",
+     "date": 46365,
+     "tester": "nhatkse182290",
+     "note": ""
+    },
+    {
+     "id": "TC54-02",
+     "desc": "Door left open opens a ticket for the locker technician",
+     "proc": "1. Leave the door of empty box #7 of HCM-Q1-01 open for more than 2 minutes.",
+     "exp": "RPT-97 'Cửa ô #7 quên đóng' (DOOR_LEFT_OPEN, reporter: system) is assigned to the locker technician; box #7 becomes PENDING_CHECK; admins are notified.",
+     "pre": "Production, demo locker HCM-Q1-01 / HCM-Q10-01 with a simulated controller; demo locker technician Minh Khoa Trương; admin web.",
+     "res": "Passed",
+     "date": 46365,
+     "tester": "nhatkse182290",
+     "note": ""
+    },
+    {
+     "id": "TC54-03",
+     "desc": "Box with an open ticket gets no second ticket",
+     "proc": "1. Leave the door of box #4 of HCM-Q1-01 (ticket RPT-950001 still open) open for more than 2 minutes.",
+     "exp": "No new ticket; a '[CỬA QUÊN ĐÓNG]' line is added to RPT-950001.",
+     "pre": "Production, demo locker HCM-Q1-01 / HCM-Q10-01 with a simulated controller; demo locker technician Minh Khoa Trương; admin web.",
+     "res": "Passed",
+     "date": 46365,
+     "tester": "nhatkse182290",
+     "note": ""
+    },
+    {
+     "id": "TC54-04",
+     "desc": "Technician cannot complete while the door is open",
+     "proc": "1. App > 'Việc của tôi' > RPT-97 > 'Nghiệm thu & Hoàn tất xử lý'.\n2. Without photos, write the note and tap 'Xác nhận & Hoàn tất sửa chữa'.",
+     "exp": "Photos are marked optional; 'Cửa ô #7 vẫn đang mở theo cảm biến — đóng khít cửa rồi bấm hoàn tất…' (MSG56).",
+     "pre": "Production, demo locker HCM-Q1-01 / HCM-Q10-01 with a simulated controller; demo locker technician Minh Khoa Trương; admin web.",
+     "res": "Passed",
+     "date": 46365,
+     "tester": "nhatkse182290",
+     "note": ""
+    },
+    {
+     "id": "TC54-05",
+     "desc": "Technician completes the ticket after closing the door",
+     "proc": "1. Close the door of box #7.\n2. Tap 'Xác nhận & Hoàn tất sửa chữa' again.",
+     "exp": "'Đã nghiệm thu và hoàn tất sự cố! Ô tủ đã hoạt động lại.'; RPT-97 RESOLVED and box #7 AVAILABLE.",
+     "pre": "Production, demo locker HCM-Q1-01 / HCM-Q10-01 with a simulated controller; demo locker technician Minh Khoa Trương; admin web.",
+     "res": "Passed",
+     "date": 46365,
+     "tester": "nhatkse182290",
+     "note": ""
+    },
+    {
+     "id": "TC54-06",
+     "desc": "Free box with the door open is not offered",
+     "proc": "1. Keep the door of a free box open.\n2. Rent a box at that locker in the app.",
+     "exp": "The box is skipped by the automatic choice; choosing it shows 'Cửa ô #N đang mở, vui lòng chọn ô khác' (MSG55).",
+     "pre": "Production, demo locker HCM-Q1-01 / HCM-Q10-01 with a simulated controller; demo locker technician Minh Khoa Trương; admin web.",
+     "res": "Pending",
+     "date": null,
+     "tester": "",
+     "note": "Not run yet."
+    },
+    {
+     "id": "TC54-07",
+     "desc": "Door left open on the real cabinet CAB-TU01",
+     "proc": "1. Leave a door of CAB-TU01 open for more than 2 minutes.",
+     "exp": "Same reminder and ticket as on the demo locker, read from the real door sensor.",
+     "pre": "Production, demo locker HCM-Q1-01 / HCM-Q10-01 with a simulated controller; demo locker technician Minh Khoa Trương; admin web.",
+     "res": "Pending",
+     "date": null,
+     "tester": "",
+     "note": "Not run yet: most door sensors of CAB-TU01 are not read by the Pi."
+    }
+   ]
+  },
+  {
+   "no": 55,
+   "name": "Drone Return to Station",
+   "sheet": "Drone Return",
+   "req": "When the parcel is in the receiving box the drone flies back to its home station and takes no new order until its return is confirmed by the technician who launched it (with the battery level), the admin, telemetry or the DEMO simulator; a drone not back in time becomes FAULT with a ticket (F1-G19).",
+   "pre": "Production; demo drone technician Hoàng Long Nguyễn; drone LR-DRN-05 flying back to HCM-TD-01 (return leg set up on demo order ORD-20261008-RJDRVO); admin web.",
+   "cases": [
+    {
+     "id": "TC55-01",
+     "desc": "Return flight shown to the technician",
+     "proc": "1. App > 'Điều phối' > 'Đã giao · chờ khách nhận'.",
+     "exp": "The card shows 'Drone đang bay về Tủ FPT Software F-Town 3 · hạn …' and the 'Drone đã về trạm' button.",
+     "pre": "Production; demo drone technician Hoàng Long Nguyễn; drone LR-DRN-05 flying back to HCM-TD-01 (return leg set up on demo order ORD-20261008-RJDRVO); admin web.",
+     "res": "Passed",
+     "date": 46365,
+     "tester": "nhatkse182290",
+     "note": ""
+    },
+    {
+     "id": "TC55-02",
+     "desc": "Return flight shown to the admin",
+     "proc": "1. Admin web > 'Hành trình drone' > order detail.",
+     "exp": "Panel 'Drone bay về trạm' with station, start time, deadline, battery field and 'Xác nhận drone đã về trạm'.",
+     "pre": "Production; demo drone technician Hoàng Long Nguyễn; drone LR-DRN-05 flying back to HCM-TD-01 (return leg set up on demo order ORD-20261008-RJDRVO); admin web.",
+     "res": "Passed",
+     "date": 46365,
+     "tester": "nhatkse182290",
+     "note": ""
+    },
+    {
+     "id": "TC55-03",
+     "desc": "Technician confirms the drone is back",
+     "proc": "1. Tap 'Drone đã về trạm', enter battery 78 and a note, tap 'Drone đã về trạm'.",
+     "exp": "'Đã ghi nhận drone về trạm' (MSG57); the return is RETURNED by TECHNICIAN with 78 %; LR-DRN-05 becomes IDLE.",
+     "pre": "Production; demo drone technician Hoàng Long Nguyễn; drone LR-DRN-05 flying back to HCM-TD-01 (return leg set up on demo order ORD-20261008-RJDRVO); admin web.",
+     "res": "Passed",
+     "date": 46365,
+     "tester": "nhatkse182290",
+     "note": ""
+    },
+    {
+     "id": "TC55-04",
+     "desc": "Admin confirms on behalf of the technician",
+     "proc": "1. Admin web > order detail > enter battery > 'Xác nhận drone đã về trạm'.",
+     "exp": "Return recorded with source ADMIN; the technician is notified.",
+     "pre": "Production; demo drone technician Hoàng Long Nguyễn; drone LR-DRN-05 flying back to HCM-TD-01 (return leg set up on demo order ORD-20261008-RJDRVO); admin web.",
+     "res": "Pending",
+     "date": null,
+     "tester": "",
+     "note": "Not run yet."
+    },
+    {
+     "id": "TC55-05",
+     "desc": "Drone not back within the deadline",
+     "proc": "1. Leave a return flight unconfirmed for 30 minutes.",
+     "exp": "The drone becomes FAULT with an incident ticket; technician and admins are notified.",
+     "pre": "Production; demo drone technician Hoàng Long Nguyễn; drone LR-DRN-05 flying back to HCM-TD-01 (return leg set up on demo order ORD-20261008-RJDRVO); admin web.",
+     "res": "Pending",
+     "date": null,
+     "tester": "",
+     "note": "Not run yet."
+    },
+    {
+     "id": "TC55-06",
+     "desc": "Return after a real flight",
+     "proc": "1. Deliver a STANDARD order with the real drone and land it at the station.",
+     "exp": "Telemetry landing inside the station radius confirms the return.",
+     "pre": "Production; demo drone technician Hoàng Long Nguyễn; drone LR-DRN-05 flying back to HCM-TD-01 (return leg set up on demo order ORD-20261008-RJDRVO); admin web.",
+     "res": "Pending",
+     "date": null,
+     "tester": "",
+     "note": "Not run yet: real drone flight not tested end-to-end."
+    }
+   ]
+  },
+  {
+   "no": 56,
+   "name": "Send Order Code Protection and Slowed Code Checking",
+   "sheet": "Code Protection",
+   "req": "A send order cannot be addressed to the sender's own account and, after drop-off, only the receiver gets the pickup code (F2-G14); after 5 wrong codes the kiosk checks codes slowly but a correct code still opens (F2-G15).",
+   "pre": "Production; demo customer Thùy Dương Nguyễn; kiosk of demo locker HCM-Q10-01 run locally against production.",
+   "cases": [
+    {
+     "id": "TC56-01",
+     "desc": "Send a parcel to one's own account",
+     "proc": "1. App > 'Gửi hàng qua tủ', receiver email = own email, tap 'Tạo đơn gửi hàng'.",
+     "exp": "'Email / số điện thoại người nhận là tài khoản của chính bạn…' (MSG53); no order is created.",
+     "pre": "Production; demo customer Thùy Dương Nguyễn; kiosk of demo locker HCM-Q10-01 run locally against production.",
+     "res": "Passed",
+     "date": 46365,
+     "tester": "nhatkse182290",
+     "note": ""
+    },
+    {
+     "id": "TC56-02",
+     "desc": "Sender no longer sees the pickup code",
+     "proc": "1. Drop a send order.\n2. Sender opens the order detail and 'Đổi mã PIN'.",
+     "exp": "No PIN / QR and no open buttons; 'Đổi mã PIN' says the new code was sent to the receiver's email.",
+     "pre": "Production; demo customer Thùy Dương Nguyễn; kiosk of demo locker HCM-Q10-01 run locally against production.",
+     "res": "Pending",
+     "date": null,
+     "tester": "",
+     "note": "Not run yet."
+    },
+    {
+     "id": "TC56-03",
+     "desc": "Five wrong codes slow down checking",
+     "proc": "1. At the kiosk enter 6 wrong codes in a row.",
+     "exp": "'Nhập sai mã quá 5 lần nên mã đang được kiểm chậm lại. Mã đúng vẫn mở được — vui lòng đợi khoảng 20 giây rồi nhập lại.' (MSG21).",
+     "pre": "Production; demo customer Thùy Dương Nguyễn; kiosk of demo locker HCM-Q10-01 run locally against production.",
+     "res": "Passed",
+     "date": 46365,
+     "tester": "nhatkse182290",
+     "note": ""
+    },
+    {
+     "id": "TC56-04",
+     "desc": "Correct code still opens while slowed",
+     "proc": "1. Wait 20 seconds, enter the correct rental code.",
+     "exp": "Box #4 opens and the rental can be ended.",
+     "pre": "Production; demo customer Thùy Dương Nguyễn; kiosk of demo locker HCM-Q10-01 run locally against production.",
+     "res": "Passed",
+     "date": 46365,
+     "tester": "nhatkse182290",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "no": 57,
+   "name": "Process Guides and Pickup Address Lookup",
+   "sheet": "Process Guides",
+   "req": "Each role reads step-by-step process diagrams (admin web 'Quy trình xử lý', app 'Quy trình xử lý') (F3-G24); the pickup point address is looked up through the server (F1-G20).",
+   "pre": "Production; admin account; demo customer.",
+   "cases": [
+    {
+     "id": "TC57-01",
+     "desc": "Admin process guides",
+     "proc": "1. Admin web > 'Quy trình xử lý', choose a role and a situation.",
+     "exp": "Role tabs (Admin 11, KTV tủ 8, KTV drone 8, Khách 8), search and the vertical diagram with steps and decision points.",
+     "pre": "Production; admin account; demo customer.",
+     "res": "Passed",
+     "date": 46365,
+     "tester": "nhatkse182290",
+     "note": ""
+    },
+    {
+     "id": "TC57-02",
+     "desc": "Customer process guides",
+     "proc": "1. App > 'Tài khoản' > 'Quy trình xử lý' > 'Nhập sai mã nhiều lần bị tạm khoá'.",
+     "exp": "Only customer situations are listed; the diagram shows who acts, on which screen and the decision point.",
+     "pre": "Production; admin account; demo customer.",
+     "res": "Passed",
+     "date": 46365,
+     "tester": "nhatkse182290",
+     "note": ""
+    },
+    {
+     "id": "TC57-03",
+     "desc": "Address of the pinned pickup point",
+     "proc": "1. 'Gửi hàng bằng drone' > 'Chọn điểm lấy hàng', pin a point.",
+     "exp": "The address is filled from the server; when the lookup fails the field shows 'Thử lại'.",
+     "pre": "Production; admin account; demo customer.",
+     "res": "Pending",
+     "date": null,
+     "tester": "",
+     "note": "Not run yet."
+    }
+   ]
   }
  ],
  "funcs": [
@@ -6047,7 +6319,7 @@
    "method": "confirm() / markDropOpened()",
    "desc": "Sender opens the box, drops the parcel and confirms; PIN swapped to pickup PIN.",
    "pre": "SEND order exists",
-   "loc": 2918,
+   "loc": 3255,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -6199,7 +6471,7 @@
    "method": "createRental() / extendRental() / reorder()",
    "desc": "Create, confirm, extend and reorder hourly rentals with correct pricing.",
    "pre": "Customer signed in",
-   "loc": 2918,
+   "loc": 3255,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -6436,7 +6708,7 @@
    "method": "extendSend() / applyPaidSendExtension()",
    "desc": "Storage time of a SEND order: included 48 h, paid extension up to the maximum.",
    "pre": "SEND order exists",
-   "loc": 2918,
+   "loc": 3255,
    "creator": "binhtntse182370",
    "tests": [
     {
@@ -6586,7 +6858,7 @@
    "method": "directHandover()",
    "desc": "Hand over a parcel with the pickup code and publish completion once.",
    "pre": "Order STORING",
-   "loc": 2918,
+   "loc": 3255,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -7399,10 +7671,29 @@
      "res": "P"
     },
     {
-     "name": "senderPicksUpOnlyWhenSendingToThemselves",
+     "name": "senderNeverOpensAHandedOverSendOrder",
+     "type": "A",
+     "pre": [
+      "Order in a box",
+      "Send order STORING",
+      "Caller is the sender"
+     ],
+     "inp": [
+      "Open (pickup)"
+     ],
+     "ret": [
+      "PICKUP refused"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "droneOrderToYourselfIsPickedUpByTheOwner",
      "type": "B",
      "pre": [
       "Order in a box",
+      "Drone order",
       "Sender = receiver"
      ],
      "inp": [
@@ -7512,7 +7803,7 @@
    "method": "handOver()",
    "desc": "Admin hands an EXPIRED order kept in storage to the sender, receiver or another person with verification.",
    "pre": "Order kept in storage",
-   "loc": 181,
+   "loc": 195,
    "creator": "binhtntse182370",
    "tests": [
     {
@@ -7883,7 +8174,7 @@
    "method": "checkout() / refund()",
    "desc": "Create payments for orders with the enabled methods and refund paid orders.",
    "pre": "Customer signed in",
-   "loc": 1045,
+   "loc": 1073,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -8165,7 +8456,7 @@
    "method": "handleSepayWebhook() / adminApproveRefund() / simulateTransfer()",
    "desc": "Money rules: SePay webhook, refunds, compensation and payment simulation.",
    "pre": "Pending payment exists",
-   "loc": 1045,
+   "loc": 1073,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -9078,7 +9369,7 @@
    "method": "consumeDomainEvent() / markRead() / broadcast()",
    "desc": "Create, push and relay notifications; owner-only read / delete.",
    "pre": "Notification service running",
-   "loc": 485,
+   "loc": 486,
    "creator": "binhtntse182370",
    "tests": [
     {
@@ -9573,7 +9864,7 @@
    "method": "extendSlaAsTechnician() / releaseReport()",
    "desc": "Ticket SLA extension (max 2 x 24 h with reason) and returning a ticket to the queue.",
    "pre": "Ticket IN_PROGRESS",
-   "loc": 6250,
+   "loc": 7227,
    "creator": "nhatkse182290",
    "tests": [
     {
@@ -9823,7 +10114,7 @@
    "method": "completeSchedule()",
    "desc": "Periodic inspection checklist: pass advances the due date, fail opens a ticket.",
    "pre": "Inspection schedule exists",
-   "loc": 6250,
+   "loc": 7227,
    "creator": "nhatkse182290",
    "tests": [
     {
@@ -10061,7 +10352,7 @@
    "method": "createBox() / createBoxesBatch() / deleteBox()",
    "desc": "Admin creates and deletes boxes one by one or in batch.",
    "pre": "Locker exists",
-   "loc": 6250,
+   "loc": 7227,
    "creator": "viltyse182544",
    "tests": [
     {
@@ -10444,7 +10735,7 @@
    "method": "unlockWithCode() / confirmDropWithCode() / endRentalWithCode()",
    "desc": "Kiosk PIN / QR code: open the box, confirm drop, end rental and lock after wrong codes.",
    "pre": "Locker online",
-   "loc": 721,
+   "loc": 741,
    "creator": "huynqbse180211",
    "tests": [
     {
@@ -12858,6 +13149,1132 @@
      ],
      "ret": [
       "Controller, apply status and test commands since start"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    }
+   ]
+  },
+  {
+   "code": "F041",
+   "sheet": "F041 DroneReturnFlightService",
+   "req": "Drone Return to Station",
+   "cls": "DroneReturnFlightService",
+   "testcls": "DroneReturnFlightServiceTest",
+   "method": "start() / confirmByTechnician() / confirmByAdmin() / sweep() / onTelemetry()",
+   "desc": "Return leg of a drone after the parcel is in the receiving box: confirmation with battery level, overdue and sweep.",
+   "pre": "Drone order with a mission",
+   "loc": 401,
+   "creator": "viltyse182544",
+   "tests": [
+    {
+     "name": "parcelInLockerStartsReturnFlightToHomeStationAndTellsTechnician",
+     "type": "N",
+     "pre": [
+      "Drone order with a mission",
+      "Parcel put into the receiving box"
+     ],
+     "inp": [
+      "Start return"
+     ],
+     "ret": [
+      "return_status RETURNING",
+      "Drone IN_FLIGHT -> RETURNING",
+      "Technician notified"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "startStillRecordsReturnWhenLockerServiceIsDown",
+     "type": "A",
+     "pre": [
+      "Drone order with a mission",
+      "locker-service unavailable"
+     ],
+     "inp": [
+      "Start return"
+     ],
+     "ret": [
+      "RETURNING kept on the mission (sweep retries)"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "startIsIdempotent",
+     "type": "B",
+     "pre": [
+      "Drone order with a mission",
+      "Return already started"
+     ],
+     "inp": [
+      "Start return again"
+     ],
+     "ret": [
+      "Nothing changed"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "technicianConfirmsWithBatteryAndDroneBecomesIdle",
+     "type": "N",
+     "pre": [
+      "Drone order with a mission",
+      "Mission RETURNING"
+     ],
+     "inp": [
+      "Launching technician",
+      "Battery 80 %"
+     ],
+     "ret": [
+      "RETURNED",
+      "Drone IDLE"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "lowBatteryOnReturnSendsDroneToCharging",
+     "type": "B",
+     "pre": [
+      "Drone order with a mission",
+      "Mission RETURNING"
+     ],
+     "inp": [
+      "Battery at the minimum"
+     ],
+     "ret": [
+      "RETURNED",
+      "Drone CHARGING"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "onlyTheLaunchingTechnicianCanConfirm",
+     "type": "A",
+     "pre": [
+      "Drone order with a mission",
+      "Mission RETURNING"
+     ],
+     "inp": [
+      "Other technician"
+     ],
+     "ret": [],
+     "exc": [
+      "DRONE_MISSION_NOT_ASSIGNED_TO_USER"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "batteryIsRequired",
+     "type": "A",
+     "pre": [
+      "Drone order with a mission",
+      "Mission RETURNING"
+     ],
+     "inp": [
+      "No battery level"
+     ],
+     "ret": [],
+     "exc": [
+      "DRONE_RETURN_BATTERY_REQUIRED"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "secondConfirmationIsRejected",
+     "type": "A",
+     "pre": [
+      "Drone order with a mission",
+      "Mission RETURNED"
+     ],
+     "inp": [
+      "Confirm again"
+     ],
+     "ret": [],
+     "exc": [
+      "DRONE_RETURN_NOT_PENDING"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "adminConfirmsOnBehalfAndTechnicianIsNotified",
+     "type": "N",
+     "pre": [
+      "Drone order with a mission",
+      "Mission RETURNING"
+     ],
+     "inp": [
+      "Admin confirms with battery"
+     ],
+     "ret": [
+      "RETURNED by ADMIN",
+      "Technician notified"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "confirmationFailsWhenDroneStatusCannotBeUpdated",
+     "type": "A",
+     "pre": [
+      "Drone order with a mission",
+      "locker-service rejects the status change"
+     ],
+     "inp": [
+      "Confirm"
+     ],
+     "ret": [
+      "Return still pending"
+     ],
+     "exc": [
+      "BusinessException"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "confirmationAcceptsDroneAlreadyMovedElsewhere",
+     "type": "B",
+     "pre": [
+      "Drone order with a mission",
+      "Drone already IDLE"
+     ],
+     "inp": [
+      "Confirm"
+     ],
+     "ret": [
+      "RETURNED"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "overdueReturnFaultsDroneWithIncidentAndAlerts",
+     "type": "N",
+     "pre": [
+      "Drone order with a mission",
+      "RETURNING past the deadline"
+     ],
+     "inp": [
+      "Sweep"
+     ],
+     "ret": [
+      "OVERDUE",
+      "Drone FAULT with ticket",
+      "Technician and admins notified"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "notOverdueBeforeTimeoutAndNeverWhenTimeoutDisabled",
+     "type": "B",
+     "pre": [
+      "Drone order with a mission",
+      "Before deadline / timeout 0"
+     ],
+     "inp": [
+      "Sweep"
+     ],
+     "ret": [
+      "Still RETURNING"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "lateConfirmationAfterOverdueKeepsDroneFaulted",
+     "type": "B",
+     "pre": [
+      "Drone order with a mission",
+      "Mission OVERDUE"
+     ],
+     "inp": [
+      "Technician confirms"
+     ],
+     "ret": [
+      "RETURNED",
+      "Drone stays FAULT"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "sweepClosesReturnWhenDroneWasMovedElsewhere",
+     "type": "N",
+     "pre": [
+      "Drone order with a mission",
+      "Drone changed to MAINTENANCE"
+     ],
+     "inp": [
+      "Sweep"
+     ],
+     "ret": [
+      "CLOSED"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "sweepRetriesMissedSwitchToReturning",
+     "type": "N",
+     "pre": [
+      "Drone order with a mission",
+      "Drone still IN_FLIGHT"
+     ],
+     "inp": [
+      "Sweep"
+     ],
+     "ret": [
+      "Drone RETURNING"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "demoOrderWithoutPiReturnsBySimulatorAfterThreeStages",
+     "type": "N",
+     "pre": [
+      "Drone order with a mission",
+      "DEMO order without telemetry"
+     ],
+     "inp": [
+      "Sweep after 3 stage delays"
+     ],
+     "ret": [
+      "RETURNED by SIMULATOR"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "telemetryLandingAtStationConfirmsReturn",
+     "type": "N",
+     "pre": [
+      "Drone order with a mission",
+      "Mission RETURNING"
+     ],
+     "inp": [
+      "Landed telemetry inside the station radius"
+     ],
+     "ret": [
+      "RETURNED by TELEMETRY"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "telemetryLandingFarFromStationIsIgnored",
+     "type": "B",
+     "pre": [
+      "Drone order with a mission",
+      "Mission RETURNING"
+     ],
+     "inp": [
+      "Landed telemetry far from the station"
+     ],
+     "ret": [
+      "Still RETURNING"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    }
+   ]
+  },
+  {
+   "code": "F042",
+   "sheet": "F042 DroneGeocodingService",
+   "req": "Pickup Address Lookup",
+   "cls": "DroneGeocodingService",
+   "testcls": "DroneGeocodingServiceTest",
+   "method": "reverse() / search()",
+   "desc": "Address of the pinned pickup point and address search through Photon, then Nominatim, with a cache.",
+   "pre": "Photon and Nominatim mocked",
+   "loc": 288,
+   "creator": "viltyse182544",
+   "tests": [
+    {
+     "name": "reverseUsesPhotonAndRemembersTheAnswer",
+     "type": "N",
+     "pre": [
+      "Photon and Nominatim mocked",
+      "Point in Vietnam"
+     ],
+     "inp": [
+      "Reverse twice"
+     ],
+     "ret": [
+      "Photon address",
+      "Second call from cache"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "reverseFallsBackToNominatimWhenPhotonFails",
+     "type": "A",
+     "pre": [
+      "Photon and Nominatim mocked",
+      "Photon fails"
+     ],
+     "inp": [
+      "Reverse"
+     ],
+     "ret": [
+      "Nominatim address"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "reverseIsEmptyWhenBothSourcesFailAndRetriesNextTime",
+     "type": "A",
+     "pre": [
+      "Photon and Nominatim mocked",
+      "Both sources fail"
+     ],
+     "inp": [
+      "Reverse twice"
+     ],
+     "ret": [
+      "Empty answer",
+      "Not cached"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "pointsOutsideVietnamAreIgnored",
+     "type": "B",
+     "pre": [
+      "Photon and Nominatim mocked",
+      "Point outside Vietnam"
+     ],
+     "inp": [
+      "Reverse"
+     ],
+     "ret": [
+      "Empty answer"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "invalidPointIsRejected",
+     "type": "A",
+     "pre": [
+      "Photon and Nominatim mocked"
+     ],
+     "inp": [
+      "Latitude 200"
+     ],
+     "ret": [],
+     "exc": [
+      "BusinessException"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "searchEncodesVietnameseQueryDedupesAndCapsResults",
+     "type": "N",
+     "pre": [
+      "Photon and Nominatim mocked"
+     ],
+     "inp": [
+      "Vietnamese query"
+     ],
+     "ret": [
+      "Encoded query",
+      "Duplicates removed",
+      "At most N results"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "shortQueryDoesNotCallAnyService",
+     "type": "B",
+     "pre": [
+      "Photon and Nominatim mocked"
+     ],
+     "inp": [
+      "Query of 1-2 characters"
+     ],
+     "ret": [
+      "Empty list",
+      "No call"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    }
+   ]
+  },
+  {
+   "code": "F043",
+   "sheet": "F043 LockerService",
+   "req": "Door Left Open Ticket",
+   "cls": "LockerService",
+   "testcls": "LockerServiceDoorLeftOpenTest",
+   "method": "notifyDoorLeftOpen() / resolveReport() / reserveBox()",
+   "desc": "Ticket and notifications when a box door is left open; completing the ticket; boxes with an open door not reserved.",
+   "pre": "Locker with boxes",
+   "loc": 7227,
+   "creator": "huynqbse180211",
+   "tests": [
+    {
+     "name": "occupiedBoxLeftOpenOpensATicketForTheLockerTechnicianAndTellsAdminAndCustomer",
+     "type": "N",
+     "pre": [
+      "Locker with boxes",
+      "Occupied box, locker technician assigned"
+     ],
+     "inp": [
+      "Door left open"
+     ],
+     "ret": [
+      "DOOR_LEFT_OPEN ticket IN_PROGRESS",
+      "Technician, admins and customer notified"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "emptyBoxLeftOpenIsHeldForCheckAndTheTicketWaitsForAnyTechnicianWhenNoneAssigned",
+     "type": "N",
+     "pre": [
+      "Locker with boxes",
+      "Empty box, no technician"
+     ],
+     "inp": [
+      "Door left open"
+     ],
+     "ret": [
+      "Ticket OPEN",
+      "Box PENDING_CHECK"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "boxWithAnOpenTicketGetsALogLineInsteadOfASecondTicket",
+     "type": "B",
+     "pre": [
+      "Locker with boxes",
+      "Box has an open ticket"
+     ],
+     "inp": [
+      "Door left open"
+     ],
+     "ret": [
+      "Log line added",
+      "No second ticket"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "repeatedCallRightAfterTheTicketWasOpenedIsIgnored",
+     "type": "B",
+     "pre": [
+      "Locker with boxes",
+      "Ticket opened seconds ago"
+     ],
+     "inp": [
+      "Door left open again"
+     ],
+     "ret": [
+      "Ignored"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "boxReturnedByTheOrderWhileADoorTicketIsOpenWaitsForTheTechnician",
+     "type": "N",
+     "pre": [
+      "Locker with boxes",
+      "Door ticket open"
+     ],
+     "inp": [
+      "Order releases the box"
+     ],
+     "ret": [
+      "Box PENDING_CHECK"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "technicianCompletesTheDoorTicketWithoutAPhotoAndTheBoxIsBackInService",
+     "type": "N",
+     "pre": [
+      "Locker with boxes",
+      "Door closed"
+     ],
+     "inp": [
+      "Resolve without photo"
+     ],
+     "ret": [
+      "Ticket RESOLVED",
+      "Box AVAILABLE"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "technicianCannotCompleteWhileTheSensorStillSaysTheDoorIsOpenButAdminCan",
+     "type": "A",
+     "pre": [
+      "Locker with boxes",
+      "Door sensor OPEN"
+     ],
+     "inp": [
+      "Technician resolves",
+      "Admin resolves"
+     ],
+     "ret": [
+      "Admin closes the ticket"
+     ],
+     "exc": [
+      "BOX_DOOR_STILL_OPEN"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "droneCellsAreNotReported",
+     "type": "B",
+     "pre": [
+      "Locker with boxes",
+      "Drone box"
+     ],
+     "inp": [
+      "Door left open"
+     ],
+     "ret": [
+      "Ignored"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "boxWithOpenDoorIsNotReserved",
+     "type": "A",
+     "pre": [
+      "Locker with boxes",
+      "Free box, door open"
+     ],
+     "inp": [
+      "Reserve the box"
+     ],
+     "ret": [],
+     "exc": [
+      "BOX_DOOR_OPEN"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "reserveStillWorksWhenDoorStateIsUnknown",
+     "type": "B",
+     "pre": [
+      "Locker with boxes",
+      "iot-service unavailable"
+     ],
+     "inp": [
+      "Reserve"
+     ],
+     "ret": [
+      "Box reserved"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "autoPickSkipsBoxesWithOpenDoor",
+     "type": "N",
+     "pre": [
+      "Locker with boxes",
+      "First free box has the door open"
+     ],
+     "inp": [
+      "Auto pick a box"
+     ],
+     "ret": [
+      "Next free box chosen"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "occupiedBoxLeftOpenTooLongIsAnAnomalyButBrieflyOpenIsNot",
+     "type": "B",
+     "pre": [
+      "Locker with boxes",
+      "Occupied boxes open long / briefly"
+     ],
+     "inp": [
+      "Box anomalies"
+     ],
+     "ret": [
+      "Only the long one listed"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "hardwareStatusFromIotServiceDeserializesWithDoorFields",
+     "type": "N",
+     "pre": [
+      "Locker with boxes"
+     ],
+     "inp": [
+      "Box status JSON with openSince"
+     ],
+     "ret": [
+      "openSince and doorAlertSentAt read"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    }
+   ]
+  },
+  {
+   "code": "F044",
+   "sheet": "F044 DoorLeftOpenAlertJob",
+   "req": "Door Left Open Alert",
+   "cls": "DoorLeftOpenAlertJob",
+   "testcls": "DoorLeftOpenAlertJobTest",
+   "method": "alertDoorsLeftOpen()",
+   "desc": "Every 30 s finds doors open past the admin threshold and asks locker-service once per opening.",
+   "pre": "Box hardware status stored",
+   "loc": 53,
+   "creator": "huynqbse180211",
+   "tests": [
+    {
+     "name": "reportsDoorOpenPastThresholdOnce",
+     "type": "N",
+     "pre": [
+      "Box hardware status stored",
+      "Door open past the threshold"
+     ],
+     "inp": [
+      "Run job twice"
+     ],
+     "ret": [
+      "locker-service called once"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "cutoffUsesAdminThreshold",
+     "type": "B",
+     "pre": [
+      "Box hardware status stored",
+      "Threshold 300 s"
+     ],
+     "inp": [
+      "Run job"
+     ],
+     "ret": [
+      "Cut-off = now - 300 s"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "skipsWhenDoorClosedOrAlreadyClaimed",
+     "type": "B",
+     "pre": [
+      "Box hardware status stored",
+      "Door closed / alert already sent"
+     ],
+     "inp": [
+      "Run job"
+     ],
+     "ret": [
+      "No call"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "releasesClaimWhenLockerServiceFails",
+     "type": "A",
+     "pre": [
+      "Box hardware status stored",
+      "locker-service fails"
+     ],
+     "inp": [
+      "Run job"
+     ],
+     "ret": [
+      "Claim released for the next run"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "openSinceIsSetOnlyOnTransitionAndClearedWhenDoorCloses",
+     "type": "N",
+     "pre": [
+      "Box hardware status stored",
+      "Door CLOSED -> OPEN -> CLOSED"
+     ],
+     "inp": [
+      "Door reports"
+     ],
+     "ret": [
+      "open_since set then cleared"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    }
+   ]
+  },
+  {
+   "code": "F045",
+   "sheet": "F045 CodeGuessGuard",
+   "req": "Slowed Code Checking",
+   "cls": "CodeGuessGuard",
+   "testcls": "CodeGuessGuardTest",
+   "method": "start() / secondsLeft()",
+   "desc": "Guard against guessing pickup codes: after the allowed wrong codes, codes are checked slowly but a correct code still opens.",
+   "pre": "Lockout 5 codes / 15 min, retry 20 s",
+   "loc": 147,
+   "creator": "huynqbse180211",
+   "tests": [
+    {
+     "name": "locksAtTheConfiguredCountAndOpensAfterTheConfiguredTime",
+     "type": "N",
+     "pre": [
+      "Lockout 5 codes / 15 min, retry 20 s",
+      "5 wrong codes"
+     ],
+     "inp": [
+      "Wait 15 min"
+     ],
+     "ret": [
+      "Locked",
+      "Unlocked after the time"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "rightCodeStillOpensWhileLockedAfterAShortWait",
+     "type": "N",
+     "pre": [
+      "Lockout 5 codes / 15 min, retry 20 s",
+      "Locked"
+     ],
+     "inp": [
+      "Right code after the wait"
+     ],
+     "ret": [
+      "Code accepted"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "whileLockedGuessingIsSlowedToOneCodePerWait",
+     "type": "B",
+     "pre": [
+      "Lockout 5 codes / 15 min, retry 20 s",
+      "Locked"
+     ],
+     "inp": [
+      "Code before 20 s"
+     ],
+     "ret": [],
+     "exc": [
+      "E_IOT_PIN_LOCKED"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "whileLockedOnlyOneCodeIsCheckedAtATime",
+     "type": "B",
+     "pre": [
+      "Lockout 5 codes / 15 min, retry 20 s",
+      "Locked"
+     ],
+     "inp": [
+      "Two codes at once"
+     ],
+     "ret": [
+      "Second one busy"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "wrongCodeWhileLockedExtendsTheLock",
+     "type": "A",
+     "pre": [
+      "Lockout 5 codes / 15 min, retry 20 s",
+      "Locked"
+     ],
+     "inp": [
+      "Wrong code"
+     ],
+     "ret": [
+      "Lock restarted"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "occasionalMistakesOutsideTheWindowDoNotLock",
+     "type": "B",
+     "pre": [
+      "Lockout 5 codes / 15 min, retry 20 s",
+      "Wrong codes far apart"
+     ],
+     "inp": [
+      "Wrong code"
+     ],
+     "ret": [
+      "Not locked"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "rightCodeDoesNotResetTheCount",
+     "type": "B",
+     "pre": [
+      "Lockout 5 codes / 15 min, retry 20 s",
+      "4 wrong codes"
+     ],
+     "inp": [
+      "Right code then wrong code"
+     ],
+     "ret": [
+      "Locked"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "callWithoutAddressIsNotLimited",
+     "type": "B",
+     "pre": [
+      "Lockout 5 codes / 15 min, retry 20 s",
+      "No caller address"
+     ],
+     "inp": [
+      "Many codes"
+     ],
+     "ret": [
+      "Not limited"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "parallelAttemptsCannotExceedTheAllowedCount",
+     "type": "B",
+     "pre": [
+      "Lockout 5 codes / 15 min, retry 20 s",
+      "Parallel calls"
+     ],
+     "inp": [
+      "Wrong codes in parallel"
+     ],
+     "ret": [
+      "Count not exceeded"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    }
+   ]
+  },
+  {
+   "code": "F046",
+   "sheet": "F046 OrderService",
+   "req": "Send Order Code Protection",
+   "cls": "OrderService",
+   "testcls": "OrderServiceSendStorageTest",
+   "method": "createSend() / status() / completeAfterLockerPickup()",
+   "desc": "A send order cannot target the sender; after drop-off only the receiver gets the pickup code.",
+   "pre": "Customer account",
+   "loc": 3255,
+   "creator": "binhtntse182370",
+   "tests": [
+    {
+     "name": "sendingToYourOwnAccountIsRejectedBeforeAnythingIsReserved",
+     "type": "A",
+     "pre": [
+      "Customer account",
+      "Receiver email = own email"
+     ],
+     "inp": [
+      "Create send order"
+     ],
+     "ret": [
+      "No box reserved"
+     ],
+     "exc": [
+      "SEND_TO_SELF"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "receiverPhoneOfYourOwnAccountIsRejectedToo",
+     "type": "A",
+     "pre": [
+      "Customer account",
+      "Receiver phone = own phone"
+     ],
+     "inp": [
+      "Create send order"
+     ],
+     "ret": [],
+     "exc": [
+      "SEND_TO_SELF"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "receiverEmailCannotBeChangedToTheSendersOwnAccount",
+     "type": "A",
+     "pre": [
+      "Customer account",
+      "Send order"
+     ],
+     "inp": [
+      "Change receiver email to own email"
+     ],
+     "ret": [],
+     "exc": [
+      "SEND_TO_SELF"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "senderNoLongerSeesThePickupCodeAfterDropOff",
+     "type": "N",
+     "pre": [
+      "Customer account",
+      "Send order STORING"
+     ],
+     "inp": [
+      "Sender reads the order"
+     ],
+     "ret": [
+      "No PIN / QR in the answer"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "senderCannotCompleteAParcelHandedOverToTheReceiver",
+     "type": "A",
+     "pre": [
+      "Customer account",
+      "Send order STORING"
+     ],
+     "inp": [
+      "Sender marks picked up"
+     ],
+     "ret": [],
+     "exc": [
+      "BusinessException"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "parcelPickedUpAtTheLockerWithTheCodeClosesTheOrderEvenWithoutAReceiverAccount",
+     "type": "N",
+     "pre": [
+      "Customer account",
+      "Receiver without account"
+     ],
+     "inp": [
+      "Picked up at the locker"
+     ],
+     "ret": [
+      "Order COMPLETED"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "reopeningARentalAtTheLockerDoesNotEndTheRental",
+     "type": "B",
+     "pre": [
+      "Customer account",
+      "Rental STORING"
+     ],
+     "inp": [
+      "Box reopened with the code"
+     ],
+     "ret": [
+      "Rental still STORING"
      ],
      "exc": [],
      "log": [],

@@ -26,12 +26,12 @@ LEFT = [
     (["cus"], "Make Payment", [("Pay by VietQR (SePay)", G), ("Redeem Loyalty Points", E)]),
     (["cus"], "Rent Locker by Hours", [("Extend Rental", E), ("Pay Overdue Fee", E), ("End Rental", E)]),
     (["cus"], "Book Drone Delivery", [("Book Home Pickup", E), ("Track Drone Delivery", E), ("Cancel Drone Order", E)]),
-    (["cus"], "Manage My Orders", [("Delegate Pickup", E), ("Request Refund", E), ("Collect at Counter", E)]),
+    (["cus"], "Manage My Orders", [("Change Pickup PIN", E), ("Request Refund", E), ("Collect at Counter", E)]),
     (["cus"], "Report Locker Incident", [("Attach Photos", I), ("View My Reports", E)]),
     (["cus"], "Manage Vouchers", [("Claim Voucher", G), ("Redeem Points for Voucher", G)]),
     (["rec"], "Pick Up Parcel", [("Enter PIN at Kiosk", G), ("View Incoming Orders", E), ("Scan QR at Kiosk", G)]),
     (["sys"], "Run Scheduled Jobs", [("Expire Unpaid Orders", I), ("Escalate Overdue Tickets", I), ("Move Overdue to Storage", I)]),
-    (["sys"], "Automate IoT &amp; Alerts", [("Execute Cabinet Command", I), ("Send Overdue Reminders", I)]),
+    (["sys"], "Automate IoT &amp; Alerts", [("Execute Cabinet Command", I), ("Send Overdue Reminders", I), ("Open Door-Left-Open Ticket", I)]),
 ]
 
 RIGHT = [
@@ -51,7 +51,7 @@ RIGHT = [
     (["lt", "dt"], "Manage Shift", [("Start Shift", G), ("End Shift", G)]),
     (["lt", "dt"], "Handle Incident Ticket", [("Claim Ticket", I), ("Resolve Ticket", I)]),
     (["lt", "dt"], "Perform Periodic Inspection", [("Fill Checklist", I), ("Create Ticket from Inspection", E)]),
-    (["dt"], "Process Drone Order", [("Accept Drone Order", I), ("Confirm Loading", I), ("Launch Drone", I)]),
+    (["dt"], "Process Drone Order", [("Confirm Loading", I), ("Launch Drone", I), ("Confirm Drone Back at Station", I)]),
     (["dt"], "Manage Drone Fleet", [("Update Drone Status", G), ("Update Battery", G), ("Write Maintenance Note", G)]),
     (["dt"], "Report Parcel Drop", [("Attach Camera Evidence", I), ("Report Failed Flight", E), ("Report Drone Fault", E)]),
 ]

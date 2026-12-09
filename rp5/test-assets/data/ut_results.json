@@ -3060,41 +3060,6 @@
  },
  {
   "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.CodeGuessGuardTest",
-  "name": "locksAtTheConfiguredCountAndOpensAfterTheConfiguredTime",
-  "st": "P",
-  "time": "0.017"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.CodeGuessGuardTest",
-  "name": "rightCodeDoesNotResetTheCount",
-  "st": "P",
-  "time": "0.002"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.CodeGuessGuardTest",
-  "name": "callWithoutAddressIsNotLimited",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.CodeGuessGuardTest",
-  "name": "parallelAttemptsCannotExceedTheAllowedCount",
-  "st": "P",
-  "time": "0.024"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.CodeGuessGuardTest",
-  "name": "occasionalMistakesOutsideTheWindowDoNotLock",
-  "st": "P",
-  "time": "0.002"
- },
- {
-  "svc": "iot-service",
   "cls": "com.huynqb.laundrylocker.iot.service.DeviceManagementServiceTest",
   "name": "technicianListFailsWhenAssignmentsCannotBeLoaded",
   "st": "P",
@@ -3316,230 +3281,6 @@
   "name": "readingLogsNeverWritesRows",
   "st": "P",
   "time": "0.004"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "unlockWithCodeRejectsCodeAtWrongLocker",
-  "st": "P",
-  "time": "0.028"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "rightCodeIsRefusedWhenParallelWrongCodesJustLockedTheBox",
-  "st": "P",
-  "time": "0.023"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "changingTheBoxNumberDoesNotEscapeTheLockout",
-  "st": "P",
-  "time": "0.025"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "unlockWithCodeStillCompletesSendPickup",
-  "st": "P",
-  "time": "0.008"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "orderServiceOutageIsNotCountedAsWrongCode",
-  "st": "P",
-  "time": "0.008"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "unlockWithCodeLogsClearTimeoutWhenCabinetNeverAnswers",
-  "st": "P",
-  "time": "0.009"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "unlockWithCodeCompletesOrderWhenPickingUpFromStoring",
-  "st": "P",
-  "time": "0.009"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "confirmDropWithCodeConfirmsOnBehalfOfOwnerAfterRecentOpen",
-  "st": "P",
-  "time": "0.006"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "endRentalWithCodeRejectsNonRentalOrder",
-  "st": "P",
-  "time": "0.006"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "unlockCompletesOrderWhenPickingUpFromReturned",
-  "st": "P",
-  "time": "0.006"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "endRentalWithCodeReleasesRentalAfterRecentOpen",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "kioskIsBlockedAfterTooManyWrongCodes",
-  "st": "P",
-  "time": "0.019"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "unlockWithCodeOnActiveRentalReportsRentalAccess",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "wrongCodeAtKioskStillReadsAsInvalid",
-  "st": "P",
-  "time": "0.006"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "unlockWithCodeDoesNotCompleteRentalOnReopen",
-  "st": "P",
-  "time": "0.008"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "unlockWithCodeDeniesExpiredRental",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "outageWrappedByCircuitBreakerIsNotCounted",
-  "st": "P",
-  "time": "0.008"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "unlockWithCodeDoesNotCompleteOrderWhenDroppingOffAtInitialized",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "verifyAccessRejectsCanceledCredential",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "unlockDoesNotCompleteRentalOnReopen",
-  "st": "P",
-  "time": "0.006"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "stuckBoxCannotBeOpenedOrReleasedWithTheCode",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "confirmDropWithCodeRejectsCodeFromAnotherLocker",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "confirmDropWithCodeRejectsOrderPastDropOff",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "wrongCodeWrappedByCircuitBreakerIsCounted",
-  "st": "P",
-  "time": "0.009"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "confirmDropWithCodeRequiresARecentOpening",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "codeOfAnotherLockerCountsAsWrongForTheCaller",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "unlockWithCodeDeniesUnpaidDropOffWithoutLockingTheBox",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "unlockDeniesCreatorWhenOrderAccessPolicyForbidsUser",
-  "st": "P",
-  "time": "0.01"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "unlockWithCodeLogsSendFailureSeparatelyFromTimeout",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "unlockWithCodeAtDropOffRecordsOpeningAndAsksForConfirmation",
-  "st": "P",
-  "time": "0.009"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "lockoutAttemptsAndDurationFollowAdminSettings",
-  "st": "P",
-  "time": "0.056"
- },
- {
-  "svc": "iot-service",
-  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
-  "name": "unlockKeepsDoorOpenResultEvenWhenAutoCompleteFails",
-  "st": "P",
-  "time": "0.011"
  },
  {
   "svc": "iot-service",
@@ -5073,286 +4814,6 @@
   "name": "overdueCycleIsFlaggedForAdmin",
   "st": "P",
   "time": "0.004"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "releasingAFaultyBoxForgetsTheOrderState",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "adminAssignmentChecksRoleAndNotifiesTheTechnician",
-  "st": "P",
-  "time": "0.008"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "repeatedFaultOnABoxWithAnOpenTicketIsMergedIntoThatTicket",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "unassigningTheLockerTechnicianRenotifiesEveryLockerTechnician",
-  "st": "P",
-  "time": "0.006"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "resolvingReturnsTheBoxToWhatItWasBeforeTheFault",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "onlyTheAssigneeRejectsAndFeedbackIsRequired",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "customerFaultIsRoutedToTheLockersTechnicianAndRemembersTheOrderHoldingTheBox",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "clearFaultGoesThroughTheOpenTicket",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "sweepExpiredReservationsSkipsDroneCells",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "incidentSyncSkipsAnOrderThatWasRelocatedOutOfTheBox",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "technicianReportFaultsTheBoxStraightAway",
-  "st": "P",
-  "time": "0.008"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "assigningOffDutyTechnicianRoutesWaitingTicketsToThem",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "stalePendingCheckIsReleasedButTheTicketStaysOpen",
-  "st": "P",
-  "time": "0.013"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "lockerWithoutTechnicianNotifiesEveryLockerTechnician",
-  "st": "P",
-  "time": "0.022"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "reportingFromTheLockerScreenMergesIntoTheBoxsOpenTicket",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "incidentSyncSkipsABoxBackInService",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "claimReportRejectsTicketRoutedToAnotherTechnician",
-  "st": "P",
-  "time": "0.009"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "landingPadTicketOpensOnceAndClosingItRestoresThePad",
-  "st": "P",
-  "time": "0.008"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "adminResolveAlsoRestoresTheBoxUnlessAnotherTicketStillHoldsIt",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "lockerUnderMaintenanceTakesNoBookings",
-  "st": "P",
-  "time": "0.009"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "freshPendingCheckIsKept",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "reserveBoxLocksRowAndRejectsInactiveCell",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "incidentSyncPausesTheOrderStillInTheBox",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "onlyTechniciansOrAdminsCanTakeAWholeLockerOutOfService",
-  "st": "P",
-  "time": "0.006"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "reportingAnEmptyBoxFromTheLockerScreenTakesItOutOfService",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "onlyTheAssigneeResolvesAndATicketCannotBeResolvedTwice",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "openAndClosedReportsCannotSkipLifecycleStages",
-  "st": "P",
-  "time": "0.008"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "faultyBoxCannotBeParkedInCleaningOrOutOfService",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "customerCanOnlyReadTheirOwnReportAndLogs",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "rejectingATicketReturnsTheBoxAndResumesTheOrder",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "kioskVisibleReportsIsolatesAssignedAndRoutedTicketsLikeDrone",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "onlyAssignedTechnicianOrAdminCanTakeAssignedLockerOutOfService",
-  "st": "P",
-  "time": "0.006"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "inactiveAvailableCellShowsOutOfServiceAndCanBeReturnedToService",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "technicianReportIsSelfClaimedByRoleNotByName",
-  "st": "P",
-  "time": "0.006"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "clearFaultStillAppliesTheResolutionPhotoRule",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "assigningALockerTechnicianReroutesWaitingTickets",
-  "st": "P",
-  "time": "0.007"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "offDutyTechnicianKeepsLockerRoutingAndBlocksOthersUntilTheyClockIn",
-  "st": "P",
-  "time": "0.009"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "closingTheLastBlockingTicketReopensTheLockerButNotAnAdminMaintenance",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "reportingABoxWithItemsKeepsItsStateAndPausesTheOrder",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "locker-service",
-  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
-  "name": "faultWithoutTicketClearsStraightBackToPreviousState",
-  "st": "P",
-  "time": "0.003"
  },
  {
   "svc": "locker-service",
@@ -7220,97 +6681,6 @@
   "svc": "order-service",
   "cls": "com.huynqb.laundrylocker.order.service.AdminReferenceResolverTest",
   "name": "emptyIdsSkipRemoteCall",
-  "st": "P",
-  "time": "0.002"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
-  "name": "onlyTheOwnerMayDrop",
-  "st": "P",
-  "time": "0.355"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
-  "name": "droneParcelOpensOnlyOnceInTheCell",
-  "st": "P",
-  "time": "0.008"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
-  "name": "expiredRentalKeepsItsBlockReason",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
-  "name": "ownerDropsIntoTheSendBoxOfAPaidNewOrder",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
-  "name": "finishedOrderIsNotOpenableForParticipantsAndForbiddenForOthers",
-  "st": "P",
-  "time": "0.002"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
-  "name": "returnedParcelGoesBackToTheSender",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
-  "name": "renterOpensARentalWhileStoring",
-  "st": "P",
-  "time": "0.003"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
-  "name": "strangerIsForbiddenAndMissingOrderIsNotFound",
-  "st": "P",
-  "time": "0.003"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
-  "name": "onDelegatedOrderOnlyTheDelegatePicksUp",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
-  "name": "userServiceOutageIsPassedOnInsteadOfForbidden",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
-  "name": "unpaidOrderIsRefusedWithTheSameCodeAsThePin",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
-  "name": "senderPicksUpOnlyWhenSendingToThemselves",
-  "st": "P",
-  "time": "0.003"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
-  "name": "receiverHoldingTheCodePicksUpFromTheReceiveBox",
   "st": "P",
   "time": "0.002"
  },
@@ -9682,69 +9052,6 @@
  },
  {
   "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
-  "name": "pickedUpUsesTheTechniciansFreshLocationElseThePickupPoint",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
-  "name": "realFlightUsesLiveTelemetryAndNeverGuessesWithoutIt",
-  "st": "P",
-  "time": "0.006"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
-  "name": "loadingAndLaunchingHappenAtTheSourceLocker",
-  "st": "P",
-  "time": "0.002"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
-  "name": "arrivedDepositedAndCompletedAreAtTheDestinationLocker",
-  "st": "P",
-  "time": "0.001"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
-  "name": "withoutHomePickupTheParcelWaitsInTheSourceLocker",
-  "st": "P",
-  "time": "0.002"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
-  "name": "notADroneOrderHasNoLocation",
-  "st": "P",
-  "time": "0.003"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
-  "name": "beforePickupTheParcelIsAtThePinnedPickupPoint",
-  "st": "P",
-  "time": "0.003"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
-  "name": "demoFlightUsesTheInterpolatedPointAtTheStartOfTheStage",
-  "st": "P",
-  "time": "0.001"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
-  "name": "fillKeepsCoordinatesTheWriterAlreadySetAndSwallowsLookupErrors",
-  "st": "P",
-  "time": "0.002"
- },
- {
-  "svc": "order-service",
   "cls": "com.huynqb.laundrylocker.order.service.OrderIncidentRedeliveryGatewayTest",
   "name": "repeatedAttemptReturnsTheExistingRedeliveryOrder",
   "st": "P",
@@ -10578,76 +9885,6 @@
  },
  {
   "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
-  "name": "secondExtensionWaitsForThePreviousPayment",
-  "st": "P",
-  "time": "0.008"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
-  "name": "unpaidOrderIsExtendedRightAwayInThePrice",
-  "st": "P",
-  "time": "0.006"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
-  "name": "hiddenDemoLockerRejectsNewSendOrder",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
-  "name": "storageHoursAbove48AreChargedLikeRentingTheCell",
-  "st": "P",
-  "time": "0.003"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
-  "name": "paidExtensionWaitsForPaymentAndDoesNotBlockTheReceiver",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
-  "name": "paymentAppliesTheExtensionToTheDeadline",
-  "st": "P",
-  "time": "0.008"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
-  "name": "hoursOutsideIncludedToMaxAreRejected",
-  "st": "P",
-  "time": "0.005"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
-  "name": "appWithoutHoursKeepsTheIncluded48AndFlatFee",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
-  "name": "pendingExtensionOnPaidInitializedOrderStillAllowsDropOff",
-  "st": "P",
-  "time": "0.006"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
-  "name": "lockerWithoutTechnicianRejectsNewSendOrder",
-  "st": "P",
-  "time": "0.004"
- },
- {
-  "svc": "order-service",
   "cls": "com.huynqb.laundrylocker.order.service.OrderStatusNotificationTest",
   "name": "completedAndCanceledAreVietnamese",
   "st": "P",
@@ -11072,13 +10309,6 @@
   "name": "ratingsOfStoreLockersCarryReviewerName",
   "st": "P",
   "time": "0.004"
- },
- {
-  "svc": "order-service",
-  "cls": "com.huynqb.laundrylocker.order.service.UnavailableDroneReturnCommandGatewayTest",
-  "name": "registersFallbackGatewayBean",
-  "st": "P",
-  "time": "0.014"
  },
  {
   "svc": "order-service",
@@ -12619,5 +11849,1223 @@
   "name": "dongYLaiCungPhienBan_khongDoiMocCu",
   "st": "P",
   "time": "0.004"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.CodeGuessGuardTest",
+  "name": "whileLockedOnlyOneCodeIsCheckedAtATime",
+  "st": "P",
+  "time": "0.512"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.CodeGuessGuardTest",
+  "name": "locksAtTheConfiguredCountAndOpensAfterTheConfiguredTime",
+  "st": "P",
+  "time": "0.007"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.CodeGuessGuardTest",
+  "name": "rightCodeStillOpensWhileLockedAfterAShortWait",
+  "st": "P",
+  "time": "0.005"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.CodeGuessGuardTest",
+  "name": "wrongCodeWhileLockedExtendsTheLock",
+  "st": "P",
+  "time": "0.007"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.CodeGuessGuardTest",
+  "name": "whileLockedGuessingIsSlowedToOneCodePerWait",
+  "st": "P",
+  "time": "0.015"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.CodeGuessGuardTest",
+  "name": "rightCodeDoesNotResetTheCount",
+  "st": "P",
+  "time": "0.007"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.CodeGuessGuardTest",
+  "name": "callWithoutAddressIsNotLimited",
+  "st": "P",
+  "time": "0.006"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.CodeGuessGuardTest",
+  "name": "parallelAttemptsCannotExceedTheAllowedCount",
+  "st": "P",
+  "time": "0.014"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.CodeGuessGuardTest",
+  "name": "occasionalMistakesOutsideTheWindowDoNotLock",
+  "st": "P",
+  "time": "0.006"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.DoorLeftOpenAlertJobTest",
+  "name": "cutoffUsesAdminThreshold",
+  "st": "P",
+  "time": "0.277"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.DoorLeftOpenAlertJobTest",
+  "name": "openSinceIsSetOnlyOnTransitionAndClearedWhenDoorCloses",
+  "st": "P",
+  "time": "0.903"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.DoorLeftOpenAlertJobTest",
+  "name": "reportsDoorOpenPastThresholdOnce",
+  "st": "P",
+  "time": "0.065"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.DoorLeftOpenAlertJobTest",
+  "name": "releasesClaimWhenLockerServiceFails",
+  "st": "P",
+  "time": "0.038"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.DoorLeftOpenAlertJobTest",
+  "name": "skipsWhenDoorClosedOrAlreadyClaimed",
+  "st": "P",
+  "time": "0.015"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "unlockWithCodeRejectsCodeAtWrongLocker",
+  "st": "P",
+  "time": "4.294"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "kioskStillOpensForARealCodeWhileLocked",
+  "st": "P",
+  "time": "0.257"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "rightCodeIsRefusedWhenParallelWrongCodesJustLockedTheBox",
+  "st": "P",
+  "time": "0.048"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "changingTheBoxNumberDoesNotEscapeTheLockout",
+  "st": "P",
+  "time": "0.08"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "unlockWithCodeStillCompletesSendPickup",
+  "st": "P",
+  "time": "0.053"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "orderServiceOutageIsNotCountedAsWrongCode",
+  "st": "P",
+  "time": "0.077"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "unlockWithCodeLogsClearTimeoutWhenCabinetNeverAnswers",
+  "st": "P",
+  "time": "0.082"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "rightCodeStillOpensABoxLockedByWrongGuesses",
+  "st": "P",
+  "time": "0.04"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "unlockWithCodeCompletesOrderWhenPickingUpFromStoring",
+  "st": "P",
+  "time": "0.033"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "confirmDropWithCodeConfirmsOnBehalfOfOwnerAfterRecentOpen",
+  "st": "P",
+  "time": "0.029"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "endRentalWithCodeRejectsNonRentalOrder",
+  "st": "P",
+  "time": "0.02"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "unlockCompletesOrderWhenPickingUpFromReturned",
+  "st": "P",
+  "time": "0.041"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "endRentalWithCodeReleasesRentalAfterRecentOpen",
+  "st": "P",
+  "time": "0.026"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "kioskIsBlockedAfterTooManyWrongCodes",
+  "st": "P",
+  "time": "0.039"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "unlockWithCodeOnActiveRentalReportsRentalAccess",
+  "st": "P",
+  "time": "0.026"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "wrongCodeAtKioskStillReadsAsInvalid",
+  "st": "P",
+  "time": "0.016"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "unlockWithCodeDoesNotCompleteRentalOnReopen",
+  "st": "P",
+  "time": "0.021"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "unlockWithCodeDeniesExpiredRental",
+  "st": "P",
+  "time": "0.014"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "outageWrappedByCircuitBreakerIsNotCounted",
+  "st": "P",
+  "time": "0.018"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "unlockWithCodeDoesNotCompleteOrderWhenDroppingOffAtInitialized",
+  "st": "P",
+  "time": "0.026"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "verifyAccessRejectsCanceledCredential",
+  "st": "P",
+  "time": "0.021"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "unlockDoesNotCompleteRentalOnReopen",
+  "st": "P",
+  "time": "0.027"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "stuckBoxCannotBeOpenedOrReleasedWithTheCode",
+  "st": "P",
+  "time": "0.02"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "confirmDropWithCodeRejectsCodeFromAnotherLocker",
+  "st": "P",
+  "time": "0.015"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "confirmDropWithCodeRejectsOrderPastDropOff",
+  "st": "P",
+  "time": "0.024"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "wrongCodeWrappedByCircuitBreakerIsCounted",
+  "st": "P",
+  "time": "0.023"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "confirmDropWithCodeRequiresARecentOpening",
+  "st": "P",
+  "time": "0.022"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "wrongCodeOnALockedBoxMakesTheNextTryWait",
+  "st": "P",
+  "time": "0.025"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "codeOfAnotherLockerCountsAsWrongForTheCaller",
+  "st": "P",
+  "time": "0.025"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "unlockWithCodeDeniesUnpaidDropOffWithoutLockingTheBox",
+  "st": "P",
+  "time": "0.028"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "unlockDeniesCreatorWhenOrderAccessPolicyForbidsUser",
+  "st": "P",
+  "time": "0.032"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "unlockWithCodeLogsSendFailureSeparatelyFromTimeout",
+  "st": "P",
+  "time": "0.071"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "unlockWithCodeAtDropOffRecordsOpeningAndAsksForConfirmation",
+  "st": "P",
+  "time": "0.048"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "lockoutAttemptsAndDurationFollowAdminSettings",
+  "st": "P",
+  "time": "0.03"
+ },
+ {
+  "svc": "iot-service",
+  "cls": "com.huynqb.laundrylocker.iot.service.IotServiceTest",
+  "name": "unlockKeepsDoorOpenResultEvenWhenAutoCompleteFails",
+  "st": "P",
+  "time": "0.031"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceDoorLeftOpenTest",
+  "name": "droneCellsAreNotReported",
+  "st": "P",
+  "time": "13.163"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceDoorLeftOpenTest",
+  "name": "technicianCompletesTheDoorTicketWithoutAPhotoAndTheBoxIsBackInService",
+  "st": "P",
+  "time": "0.16"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceDoorLeftOpenTest",
+  "name": "hardwareStatusFromIotServiceDeserializesWithDoorFields",
+  "st": "P",
+  "time": "0.543"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceDoorLeftOpenTest",
+  "name": "reserveStillWorksWhenDoorStateIsUnknown",
+  "st": "P",
+  "time": "0.08"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceDoorLeftOpenTest",
+  "name": "boxWithOpenDoorIsNotReserved",
+  "st": "P",
+  "time": "0.079"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceDoorLeftOpenTest",
+  "name": "occupiedBoxLeftOpenTooLongIsAnAnomalyButBrieflyOpenIsNot",
+  "st": "P",
+  "time": "0.067"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceDoorLeftOpenTest",
+  "name": "autoPickSkipsBoxesWithOpenDoor",
+  "st": "P",
+  "time": "0.074"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceDoorLeftOpenTest",
+  "name": "emptyBoxLeftOpenIsHeldForCheckAndTheTicketWaitsForAnyTechnicianWhenNoneAssigned",
+  "st": "P",
+  "time": "0.086"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceDoorLeftOpenTest",
+  "name": "boxReturnedByTheOrderWhileADoorTicketIsOpenWaitsForTheTechnician",
+  "st": "P",
+  "time": "0.023"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceDoorLeftOpenTest",
+  "name": "repeatedCallRightAfterTheTicketWasOpenedIsIgnored",
+  "st": "P",
+  "time": "0.026"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceDoorLeftOpenTest",
+  "name": "occupiedBoxLeftOpenOpensATicketForTheLockerTechnicianAndTellsAdminAndCustomer",
+  "st": "P",
+  "time": "0.039"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceDoorLeftOpenTest",
+  "name": "technicianCannotCompleteWhileTheSensorStillSaysTheDoorIsOpenButAdminCan",
+  "st": "P",
+  "time": "0.032"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceDoorLeftOpenTest",
+  "name": "boxWithAnOpenTicketGetsALogLineInsteadOfASecondTicket",
+  "st": "P",
+  "time": "0.062"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "releasingAFaultyBoxForgetsTheOrderState",
+  "st": "P",
+  "time": "0.064"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "adminAssignmentChecksRoleAndNotifiesTheTechnician",
+  "st": "P",
+  "time": "0.113"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "repeatedFaultOnABoxWithAnOpenTicketIsMergedIntoThatTicket",
+  "st": "P",
+  "time": "0.071"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "unassigningTheLockerTechnicianRenotifiesEveryLockerTechnician",
+  "st": "P",
+  "time": "0.102"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "resolvingReturnsTheBoxToWhatItWasBeforeTheFault",
+  "st": "P",
+  "time": "0.063"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "onlyTheAssigneeRejectsAndFeedbackIsRequired",
+  "st": "P",
+  "time": "0.037"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "customerFaultIsRoutedToTheLockersTechnicianAndRemembersTheOrderHoldingTheBox",
+  "st": "P",
+  "time": "0.055"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "clearFaultGoesThroughTheOpenTicket",
+  "st": "P",
+  "time": "0.037"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "sweepExpiredReservationsSkipsDroneCells",
+  "st": "P",
+  "time": "0.028"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "incidentSyncSkipsAnOrderThatWasRelocatedOutOfTheBox",
+  "st": "P",
+  "time": "0.04"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "technicianReportFaultsTheBoxStraightAway",
+  "st": "P",
+  "time": "0.024"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "customerCannotReportABoxThatIsAlreadyOutOfService",
+  "st": "P",
+  "time": "0.025"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "assigningOffDutyTechnicianRoutesWaitingTicketsToThem",
+  "st": "P",
+  "time": "0.047"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "stalePendingCheckIsReleasedButTheTicketStaysOpen",
+  "st": "P",
+  "time": "0.073"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "lockerWithoutTechnicianNotifiesEveryLockerTechnician",
+  "st": "P",
+  "time": "0.036"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "reportingFromTheLockerScreenMergesIntoTheBoxsOpenTicket",
+  "st": "P",
+  "time": "0.036"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "incidentSyncSkipsABoxBackInService",
+  "st": "P",
+  "time": "0.006"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "claimReportRejectsTicketRoutedToAnotherTechnician",
+  "st": "P",
+  "time": "0.035"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "landingPadTicketOpensOnceAndClosingItRestoresThePad",
+  "st": "P",
+  "time": "0.071"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "adminResolveAlsoRestoresTheBoxUnlessAnotherTicketStillHoldsIt",
+  "st": "P",
+  "time": "0.03"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "lockerUnderMaintenanceTakesNoBookings",
+  "st": "P",
+  "time": "0.048"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "freshPendingCheckIsKept",
+  "st": "P",
+  "time": "0.022"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "reserveBoxLocksRowAndRejectsInactiveCell",
+  "st": "P",
+  "time": "0.041"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "incidentSyncPausesTheOrderStillInTheBox",
+  "st": "P",
+  "time": "0.137"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "onlyTechniciansOrAdminsCanTakeAWholeLockerOutOfService",
+  "st": "P",
+  "time": "0.031"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "reportingAnEmptyBoxFromTheLockerScreenTakesItOutOfService",
+  "st": "P",
+  "time": "0.071"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "onlyTheAssigneeResolvesAndATicketCannotBeResolvedTwice",
+  "st": "P",
+  "time": "0.045"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "openAndClosedReportsCannotSkipLifecycleStages",
+  "st": "P",
+  "time": "0.117"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "faultyBoxCannotBeParkedInCleaningOrOutOfService",
+  "st": "P",
+  "time": "0.064"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "customerCanOnlyReadTheirOwnReportAndLogs",
+  "st": "P",
+  "time": "0.069"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "rejectingATicketReturnsTheBoxAndResumesTheOrder",
+  "st": "P",
+  "time": "0.031"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "kioskVisibleReportsIsolatesAssignedAndRoutedTicketsLikeDrone",
+  "st": "P",
+  "time": "0.047"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "onlyAssignedTechnicianOrAdminCanTakeAssignedLockerOutOfService",
+  "st": "P",
+  "time": "0.038"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "inactiveAvailableCellShowsOutOfServiceAndCanBeReturnedToService",
+  "st": "P",
+  "time": "0.027"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "technicianReportIsSelfClaimedByRoleNotByName",
+  "st": "P",
+  "time": "0.031"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "clearFaultStillAppliesTheResolutionPhotoRule",
+  "st": "P",
+  "time": "0.036"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "assigningALockerTechnicianReroutesWaitingTickets",
+  "st": "P",
+  "time": "0.065"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "offDutyTechnicianKeepsLockerRoutingAndBlocksOthersUntilTheyClockIn",
+  "st": "P",
+  "time": "0.065"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "technicianCanStillReportABoxThatIsOutOfService",
+  "st": "P",
+  "time": "0.038"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "closingTheLastBlockingTicketReopensTheLockerButNotAnAdminMaintenance",
+  "st": "P",
+  "time": "0.053"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "reportingABoxWithItemsKeepsItsStateAndPausesTheOrder",
+  "st": "P",
+  "time": "0.03"
+ },
+ {
+  "svc": "locker-service",
+  "cls": "com.huynqb.laundrylocker.locker.service.LockerServiceTicketRoutingTest",
+  "name": "faultWithoutTicketClearsStraightBackToPreviousState",
+  "st": "P",
+  "time": "0.025"
+ },
+ {
+  "svc": "notification-service",
+  "cls": "com.huynqb.laundrylocker.notification.service.NotificationRoleScopeDoorLeftOpenTest",
+  "name": "ticketCopyShowsForLockerTechniciansAndAdminsOnly",
+  "st": "P",
+  "time": "0.13"
+ },
+ {
+  "svc": "notification-service",
+  "cls": "com.huynqb.laundrylocker.notification.service.NotificationRoleScopeDoorLeftOpenTest",
+  "name": "technicianCopyStaysInTheLockerTechnicianInbox",
+  "st": "P",
+  "time": "0.005"
+ },
+ {
+  "svc": "notification-service",
+  "cls": "com.huynqb.laundrylocker.notification.service.NotificationRoleScopeDoorLeftOpenTest",
+  "name": "customerCopyStaysInTheCustomerInbox",
+  "st": "P",
+  "time": "0.005"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
+  "name": "onlyTheOwnerMayDrop",
+  "st": "P",
+  "time": "10.706"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
+  "name": "droneParcelOpensOnlyOnceInTheCell",
+  "st": "P",
+  "time": "0.2"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
+  "name": "expiredRentalKeepsItsBlockReason",
+  "st": "P",
+  "time": "0.049"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
+  "name": "senderNeverOpensAHandedOverSendOrder",
+  "st": "P",
+  "time": "0.046"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
+  "name": "ownerDropsIntoTheSendBoxOfAPaidNewOrder",
+  "st": "P",
+  "time": "0.087"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
+  "name": "finishedOrderIsNotOpenableForParticipantsAndForbiddenForOthers",
+  "st": "P",
+  "time": "0.077"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
+  "name": "droneOrderToYourselfIsPickedUpByTheOwner",
+  "st": "P",
+  "time": "0.043"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
+  "name": "returnedParcelGoesBackToTheSender",
+  "st": "P",
+  "time": "0.012"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
+  "name": "renterOpensARentalWhileStoring",
+  "st": "P",
+  "time": "0.019"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
+  "name": "strangerIsForbiddenAndMissingOrderIsNotFound",
+  "st": "P",
+  "time": "0.03"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
+  "name": "onDelegatedOrderOnlyTheDelegatePicksUp",
+  "st": "P",
+  "time": "0.017"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
+  "name": "userServiceOutageIsPassedOnInsteadOfForbidden",
+  "st": "P",
+  "time": "0.035"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
+  "name": "unpaidOrderIsRefusedWithTheSameCodeAsThePin",
+  "st": "P",
+  "time": "0.026"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.BleOrderAccessServiceTest",
+  "name": "receiverHoldingTheCodePicksUpFromTheReceiveBox",
+  "st": "P",
+  "time": "0.011"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneGeocodingServiceTest",
+  "name": "reverseUsesPhotonAndRemembersTheAnswer",
+  "st": "P",
+  "time": "3.057"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneGeocodingServiceTest",
+  "name": "reverseIsEmptyWhenBothSourcesFailAndRetriesNextTime",
+  "st": "P",
+  "time": "1.201"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneGeocodingServiceTest",
+  "name": "reverseFallsBackToNominatimWhenPhotonFails",
+  "st": "P",
+  "time": "0.014"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneGeocodingServiceTest",
+  "name": "searchEncodesVietnameseQueryDedupesAndCapsResults",
+  "st": "P",
+  "time": "0.028"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneGeocodingServiceTest",
+  "name": "pointsOutsideVietnamAreIgnored",
+  "st": "P",
+  "time": "0.011"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneGeocodingServiceTest",
+  "name": "invalidPointIsRejected",
+  "st": "P",
+  "time": "0.015"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneGeocodingServiceTest",
+  "name": "shortQueryDoesNotCallAnyService",
+  "st": "P",
+  "time": "0.013"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "batteryIsRequired",
+  "st": "P",
+  "time": "1.474"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "confirmationFailsWhenDroneStatusCannotBeUpdated",
+  "st": "P",
+  "time": "0.055"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "parcelInLockerStartsReturnFlightToHomeStationAndTellsTechnician",
+  "st": "P",
+  "time": "0.163"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "startStillRecordsReturnWhenLockerServiceIsDown",
+  "st": "P",
+  "time": "0.048"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "onlyTheLaunchingTechnicianCanConfirm",
+  "st": "P",
+  "time": "0.046"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "overdueReturnFaultsDroneWithIncidentAndAlerts",
+  "st": "P",
+  "time": "0.105"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "adminConfirmsOnBehalfAndTechnicianIsNotified",
+  "st": "P",
+  "time": "0.041"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "telemetryLandingAtStationConfirmsReturn",
+  "st": "P",
+  "time": "0.452"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "sweepClosesReturnWhenDroneWasMovedElsewhere",
+  "st": "P",
+  "time": "0.058"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "telemetryLandingFarFromStationIsIgnored",
+  "st": "P",
+  "time": "0.175"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "startIsIdempotent",
+  "st": "P",
+  "time": "0.1"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "sweepRetriesMissedSwitchToReturning",
+  "st": "P",
+  "time": "0.062"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "confirmationAcceptsDroneAlreadyMovedElsewhere",
+  "st": "P",
+  "time": "0.056"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "notOverdueBeforeTimeoutAndNeverWhenTimeoutDisabled",
+  "st": "P",
+  "time": "0.199"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "technicianConfirmsWithBatteryAndDroneBecomesIdle",
+  "st": "P",
+  "time": "0.041"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "demoOrderWithoutPiReturnsBySimulatorAfterThreeStages",
+  "st": "P",
+  "time": "0.036"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "lateConfirmationAfterOverdueKeepsDroneFaulted",
+  "st": "P",
+  "time": "0.02"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "lowBatteryOnReturnSendsDroneToCharging",
+  "st": "P",
+  "time": "0.052"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.DroneReturnFlightServiceTest",
+  "name": "secondConfirmationIsRejected",
+  "st": "P",
+  "time": "0.036"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
+  "name": "pickedUpUsesTheTechniciansFreshLocationElseThePickupPoint",
+  "st": "P",
+  "time": "0.048"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
+  "name": "realFlightUsesLiveTelemetryAndNeverGuessesWithoutIt",
+  "st": "P",
+  "time": "0.056"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
+  "name": "loadingAndLaunchingHappenAtTheSourceLocker",
+  "st": "P",
+  "time": "0.019"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
+  "name": "arrivedDepositedAndCompletedAreAtTheDestinationLocker",
+  "st": "P",
+  "time": "0.006"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
+  "name": "withoutHomePickupTheParcelWaitsInTheSourceLocker",
+  "st": "P",
+  "time": "0.005"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
+  "name": "notADroneOrderHasNoLocation",
+  "st": "P",
+  "time": "0.009"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
+  "name": "beforePickupTheParcelIsAtThePinnedPickupPoint",
+  "st": "P",
+  "time": "0.011"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
+  "name": "demoFlightUsesTheInterpolatedPointAtTheStartOfTheStage",
+  "st": "P",
+  "time": "0.022"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderHistoryLocatorTest",
+  "name": "fillKeepsCoordinatesTheWriterAlreadySetAndSwallowsLookupErrors",
+  "st": "P",
+  "time": "0.013"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "secondExtensionWaitsForThePreviousPayment",
+  "st": "P",
+  "time": "5.863"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "unpaidOrderIsExtendedRightAwayInThePrice",
+  "st": "P",
+  "time": "0.086"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "hiddenDemoLockerRejectsNewSendOrder",
+  "st": "P",
+  "time": "0.034"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "storageHoursAbove48AreChargedLikeRentingTheCell",
+  "st": "P",
+  "time": "0.036"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "parcelPickedUpAtTheLockerWithTheCodeClosesTheOrderEvenWithoutAReceiverAccount",
+  "st": "P",
+  "time": "0.11"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "senderCannotCompleteAParcelHandedOverToTheReceiver",
+  "st": "P",
+  "time": "0.016"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "paidExtensionWaitsForPaymentAndDoesNotBlockTheReceiver",
+  "st": "P",
+  "time": "0.034"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "paymentAppliesTheExtensionToTheDeadline",
+  "st": "P",
+  "time": "0.027"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "sendingToYourOwnAccountIsRejectedBeforeAnythingIsReserved",
+  "st": "P",
+  "time": "0.041"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "reopeningARentalAtTheLockerDoesNotEndTheRental",
+  "st": "P",
+  "time": "0.043"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "hoursOutsideIncludedToMaxAreRejected",
+  "st": "P",
+  "time": "0.052"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "appWithoutHoursKeepsTheIncluded48AndFlatFee",
+  "st": "P",
+  "time": "0.038"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "pendingExtensionOnPaidInitializedOrderStillAllowsDropOff",
+  "st": "P",
+  "time": "0.319"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "receiverEmailCannotBeChangedToTheSendersOwnAccount",
+  "st": "P",
+  "time": "0.033"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "lockerWithoutTechnicianRejectsNewSendOrder",
+  "st": "P",
+  "time": "0.035"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "receiverPhoneOfYourOwnAccountIsRejectedToo",
+  "st": "P",
+  "time": "0.045"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.OrderServiceSendStorageTest",
+  "name": "senderNoLongerSeesThePickupCodeAfterDropOff",
+  "st": "P",
+  "time": "0.089"
+ },
+ {
+  "svc": "order-service",
+  "cls": "com.huynqb.laundrylocker.order.service.UnavailableDroneReturnCommandGatewayTest",
+  "name": "registersFallbackGatewayBean",
+  "st": "P",
+  "time": "1.649"
  }
 ]

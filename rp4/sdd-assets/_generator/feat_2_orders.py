@@ -79,16 +79,23 @@ feature("send", "Send Parcel",
         "A customer chooses a locker and a box size, enters the receiver (phone, name, optional email), applies "
         "vouchers or loyalty points and creates a SEND order. order-service reserves a box in locker-service, "
         "generates the order code and the 6-digit PIN, records the status history and notifies the sender and, "
-        "when the receiver has an account, the receiver.",
+        "when the receiver has an account, the receiver. A send order is always for another person: when the "
+        "receiver e-mail or phone belongs to the sender account the order is refused (SEND_TO_SELF) and the app "
+        "suggests renting a box. Once the parcel is in the box (STORING) only the receiver sees the pickup code: the "
+        "responses to the sender carry no PIN / QR, the sender notification has no code and the sender cannot mark "
+        "the order picked up; the kiosk completes it for the receiver after the box is opened with the code.",
         {
             "OrderController": C("controller", [
                 ("createSend(request: SendOrderRequest, userId: Long): ApiResponse<OrderResponse>", "Creates a SEND order for the signed-in customer."),
-                ("get(id: Long): ApiResponse<OrderResponse>", "Order detail with PIN / QR for the owner."),
+                ("get(id: Long): ApiResponse<OrderResponse>", "Order detail; PIN / QR hidden from the sender of a send order already in the box."),
+                ("pickedUpAtLocker(id: Long): ApiResponse<OrderResponse>", "Internal: iot-service completes the order after the box was opened with the code."),
                 ("myOrders(userId: Long): ApiResponse<List<OrderResponse>>", "Orders of the customer."),
                 ("timeline(orderId: Long): ApiResponse<List<OrderTimelineEvent>>", "Status history of an order."),
             ]),
             "OrderService": C("service", [
                 ("createSend(request: SendOrderRequest, userId: Long): OrderResponse", "Finds a free cell when no box is given, creates the order with the SEND base fee and links the receiver account."),
+                ("assertNotSendingToSelf(receiverUserId: Long, senderId: Long): void", "Refuses SEND_TO_SELF when the receiver account is the sender (also when the receiver e-mail is changed)."),
+                ("completeAfterLockerPickup(id: Long): OrderResponse", "Completes a send order picked up with the code at the locker without the sender check."),
                 ("create(request: CreateOrderRequest, serverPrice: BigDecimal): OrderResponse", "Generates code and PIN, reserves the box, saves details, applies vouchers / points, writes history, publishes order.created and notifies."),
                 ("confirm(orderId: Long, userId: Long): OrderResponse", "Sender confirms the drop: occupies the box, issues a new PIN and notifies the receiver."),
                 ("complete(orderId: Long, userId: Long): OrderResponse", "Completes the order after pickup and releases the box."),
@@ -124,6 +131,9 @@ feature("send", "Send Parcel",
           [("m", "a", "ui", "Choose locker, size, receiver, voucher / points"),
            ("m", "ui", "c", "POST /api/orders/send"),
            ("m", "c", "s", "createSend(request, userId)"),
+           ("m", "s", "s", "receiverAccount(email, phone)"),
+           ("alt", [("receiver account = sender", [("r", "s", "c", "SEND_TO_SELF"), ("r", "c", "ui", "400: use Rent a box to keep items for yourself")]),
+                    ("another person", [("s", "s", "receiverUserId linked")])]),
            ("opt", "no box chosen", [("m", "s", "lc", "findAvailable(lockerId, size, STANDARD)"), ("r", "lc", "s", "boxId")]),
            ("m", "s", "s", "create(CreateOrderRequest, sendBaseFee)"),
            ("m", "s", "lc", "reserveBox(boxId)"),
@@ -223,9 +233,12 @@ feature("payment", "VietQR Payment (SePay)",
 # ---------------------------------------------------------------- 3.8 Kiosk drop and pickup
 feature("kiosk", "Drop and Pick Up Parcel at the Kiosk",
         "At the locker the sender enters the order PIN / scans the QR to open the reserved box and drop the "
-        "parcel; the receiver uses the PIN sent by SMS / email to open the box and take it. iot-service validates "
-        "the code against order-service, enforces the wrong-PIN lockout, sends the open command over MQTT to the "
-        "Raspberry Pi and waits for the result before updating the order and the box.",
+        "parcel; the receiver uses the code received in the app or by e-mail to open the box and take it. "
+        "iot-service validates the code against order-service, sends the open command over MQTT to the Raspberry "
+        "Pi and waits for the result before updating the order and the box. After 5 wrong codes the kiosk (by caller "
+        "address) or the box is locked for 15 minutes, but codes are still checked slowly: one code at a time and "
+        "20 seconds after each wrong code, so a correct code still opens the box. A pickup by code completes the "
+        "order through the internal pickedUp call.",
         {
             "IotController": C("controller", [
                 ("verifyAccess(request: VerifyAccessRequest): ApiResponse<VerifyPinResponse>", "Checks a PIN / QR code for a box (public kiosk route)."),
@@ -243,17 +256,22 @@ feature("kiosk", "Drop and Pick Up Parcel at the Kiosk",
                 ("sendUnlockCommandAsync(lockerId: Long, boxId: Long): CompletableFuture<JsonNode>", "Publishes cabinet/{lockerId}/command/open and completes when /result arrives."),
                 ("messageArrived(topic: String, msg: MqttMessage): void", "Handles results, heartbeats and door status from the Pi."),
             ]),
-            "OrderClient": C("client", ["getByAccess(code: String): ApiResponse<OrderLookupResponse>", "confirm(orderId): void", "dropOpened(orderId): void", "complete(orderId): void", "pickupStorage(orderId): void"]),
+            "CodeGuessGuard": C("component", [
+                ("start(callerIp: String): Attempt", "Counts wrong codes per caller; past 5 wrong codes the caller is locked and only enters the slowed check."),
+                ("enterLockedBox(boxId: Long): Pass", "Slowed check of a locked box: one code at a time, 20 s after a wrong code (PausedRetryGate)."),
+            ]),
+            "OrderClient": C("client", ["getByAccess(code: String): ApiResponse<OrderLookupResponse>", "confirm(orderId): void", "dropOpened(orderId): void", "pickedUp(orderId: Long): ApiResponse<OrderLookupResponse>", "pickupStorage(orderId): void"]),
             "LockerClient": C("client", ["openBox(boxId: Long): void", "markFault(boxId, reason): void"]),
             "BoxAccessLogRepository": C("repository", ["save(log: BoxAccessLog)", "existsByOrderIdAndResultAndCreatedAtAfter(id, result, t): boolean"]),
             "AccessAttemptRepository": C("repository", ["findById(boxId: Long): Optional<AccessAttempt>", "save(a: AccessAttempt)"]),
             "BoxAccessLog": E("BoxAccessLog"),
             "AccessAttempt": E("AccessAttempt"),
         },
-        [["IotController"], ["OrderClient", "IotService", "LockerMqttService", "LockerClient"],
+        [["IotController"], ["OrderClient", "IotService", "LockerMqttService", "CodeGuessGuard", "LockerClient"],
          ["BoxAccessLogRepository", "AccessAttemptRepository"], ["BoxAccessLog", "AccessAttempt"]],
         [("IotController", "IotService", U, "Uses"), ("IotService", "OrderClient", U, "Feign"),
          ("IotService", "LockerMqttService", U, "Uses"), ("IotService", "LockerClient", U, "Feign"),
+         ("IotService", "CodeGuessGuard", U, "Uses"),
          ("IotService", "BoxAccessLogRepository", U, "Uses"), ("IotService", "AccessAttemptRepository", U, "Uses"),
          ("BoxAccessLogRepository", "BoxAccessLog", U, "Manages"), ("AccessAttemptRepository", "AccessAttempt", U, "Manages")],
         [("Open Box with PIN at the Kiosk",
@@ -263,6 +281,10 @@ feature("kiosk", "Drop and Pick Up Parcel at the Kiosk",
           [("m", "a", "k", "Enter 6-digit PIN or scan QR"),
            ("m", "k", "c", "POST /api/iot/unlock-with-code {lockerId, code}"),
            ("m", "c", "s", "unlockWithCode(request)"),
+           ("opt", "kiosk or box locked after 5 wrong codes",
+            [("m", "s", "s", "codeGuessGuard: slowed check (one code at a time)"),
+             ("alt", [("waiting time after a wrong code not over", [("r", "s", "k", "E_IOT_PIN_LOCKED: wait about N seconds, a correct code still opens")]),
+                      ("may check", [("s", "s", "go on with the code")])])]),
            ("m", "s", "oc", "getByAccess(code)"),
            ("r", "oc", "s", "order (lockerId, boxId, status, type)"),
            ("m", "s", "s", "verifyAccess(boxId, code)"),
@@ -282,7 +304,7 @@ feature("kiosk", "Drop and Pick Up Parcel at the Kiosk",
                                                     ("r", "s", "k", "cannot open")]),
                                ("SUCCESS", [("m", "s", "lc", "openBox(boxId)"),
                                             ("m", "s", "db", "save BoxAccessLog SUCCESS"),
-                                            ("m", "s", "oc", "dropOpened(orderId) or complete(orderId) for pickup"),
+                                            ("m", "s", "oc", "dropOpened(orderId), or pickedUp(orderId) for a pickup"),
                                             ("r", "s", "k", "opened {boxNumber}"),
                                             ("r", "k", "a", "Box N is open")])])])])]),
          ("Confirm Parcel Drop",

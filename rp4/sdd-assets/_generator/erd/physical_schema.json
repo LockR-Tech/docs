@@ -3921,6 +3921,18 @@
       "type": "timestamp without time zone",
       "notnull": true,
       "default": "CURRENT_TIMESTAMP"
+     },
+     {
+      "name": "open_since",
+      "type": "timestamp without time zone",
+      "notnull": false,
+      "default": null
+     },
+     {
+      "name": "door_alert_sent_at",
+      "type": "timestamp without time zone",
+      "notnull": false,
+      "default": null
      }
     ],
     "pk": [
@@ -3937,6 +3949,10 @@
      {
       "indexname": "idx_box_hardware_status_locker_id",
       "indexdef": "CREATE INDEX idx_box_hardware_status_locker_id ON iot_schema.box_hardware_status USING btree (locker_id)"
+     },
+     {
+      "indexname": "idx_box_hardware_status_open_since",
+      "indexdef": "CREATE INDEX idx_box_hardware_status_open_since ON iot_schema.box_hardware_status USING btree (open_since) WHERE (open_since IS NOT NULL)"
      }
     ]
    },
@@ -5591,6 +5607,60 @@
       "type": "character varying(500)",
       "notnull": false,
       "default": null
+     },
+     {
+      "name": "return_status",
+      "type": "character varying(20)",
+      "notnull": false,
+      "default": null
+     },
+     {
+      "name": "return_station_id",
+      "type": "bigint",
+      "notnull": false,
+      "default": null
+     },
+     {
+      "name": "return_started_at",
+      "type": "timestamp without time zone",
+      "notnull": false,
+      "default": null
+     },
+     {
+      "name": "return_overdue_at",
+      "type": "timestamp without time zone",
+      "notnull": false,
+      "default": null
+     },
+     {
+      "name": "returned_at",
+      "type": "timestamp without time zone",
+      "notnull": false,
+      "default": null
+     },
+     {
+      "name": "returned_by_user_id",
+      "type": "bigint",
+      "notnull": false,
+      "default": null
+     },
+     {
+      "name": "return_confirm_source",
+      "type": "character varying(20)",
+      "notnull": false,
+      "default": null
+     },
+     {
+      "name": "return_battery_percent",
+      "type": "integer",
+      "notnull": false,
+      "default": null
+     },
+     {
+      "name": "return_note",
+      "type": "character varying(500)",
+      "notnull": false,
+      "default": null
      }
     ],
     "pk": [
@@ -5619,6 +5689,10 @@
      {
       "indexname": "drone_missions_pkey",
       "indexdef": "CREATE UNIQUE INDEX drone_missions_pkey ON order_schema.drone_missions USING btree (id)"
+     },
+     {
+      "indexname": "idx_drone_missions_return_status",
+      "indexdef": "CREATE INDEX idx_drone_missions_return_status ON order_schema.drone_missions USING btree (return_status)"
      },
      {
       "indexname": "idx_drone_missions_status",

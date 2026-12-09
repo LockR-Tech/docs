@@ -203,7 +203,7 @@ LOCKERS_TAB = T("Lockers (tab)",
 AI_TAB = T("AI Assistant (tab)", T("Assistant History"))
 ORDERS_TAB = T("Orders (tab)",
                T("My Order Detail",
-                 T("Unlock Locker (sheet)", T("Locker QR Scanner")), T("Delegate Pickup (dialog)"), T("Extend Rental (dialog)"),
+                 T("Unlock Locker (sheet)", T("Locker QR Scanner")), T("Extend Rental (dialog)"),
                  T("Pay Overtime (sheet)"), T("Reset PIN (dialog)"), T("Report Problem (dialog)"),
                  T("Counter Pickup", T("Counter Directions Map"))),
                T("Incoming Order Detail"),
@@ -215,11 +215,11 @@ PROFILE_TAB = T("Profile (tab)",
                 T("Loyalty"),
                 T("My Vouchers", T("Voucher Detail")),
                 T("Transactions", T("Transaction Detail (sheet)")),
-                T("My Delegations"), T("Location Permission"))
+                T("Process Guides", T("Process Diagram")), T("Location Permission"))
 
 TECH_LOGIN = T("Login Screen", T("Forgot Password"))
 SHIFT = T("Shift Card (Start / End)", T("Location Permission (sheet)"), T("End Shift Confirm (dialog)"))
-PROFILE_TECH = T("Technician Profile", T("Logout (dialog)"))
+PROFILE_TECH = T("Technician Profile", T("Process Guides", T("Process Diagram")), T("Logout (dialog)"))
 
 PAGES = {
     "03a-screen-flow-mobile-customer": dict(
@@ -260,7 +260,8 @@ PAGES = {
                     T("Pickup Failed (dialog)"), T("Assign Drone")),
                   T("Drone Order Card", T("Accept Order (dialog)"), T("Loading Confirmation (dialog)"), T("Launch Mission"),
                     T("Advance Stage (dialog)"), T("Change Drone (dialog)"), T("Report Failed Flight (dialog)"),
-                    T("Cancel Before Flight (dialog)"), T("Confirm Parcel Returned (dialog)")),
+                    T("Cancel Before Flight (dialog)"), T("Confirm Parcel Returned (dialog)"),
+                    T("Confirm Drone Back at Station (dialog)")),
                   T("Drone Order Detail (sheet)", T("Journey Camera Panel", T("Report Parcel Drop (dialog)")))),
                 T("AI Assistant"), PROFILE_TECH,
                 T("Fleet (tab)",
@@ -292,7 +293,7 @@ PAGES = {
                 T("Technicians", T("Technician Detail", T("Extend SLA (dialog)"), T("Edit Phone (dialog)"))),
                 T("Drones", T("Add Drone (dialog)"),
                   T("Drone Detail", T("Rename / Battery / Decommission"), T("Drone IoT Logs Panel"))),
-                T("Drone Orders", T("Report Drop (dialog)"), T("Drone Order Detail")),
+                T("Drone Orders", T("Report Drop (dialog)"), T("Drone Order Detail", T("Confirm Drone Return"))),
                 T("Drone Incidents", T("Incident Detail (dialog)"), T("Compensation Proposal (dialog)"),
                   T("Recovery Dispatch Map (modal)"), T("Drone Incident Detail")),
                 T("Drone Logs"),
@@ -309,7 +310,8 @@ PAGES = {
                 T("Notifications", T("Create Notification (modal)"), T("Broadcast (modal)")),
                 T("Knowledge Base", T("Upload / Edit Document (dialog)"), T("Document Detail (sheet)"),
                   T("Conversation Detail (sheet)"), T("Eval Cases (add / import)")),
-                T("Business Settings", T("Save Changes (dialog)"), T("Audit History (sheet)"))]),
+                T("Business Settings", T("Save Changes (dialog)"), T("Audit History (sheet)")),
+                T("Process Guides", T("Process Diagram"), T("Print Diagram"))]),
 }
 
 for pid in sys.argv[1:] or list(PAGES):

@@ -439,8 +439,8 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="fe06-i5" value="Delegate Pickup" style="text;html=1;align=right;verticalAlign=middle;spacingRight=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="1" vertex="1">
-          <mxGeometry x="173.5" y="900" width="135" height="20" as="geometry" />
+        <mxCell id="fe06-i5" value="Remind To Close Box Door" style="text;html=1;align=right;verticalAlign=middle;spacingRight=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="106.5" y="900" width="202" height="20" as="geometry" />
         </mxCell>
         <mxCell id="fe06-i5-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="fe06" target="fe06-i5" edge="1">
           <mxGeometry relative="1" as="geometry">
@@ -523,46 +523,57 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="fe07-i1" value="Manage Drones" style="text;html=1;align=right;verticalAlign=middle;spacingRight=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="1" vertex="1">
-          <mxGeometry x="216.7" y="1058" width="120" height="20" as="geometry" />
+          <mxGeometry x="216.7" y="1048" width="120" height="20" as="geometry" />
         </mxCell>
         <mxCell id="fe07-i1-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="fe07" target="fe07-i1" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="344.7" y="1098" />
-              <mxPoint x="344.7" y="1068" />
+              <mxPoint x="344.7" y="1058" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="fe07-i2" value="View Drone Station" style="text;html=1;align=right;verticalAlign=middle;spacingRight=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="1" vertex="1">
-          <mxGeometry x="179.7" y="1078" width="157" height="20" as="geometry" />
+          <mxGeometry x="179.7" y="1068" width="157" height="20" as="geometry" />
         </mxCell>
         <mxCell id="fe07-i2-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="fe07" target="fe07-i2" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="344.7" y="1098" />
-              <mxPoint x="344.7" y="1088" />
+              <mxPoint x="344.7" y="1078" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="fe07-i3" value="Assign Controller To Drone" style="text;html=1;align=right;verticalAlign=middle;spacingRight=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="1" vertex="1">
-          <mxGeometry x="120.7" y="1098" width="216" height="20" as="geometry" />
+          <mxGeometry x="120.7" y="1088" width="216" height="20" as="geometry" />
         </mxCell>
         <mxCell id="fe07-i3-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="fe07" target="fe07-i3" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="344.7" y="1098" />
-              <mxPoint x="344.7" y="1108" />
+              <mxPoint x="344.7" y="1098" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="fe07-i4" value="View Drone Telemetry" style="text;html=1;align=right;verticalAlign=middle;spacingRight=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="1" vertex="1">
-          <mxGeometry x="164.7" y="1118" width="172" height="20" as="geometry" />
+          <mxGeometry x="164.7" y="1108" width="172" height="20" as="geometry" />
         </mxCell>
         <mxCell id="fe07-i4-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="fe07" target="fe07-i4" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="344.7" y="1098" />
-              <mxPoint x="344.7" y="1128" />
+              <mxPoint x="344.7" y="1118" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fe07-i5" value="Confirm Drone Returned To Station" style="text;html=1;align=right;verticalAlign=middle;spacingRight=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="66.7" y="1128" width="270" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="fe07-i5-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="fe07" target="fe07-i5" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="344.7" y="1098" />
+              <mxPoint x="344.7" y="1138" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -1205,68 +1216,79 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="fe11-i1" value="Report Fault (locker/box/drone)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="1" vertex="1">
-          <mxGeometry x="1447.5" y="1105" width="253" height="20" as="geometry" />
+          <mxGeometry x="1447.5" y="1095" width="253" height="20" as="geometry" />
         </mxCell>
         <mxCell id="fe11-i1-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="fe11" target="fe11-i1" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1439.5" y="1165" />
-              <mxPoint x="1439.5" y="1115" />
+              <mxPoint x="1439.5" y="1105" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="fe11-i2" value="Assign/Claim Ticket" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="1" vertex="1">
-          <mxGeometry x="1447.5" y="1125" width="165" height="20" as="geometry" />
+          <mxGeometry x="1447.5" y="1115" width="165" height="20" as="geometry" />
         </mxCell>
         <mxCell id="fe11-i2-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="fe11" target="fe11-i2" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1439.5" y="1165" />
-              <mxPoint x="1439.5" y="1135" />
+              <mxPoint x="1439.5" y="1125" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="fe11-i3" value="Extend SLA" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="1" vertex="1">
-          <mxGeometry x="1447.5" y="1145" width="98" height="20" as="geometry" />
+          <mxGeometry x="1447.5" y="1135" width="98" height="20" as="geometry" />
         </mxCell>
         <mxCell id="fe11-i3-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="fe11" target="fe11-i3" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1439.5" y="1165" />
-              <mxPoint x="1439.5" y="1155" />
+              <mxPoint x="1439.5" y="1145" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="fe11-i4" value="Move Parcel To Another Box with New PIN &amp;amp; Notification" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="1" vertex="1">
-          <mxGeometry x="1447.5" y="1165" width="369.5" height="20" as="geometry" />
+          <mxGeometry x="1447.5" y="1155" width="369.5" height="20" as="geometry" />
         </mxCell>
         <mxCell id="fe11-i4-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="fe11" target="fe11-i4" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1439.5" y="1165" />
-              <mxPoint x="1439.5" y="1175" />
+              <mxPoint x="1439.5" y="1165" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="fe11-i5" value="Complete Ticket" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="1" vertex="1">
-          <mxGeometry x="1447.5" y="1185" width="135" height="20" as="geometry" />
+          <mxGeometry x="1447.5" y="1175" width="135" height="20" as="geometry" />
         </mxCell>
         <mxCell id="fe11-i5-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="fe11" target="fe11-i5" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1439.5" y="1165" />
-              <mxPoint x="1439.5" y="1195" />
+              <mxPoint x="1439.5" y="1185" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="fe11-i6" value="Verify Ticket Resolution" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="1" vertex="1">
-          <mxGeometry x="1447.5" y="1205" width="202" height="20" as="geometry" />
+          <mxGeometry x="1447.5" y="1195" width="202" height="20" as="geometry" />
         </mxCell>
         <mxCell id="fe11-i6-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="fe11" target="fe11-i6" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1439.5" y="1165" />
-              <mxPoint x="1439.5" y="1215" />
+              <mxPoint x="1439.5" y="1205" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fe11-i7" value="Auto Ticket For Door Left Open" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;fontSize=14;fontColor=#111111;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="1447.5" y="1215" width="247" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="fe11-i7-link" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="fe11" target="fe11-i7" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1439.5" y="1165" />
+              <mxPoint x="1439.5" y="1225" />
             </Array>
           </mxGeometry>
         </mxCell>

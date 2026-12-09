@@ -500,6 +500,12 @@
  [
   "send",
   "OrderController",
+  "pickedUpAtLocker(id: Long): ApiResponse<OrderResponse>",
+  "pickedUpAtLocker(id: Long): OrderResponse"
+ ],
+ [
+  "send",
+  "OrderController",
   "myOrders(userId: Long): ApiResponse<List<OrderResponse>>",
   "myOrders(userId: Long): List<OrderResponse>"
  ],
@@ -514,6 +520,18 @@
   "OrderService",
   "createSend(request: SendOrderRequest, userId: Long): OrderResponse",
   "createSend(request: SendOrderRequest, userId: Long): OrderResponse"
+ ],
+ [
+  "send",
+  "OrderService",
+  "assertNotSendingToSelf(receiverUserId: Long, senderId: Long): void",
+  "assertNotSendingToSelf(receiverUserId: Long, senderId: Long): void"
+ ],
+ [
+  "send",
+  "OrderService",
+  "completeAfterLockerPickup(id: Long): OrderResponse",
+  "completeAfterLockerPickup(id: Long): OrderResponse"
  ],
  [
   "send",
@@ -799,6 +817,18 @@
  ],
  [
   "kiosk",
+  "CodeGuessGuard",
+  "start(callerIp: String): Attempt",
+  "start(callerIp: String): Attempt"
+ ],
+ [
+  "kiosk",
+  "CodeGuessGuard",
+  "enterLockedBox(boxId: Long): Pass",
+  "enterLockedBox(boxId: Long): PausedRetryGate.Pass"
+ ],
+ [
+  "kiosk",
   "OrderClient",
   "getByAccess(code: String): ApiResponse<OrderLookupResponse>",
   "getByAccess(code: String): OrderLookupResponse"
@@ -818,8 +848,8 @@
  [
   "kiosk",
   "OrderClient",
-  "complete(orderId): void",
-  "complete(orderId: Long, userId: Long): OrderLookupResponse"
+  "pickedUp(orderId: Long): ApiResponse<OrderLookupResponse>",
+  "pickedUp(orderId: Long): OrderLookupResponse"
  ],
  [
   "kiosk",
@@ -1434,6 +1464,30 @@
   "saveAndFlush(entity: LockerOrder): LockerOrder"
  ],
  [
+  "geocode",
+  "DroneGeocodingController",
+  "reverse(lat: double, lng: double): ApiResponse<GeoPlaceResponse>",
+  "reverse(lat: double, lng: double): GeoPlaceResponse"
+ ],
+ [
+  "geocode",
+  "DroneGeocodingController",
+  "search(query: String): ApiResponse<List<GeoPlaceResponse>>",
+  "search(query: String): List<GeoPlaceResponse>"
+ ],
+ [
+  "geocode",
+  "DroneGeocodingService",
+  "reverse(latitude: Double, longitude: Double): Optional<GeoPlaceResponse>",
+  "reverse(latitude: Double, longitude: Double): Optional<GeoPlaceResponse>"
+ ],
+ [
+  "geocode",
+  "DroneGeocodingService",
+  "search(query: String): List<GeoPlaceResponse>",
+  "search(query: String): List<GeoPlaceResponse>"
+ ],
+ [
   "dronepickup",
   "OrderController",
   "acceptDronePickup(orderId: Long, userId: Long): ApiResponse",
@@ -1728,6 +1782,96 @@
   "save(entity: DroneMission): DroneMission"
  ],
  [
+  "dronereturn",
+  "OrderController",
+  "confirmDroneReturnByTechnician(orderId: Long, request: ConfirmDroneReturnRequest, userId: Long): ApiResponse<DroneDeliveryOrderResponse>",
+  "confirmDroneReturnByTechnician(orderId: Long, request: ConfirmDroneReturnRequest, userId: Long): DroneDeliveryOrderResponse"
+ ],
+ [
+  "dronereturn",
+  "OrderController",
+  "confirmDroneReturnByAdmin(orderId: Long, request: ConfirmDroneReturnRequest, adminId: Long): ApiResponse<DroneDeliveryOrderResponse>",
+  "confirmDroneReturnByAdmin(orderId: Long, request: ConfirmDroneReturnRequest, adminId: Long): DroneDeliveryOrderResponse"
+ ],
+ [
+  "dronereturn",
+  "DroneMissionProgressService",
+  "advance(order: LockerOrder, mission: DroneMission, actorUserId: Long, note: String): void",
+  "advance(order: LockerOrder, mission: DroneMission, actorUserId: Long, note: String): void"
+ ],
+ [
+  "dronereturn",
+  "DroneReturnFlightService",
+  "start(order: LockerOrder, mission: DroneMission): void",
+  "start(order: LockerOrder, mission: DroneMission): void"
+ ],
+ [
+  "dronereturn",
+  "DroneReturnFlightService",
+  "confirmByTechnician(orderId: Long, userId: Long, batteryPercent: Integer, note: String): void",
+  "confirmByTechnician(orderId: Long, userId: Long, batteryPercent: Integer, note: String): void"
+ ],
+ [
+  "dronereturn",
+  "DroneReturnFlightService",
+  "confirmByAdmin(orderId: Long, adminUserId: Long, batteryPercent: Integer, note: String): void",
+  "confirmByAdmin(orderId: Long, adminUserId: Long, batteryPercent: Integer, note: String): void"
+ ],
+ [
+  "dronereturn",
+  "DroneReturnFlightService",
+  "onTelemetry(droneCode: String, frame: DroneTelemetryFrame): void",
+  "onTelemetry(droneCode: String, frame: DroneTelemetryFrame): void"
+ ],
+ [
+  "dronereturn",
+  "DroneReturnFlightService",
+  "sweep(): void",
+  "sweep(): void"
+ ],
+ [
+  "dronereturn",
+  "DroneTelemetryService",
+  "ingest(droneCode: String, frame: DroneTelemetryFrame): void",
+  "ingest(droneCode: String, frame: DroneTelemetryFrame): void"
+ ],
+ [
+  "dronereturn",
+  "LockerDroneClient",
+  "getDroneUnit(id: Long): DroneUnitDto",
+  "getDroneUnit(id: Long): DroneUnitDto"
+ ],
+ [
+  "dronereturn",
+  "LockerDroneClient",
+  "transitionDroneStatus(id: Long, request: DroneStatusTransitionRequest): DroneUnitDto",
+  "transitionDroneStatus(id: Long, request: DroneStatusTransitionRequest): DroneUnitDto"
+ ],
+ [
+  "dronereturn",
+  "NotificationClient",
+  "requestNotification(request: NotificationRequest): void",
+  "requestNotification(request: NotificationRequest): void"
+ ],
+ [
+  "dronereturn",
+  "DroneMissionRepository",
+  "findByOrderIdForUpdate(orderId: Long): Optional<DroneMission>",
+  "findByOrderIdForUpdate(orderId: Long): Optional<DroneMission>"
+ ],
+ [
+  "dronereturn",
+  "DroneMissionRepository",
+  "findByReturnStatusIn(statuses: Set<String>): List<DroneMission>",
+  "findByReturnStatusIn(returnStatuses: Collection<String>): List<DroneMission>"
+ ],
+ [
+  "dronereturn",
+  "DroneMissionRepository",
+  "save(m: DroneMission)",
+  "save(entity: DroneMission): DroneMission"
+ ],
+ [
   "droneincident",
   "DroneParcelIncidentController",
   "report(orderId: Long, request: ReportDroppedParcelRequest, userId: Long): ApiResponse",
@@ -1969,6 +2113,78 @@
  ],
  [
   "ticket",
+  "LockerReportRepository",
+  "save(r: LockerReport)",
+  "save(entity: LockerReport): LockerReport"
+ ],
+ [
+  "doorleftopen",
+  "DoorLeftOpenAlertJob",
+  "alertDoorsLeftOpen(): int",
+  "alertDoorsLeftOpen(): int"
+ ],
+ [
+  "doorleftopen",
+  "BoxHardwareStatusRepository",
+  "findByHwStateAndOpenSinceBeforeAndDoorAlertSentAtIsNull(state: String, cutoff: LocalDateTime): List<BoxHardwareStatus>",
+  "findByHwStateAndOpenSinceBeforeAndDoorAlertSentAtIsNull(hwState: String, openedBefore: LocalDateTime): List<BoxHardwareStatus>"
+ ],
+ [
+  "doorleftopen",
+  "BoxHardwareStatusRepository",
+  "claimDoorAlert(boxId: Long, openSince: LocalDateTime, now: LocalDateTime): int",
+  "claimDoorAlert(boxId: Long, openSince: LocalDateTime, sentAt: LocalDateTime): int"
+ ],
+ [
+  "doorleftopen",
+  "BoxHardwareStatusRepository",
+  "releaseDoorAlert(boxId: Long, now: LocalDateTime): int",
+  "releaseDoorAlert(boxId: Long, sentAt: LocalDateTime): int"
+ ],
+ [
+  "doorleftopen",
+  "LockerClient",
+  "doorLeftOpen(id: Long, body: Map<String, Object>): Map<String, Object>",
+  "doorLeftOpen(id: Long, body: Map<String, Object>): Map<String, Object>"
+ ],
+ [
+  "doorleftopen",
+  "LockerController",
+  "doorLeftOpen(id: Long, body: Map<String, Object>): ApiResponse<Map<String, Object>>",
+  "doorLeftOpen(id: Long, body: Map<String, Object>): Map<String, Object>"
+ ],
+ [
+  "doorleftopen",
+  "LockerController",
+  "maintenanceResolve(id: Long, body: ResolveReportRequest, userId: Long, roles: String): ApiResponse<LockerReportResponse>",
+  "maintenanceResolve(id: Long, body: ResolveReportRequest, userId: Long, roles: String): LockerReportResponse"
+ ],
+ [
+  "doorleftopen",
+  "LockerService",
+  "notifyDoorLeftOpen(boxId: Long, openSeconds: Long): Map<String, Object>",
+  "notifyDoorLeftOpen(boxId: Long, openSeconds: Long): Map<String, Object>"
+ ],
+ [
+  "doorleftopen",
+  "LockerService",
+  "resolveReportAndClearFault(reportId: Long, userId: Long, request: ResolveReportRequest, admin: boolean): LockerReportResponse",
+  "resolveReportAndClearFault(reportId: Long, userId: Long, request: ResolveReportRequest, admin: boolean): LockerReportResponse"
+ ],
+ [
+  "doorleftopen",
+  "OrderClient",
+  "getActiveOrderByBox(boxId: Long): ActiveBoxOrderDto",
+  "getActiveOrderByBox(boxId: Long): ActiveBoxOrderDto"
+ ],
+ [
+  "doorleftopen",
+  "LockerReportRepository",
+  "findFirstByBoxIdAndStatusInOrderByCreatedAtDesc(boxId: Long, statuses: Collection<String>): Optional<LockerReport>",
+  "findFirstByBoxIdAndStatusInOrderByCreatedAtDesc(boxId: Long, statuses: List<String>): Optional<LockerReport>"
+ ],
+ [
+  "doorleftopen",
   "LockerReportRepository",
   "save(r: LockerReport)",
   "save(entity: LockerReport): LockerReport"

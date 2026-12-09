@@ -39,6 +39,9 @@ ROC_REPORT = [
     (dt.date(2026, 12, 9), "1.2", "Kiosk Pickup, Test Cases", "M",
      "Kiosk Pickup: requirement and expected result of TC15-04 updated to F2-G15 (backend #184, 09/12/2026): during the 15-minute stop after 5 wrong codes the kiosk still checks codes, one per 20 seconds after a wrong one, and the correct code opens the box (Nguyễn Quốc Bảo Huy).",
      "Research Component Report (C5); docs flow-2 F2-G15"),
+    (dt.date(2026, 12, 9), "1.2", "Modules 54-57, Test Statistics", "A",
+     "Added modules 54-57 for the flows of 09/12/2026: door left open alert and ticket, drone return to station, send order code protection and slowed code checking, process guides and pickup address lookup; 13 cases run on production with demo accounts on 09/12/2026, 7 not run yet (Pending) (Trần Kim Nhã).",
+     "Report3_Software Requirement Specification_LockR (3.2.7, 3.3.4, 3.4.1, 3.5.1, 3.6.12)"),
 ]
 ROC_UNIT = [
     (dt.date(2026, 11, 9), "1.0", "Whole document", "A",
@@ -56,6 +59,9 @@ ROC_UNIT = [
      "Fixed Statistics header wrapping, clarified backend service/module notes and exported full statistics figure "
      "with pie charts (Trương Nguyễn Thái Bình).",
      "Report5_Test Documentation_LockR"),
+    (dt.date(2026, 12, 9), "1.2", "F041-F046, Functions, Statistics", "A",
+     "Added F041 DroneReturnFlightService, F042 DroneGeocodingService, F043 LockerService (door left open), F044 DoorLeftOpenAlertJob, F045 CodeGuessGuard and F046 OrderService (send order code protection): results of the JUnit 5 run of 09/12/2026 on the backend main branch (commit 9407b1a), all passed (Trần Kim Nhã).",
+     "Report4_Software Design Document_LockR (3.14, 3.18, 3.21)"),
 ]
 
 

@@ -140,6 +140,40 @@ feature("dronebook", "Drone Delivery Booking",
                             ("r", "c", "ui", "201"),
                             ("r", "ui", "a", "Pay by VietQR, then track the drone")])])])])
 
+# ---------------------------------------------------------------- Pickup address lookup (F1-G20)
+feature("geocode", "Pickup Address Lookup",
+        "When the customer pins the pickup point of a drone delivery on the map, or types an address, the app asks "
+        "order-service for the address. order-service calls Photon and then Nominatim (at most one request per second "
+        "with an identified User-Agent), keeps Vietnamese places only and caches the answers (24 hours for a point, "
+        "1 hour for a search). When the server cannot be reached the app calls the services directly; when nothing is "
+        "found it shows \"Try again\" and lets the customer type the address, and the address of the previous pin is "
+        "cleared.",
+        {
+            "DroneGeocodingController": C("controller", [
+                ("reverse(lat: double, lng: double): ApiResponse<GeoPlaceResponse>", "Address of a pinned point."),
+                ("search(query: String): ApiResponse<List<GeoPlaceResponse>>", "Address suggestions while typing."),
+            ]),
+            "DroneGeocodingService": C("service", [
+                ("reverse(latitude: Double, longitude: Double): Optional<GeoPlaceResponse>", "Photon first, then Nominatim (at most one request per second, identified User-Agent); cached 24 hours."),
+                ("search(query: String): List<GeoPlaceResponse>", "Vietnamese places only; cached 1 hour."),
+            ]),
+        },
+        [["DroneGeocodingController"], ["DroneGeocodingService"]],
+        [("DroneGeocodingController", "DroneGeocodingService", U, "Uses")],
+        [("Look Up the Address of the Pickup Point",
+          [("a", "Customer", "actor"), ("ui", ":PickupLocationPicker (Mobile)", "ui"), ("c", ":DroneGeocodingController", "ctrl"),
+           ("s", ":DroneGeocodingService", "svc"), ("ph", ":Photon", "ext"), ("no", ":Nominatim", "ext")],
+          [("m", "a", "ui", "Pin the pickup point on the map"),
+           ("m", "ui", "c", "GET /api/orders/drone-deliveries/geocode/reverse?lat&lng"),
+           ("m", "c", "s", "reverse(latitude, longitude)"),
+           ("alt", [("cached", [("r", "s", "c", "address")]),
+                    ("not cached", [("m", "s", "ph", "reverse geocode"),
+                                    ("opt", "Photon failed or empty", [("m", "s", "no", "reverse geocode (<= 1 request/s)")]),
+                                    ("s", "s", "keep Vietnamese place, cache 24 h")])]),
+           ("alt", [("address found", [("r", "c", "ui", "GeoPlaceResponse"), ("r", "ui", "a", "Address filled in")]),
+                    ("server unreachable", [("s", "ui", "call Photon / Nominatim directly")]),
+                    ("still not found", [("r", "ui", "a", "\"Try again\" button; type the address; old pin address cleared")])])])])
+
 # ---------------------------------------------------------------- 3.16 Drone pickup
 feature("dronepickup", "Drone Home Pickup",
         "When a drone order that starts at the customer's address is paid, a pickup is opened and offered to the "
@@ -321,6 +355,97 @@ feature("dronetrack", "Drone Flight Tracking and Stage Progress",
              ("m", "tl", "ns", "POST /internal/deliveries/{orderId}/position"),
              ("a", "ns", "cu", "STOMP /topic/deliveries/{orderId}/position")])])])
 
+# ---------------------------------------------------------------- Drone return to station (F1-G19)
+feature("dronereturn", "Drone Return to Station",
+        "When the parcel is in the receiving box, the drone does not become free at once: order-service starts the "
+        "return leg of the mission (return_status RETURNING, home station = the locker the drone belongs to) and "
+        "locker-service moves the drone IN_FLIGHT -> RETURNING, so it cannot take a new order. The customer order is "
+        "not changed. The leg ends when the drone technician who launched the flight presses \"Drone returned to "
+        "station\" with the battery level (the administrator can confirm instead), when telemetry shows the drone on "
+        "the ground inside the landing radius of the station, or, for a DEMO order without a Pi, after three simulated "
+        "stages. The drone then becomes IDLE, or CHARGING when the battery is at or below the pre-flight minimum. A "
+        "job every 30 seconds repeats a missed IN_FLIGHT -> RETURNING change and, after drone-return-timeout-minutes "
+        "(30 minutes by default), marks the leg OVERDUE: the drone becomes FAULT with an incident ticket and the "
+        "technician and the administrators are told; a late confirmation is still recorded.",
+        {
+            "OrderController": C("controller", [
+                ("confirmDroneReturnByTechnician(orderId: Long, request: ConfirmDroneReturnRequest, userId: Long): ApiResponse<DroneDeliveryOrderResponse>", "Drone technician who launched the flight confirms the return with the battery level."),
+                ("confirmDroneReturnByAdmin(orderId: Long, request: ConfirmDroneReturnRequest, adminId: Long): ApiResponse<DroneDeliveryOrderResponse>", "Administrator confirms instead when the technician is off shift."),
+            ]),
+            "DroneMissionProgressService": C("service", [
+                ("advance(order: LockerOrder, mission: DroneMission, actorUserId: Long, note: String): void", "Moves the delivery stage; when the parcel reaches the box it issues the pickup code and starts the return leg."),
+            ]),
+            "DroneReturnFlightService": C("service", [
+                ("start(order: LockerOrder, mission: DroneMission): void", "Sets return_status RETURNING, the home station and the start time, asks locker-service for IN_FLIGHT -> RETURNING (a failure is retried by the sweep) and tells the technician."),
+                ("confirmByTechnician(orderId: Long, userId: Long, batteryPercent: Integer, note: String): void", "Only the technician who launched the flight; battery 0-100 is required."),
+                ("confirmByAdmin(orderId: Long, adminUserId: Long, batteryPercent: Integer, note: String): void", "Same confirmation by an administrator."),
+                ("onTelemetry(droneCode: String, frame: DroneTelemetryFrame): void", "STANDARD orders: drone on the ground inside the landing radius of the home station confirms the return automatically."),
+                ("sweep(): void", "Every 30 s: repeats a missed IN_FLIGHT -> RETURNING, closes the leg when the drone was changed elsewhere, completes DEMO returns and marks overdue legs."),
+            ]),
+            "DroneTelemetryService": C("service", [
+                ("ingest(droneCode: String, frame: DroneTelemetryFrame): void", "Stores the verified frame and passes it to the return leg."),
+            ]),
+            "LockerDroneClient": C("client", ["getDroneUnit(id: Long): DroneUnitDto", "transitionDroneStatus(id: Long, request: DroneStatusTransitionRequest): DroneUnitDto"]),
+            "NotificationClient": C("client", ["requestNotification(request: NotificationRequest): void"]),
+            "DroneMissionRepository": C("repository", ["findByOrderIdForUpdate(orderId: Long): Optional<DroneMission>", "findByReturnStatusIn(statuses: Set<String>): List<DroneMission>", "save(m: DroneMission)"]),
+            "DroneMission": ("entity", ["-id: Long", "-orderId: Long", "-droneUnitId: Long", "-status: String",
+                                        "-assignedByUserId: Long", "-returnStatus: String", "-returnStationId: Long",
+                                        "-returnStartedAt: LocalDateTime", "-returnOverdueAt: LocalDateTime",
+                                        "-returnedAt: LocalDateTime", "-returnedByUserId: Long", "-returnConfirmSource: String",
+                                        "-returnBatteryPercent: Integer", "-returnNote: String"], ["+getters() / setters()"]),
+        },
+        [["OrderController"], ["DroneMissionProgressService", "DroneReturnFlightService", "DroneTelemetryService"],
+         ["LockerDroneClient", "NotificationClient", "DroneMissionRepository"], ["DroneMission"]],
+        [("OrderController", "DroneReturnFlightService", U, "Uses"), ("DroneMissionProgressService", "DroneReturnFlightService", U, "Uses"),
+         ("DroneTelemetryService", "DroneReturnFlightService", U, "Uses"), ("DroneReturnFlightService", "LockerDroneClient", U, "Feign"),
+         ("DroneReturnFlightService", "NotificationClient", U, "Feign"), ("DroneReturnFlightService", "DroneMissionRepository", U, "Uses"),
+         ("DroneMissionRepository", "DroneMission", U, "Manages")],
+        [("Parcel in the Box: Drone Starts Flying Back",
+          [("p", ":DroneMissionProgressService", "svc"), ("r", ":DroneReturnFlightService", "svc"), ("db", ":order_db", "db"),
+           ("lc", ":LockerDroneClient", "svc"), ("ls", ":LockerService", "svc"), ("nc", ":NotificationClient", "svc")],
+          [("s", "p", "stage PARCEL_DEPOSITED: box OCCUPIED, pickup code issued (unchanged)"),
+           ("m", "p", "r", "start(order, mission)"),
+           ("m", "r", "lc", "getDroneUnit(droneUnitId)"),
+           ("r", "lc", "r", "drone (home locker)"),
+           ("m", "r", "db", "mission: returnStatus RETURNING, returnStationId, returnStartedAt"),
+           ("m", "r", "lc", "transitionDroneStatus(id, IN_FLIGHT -> RETURNING)"),
+           ("m", "lc", "ls", "transitionDroneStatusInternal(id, IN_FLIGHT, RETURNING)"),
+           ("alt", [("locker-service not reachable", [("s", "r", "keep RETURNING on the mission; the sweep retries the change")]),
+                    ("ok", [("r", "ls", "r", "drone RETURNING (cannot take a new order)")])]),
+           ("m", "r", "db", "order history \"drone dropped the parcel, flying back to station\""),
+           ("m", "r", "nc", "requestNotification(technician who launched, \"Drone flying back\")")]),
+         ("Technician Confirms the Drone Is Back",
+          [("t", "Drone Technician", "actor"), ("ui", ":DroneOrderScreen (Mobile)", "ui"), ("c", ":OrderController", "ctrl"),
+           ("r", ":DroneReturnFlightService", "svc"), ("db", ":order_db", "db"), ("lc", ":LockerDroneClient", "svc"),
+           ("ls", ":LockerService", "svc")],
+          [("m", "t", "ui", "Open the delivered order, press \"Drone returned to station\", enter battery %"),
+           ("m", "ui", "c", "POST /api/drone-technician/drone-orders/{orderId}/return-confirmation {batteryPercent, note}"),
+           ("m", "c", "r", "confirmByTechnician(orderId, userId, batteryPercent, note)"),
+           ("m", "r", "db", "findByOrderIdForUpdate(orderId)"),
+           ("alt", [("not a drone order / no leg waiting", [("r", "r", "c", "DRONE_ORDER_REQUIRED / DRONE_RETURN_NOT_PENDING (409)")]),
+                    ("not the technician who launched", [("r", "r", "c", "DRONE_MISSION_NOT_ASSIGNED_TO_USER (403)")]),
+                    ("battery missing or outside 0-100", [("r", "r", "c", "DRONE_RETURN_BATTERY_REQUIRED")]),
+                    ("ok", [("opt", "leg still RETURNING",
+                             [("m", "r", "lc", "transitionDroneStatus(id, RETURNING -> IDLE, or CHARGING when battery <= pre-flight minimum)"),
+                              ("m", "lc", "ls", "transitionDroneStatusInternal(...)"),
+                              ("r", "ls", "r", "drone IDLE / CHARGING")]),
+                            ("m", "r", "db", "returnStatus RETURNED, returnedAt, returnedByUserId, source TECHNICIAN, battery, note; history"),
+                            ("r", "c", "ui", "DRONE_RETURN_CONFIRMED"),
+                            ("r", "ui", "t", "Order shows \"Drone back at station\"")])])]),
+         ("Return Overdue: Drone Marked Faulty",
+          [("j", ":DroneReturnFlightService.sweep", "svc"), ("db", ":order_db", "db"), ("lc", ":LockerDroneClient", "svc"),
+           ("ls", ":LockerService", "svc"), ("nc", ":NotificationClient", "svc")],
+          [("s", "j", "every 30 s: missions with returnStatus RETURNING"),
+           ("m", "j", "db", "findByReturnStatusIn({RETURNING})"),
+           ("loop", "each leg",
+            [("opt", "drone still IN_FLIGHT (missed change)", [("m", "j", "lc", "transitionDroneStatus(id, IN_FLIGHT -> RETURNING)")]),
+             ("alt", [("drone changed elsewhere (e.g. FAULT)", [("m", "j", "db", "returnStatus CLOSED; history")]),
+                      ("DEMO order without telemetry, 3 stages elapsed", [("m", "j", "db", "confirm: RETURNED, source SIMULATOR")]),
+                      ("elapsed >= drone-return-timeout-minutes", [("m", "j", "lc", "transitionDroneStatus(id, RETURNING -> FAULT, reason)"),
+                                                                     ("m", "lc", "ls", "drone FAULT + incident ticket"),
+                                                                     ("m", "j", "db", "returnStatus OVERDUE, returnOverdueAt; history"),
+                                                                     ("m", "j", "nc", "requestNotification(technician + administrators, \"Drone not back at station\")")])])])])])
+
 # ---------------------------------------------------------------- 3.19 Drone parcel incident
 feature("droneincident", "Drone Parcel Drop Incident",
         "If a parcel falls during a flight the technician reports a drop incident with location, telemetry and "
@@ -479,6 +604,93 @@ feature("ticket", "Locker Incident Ticket",
                             ("a", "s", "mq", "locker.report.resolved"),
                             ("r", "c", "ui", "200"),
                             ("r", "ui", "t", "Ticket closed, reporter can rate")])])])])
+
+# ---------------------------------------------------------------- Door left open alert and ticket (F3-G26, F3-G27)
+feature("doorleftopen", "Door Left Open Alert and Ticket",
+        "After a box is opened at the kiosk the completion screen watches the door sensor of that box in the locker "
+        "layout every 3 seconds: while the door is open the countdown stops and the kiosk asks the customer to close "
+        "box N with a beep; an empty box whose door is open is shown \"Door open\" and cannot be chosen. iot-service "
+        "keeps the time the door became OPEN (open_since) and a job every 30 seconds reports each opening that lasts "
+        "longer than the business setting \"Report a door left open after\" (app.iot.door-left-open-alert-seconds, "
+        "120 seconds by default) once. locker-service then opens a DOOR_LEFT_OPEN ticket reported by the system "
+        "(user 0) for a non-drone box: it is given to the technician of the locker (IN_PROGRESS) or, when the locker "
+        "has none, left OPEN for every locker technician, and the technicians and all administrators are notified. An "
+        "empty box becomes PENDING_CHECK so it is not given to a new customer; a box holding a parcel keeps its state "
+        "and the order goes on. When the box already has an open ticket a line is added to it instead. The technician "
+        "closes the door, checks the box and completes the ticket without a photo; the door must read closed.",
+        {
+            "DoorLeftOpenAlertJob": C("component", [
+                ("alertDoorsLeftOpen(): int", "Every 30 s: OPEN doors older than the threshold and not yet reported; claims the alert of this opening, calls locker-service and releases the claim when the call fails."),
+            ]),
+            "BoxHardwareStatusRepository": C("repository", ["findByHwStateAndOpenSinceBeforeAndDoorAlertSentAtIsNull(state: String, cutoff: LocalDateTime): List<BoxHardwareStatus>",
+                                                             "claimDoorAlert(boxId: Long, openSince: LocalDateTime, now: LocalDateTime): int",
+                                                             "releaseDoorAlert(boxId: Long, now: LocalDateTime): int"]),
+            "LockerClient": C("client", ["doorLeftOpen(id: Long, body: Map<String, Object>): Map<String, Object>"]),
+            "LockerController": C("controller", [
+                ("doorLeftOpen(id: Long, body: Map<String, Object>): ApiResponse<Map<String, Object>>", "Internal: a door stayed open longer than the threshold."),
+                ("maintenanceResolve(id: Long, body: ResolveReportRequest, userId: Long, roles: String): ApiResponse<LockerReportResponse>", "Technician completes the ticket."),
+            ]),
+            "LockerService": C("service", [
+                ("notifyDoorLeftOpen(boxId: Long, openSeconds: Long): Map<String, Object>", "Skips drone boxes; adds a log line to an open ticket of the box or creates the DOOR_LEFT_OPEN ticket, holds an empty box (PENDING_CHECK) and notifies the technicians, the administrators and the customer holding the box."),
+                ("resolveReportAndClearFault(reportId: Long, userId: Long, request: ResolveReportRequest, admin: boolean): LockerReportResponse", "For a DOOR_LEFT_OPEN ticket: assigned technician, door must read closed (BOX_DOOR_STILL_OPEN), no photo required; restores the box."),
+            ]),
+            "OrderClient": C("client", ["getActiveOrderByBox(boxId: Long): ActiveBoxOrderDto"]),
+            "LockerReportRepository": C("repository", ["findFirstByBoxIdAndStatusInOrderByCreatedAtDesc(boxId: Long, statuses: Collection<String>): Optional<LockerReport>", "save(r: LockerReport)"]),
+            "RabbitTemplate": ("external", [], ["+convertAndSend(exchange, routingKey, event): void"]),
+            "BoxHardwareStatus": ("entity", ["-boxId: Long", "-lockerId: Long", "-hwState: String", "-lastReportedAt: LocalDateTime",
+                                             "-openSince: LocalDateTime", "-doorAlertSentAt: LocalDateTime"], ["+getters() / setters()"]),
+            "LockerReport": ("entity", ["-id: Long", "-lockerId: Long", "-boxId: Long", "-category: String", "-ticketType: String",
+                                        "-userId: Long", "-status: String", "-assignedToUserId: Long", "-title: String"], ["+getters() / setters()"]),
+        },
+        [["DoorLeftOpenAlertJob", "LockerController"], ["LockerService"],
+         ["BoxHardwareStatusRepository", "LockerClient", "OrderClient", "LockerReportRepository", "RabbitTemplate"],
+         ["BoxHardwareStatus", "LockerReport"]],
+        [("DoorLeftOpenAlertJob", "BoxHardwareStatusRepository", U, "Uses"), ("DoorLeftOpenAlertJob", "LockerClient", U, "Feign"),
+         ("LockerClient", "LockerController", U, "HTTP"), ("LockerController", "LockerService", U, "Uses"),
+         ("LockerService", "OrderClient", U, "Feign"), ("LockerService", "LockerReportRepository", U, "Uses"),
+         ("LockerService", "RabbitTemplate", U, "publish"),
+         ("BoxHardwareStatusRepository", "BoxHardwareStatus", U, "Manages"), ("LockerReportRepository", "LockerReport", U, "Manages")],
+        [("Kiosk Reminds the Customer to Close the Door",
+          [("a", "Customer", "actor"), ("k", ":KioskScreen", "ui"), ("api", ":LockerController", "ctrl"), ("pi", ":Raspberry Pi", "device"),
+           ("iot", ":IotService", "svc")],
+          [("s", "k", "box N opened (drop-off, end rental, reopen or pickup by code)"),
+           ("loop", "every 3 s while the completion screen is shown",
+            [("m", "k", "api", "GET locker layout (door state of box N)"),
+             ("r", "api", "k", "door OPEN / CLOSED")]),
+           ("alt", [("door open", [("s", "k", "stop the countdown, beep, \"Please close the door of box N\""),
+                                   ("r", "k", "a", "\"Waiting for the door to close...\"")]),
+                    ("door closed", [("r", "k", "a", "\"Door of box N closed\", back to the home screen after 5 s")]),
+                    ("open longer than the threshold", [("r", "k", "a", "\"The technician has been told\", back to the home screen")])]),
+           ("a", "pi", "iot", "door sensor events: OPEN sets open_since, CLOSED clears it")]),
+         ("Door Left Open: Ticket for the Locker Technician",
+          [("j", ":DoorLeftOpenAlertJob", "svc"), ("idb", ":iot_db", "db"), ("lc", ":LockerClient", "svc"), ("c", ":LockerController", "ctrl"),
+           ("s", ":LockerService", "svc"), ("oc", ":OrderClient", "svc"), ("ldb", ":locker_db", "db"), ("mq", ":RabbitMQ", "mq")],
+          [("m", "j", "idb", "findByHwStateAndOpenSinceBeforeAndDoorAlertSentAtIsNull(OPEN, now - threshold)"),
+           ("loop", "each door",
+            [("m", "j", "idb", "claimDoorAlert(boxId, openSince, now)"),
+             ("m", "j", "lc", "doorLeftOpen(boxId, {lockerId, openSince, openSeconds})"),
+             ("m", "lc", "c", "POST /internal/boxes/{id}/door-left-open"),
+             ("m", "c", "s", "notifyDoorLeftOpen(boxId, openSeconds)"),
+             ("alt", [("drone box", [("r", "s", "c", "skipped DRONE_CELL")]),
+                      ("box already has an open ticket", [("m", "s", "ldb", "add repair log \"[DOOR LEFT OPEN] ...\" to that ticket"),
+                                                          ("a", "s", "mq", "locker.door.left-open -> technician holding the ticket")]),
+                      ("no open ticket", [("m", "s", "ldb", "save LockerReport DOOR_LEFT_OPEN, user 0, IN_PROGRESS to the locker technician (or OPEN)"),
+                                          ("opt", "box AVAILABLE", [("m", "s", "ldb", "box PENDING_CHECK")]),
+                                          ("a", "s", "mq", "locker.door.left-open -> technicians and all administrators")])]),
+             ("opt", "box held by an order", [("m", "s", "oc", "getActiveOrderByBox(boxId)"),
+                                              ("a", "s", "mq", "locker.door.left-open -> customer: please come back and close the door")]),
+             ("r", "c", "lc", "{notified, reportId}"),
+             ("opt", "call failed", [("m", "j", "idb", "releaseDoorAlert(boxId, now) (retried next run)")])])]),
+         ("Technician Closes the Door and Completes the Ticket",
+          [("t", "Locker Technician", "actor"), ("ui", ":IncidentScreen (Mobile)", "ui"), ("c", ":LockerController", "ctrl"),
+           ("s", ":LockerService", "svc"), ("iot", ":IotClient", "svc"), ("ldb", ":locker_db", "db")],
+          [("m", "t", "ui", "Open \"Door of box N left open\" from the notification, close the door, check the box"),
+           ("m", "ui", "c", "PUT /api/locker-technician/reports/{id}/resolve"),
+           ("m", "c", "s", "resolveReportAndClearFault(reportId, userId, request, admin)"),
+           ("m", "s", "iot", "hardware status of the box"),
+           ("alt", [("door still reads OPEN", [("r", "s", "c", "BOX_DOOR_STILL_OPEN")]),
+                    ("closed", [("m", "s", "ldb", "ticket RESOLVED (no photo needed); box restored (PENDING_CHECK -> AVAILABLE)"),
+                                ("r", "c", "ui", "ticket resolved, box available again")])])])])
 
 # ---------------------------------------------------------------- 3.21 Periodic inspection
 # Business rules from locker-service (maintenance schedule revamp, substitute technician, station drone capacity):

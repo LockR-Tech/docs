@@ -250,6 +250,10 @@ SCOPE = [
     ("IoT Locker", "Execute Cabinet Command", "Locker Controller", "Ensure the Pi executes open / lid / restart commands over MQTT and reports heartbeats, door states and results."),
     ("Locker Installation", "Manage Locker Installation", "Admin", "Ensure the admin can create the installation record only for a locker without held boxes and without another open record, and that approving makes the locker ACTIVE while returning or cancelling keeps it hidden from customers."),
     ("Locker Installation", "Install and Commission Locker", "Locker Technician", "Ensure only the assigned technician can work on the record, the controller is paired by the kiosk QR, automatic steps are confirmed from cabinet data, manual steps need photos and submitting needs every step and 2 site photos."),
+    ("Maintenance", "Door Left Open Alert and Ticket", "Customer, Locker Technician, Admin", "Ensure the kiosk reminds the customer to close the door, a door left open past the configured time opens one DOOR_LEFT_OPEN ticket for the locker technician, an empty box is held and the ticket is completed only with the door closed."),
+    ("Drone Operation", "Confirm Drone Return to Station", "Drone Technician, Admin", "Ensure the drone stays RETURNING after the parcel is in the box until the launching technician (with the battery level) or the admin confirms the return, and a drone not back in time becomes FAULT."),
+    ("Locker Send", "Protect the Pickup Code of a Send Order", "Customer, Receiver", "Ensure a send order to the sender's own account is refused and, after drop-off, only the receiver gets the pickup code and can open the box."),
+    ("Administration", "View Process Guides", "All Roles", "Ensure each role sees the step-by-step process diagrams of its role and can open the screens and guides from a step."),
 ]
 
 STAGES = [
@@ -287,7 +291,7 @@ TYPES = [
     ("System / End-to-End Testing",
      "Validate complete business workflows WF-01 to WF-04 across Mobile App, Kiosk, Admin Web, Back-end and Cabinet.",
      "Black-box scenario testing (Equivalence Partitioning, Boundary Value Analysis, Error Guessing) on production.",
-     "- All 53 modules executed; >= 90% pass rate with open findings logged and tracked."),
+     "- All 57 modules planned; production modules executed; >= 90% pass rate with open findings logged and tracked."),
     ("UI & Usability Testing",
      "Verify screen layout, navigation, Vietnamese/English validation messages and responsive rendering across phone, 1024x600 kiosk and desktop/mobile admin web.",
      "Manual UI checklist inspection and cross-screen verification on Android devices, Chromium kiosk and Chrome.",
@@ -351,6 +355,7 @@ MILESTONES = [
     ("Integration & System Test Design & Iterations 1–3", fmt(dates[0]), "02/11/2026"),
     ("Full System & Hardware Execution (Round 1)", "03/11/2026", "09/11/2026"),
     ("Locker Installation & Commissioning (F3-G12) Testing", "11/11/2026", "30/11/2026"),
+    ("New Flows of 09/12/2026 (door left open, drone return, code protection, process guides) Testing", "09/12/2026", "09/12/2026"),
     ("Production Regression Round & Final Test Report", "06/12/2026", fmt(dates[-1])),
 ]
 
@@ -409,6 +414,8 @@ roc = [
      "Updated module 15 Pick Up Parcel at Kiosk (requirement, TC15-03, TC15-04) in Report5_Test Report_LockR.xlsx to the PIN lockout fixed on 30/11/2026: after 5 wrong codes the kiosk is stopped for 15 minutes; the box is not locked."],
     ["09/12/2026", "M", "Nguyễn Quốc Bảo Huy",
      "Updated module 15 Pick Up Parcel at Kiosk (requirement, TC15-04) in Report5_Test Report_LockR.xlsx to F2-G15 (09/12/2026): during the 15-minute stop after 5 wrong codes the kiosk still checks codes, one per 20 seconds after a wrong one, and the correct code opens the box."],
+    ["09/12/2026", "A", "Trần Kim Nhã",
+     "Added the flows of 09/12/2026 to the scope: system test modules 54-57 (door left open alert and ticket, drone return to station, send order code protection and slowed code checking, process guides and pickup address lookup; 13 cases run on production with demo accounts, 7 not run yet) and unit test functions F041-F046 (60 test cases, all passed in the JUnit 5 run of 09/12/2026)."],
 ]
 table(["Date", "A*\nM, D", "In charge", "Change Description"], roc, [1300, 800, 2300, 4650], center_cols=(0, 1))
 para(run("*A - Added M - Modified D - Deleted") + '<w:r><w:br w:type="page"/></w:r>', jc="both")
@@ -510,7 +517,7 @@ H(2, "4. Test Cases")
 P("Detailed test specifications and execution logs are maintained in two Microsoft Excel workbooks accompanying this "
   "report:")
 bullet(f"**Unit Test Cases** (`Report5_Unit Test_LockR.xls`): Documents **{n_funcs} representative backend functions** "
-       f"(`F001`–`F040`) totaling **{ut_total} unit test cases** structured with Precondition, Input, Return, Exception and "
+       f"(`F001`–`F046`) totaling **{ut_total} unit test cases** structured with Precondition, Input, Return, Exception and "
        "Log Message matrices, classified into Normal (`N`), Abnormal (`A`) and Boundary (`B`) cases. Execution results are "
        f"collected directly from Surefire XML reports of the full backend `mvn -B test` run ({ci_total:,} tests across "
        f"{ci_mods} backend modules).")
@@ -521,11 +528,11 @@ bullet(f"**Integration, System & Acceptance Test Cases** (`Report5_Test Report_L
 
 WORKBOOK_SUMMARY = [
     ("Unit Test Workbook", "`Report5_Unit Test_LockR.xls`",
-     "Cover, Functions, Statistics, `F001`–`F040`",
+     "Cover, Functions, Statistics, `F001`–`F046`",
      f"{n_funcs} functions / {ut_total} UTCs (backed by {ci_total:,} CI JUnit tests)",
      "Auth, User, Store, Order, Payment, Loyalty, Notification, Locker, IoT, Assistant & Commissioning"),
     ("System & Integration Test Workbook", "`Report5_Test Report_LockR.xlsx`",
-     "Cover, Test Cases, Test Statistics, 53 Module Sheets",
+     "Cover, Test Cases, Test Statistics, 57 Module Sheets",
      f"{n_mods} modules / {st_total} TCs",
      "Authentication, Locker Send/Rental, VietQR Payment, Drone Delivery & Fleet, Maintenance, Admin Web, AI Assistant, BLE/IoT, Installation & Regression"),
 ]
@@ -538,7 +545,7 @@ P("This section summarizes the latest test execution results as of **07/12/2026*
   "and `Report5_Test Report_LockR.xlsx`.")
 
 H(3, "5.1 Unit Test Report")
-P(f"In the latest backend JUnit 5 run on commit `8968e8c` (`06/12/2026`), **{ci_total:,} automated tests** were collected "
+P(f"In the backend JUnit 5 run on commit `8968e8c` (`06/12/2026`, refreshed on `09/12/2026` for the 12 test classes of the new flows on commit `9407b1a`), **{ci_total:,} automated tests** were collected "
   f"across {ci_mods} backend modules (`{ci_passed:,}` passed, `{ci_failed}` failed, `{ci_skipped}` skipped Testcontainers "
   f"PostgreSQL tests). Across the **{n_funcs} documented matrix functions** (`F001`–`F040`, **{ut_total} UTCs**): "
   f"**{ut_passed} Passed**, **{ut_failed} Failed** and **{ut_untested} Untested**, achieving **{ut_cov:.2f}% test coverage** "
@@ -568,6 +575,7 @@ ST_SUMMARY = [
     ("Modules 1–45 (Core Functional, Admin Web, AI, BLE & Cabinet Controller)", "45", "270", "258", "6", "6"),
     ("Module 46 (Locker Installation & Commissioning – F3-G12)", "1", "12", "11", "0", "1"),
     ("Modules 47–53 (Production Regression WF-01 to WF-04)", "7", "77", "72", "3", "2"),
+    ("Modules 54–57 (Flows of 09/12/2026)", "4", "20", "13", "0", "7"),
     ("Total", str(n_mods), str(st_total), str(st_passed), str(st_failed), str(st_pending)),
 ]
 table(["Scope Group", "Modules", "Total TCs", "Passed", "Failed", "Pending"], ST_SUMMARY,
