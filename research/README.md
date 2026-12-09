@@ -36,5 +36,6 @@ Code thí nghiệm viết cho `iot` `9eb7098` và `backend` `5fd0c30` (bản đ�
 | C5 token Bluetooth dùng lại | 0 lần mở trái phép / 3100; sau khởi động lại trong hạn token: bản đầu 100/100, sau khi sửa 0/100 | `results/e5a_*.csv` |
 | C5 khoá PIN, trước bản sửa | 0/100 ô bị khoá sau 7 mã sai; ở kiosk mọi mã đều được tra | `results/e5c_runs.csv`, `e5d_runs.csv` |
 | C5 khoá PIN, sau bản sửa ([backend #159](https://github.com/LockR-Tech/backend/pull/159)) | 100/100 ô; kiosk dừng sau 5 mã ở 300/300 lượt; production: dừng ở mã thứ 5 | `results/e5c_runs_fixed.csv`, `e5d_runs_fixed.csv`, `prod_lockout.json` |
+| C5 khoá PIN, từ 09/12/2026 ([backend #184](https://github.com/LockR-Tech/backend/pull/184), F2-G15) | trong lúc chặn vẫn kiểm mã nhưng chậm lại (một mã mỗi lúc, đợi 20 giây sau mỗi mã sai), mã đúng vẫn mở; kiểm bằng unit test, E5d chưa đo lại | `backend` `IotServiceTest`, `CodeGuessGuardTest` |
 
 Các số đo một phần N1, N2, N3, N6 nằm ở bảng 23 của báo cáo; chúng **chưa phải** kết quả của yêu cầu phi chức năng tương ứng.

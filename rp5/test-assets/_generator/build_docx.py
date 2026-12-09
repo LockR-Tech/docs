@@ -211,7 +211,7 @@ SCOPE = [
     ("Locker Send", "Send Parcel", "Customer", "Ensure the customer can create a SEND order with receiver, voucher and points, and the box is held until payment."),
     ("Locker Send", "Drop Parcel and Share Pickup Code", "Customer", "Ensure the sender can open the paid box, confirm the drop and share the pickup code; the receiver receives the code."),
     ("Locker Send", "Change Pickup PIN", "Customer", "Ensure the owner can regenerate the PIN of a stored order and the old PIN stops working at once."),
-    ("Locker Send", "Pick Up Parcel at Kiosk", "Receiver", "Ensure the receiver opens the box with the PIN or QR; 5 wrong codes stop the kiosk for 15 minutes."),
+    ("Locker Send", "Pick Up Parcel at Kiosk", "Receiver", "Ensure the receiver opens the box with the PIN or QR; after 5 wrong codes the kiosk checks codes slowly for 15 minutes but the correct code still opens the box."),
     ("Locker Rental", "Rent Locker", "Customer", "Ensure the customer can rent a box by the hour, pay and reopen it with the rental PIN."),
     ("Locker Rental", "Extend and End Rental", "Customer", "Ensure the customer can extend a rental (only the difference is charged) and end it."),
     ("Locker Rental", "Pay Overdue Fee", "Customer, Receiver", "Ensure the box opens only after the overtime fee is paid and overdue orders expire after 72 hours."),
@@ -407,6 +407,8 @@ roc = [
      "header wrapping and chart export."],
     ["08/12/2026", "M", "Lê Thị Yến Vi",
      "Updated module 15 Pick Up Parcel at Kiosk (requirement, TC15-03, TC15-04) in Report5_Test Report_LockR.xlsx to the PIN lockout fixed on 30/11/2026: after 5 wrong codes the kiosk is stopped for 15 minutes; the box is not locked."],
+    ["09/12/2026", "M", "Nguyễn Quốc Bảo Huy",
+     "Updated module 15 Pick Up Parcel at Kiosk (requirement, TC15-04) in Report5_Test Report_LockR.xlsx to F2-G15 (09/12/2026): during the 15-minute stop after 5 wrong codes the kiosk still checks codes, one per 20 seconds after a wrong one, and the correct code opens the box."],
 ]
 table(["Date", "A*\nM, D", "In charge", "Change Description"], roc, [1300, 800, 2300, 4650], center_cols=(0, 1))
 para(run("*A - Added M - Modified D - Deleted") + '<w:r><w:br w:type="page"/></w:r>', jc="both")

@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-09
 
+- rp5 (Test Report xlsx, Test Documentation docx/pdf) và research (báo cáo Research EN/VI docx/pdf, README): mô tả khoá mã theo F2-G15 — Report 5 sửa yêu cầu mô-đun 15 "Pick Up Parcel at Kiosk", kết quả mong đợi TC15-04, bảng 1.1 và Record of Changes; báo cáo Research sửa đoạn C5 (§4.4, bảng giải pháp, giới hạn phân tích, bảng quyết định): từ 09/12 trong lúc chặn mã vẫn được kiểm chậm lại và mã đúng vẫn mở, E5d chưa đo lại. Test Documentation dựng lại nên dòng TC51-13 bảng 5.3 khớp ghi chú đã sửa ở #161.
 - flow-2 F2-G15 (mới), bước F2.07, STATUS § 2 SEC-10 và § 5: kiosk / ô đang tạm khoá vì nhập sai 5 lần — mã vẫn được kiểm nhưng chậm lại (một mã mỗi lúc, đợi 20 giây sau mỗi lần sai), mã đúng vẫn mở; trước đây từ chối cả mã đúng tới hết thời gian khoá — đã lên production (backend #184).
 - flow-2 F2-G14 (mới), STATUS § 5: gửi hàng — bỏ hàng xong chỉ người nhận xem được mã lấy hàng và mở ô (người gửi không nhận mã qua API, "Đổi mã PIN", thông báo; không chốt "đã lấy" thay người nhận); không cho tạo đơn gửi cho chính mình (`SEND_TO_SELF`) — đã lên production (backend #183, frontend #154, mobile #173).
 
