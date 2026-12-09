@@ -1,43 +1,40 @@
 %% @title Trạng thái Drone — DroneUnit.status
-%% @subtitle Nguồn: <code>locker-service/…/model/DroneStatus.java</code> · <code>LockerService.java</code> · <code>order-service/…/DroneOrderMaintenanceService.java</code> · <code>DroneDeliverySimulator.java</code> — rà soát code 2026-09-25
+%% @subtitle Nguồn: <code>locker-service/…/model/DroneStatus.java</code> · <code>LockerService.java</code> · <code>order-service/…/DroneOrderMaintenanceService.java</code> · <code>DroneReturnFlightService.java</code> — rà soát code 2026-12-09
 %% @orientation portrait
 %% @legend <span class="sw ok"></span>Trạng thái đang có
 %% @legend <span class="sw bad"></span>Lỗi / ngưng hoạt động
-%% @legend <span class="sw gap"></span>Trạng thái cần có — CHƯA code
-%% @legend <b>━</b> đã code &nbsp;<b style="color:#bf8700">━</b> chỉ chế độ DEMO &nbsp;<b style="color:#8c959f">┅</b> CHƯA code
+%% @legend <b>━</b> đã code &nbsp;<b style="color:#8c959f">┅</b> CHƯA code
 %% @row T1 | ∅ → IDLE | <code>POST /api/admin/lockers/drones</code> | ADMIN | locker tồn tại, mã drone không trùng
 %% @row T2 | IDLE → RESERVED | accept đơn <code>POST /api/drone-technician/drone-orders/{id}/accept</code> | DRONE_TECHNICIAN | compare-and-set có khóa DB; một drone chỉ giữ cho một mission
 %% @row T3 | RESERVED → IN_FLIGHT | launch đơn <code>POST /api/drone-technician/drone-orders/{id}/launch</code> | đội viên đã nhận mission | bắt buộc hồ sơ nạp hàng; kiểm tra lại active, pin và pad; compare-and-set chống trạng thái thay đổi giữa chừng
-%% @row T4 | IN_FLIGHT → IDLE | mission DEPOSITED (simulator ở DEMO, điều phối viên xác nhận ở STANDARD) | hệ thống · đội viên | compare-and-set nên không ghi đè FAULT/MAINTENANCE
+%% @row T4 | IN_FLIGHT → RETURNING | hàng vào ô tủ nhận (tủ đóng nắp · telemetry · giả lập DEMO · KTV xác nhận tay) | hệ thống | F1-G19; drone đáp ở tủ nhận vẫn tính là IN_FLIGHT; locker-service lỗi ⇒ job 30 giây làm lại
 %% @row T5 | RESERVED → IDLE | đội bay huỷ trước cất cánh | DRONE_TECHNICIAN | chỉ nhả khi drone vẫn RESERVED; không ghi đè trạng thái mới hơn
-%% @row ~T6 | IN_FLIGHT → LANDED | telemetry / MQTT báo hạ cánh tại locker đích | drone / iot-service | CHƯA CÓ ⇒ ở STANDARD drone kẹt IN_FLIGHT vĩnh viễn
-%% @row ~T7 | LANDED → IDLE | xác nhận đã gửi hàng vào ô DRONE | hệ thống | CHƯA CÓ
-%% @row ~T8 | IN_FLIGHT → RETURNING | abort / return-to-base | DRONE_TECHNICIAN / tự động | CHƯA CÓ
-%% @row ~T9 | RETURNING → IDLE · FAULT | drone về trạm / hỏng dọc đường | hệ thống | CHƯA CÓ
+%% @row ~T6 | IN_FLIGHT → RETURNING | huỷ chuyến giữa đường / return-to-base tự động từ telemetry | tự động | CHƯA CÓ
+%% @row T7 | RETURNING → IDLE · CHARGING | "Drone đã về trạm" <code>POST …/drone-orders/{id}/return-confirmation</code> · telemetry đáp trong bán kính trạm · DEMO sau 3 nhịp | KTV đã phóng chuyến · ADMIN · hệ thống | bắt buộc nhập pin; pin ≤ ngưỡng nhận đơn ⇒ CHARGING
+%% @row T8 | RETURNING → FAULT | quá <code>drone-return-timeout-minutes</code> (30 phút) · KTV báo lỗi | hệ thống · DRONE_TECHNICIAN | quá hạn mở phiếu sự cố, báo KTV + admin; xác nhận về muộn vẫn giữ FAULT
 %% @row T10 | IDLE ⇄ CHARGING | <code>POST /api/drone-technician/drones/{id}/status</code> | DRONE_TECHNICIAN (đã claim) | rời CHARGING ghi <code>lastChargedAt</code>; không tự động
-%% @row T11 | IDLE · CHARGING · RESERVED · IN_FLIGHT → FAULT | cùng endpoint trên | DRONE_TECHNICIAN (đã claim) | bắt buộc lý do → mở ticket; trạng thái mission chưa tự chuyển FAILED
+%% @row T11 | IDLE · CHARGING · RESERVED · IN_FLIGHT → FAULT | cùng endpoint trên | DRONE_TECHNICIAN (đã claim) | bắt buộc lý do → mở ticket; drone đang bay phải báo qua FAIL của đơn
 %% @row T12 | FAULT → MAINTENANCE · IDLE | cùng endpoint trên | DRONE_TECHNICIAN (đã claim) | rời FAULT → tự đóng ticket
 %% @row T13 | MAINTENANCE → IDLE | cùng endpoint trên | DRONE_TECHNICIAN (đã claim) | —
-%% @row xT14 | mọi → MAINTENANCE, active=false | <code>DELETE /api/admin/drones/{id}</code> | ADMIN | <b>không guard</b>: xoá được cả drone đang IN_FLIGHT
-%% @note RESERVED và IN_FLIGHT do workflow điều phối quản lý; endpoint thủ công không được đặt hoặc thoát hai trạng thái này, ngoại trừ báo FAULT khẩn cấp.
+%% @row T14 | mọi → MAINTENANCE, active=false | <code>DELETE /api/admin/drones/{id}</code> | ADMIN | chặn khi drone RESERVED / IN_FLIGHT / RETURNING
+%% @note RESERVED, IN_FLIGHT và RETURNING do workflow điều phối quản lý; endpoint thủ công không được đặt hoặc thoát ba trạng thái này, ngoại trừ báo FAULT khẩn cấp.
 %% @note Luồng cũ <code>DroneDeliveryRequest</code> còn song song nhưng dispatch đã khóa bản ghi và chỉ nhận drone IDLE; không client nào gọi ⇒ nên xoá ở F1-G11.
 %%{init: {"flowchart": {"nodeSpacing": 34, "rankSpacing": 46, "padding": 8, "curve": "basis"}}}%%
 flowchart TB
     S(("●")) -->|T1| IDLE
     IDLE(["IDLE<br/><small>sẵn sàng</small>"]) -->|T2| RES(["RESERVED<br/><small>đã giữ cho nhiệm vụ</small>"])
     RES -->|T3| FLY(["IN_FLIGHT<br/><small>đang bay</small>"])
-    FLY -->|T4| IDLE
+    FLY -->|T4| RTB(["RETURNING<br/><small>bay về trạm</small>"])
     RES -->|T5| IDLE
-    FLY -.->|T6| LANDED(["LANDED<br/><small>đã hạ cánh</small>"])
-    LANDED -.->|T7| IDLE
-    FLY -.->|T8| RTB(["RETURNING<br/><small>quay về trạm</small>"])
-    RTB -.->|T9| IDLE
+    FLY -.->|T6| RTB
+    RTB -->|T7| IDLE
+    RTB -->|T7| CHG
     IDLE <-->|T10| CHG(["CHARGING<br/><small>đang sạc</small>"])
     IDLE -->|T11| FAULT(["FAULT<br/><small>hỏng</small>"])
     CHG -->|T11| FAULT
     RES -->|T11| FAULT
     FLY -->|T11| FAULT
-    RTB -.->|T9| FAULT
+    RTB -->|T8| FAULT
     FAULT -->|T12| MAINT(["MAINTENANCE<br/><small>đang bảo trì</small>"])
     FAULT -->|T12| IDLE
     MAINT -->|T13| IDLE
@@ -46,12 +43,9 @@ flowchart TB
 
     classDef ok fill:#d8f5dd,stroke:#2da44e,stroke-width:1.5px,color:#1f2328
     classDef bad fill:#ffd8d3,stroke:#cf222e,stroke-width:1.5px,color:#1f2328
-    classDef gap fill:#f6f8fa,stroke:#8c959f,stroke-width:1.5px,stroke-dasharray:5 4,color:#57606a
     classDef term fill:#1f2328,stroke:#1f2328,color:#ffffff
-    class IDLE,RES,FLY,CHG ok
+    class IDLE,RES,FLY,RTB,CHG ok
     class FAULT,MAINT,DECOM bad
-    class LANDED,RTB gap
     class S,E term
 
-    linkStyle 3 stroke:#bf8700,stroke-width:2.5px,color:#bf8700
-    linkStyle 4,5,6,7,12 stroke:#8c959f,stroke-width:1.5px
+    linkStyle 5 stroke:#8c959f,stroke-width:1.5px
