@@ -8,7 +8,7 @@ Cột "Khi soạn" là mức đã xem lúc soạn báo cáo (bằng công cụ A
 | 1 | Mohamed & Mohamed 2025, *Drones* 9(6) 413 — https://doi.org/10.3390/drones9060413 | Tóm tắt | 1.1, 3.1 | | | |
 | 2 | Zhang & Demir 2025, *Front. Future Transp.* — https://doi.org/10.3389/ffutr.2025.1654621 | Toàn văn (các đoạn liên quan) | 1.1, 3.2 | | | |
 | 3 | Liu et al. 2026 — https://arxiv.org/abs/2606.30680 | Toàn văn (các đoạn liên quan) | 1.1, 3.5 | | | |
-| 4 | Viet Nam News 05/01/2026 — https://vietnamnews.vn/society/1743191/ | Bài báo | 1.1 | | | |
+| 4 | Cổng TTĐT Chính phủ – Trang TP.HCM 05/01/2026 — https://tphcm.chinhphu.vn/thu-nghiem-giao-hang-tai-khu-cong-nghe-cao-tphcm-bang-uav-101260105145526756.htm | Trang chính thức | 1.1 | | | |
 | 5 | OASIS MQTT 5.0 — https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html | Mục QoS | 1.2, 3.3, 3.5 | | | |
 | 6 | SePay Webhooks — https://docs.sepay.vn/tich-hop-webhooks.html | Trang tài liệu | 1.2, 3.4, 6.1 | | | |
 | 7 | Raivi et al. 2023, *Sensors* 23(3) 1463 — https://doi.org/10.3390/s23031463 | Toàn văn (các đoạn liên quan) | 3.1 | | | |

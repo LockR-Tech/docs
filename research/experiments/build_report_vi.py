@@ -97,7 +97,7 @@ fifth = ("09/12/2026", "M", "Trương Nguyễn Thái Bình",
          "kiểm tra lại tài liệu tham khảo trên Crossref, arXiv và URL gốc; gắn liên kết bấm mở tab cho mọi DOI, arXiv và URL ở mục Tài liệu tham khảo (kể cả RFC 6455 và RFC 8032); "
          "bổ sung đầy đủ mã commit các bản sửa ở Phụ lục B.")
 sixth = ("10/12/2026", "M", "Trương Nguyễn Thái Bình",
-         "Bỏ nguồn Zou et al. (2024), Silva et al. (2025) và Lee et al. (2013) (không truy cập được / paywall), còn 16 tài liệu đã kiểm chứng; cập nhật mục 3 và Bảng 7 (thêm dòng so sánh C2 hẹn giờ, C5 khoá PIN trực tuyến và C5 token Ed25519); "
+         "Bỏ nguồn Zou et al. (2024), Silva et al. (2025) và Lee et al. (2013) (không truy cập được / paywall), còn 16 tài liệu đã kiểm chứng; thay nguồn Viet Nam News bằng Cổng Thông tin điện tử Chính phủ (tphcm.chinhphu.vn); cập nhật mục 3 và Bảng 7 (thêm dòng so sánh C2 hẹn giờ, C5 khoá PIN trực tuyến và C5 token Ed25519); "
          "làm rõ ở Bảng 5 và mục 6.3 rằng nắp trượt CAB-TU01 trượt được và drone S550 bay được; cập nhật chú thích Bảng 11, 20, 22 và giải thích cửa sổ token 150 s; "
          "bổ sung ảnh màn hình kiosk, thanh trượt nắp và drone DRONE-S550-07 vào Phụ lục C.")
 import copy
@@ -146,7 +146,7 @@ w.para(f"Thành phần này đi theo định hướng nghiên cứu ứng dụng
 w.h3("1.1 Bối cảnh nghiên cứu")
 w.para(f"Phương tiện bay không người lái được dùng ngày càng nhiều trong giao kiện; một bài tổng quan năm 2025 trên bảy lĩnh vực thấy số liệu phát thải và chi phí hứa hẹn nhưng cũng chỉ ra _sự thiếu kiểm chứng bằng thực nghiệm_ {cite('mohamed2025')}. "
        f"Tủ nhận hàng bỏ được yêu cầu phải có người ở nhà và được nghiên cứu chủ yếu về vị trí đặt và định tuyến {cite('zhang2025')}. Hai ý tưởng này đã được kết hợp trong bài toán định tuyến xe tải–drone "
-       f"trong đó tủ còn là điểm đỗ và đổi pin {cite('liu2026')}. Ở Việt Nam, TP. Hồ Chí Minh bắt đầu thử nghiệm có kiểm soát giao hàng bằng drone tại Khu Công nghệ cao từ tháng 1/2026 {cite('vns2026')}.")
+       f"trong đó tủ còn là điểm đỗ và đổi pin {cite('liu2026')}. Ở Việt Nam, TP. Hồ Chí Minh bắt đầu thử nghiệm có kiểm soát giao hàng bằng drone tại Khu Công nghệ cao từ tháng 1/2026 {cite('hcmgov2026')}.")
 w.para("Trong DDSLMS, một lượt giao cần app của khách, ngân hàng, backend trên đám mây, kỹ thuật viên, drone có máy tính riêng, broker MQTT và một tủ phải mở nắp đúng lúc. Từng phần chạy riêng đều được; cái khó là chúng hỏng độc lập, "
        "có đồng hồ khác nhau, nhận tin trễ, hai lần hoặc không nhận được, trong khi một số tác động là vật lý và không hoàn tác được: kiện hàng rơi lên nắp đóng không phải là một giao dịch có thể làm lại.")
 w.h3("1.2 Phát biểu vấn đề")

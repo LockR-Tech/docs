@@ -61,7 +61,7 @@ fifth = ("09/12/2026", "M", "Trương Nguyễn Thái Bình",
          "verified references against Crossref, arXiv and primary URLs; added clickable hyperlinks for every DOI, arXiv ID and URL in References (including RFC 6455 and RFC 8032); "
          "updated Appendix B with all product fix commits.")
 sixth = ("10/12/2026", "M", "Trương Nguyễn Thái Bình",
-         "Removed Zou et al. (2024), Silva et al. (2025) and Lee et al. (2013) (inaccessible / paywalled) leaving 16 verified references; updated Search record and Table 7 (added C2 timer baseline, C5 online PIN lockout and C5 Ed25519 token rows); "
+         "Removed Zou et al. (2024), Silva et al. (2025) and Lee et al. (2013) (inaccessible / paywalled) leaving 16 verified references; replaced Viet Nam News with the official Government News Portal (tphcm.chinhphu.vn); updated Search record and Table 7 (added C2 timer baseline, C5 online PIN lockout and C5 Ed25519 token rows); "
          "clarified in Table 5 and section 6.3 that CAB-TU01 sliding lids and the S550 drone are operational; updated Table 11, 20 and 22 captions and the 150 s token window explanation; "
          "added kiosk touchscreen, sliding-lid rail and DRONE-S550-07 photos to Appendix C.")
 import copy
@@ -112,7 +112,7 @@ w.para(f"Unmanned aerial vehicles are increasingly used in parcel delivery; a 20
        f"cost figures but also _a lack of experimental validation_ {cite('mohamed2025')}. Parcel lockers remove the need for a person at "
        f"the door and are mostly studied for their location and routing {cite('zhang2025')}. The two ideas have been combined before in "
        f"truck–drone routing in which lockers also serve as docking and battery-swap nodes {cite('liu2026')}. In Viet Nam, Ho Chi Minh City started controlled drone-delivery trials at "
-       f"Saigon Hi-Tech Park in January 2026 {cite('vns2026')}.")
+       f"Saigon Hi-Tech Park in January 2026 {cite('hcmgov2026')}.")
 w.para("In DDSLMS a delivery needs a customer app, a bank, a cloud back end, a technician, a drone with its own computer, an MQTT broker and "
        "a cabinet that must open its lid at the right moment. Each part works alone; the difficulty is that they fail independently, see "
        "different clocks, and receive messages late, twice or not at all, while some effects are physical and cannot be rolled back: a "
