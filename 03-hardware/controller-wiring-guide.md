@@ -392,6 +392,24 @@ Giao diện kiosk là khung cố định **1024×600** (màn 7"); màn lớn hơ
 | Log qua các lần khởi động | `/etc/systemd/journald.conf.d/50-persistent.conf`: `[Journal]` `Storage=persistent` `SystemMaxUse=100M` | Raspberry Pi OS mặc định `Storage=volatile` (`/usr/lib/systemd/journald.conf.d/40-rpi-volatile-storage.conf`) — tạo thư mục `/var/log/journal` thôi là chưa đủ |
 | Cập nhật bootloader | `sudo rpi-eeprom-update -a` rồi `reboot` | Bootloader cũ khởi động từ USB kém ổn định |
 
+### 4.7 Xem màn hình kiosk từ xa (F3-G28)
+
+Màn hình kiosk của tủ được phát lên link công khai **<https://api.locker-drone.tech/man-hinh-tu01/>**. Xem bằng trình duyệt, ở đâu cũng được, miễn là Pi bật và có mạng. Không mật khẩu, không cài gì, không phải đăng nhập. Dùng để chia sẻ màn tủ thật trong buổi họp, khi demo hoặc khi hỗ trợ từ xa.
+
+Bấm đúp `tools/xem-man-hinh-tu/Xem-man-hinh-tu.cmd` trong repo iot ([README](https://github.com/LockR-Tech/iot/blob/main/tools/xem-man-hinh-tu/README.md)) cũng mở link đó. Lần đầu, công cụ tạo lối tắt trên Desktop.
+
+| Chặng | Ở đâu | Cài |
+|---|---|---|
+| wayvnc riêng `127.0.0.1:5901`, `enable_auth=false`, `-d`/`--disable-input` (không nhận chuột, phím, cảm ứng; wayvnc thiếu cờ này thì không phát) | Pi, dịch vụ `lockr-man-hinh-vnc` (user kiosk, gắn vào desktop labwc đang chạy, đợi desktop lên / nối lại khi desktop khởi động lại) | `iot/scripts/pi-vnc-chi-xem.sh` (`--kiem-tra`, `--tat`). **Không ai phải chạy:** `pi-auto-update.sh` (mỗi 5 phút) tự chạy khi script mới hoặc đổi, kể cả Pi ở xa |
+| noVNC + websockify `127.0.0.1:6080` | Pi, dịch vụ `lockr-man-hinh-web` | như trên |
+| SSH ngược `-R 127.0.0.1:16080:127.0.0.1:6080` tới `tu-man-hinh@api.locker-drone.tech`, bằng khoá máy của Pi `/etc/ssh/ssh_host_ed25519_key` (đã biết trước từ `known_hosts`, không phải trao khoá mới) | Pi, dịch vụ `lockr-man-hinh-relay` (root, tự nối lại mỗi 15 giây) | như trên |
+| User `tu-man-hinh`: không shell; khoá của Pi chỉ được mở `127.0.0.1:16080` (`restrict,port-forwarding,permitlisten`, khối `Match User` cuối `sshd_config`, phiên chết bị cắt sau ~45 giây) | VM | `iot/scripts/may-chu-man-hinh-tu.sh "<khoá máy ed25519 của Pi>"`, chạy một lần bằng sudo (không cần Pi bật); gỡ bằng `--tat` |
+| Nginx `location ^~ /man-hinh-tu01/` → `127.0.0.1:16080`; Pi không nối ⇒ trang "Tủ đang tắt", tự tải lại | VM, vhost HTTPS của certbot (`/etc/nginx/snippets/lockr-man-hinh-tu.conf`) | như trên |
+
+**Đánh đổi:** ai có link cũng xem được màn kiosk, kể cả số điện thoại hay mã khách đang nhập trên màn, nhưng không ai bấm được vào tủ. Quyết định ngày 10/12/2026: ưu tiên bấm là xem, không đăng nhập. Ngừng phát: `pi-vnc-chi-xem.sh --tat` trên Pi, hoặc `may-chu-man-hinh-tu.sh --tat` trên VM.
+
+VM đã cài 2026-12-10 (đã thử cả chặng VM bằng khoá tạm). Pi chưa cài vì đang tắt: khi bật, `lockr-auto-update` kéo code ở lần chạy đầu (2 phút sau khi khởi động) và cài màn hình ở lần chạy kế tiếp (5 phút sau) — khoảng 10 phút là link lên, không cần ai ở cạnh tủ; kiểm tra từ xa bằng link (HTTP 200). Rủi ro chưa kiểm: bản wayvnc trên Trixie thiếu `--disable-input` (script dừng, không phát), mạng nơi đặt tủ chặn SSH ra ngoài (cổng 22).
+
 ## 5. Kiểm tra từng bước (bring-up)
 
 Làm đúng thứ tự; mỗi bước xanh mới sang bước sau. Các script đều có sẵn trong repo.
