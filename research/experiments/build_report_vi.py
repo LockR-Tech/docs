@@ -90,11 +90,24 @@ third = ("08/12/2026", "M", "Lê Thị Yến Vi",
          "Gộp RQ2 và RQ3 thành một câu hỏi (hướng dẫn yêu cầu 1–2); các yêu cầu mới đo một phần được nêu ở Bảng 23 và mục 6.3 thay cho ô chưa đo; "
          "công việc nghiên cứu nối với WBS 9 của Report 2 và việc dùng AI với Report 2 mục 7; Bảng 24 dẫn tới test case của Report 5; "
          "backend ghi là 10 dịch vụ nghiệp vụ sau API gateway và service discovery.")
-for i, row in ((1, first), (2, second), (3, third)):
+fourth = ("09/12/2026", "M", "Trần Kim Nhã",
+          "Kiểm tra luồng dò mã PIN ở kiosk (E5d), webhook SePay (E4) và phần cứng thực tế (màn hình kiosk CAB-TU01, hai thanh nắp trượt và drone DRONE-S550-07); đối chiếu khớp với hệ thống đã triển khai.")
+fifth = ("09/12/2026", "M", "Trương Nguyễn Thái Bình",
+         "Cập nhật thay đổi khoá PIN ngày 09/12/2026 (backend #184: vẫn kiểm mã chậm lại khi đang khoá để mã đúng vẫn mở) ở mục 4.4, 5.2.5 và 6.6; "
+         "kiểm tra lại tài liệu tham khảo trên Crossref, arXiv và URL gốc; gắn liên kết bấm mở tab cho mọi DOI, arXiv và URL ở mục Tài liệu tham khảo (kể cả RFC 6455 và RFC 8032); "
+         "bổ sung đầy đủ mã commit các bản sửa ở Phụ lục B.")
+sixth = ("10/12/2026", "M", "Trương Nguyễn Thái Bình",
+         "Bỏ nguồn Zou et al. (2024) (lỗi HTTP 403 / paywall), còn 18 tài liệu đã kiểm chứng; cập nhật mục 3 và Bảng 7 (thêm dòng so sánh C2 hẹn giờ và C5 token Ed25519); "
+         "làm rõ ở Bảng 5 và mục 6.3 rằng nắp trượt CAB-TU01 trượt được và drone S550 bay được; cập nhật chú thích Bảng 11, 20, 22 và giải thích cửa sổ token 150 s; "
+         "bổ sung ảnh màn hình kiosk, thanh trượt nắp và drone DRONE-S550-07 vào Phụ lục C.")
+import copy
+while len(rec.rows) < 7:
+    rec._tbl.append(copy.deepcopy(rec.rows[-1]._tr))
+for i, row in ((1, first), (2, second), (3, third), (4, fourth), (5, fifth), (6, sixth)):
     for c, t in zip(rec.rows[i].cells, row):
         r = c.paragraphs[0].add_run(t)
         r.font.size = Pt(8.5)
-for row in list(rec.rows)[6:]:
+for row in list(rec.rows)[7:]:
     delete(row._tr)
 for row in rec.rows:
     for c, cm in zip(row.cells, (2.3, 1.3, 3.0, 8.9)):
@@ -132,7 +145,7 @@ w.para(f"Thành phần này đi theo định hướng nghiên cứu ứng dụng
        f"Yêu cầu nào mới đo được một phần thì Bảng 23 ghi phần đã đo và mục 6.3 nêu phần chưa đo; không ô nào được điền bằng giá trị kỳ vọng. Số thập phân viết bằng dấu chấm như trong dữ liệu gốc.")
 w.h3("1.1 Bối cảnh nghiên cứu")
 w.para(f"Phương tiện bay không người lái được dùng ngày càng nhiều trong giao kiện; một bài tổng quan năm 2025 trên bảy lĩnh vực thấy số liệu phát thải và chi phí hứa hẹn nhưng cũng chỉ ra _sự thiếu kiểm chứng bằng thực nghiệm_ {cite('mohamed2025')}. "
-       f"Tủ nhận hàng bỏ được yêu cầu phải có người ở nhà và được nghiên cứu chủ yếu về vị trí đặt và định tuyến {cite('zhang2025')}. Hai ý tưởng này đã được kết hợp: thiết kế mạng lưới tủ–drone dưới nhu cầu bất định {cite('zou2024')} và định tuyến xe tải–drone "
+       f"Tủ nhận hàng bỏ được yêu cầu phải có người ở nhà và được nghiên cứu chủ yếu về vị trí đặt và định tuyến {cite('zhang2025')}. Hai ý tưởng này đã được kết hợp trong bài toán định tuyến xe tải–drone "
        f"trong đó tủ còn là điểm đỗ và đổi pin {cite('liu2026')}. Ở Việt Nam, TP. Hồ Chí Minh bắt đầu thử nghiệm có kiểm soát giao hàng bằng drone tại Khu Công nghệ cao từ tháng 1/2026 {cite('vns2026')}.")
 w.para("Trong DDSLMS, một lượt giao cần app của khách, ngân hàng, backend trên đám mây, kỹ thuật viên, drone có máy tính riêng, broker MQTT và một tủ phải mở nắp đúng lúc. Từng phần chạy riêng đều được; cái khó là chúng hỏng độc lập, "
        "có đồng hồ khác nhau, nhận tin trễ, hai lần hoặc không nhận được, trong khi một số tác động là vật lý và không hoàn tác được: kiện hàng rơi lên nắp đóng không phải là một giao dịch có thể làm lại.")
@@ -210,12 +223,12 @@ w.table("Kế hoạch nghiên cứu", ["Mục", "Kế hoạch"], [
     ["Dữ liệu", f"Do thí nghiệm tạo ra (CSV, `docs/research/experiments/results`); {F['sessions']} phiên nắp của CAB-TU01 từ log production (chỉ đọc, không có dữ liệu cá nhân). Chủ sở hữu: nhóm."],
     ["Nguồn lực", "Một laptop (Windows 11, RAM 16 GB), Python 3.12, JDK 21, Maven; tủ CAB-TU01 và drone DRONE-S550-07 cho các phép thử vật lý."],
     ["Công việc nghiên cứu trong R2", "WBS 9 của Report 2 (thêm ngày 08/12/2026): 9.1 tổng quan tài liệu (3 ngày công), 9.2 thiết kế thí nghiệm (3), 9.3 chạy phòng thí nghiệm (3), 9.4 thử vật lý trên CAB-TU01 (4), 9.5 báo cáo Research Component (3)."],
-    ["Rủi ro và phương án dự phòng", "Drone không bay được: dùng quy trình bàn thử (marker trước camera) và log đã ghi. Tủ offline: dùng giàn thử GPIO mô phỏng. Không thử được ngân hàng: gọi bộ xử lý webhook với định dạng đã ghi."],
+    ["Rủi ro và phương án dự phòng", "Không thể bay ngoài trời (thời tiết hoặc giới hạn bay): dùng quy trình bàn thử (marker trước camera) và log đã ghi. Tủ offline: dùng giàn thử GPIO mô phỏng. Không thử được ngân hàng: gọi bộ xử lý webhook với định dạng đã ghi."],
     ["Kết quả mong đợi và chỉ số thành công", "Thí nghiệm chạy lại được và báo cáo này; mỗi thách thức C1–C5 có một tiêu chí ở Bảng 12, hoặc đạt, hoặc được báo là không đạt kèm nguyên nhân."],
 ], [3.2, 12.6], bold_first=True)
 w.h3("2.5 Kế hoạch và tiến độ")
 w.table("Các hoạt động", ["Hoạt động", "Kết quả mong đợi", "Tình trạng ngày 30/11/2026"], [
-    ["Tổng quan tài liệu", "Công trình liên quan và so sánh giải pháp (mục 3)", "Xong; còn sáu bài phải đọc toàn văn (đánh dấu †)"],
+    ["Tổng quan tài liệu", "Công trình liên quan và so sánh giải pháp (mục 3)", "Xong; còn năm bài phải đọc toàn văn (đánh dấu †)"],
     ["Phân tích vấn đề", "Danh sách thách thức tích hợp (Bảng 1 và 10)", "Xong"],
     ["Thiết kế và hiện thực giải pháp", "Giải pháp trong sản phẩm (mục 4.4)", "Xong cho C1–C5"],
     ["Thử nghiệm", "Test case và dữ liệu thô", "Xong phòng thí nghiệm, các bản sửa (triển khai 30/11/2026) và hồ sơ thực địa; dự kiến lặp lại vật lý trên CAB-TU01"],
@@ -229,7 +242,7 @@ n_abs = sum(1 for k, (r, _) in REFS.items() if r == "abstract")
 n_doc = sum(1 for k, (r, _) in REFS.items() if r == "doc")
 w.para(f"**Cách tìm tài liệu.** Xuất phát từ mười hai công trình GVHD gợi ý; thông tin thư mục được kiểm trong Crossref và OpenAlex. Tìm thêm bằng các từ khoá _drone parcel locker_, _MQTT QoS duplicate_, _idempotent webhook_, _drone fleet battery assignment_ (2013–2026). "
        f"Tiêu chí chọn: nói trực tiếp về một trong C1–C7 và mở được toàn văn hoặc tóm tắt. Trích dẫn {n_full + n_abs} công trình học thuật và {n_doc} tiêu chuẩn, tài liệu chính thức hoặc tin tức. {n_full} công trình học thuật được xem toàn văn; {n_abs} công trình chỉ mở được tóm tắt, "
-       f"đánh dấu † cho tới khi một thành viên đọc. Hai công trình được gợi ý nhưng không mở được cả tóm tắt (Longo và Redondi 2023; Shu và cộng sự 2026) không được trích.")
+       f"đánh dấu † cho tới khi một thành viên đọc. Ba công trình được gợi ý nhưng không truy cập hoặc không mở được (Zou và cộng sự 2024; Longo và Redondi 2023; Shu và cộng sự 2026) không được trích.")
 w.h3("3.1 Hệ thống giao hàng bằng drone")
 w.para(f"Bài tổng quan của Mohamed và Mohamed {cite('mohamed2025')} bao quát khía cạnh môi trường, kinh tế, xã hội, chính sách, định tuyến, sạc và năng lượng, và nêu thiếu kiểm chứng thực nghiệm là một khoảng trống. Raivi và cộng sự {cite('raivi2023')} chia định tuyến drone thành lập quỹ đạo, "
        f"sạc và bảo mật, trong đó bảo mật chủ yếu bàn về bảo vệ dữ liệu giao hàng bằng blockchain; tương tác với thiết bị nhận không được xét. Gán đội bay dưới giới hạn năng lượng được Talamali và cộng sự {cite('talamali2025')} nghiên cứu: UAV tự quyết định theo mức pin, khối lượng kiện và "
@@ -249,16 +262,17 @@ w.h3("3.5 So sánh các giải pháp đã có")
 w.table("Các cách tiếp cận cho từng vấn đề", ["Cách tiếp cận", "Cách hoạt động", "Kết quả công bố", "Điểm mạnh", "Hạn chế với bài toán này", "Nguồn"], [
     ["QoS 2 (C1)", "Bắt tay bốn bước, mỗi chặng chuyển một lần", "Chỉ nên dùng khi không chấp nhận cả mất lẫn trùng", "Đường truyền không sinh tin trùng", "Không chặn việc ứng dụng gửi lại hoặc lệnh trễ", cite("mqtt5", "puthiyidam2024")],
     ["QoS 1 + bên nhận luỹ đẳng (C1)", "Thiết bị nhớ mã lệnh", "QoS 1 nên dùng khi xử lý được tin trùng", "Chịu được gửi lại; tin nhỏ", "Phải định nghĩa bộ nhớ và thời gian lưu; mất khi khởi động lại", cite("puthiyidam2024", "juluri2023")],
+    ["Thả theo hẹn giờ cố định (C2)", "Thả sau một khoảng trễ cố định (1.2 × hành trình danh định)", "— (đối chứng trong E2)", "Đơn giản; không cần kênh phản hồi", "Thả sớm khi nắp chạy chậm hoặc dừng giữa chừng", "—"],
     ["Xác nhận trạng thái (C2)", "Chỉ làm sau khi thiết bị báo trạng thái", "Khái niệm điểm kiểm giữa các chặng", "Không phụ thuộc thời gian", "Chỉ tốt bằng cảm biến đứng sau báo cáo", cite("desai2026")],
     ["Cổng cầu nối (C3)", "Máy tính đi kèm dịch và chuyển tiếp", "Phân loại 67 công trình về cổng", "Autopilot không lên mạng và chỉ bị đọc", "Thêm một máy tính có thể hỏng", cite("beniwal2022", "mavlink")],
     ["Kiểm rồi ghi (C4)", "Tra mã, rồi ghi", "—", "Đơn giản; đúng với gửi lại lần lượt", "Tranh chấp giữa hai yêu cầu cùng lúc", cite("desai2026")],
     ["Khoá duy nhất (C4)", "CSDL từ chối mã thứ hai", "Trung vị khoảng 1 ms cho sổ khoá", "Đúng khi chạy song song", "Tác động trước khi commit cũng phải được bảo vệ", cite("juluri2023", "sepay")],
     ["Đường điện thoại–tủ–máy chủ (C5)", "Thử nhiều chiến lược truyền", "Đánh đổi theo môi trường", "Chọn theo chi phí và kết nối", "Uỷ quyền ngoại tuyến không phải kiểu token của chúng tôi", cite("silva2025")],
+    ["Token ký ngoại tuyến (C5)", "Token Ed25519 kiểm bằng khoá công khai khi mất mạng; nhớ nonce đã dùng", "Đặc tả RFC 8032", "Chạy ngoại tuyến; lộ khoá công khai không làm giả được token", "Dùng một lần đòi hỏi lưu nonce bền vững qua khởi động lại", cite("rfc8032")],
     ["Gán theo ngưỡng (C7)", "Cho bay khi pin trên mức cố định", "Kém hơn cách đấu giá có học trong mô phỏng", "Đơn giản, giải thích được", "Không xét năng lượng", cite("talamali2025")],
 ], [2.6, 3.0, 2.8, 2.5, 3.3, 1.6], size=8.5, bold_first=True, center=(5,))
 w.table("Ma trận tài liệu († chỉ đọc tóm tắt)", ["Nguồn", "Bài toán", "Cách tiếp cận", "Đánh giá", "Hạn chế (với chúng tôi)", "Liên quan"], [
     [cite.mark("mohamed2025"), "UAV chặng cuối", "Tổng quan bảy lĩnh vực", "Tổng hợp tài liệu", "Nêu thiếu kiểm chứng thực nghiệm; không có tích hợp thiết bị", "Động lực"],
-    [cite.mark("zou2024"), "Mạng lưới tủ–drone", "Tối ưu, xấp xỉ trung bình mẫu + thuật toán di truyền", "Dữ liệu thật và sinh", "Chỉ ở mức quy hoạch", "Mô hình giao"],
     [cite.mark("liu2026"), "Xe tải–drone có tủ, vùng cấm bay", "Heuristic học tăng cường", "Dữ liệu mô phỏng", "Giả định tủ chứa không giới hạn", "Tủ là nút của drone"],
     [cite.mark("raivi2023"), "Định tuyến drone", "Tổng quan: quỹ đạo, sạc, bảo mật", "So sánh thuật toán", "Không xét thiết bị nhận", "C3, C5"],
     [cite.mark("talamali2025"), "Gán dưới giới hạn năng lượng", "Đấu giá + học trực tuyến", "Mô phỏng, 20 lần chạy", "Một kho; không có tủ", "C7"],
@@ -322,7 +336,7 @@ w.para("**C4 – xử lý webhook** (`payment-service/PaymentService.handleSepay
 w.para("**C5 – kiểm soát mở ô.** _PIN_ (`iot-service/IotService.verifyAccess`): mỗi ô một bộ đếm trong CSDL; năm mã sai phải khoá ô 15 phút (BR-09). Mã được tra ở order-service qua Feign client có bộ ngắt mạch; lần tra thất bại không phải câu trả lời 4xx được coi là sự cố và không bị đếm. Bản đầu chỉ nhìn ngoại lệ ngoài cùng; bản triển khai ngày 30/11/2026 (backend `cd68147`) sửa chỗ này và thêm giới hạn theo nơi gọi (bên dưới). Từ 09/12/2026 (backend #184) mã vẫn được kiểm trong lúc ô hoặc nơi gọi đang khoá, nhưng chậm lại (bên dưới). _Bluetooth_ "
        "(`iot/services/ble_open_token.py`): token 91 byte gồm tủ, ô, người dùng, hạn (120 s) và nonce, ký Ed25519; tủ chỉ giữ khoá công khai, chạy ngoại tuyến và nhớ nonce đã dùng tới khi hết hạn (bản đầu trong RAM, từ 30/11/2026 trên đĩa).")
 w.para(f"**Các bản sửa.** Chỗ nào thí nghiệm cho thấy lỗ hổng, một thay đổi được viết và đo trước trên bản sao của code (`candidate_fix.py`, `java/apply_candidate_fix.py`), rồi đưa vào sản phẩm ngày {FIXC['date']} (iot `{FIXC['iot']}`, backend `{FIXC['backend_pin']}` và `{FIXC['backend_webhook']}`) và đo lại. Bảng mô tả bản đang chạy trong sản phẩm.", after=3, keep=True)
-w.table("Các bản sửa đưa vào sản phẩm ngày 30/11/2026", ["ID", "Lỗ hổng", "Thay đổi"], [
+w.table("Các bản sửa đưa vào sản phẩm (30/11/2026 và 09/12/2026)", ["ID", "Lỗ hổng", "Thay đổi"], [
     ["C1", "Mất bộ nhớ lệnh khi khởi động lại; cửa ô khách không kiểm mã lệnh", "Mã của lệnh nắp và lệnh cửa được ghi ra file trước khi cơ cấu chạy, kèm kết quả khi có. Lệnh nhận trước khi khởi động lại không bao giờ chạy lần nữa; nếu không biết vị trí nắp thì trả FAILED (POSITION_UNKNOWN), nên không kiện nào bị thả theo phỏng đoán. Không ghi được file thì bộ điều khiển vẫn nhớ trong RAM."],
     ["C4", "Tra và ghi không nguyên tử; sự kiện gửi trước commit", "Mỗi mã giao dịch ngân hàng một khoá CSDL suốt giao dịch (`pg_advisory_xact_lock`) và sự kiện phát sau commit. Bản trong phòng thí nghiệm thêm chỉ mục duy nhất làm lớp chặn thứ hai; sản phẩm bỏ phần này để không có migration nào chạm vào các thanh toán đã có."],
     ["C5 PIN", "Mã sai bị coi là sự cố; bộ đếm không nguyên tử; mã gõ ở kiosk không gắn với ô nào nên không đếm theo ô được", "Tìm câu trả lời 4xx trong cả chuỗi nguyên nhân; một câu lệnh nguyên tử vừa đếm vừa đặt khoá; giới hạn theo địa chỉ nơi gọi (cùng cấu hình admin: 5 mã sai rồi 15 phút) cho mọi lối vào nhận mã. Bản trong phòng thí nghiệm thì xếp tuần tự từng ô bằng khoá CSDL. Từ 09/12/2026 khoá không còn từ chối mọi mã: vẫn kiểm từng mã một, sau mỗi mã sai phải đợi 20 giây, mã sai gia hạn khoá, nên mã đúng vẫn mở được ô."],
@@ -509,7 +523,7 @@ w.table("E5a – token mở bằng Bluetooth", ["Kịch bản", "Số lượt", 
         shade=lambda ri, ci, v: (OK if v == 0 else BAD) if ci in (4, 5) else None, center=(1, 2, 3, 4, 5))
 rows = [[vn(k), v["attempts"], f"{v['accepted']} / {v['allowed']}", f"{v['runs_locked']}/{v['runs']}", f"{QF[k]['runs_locked']}/{QF[k]['runs']}", f"{v['tried_min']} / {v['tried_mean']} / {v['tried_max']}",
          f"{QF[k]['tried_min']} / {QF[k]['tried_mean']} / {QF[k]['tried_max']}", v["errors"]] for k, v in Q.items()]
-w.table("E5b – quy tắc PIN trên PostgreSQL 16 (tra đơn bằng bản giả)", ["Kịch bản", "Số lượt", "Đã mở / cho phép", "Ô bị khoá, hiện tại", "Ô bị khoá, sau khi sửa", "Mã sai đã thử, hiện tại (nhỏ / trung bình / lớn)", "Mã sai đã thử, sau khi sửa", "Lỗi CSDL, hiện tại"], rows,
+w.table("E5b – quy tắc PIN trên PostgreSQL 16 (tra đơn bằng bản giả; bản sửa 30/11/2026)", ["Kịch bản", "Số lượt", "Đã mở / cho phép", "Ô bị khoá, hiện tại", "Ô bị khoá, sau khi sửa", "Mã sai đã thử, hiện tại (nhỏ / trung bình / lớn)", "Mã sai đã thử, sau khi sửa", "Lỗi CSDL, hiện tại"], rows,
         [4.4, 1.4, 1.8, 1.6, 1.6, 2.3, 1.8, 1.5], size=8.5, center=(1, 2, 3, 4, 5, 6, 7))
 C = S["e5c"]
 label_c = {"circuit breaker on (product)": "Bật bộ ngắt mạch (cài đặt sản phẩm)", "circuit breaker off (control)": "Tắt bộ ngắt mạch (đối chứng)", "product fix": "Sau bản sửa trong sản phẩm, bật bộ ngắt mạch"}
@@ -522,7 +536,7 @@ fx = C["product fix"]
 D0, D1 = S["e5d"], S["e5d_fixed"]
 fmt_c = lambda v: str(v["checked_min"]) if v["checked_min"] == v["checked_max"] else f"{v['checked_min']}–{v['checked_max']}"
 label_d = {"K1 kiosk 20 wrong codes in a row": "K1 kiosk 20 mã sai liên tiếp", "K2 another box number after each code": "K2 đổi số ô sau mỗi mã", "K3 20 wrong codes at the same time": "K3 20 mã sai cùng lúc"}
-w.table("E5d – mã sai gửi như kiosk (chỉ có mã) qua client thật của sản phẩm, 100 lượt mỗi kịch bản", ["Kịch bản", "Mã mỗi lượt", "Mã được tra, trước khi sửa", "Nơi gọi bị chặn, trước", "Mã được tra, sau khi sửa", "Nơi gọi bị chặn, sau", "Nơi khác vẫn được phục vụ, sau"],
+w.table("E5d – mã sai gửi như kiosk (chỉ có mã) qua client thật của sản phẩm, 100 lượt mỗi kịch bản (bản sửa 30/11/2026)", ["Kịch bản", "Mã mỗi lượt", "Mã được tra, trước khi sửa", "Nơi gọi bị chặn, trước", "Mã được tra, sau khi sửa", "Nơi gọi bị chặn, sau", "Nơi khác vẫn được phục vụ, sau"],
         [[label_d[k], v["sent"], fmt_c(v), f"{v['stopped']}/{v['runs']}", fmt_c(D1[k]), f"{D1[k]['stopped']}/{D1[k]['runs']}", f"{D1[k]['other_served']}/{D1[k]['runs']}"] for k, v in D0.items()],
         [4.6, 1.5, 2.0, 1.9, 2.0, 1.9, 2.0], size=8.5, center=(1, 2, 3, 4, 5, 6), shade=lambda ri, ci, v: (OK if str(v).startswith("100/") else BAD) if ci in (3, 5) else None)
 d1_stop, d1_other = sum(v["stopped"] for v in D1.values()), sum(v["other_served"] for v in D1.values())
@@ -541,7 +555,7 @@ w.para(f"**F. Kết quả.** _Token:_ {tot_b['unauthorised']} lần mở trái p
 w.para("**G. Phân tích.** N5 đạt với việc dùng lại token khi bộ điều khiển đang chạy. Khoá PIN **không đạt ở bản đầu**: bộ ngắt mạch bọc câu trả lời 4xx của order-service trong `NoFallbackAvailableException`; `isOrderLookupUnavailable` chỉ nhìn ngoại lệ ngoài cùng, coi mọi mã sai là sự cố, không đếm và trả lời hệ thống đang bận. "
        "Quy tắc tự nó đúng khi lần lượt (E5b) nhưng không bao giờ được chạm tới, và bộ đếm được đọc rồi ghi không có khoá. Bản sửa triển khai ngày 30/11/2026 tìm trong cả chuỗi nguyên nhân, đếm bằng một câu lệnh nguyên tử và thêm giới hạn theo nơi gọi, vì mã gõ ở kiosk không gắn với ô nào; nó đạt N5 ở mọi kịch bản PIN trong phòng thí nghiệm và trên hệ thống đã triển khai. "
        "Giới hạn của nó: các nơi gọi dùng chung một địa chỉ thì dùng chung năm lần thử; giới hạn được giữ trong bộ nhớ của một instance iot-service; kẻ tấn công có nhiều địa chỉ vẫn có năm lần thử cho mỗi địa chỉ mỗi 15 phút. Bản triển khai ngày 30/11/2026 còn từ chối cả mã đúng trong lúc chặn, nên ai gõ năm mã sai là chặn người khách tiếp theo ở kiosk đó 15 phút; từ 09/12/2026 (backend #184) mã vẫn được kiểm trong lúc chặn, từng mã một và đợi 20 giây sau mỗi mã sai, nên mã đúng mở được ô ngay, đổi lại mỗi địa chỉ có thể thử thêm tối đa ba mã mỗi phút trong lúc chặn (kiểm bằng unit test; E5d chưa đo lại). "
-       "Lỗ hổng thứ hai, cũng đã sửa ngày 30/11/2026: token đã dùng được nhớ trong RAM nên khởi động lại trong 150 s mở lại cửa sổ cho một token bị bắt; nay token được ghi ra đĩa trước khi mở ô. Phát hiện chỉ áp dụng cho các kịch bản đã thử; lớp vô tuyến chưa được khảo sát.")
+       "Lỗ hổng thứ hai, cũng đã sửa ngày 30/11/2026: token đã dùng được nhớ trong RAM nên khởi động lại trong 150 s (hạn 120 s cộng sai số đồng hồ 30 s) mở lại cửa sổ cho một token bị bắt; nay token được ghi ra đĩa trước khi mở ô. Phát hiện chỉ áp dụng cho các kịch bản đã thử; lớp vô tuyến chưa được khảo sát.")
 
 # ---- 5.3
 w.h3("5.3 Đánh giá hiệu năng tổng thể")
@@ -596,7 +610,7 @@ w.h3("6.3 Giới hạn của nghiên cứu")
 w.bullets(["Một tủ và một drone; ở hai lần thử nắp ngày 04/11 vị trí ghi nhận và nhật ký chuyển động không khớp, chưa rõ nguyên nhân.",
            f"Chuyến bay không có trong bản ghi production. Cả {cs['sessions']} phiên drone tại CAB-TU01 có gắn đơn ({cs['first'][8:10]}/{cs['first'][5:7]} đến {cs['last'][8:10]}/{cs['last'][5:7]}/{cs['last'][:4]}) đều thuộc đơn trình diễn, "
            f"kể cả chuyến giao ngày {FD} ở Bảng 15 (đơn #{FL['order_id']}, {FL['parcel_g']} g); với các đơn này máy chủ mô phỏng các chặng từ phóng tới tiếp cận và không lưu telemetry, "
-           "nên bản ghi chỉ gồm lúc drone tới trên ô, nắp và việc thả. Các phiên thực địa tới 29/11/2026 là trình diễn trên bàn thử, drone được cầm hoặc đặt trên nắp.",
+           "nên bản ghi chỉ gồm lúc drone tới trên ô, nắp và việc thả. Về phần cứng, nắp trượt của tủ CAB-TU01 trượt được bình thường (Nema 17 + TB6600) và drone S550 bay được; tuy nhiên các phiên thực địa tới 29/11/2026 là trình diễn trên bàn thử (drone cầm hoặc đặt trên nắp) và đơn ngày 04/12/2026 chạy ở chế độ DEMO (thử ArUco trong nhà).",
            "Cơ cấu chấp hành, autopilot, broker và dịch vụ trong phòng thí nghiệm là bản thay thế (GPIO mô phỏng, MAVLink giả, broker MQTT trong tiến trình, dịch vụ giả); không có ảnh hưởng của mạng và TLS.",
            "Xác nhận nắp là số bước; vị trí vật lý của nắp không được đo độc lập.",
            "Code backend được chạy dưới dạng hai dịch vụ và unit test, không phải toàn hệ thống đã triển khai (E5b cho thấy điều này có thể che gì); N1, N2, N3 và N6 mới đo được một phần.",
@@ -651,9 +665,12 @@ w.table("Từ kết quả tới dữ liệu thô", ["Kết quả", "Script", "D�
     ["Bảng 23", "`api_latency.py`, `availability_probe.py`, `field_latency.py`", "`api_latency.json`, `availability.csv`, `field_latency.json`", "Hệ thống đã triển khai"],
 ], [3.0, 4.6, 4.8, 3.6], size=8.5, bold_first=True)
 w.h4("B. Môi trường và cách chạy lại")
-w.para(f"Repo `iot` ({E1M['iot_commit']}) và `backend` ({JAVA['backend_commit']}, sau khi sửa PIN {JAVA['backend_commit_after']}) đặt cạnh `docs`; Python 3.12 với `requirements.txt`, JDK 21, Maven, Node, Docker. `bash run_all.sh` chạy lại mọi thí nghiệm phòng thí nghiệm trong khoảng 1.5 giờ và dựng lại biểu đồ; `build_report.py` và `build_report_vi.py` dựng lại hai bản ngôn ngữ của báo cáo. "
+w.para(f"Repo `iot` ({E1M['iot_commit']}; sau các bản sửa 30/11/2026 `{FIXC['iot']}`) và `backend` ({JAVA['backend_commit']}; sau các bản sửa 30/11/2026 `{JAVA['backend_commit_after']}` cho PIN và `{FIXC['backend_webhook']}` cho webhook; bản cập nhật kiểm tra PIN chậm ngày 09/12/2026: `#184`) đặt cạnh `docs`; Python 3.12 với `requirements.txt`, JDK 21, Maven, Node, Docker. `bash run_all.sh` chạy lại mọi thí nghiệm phòng thí nghiệm trong khoảng 1.5 giờ và dựng lại biểu đồ; `build_report.py` và `build_report_vi.py` dựng lại hai bản ngôn ngữ của báo cáo. "
        f"Mọi con số ở mục 5 đọc từ `results/summary.json`. Phòng thí nghiệm không chạm vào tủ, drone hay production; các truy vấn thực địa chỉ đọc.")
 w.h4("C. Bằng chứng vật lý")
+w.figure(HERE.parent / "figures" / "photo-kiosk.jpg", "Màn hình cảm ứng kiosk trên tủ CAB-TU01 hiển thị sơ đồ 7 ô và hai ô nhận hàng drone (03/12/2026)", 6.4)
+w.figure(HERE.parent / "figures" / "photo-sliding-lid.jpg", "Một trong hai thanh trượt nắp trên tủ CAB-TU01: động cơ bước Nema 17, khớp nối trục, trục vít me và công tắc hành trình gắn trên ray", 6.4)
+w.figure(HERE.parent / "figures" / "photo-drone-s550.jpg", "Drone giao hàng DRONE-S550-07: khung carbon S550, tấm trên và mạch cấp nguồn", 8.6)
 w.figure(HERE.parent / "figures" / "photo-cab-tu01.jpg", "Khoang điện của CAB-TU01 khi lắp: A đầu vào relay, B jumper relay, C và D cầu đấu, E driver bước TB6600, F nguồn, G Raspberry Pi 5", 6.4)
 w.para("Bằng chứng khác nhóm đang giữ: các phiên nắp trong log production (Hình 7), bản ghi chuyến giao ngày 04/12/2026 trong log production (Bảng 15), bảng kiểm thử nghiệm thu ngày 25/11/2026 kèm ảnh chụp, và video trình diễn tháng 11/2026.")
 w.h4("D. Sử dụng công cụ AI")

@@ -6,6 +6,7 @@ import re
 
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
@@ -13,6 +14,7 @@ from docx.shared import Cm, Pt, RGBColor
 HEAD_FILL = "FFE8E1"            # header fill of the template tables
 TOTAL_CM = 15.9
 MARK = re.compile(r"(\*\*.+?\*\*|`.+?`|_[^_ ][^_]*?_(?=[\s.,;:)]|$))")
+LINK_RE = re.compile(r"(doi:\s*10\.\d{4,9}/[^\s,;]+|arXiv:\d{4}\.\d{4,5}|https?://[^\s<>)\]]+)")
 
 
 class Writer:
@@ -25,6 +27,69 @@ class Writer:
 
     def _place(self, element):
         self.anchor.addprevious(element)
+
+    def _add_hyperlink(self, p, url, text, size=None):
+        r_id = p.part.relate_to(url, RT.HYPERLINK, is_external=True)
+        hl = OxmlElement("w:hyperlink")
+        hl.set(qn("r:id"), r_id)
+        r = OxmlElement("w:r")
+        rPr = OxmlElement("w:rPr")
+        c = OxmlElement("w:color")
+        c.set(qn("w:val"), "0563C1")
+        rPr.append(c)
+        u = OxmlElement("w:u")
+        u.set(qn("w:val"), "single")
+        rPr.append(u)
+        if size:
+            sz = OxmlElement("w:sz")
+            sz.set(qn("w:val"), str(int(size * 2)))
+            rPr.append(sz)
+            szCs = OxmlElement("w:szCs")
+            szCs.set(qn("w:val"), str(int(size * 2)))
+            rPr.append(szCs)
+        r.append(rPr)
+        t = OxmlElement("w:t")
+        t.set(qn("xml:space"), "preserve")
+        t.text = text
+        r.append(t)
+        hl.append(r)
+        p._p.append(hl)
+
+    def _plain_or_links(self, p, text, size=None, bold=None, color=None):
+        pos = 0
+        for m in LINK_RE.finditer(text):
+            if m.start() > pos:
+                self._plain_run(p, text[pos:m.start()], size, bold, color)
+            raw = m.group(0)
+            core = raw.rstrip(".,;:)")
+            trail = raw[len(core):]
+            if core.lower().startswith("doi:"):
+                prefix, doi = core[:4], core[4:].lstrip()
+                sep = core[4:len(core) - len(doi)]
+                self._plain_run(p, prefix + sep, size, bold, color)
+                self._add_hyperlink(p, f"https://doi.org/{doi}", doi, size)
+            elif core.startswith("arXiv:"):
+                aid = core.split(":", 1)[1]
+                self._add_hyperlink(p, f"https://arxiv.org/abs/{aid}", core, size)
+            else:
+                self._add_hyperlink(p, core, core, size)
+            if trail:
+                self._plain_run(p, trail, size, bold, color)
+            pos = m.end()
+        if pos < len(text):
+            self._plain_run(p, text[pos:], size, bold, color)
+
+    @staticmethod
+    def _plain_run(p, text, size=None, bold=None, color=None):
+        if not text:
+            return
+        r = p.add_run(text)
+        if size:
+            r.font.size = Pt(size)
+        if bold:
+            r.bold = True
+        if color:
+            r.font.color.rgb = RGBColor.from_string(color)
 
     def runs(self, p, text, size=None, bold=None, color=None):
         for part in MARK.split(text):
@@ -42,7 +107,8 @@ class Writer:
                 r = p.add_run(part[1:-1])
                 r.italic = True
             else:
-                r = p.add_run(part)
+                self._plain_or_links(p, part, size, bold, color)
+                continue
             if size and not part.startswith("`"):
                 r.font.size = Pt(size)
             if bold:
