@@ -68,8 +68,19 @@ def para(content, style=None, jc=None, extra=""):
     body.append(f'<w:p>{"<w:pPr>" + pp + "</w:pPr>" if pp else ""}{content}</w:p>')
 
 
-def H(level, text):
-    para(run(text), f"Heading{level}")
+def tc_field(text, flag, level):
+    return ('<w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+            f'<w:r><w:instrText xml:space="preserve"> TC "{xesc(text)}" \\f {flag} \\l {level} </w:instrText></w:r>'
+            '<w:r><w:fldChar w:fldCharType="end"/></w:r>')
+
+
+def H(level, text, tc_f=False, tc_t=False, page_break_before=False):
+    content = run(text)
+    if tc_f:
+        content += tc_field(text, "F", level)
+    if tc_t:
+        content += tc_field(text, "T", level)
+    para(content, f"Heading{level}", extra="<w:pageBreakBefore/>" if page_break_before else "")
 
 
 def P(text, **kw):
@@ -85,7 +96,7 @@ def bullet(text, level=0):
 
 def step(label, text):
     para(run(label + " ", b=True) + rich(text), jc="both",
-         extra='<w:keepNext/><w:spacing w:before="100" w:after="40"/>')
+         extra='<w:spacing w:before="100" w:after="40"/>')
 
 
 def sub(text):
@@ -255,61 +266,41 @@ def table(headers, rows, widths, caption=None, section=None, center_cols=(), mer
 # ================================================================================================ content
 para(run("Table of Contents"), "TOCHeading")
 toc('TOC \\o "1-3" \\h \\z \\u', "Table of contents - right-click and choose Update Field.")
-page_break()
-para(run("List of Figures"), "TOCHeading")
-toc('TOC \\h \\z \\t "FigureCaption,1"', "List of figures.")
-para(run("List of Tables"), "TOCHeading")
-toc('TOC \\h \\z \\t "TableCaption,1"', "List of tables.")
-page_break()
+para(run("List of Figures"), "TOCHeading", extra="<w:pageBreakBefore/>")
+toc('TOC \\h \\z \\f F \\t "FigureCaption,3"', "List of figures.")
+para(run("List of Tables"), "TOCHeading", extra="<w:pageBreakBefore/>")
+toc('TOC \\h \\z \\f T \\t "TableCaption,3"', "List of tables.")
 
 # ------------------------------------------------------------------------------------------------ I
-H(1, "I. Record of Changes")
+H(1, "I. Record of Changes", page_break_before=True)
 ROC = [
     ["14/11/2026", "A", "Nguyễn Quốc Bảo Huy",
-     "Initial version: Deliverable Package with the release versions of all repositories; Installation Guides "
-     "(system requirements; installation of the back-end, admin web, mobile app, locker controller and kiosk; "
-     "continuous deployment to production)."],
+     "Initial version: deliverable package and installation guides."],
     ["14/11/2026", "A", "Lê Thị Yến Vi",
-     "User Manual: overview of the system, roles and workflows; Workflow 1 – Drone Delivery with Home Pickup."],
+     "User Manual: overview and Workflow 1 - Drone Delivery with Home Pickup."],
     ["14/11/2026", "A", "Nguyễn Quốc Bảo Huy",
-     "User Manual: Workflow 2 – Rent a Box or Send a Parcel via Locker (mobile app, kiosk, Bluetooth open, "
-     "overdue fee, admin revenue)."],
+     "User Manual: Workflow 2 - Rent a Box or Send a Parcel via Locker."],
     ["14/11/2026", "A", "Trương Nguyễn Thái Bình",
-     "User Manual: Workflow 3 – Box Incident to Resolution (customer report, locker technician ticket handling)."],
+     "User Manual: Workflow 3 - Box Incident to Resolution."],
     ["14/11/2026", "A", "Trần Kim Nhã",
-     "User Manual: Workflow 4 – Maintenance of Lockers and Drones (inspection schedules, periodic inspection, "
-     "drone fleet maintenance)."],
+     "User Manual: Workflow 4 - Maintenance of Lockers and Drones."],
     ["15/11/2026", "M", "Nguyễn Quốc Bảo Huy",
-     "Re-captured every screenshot of the installation guides and the four workflows on the current production "
-     "build (mobile app, kiosk, admin web) and updated the step descriptions to the new screens; new workflow "
-     "diagram for Workflow 1; personal data in screenshots pixelated."],
+     "Re-captured all screenshots on the production build; personal data pixelated."],
     ["30/11/2026", "A", "Trần Kim Nhã",
-     "User Manual: Workflow 4 part I – installing and commissioning a new cabinet (installation record, controller "
-     "pairing, acceptance checklist and approval)."],
+     "User Manual: Workflow 4 part I - installing and commissioning a new cabinet."],
     ["06/12/2026", "M", "Nguyễn Quốc Bảo Huy",
-     "Updated the release package to the 06/12/2026 state (commits, Android build 142, 132 Flyway scripts, 699 "
-     "merged pull requests). Re-captured Workflow 1 on production with demo accounts for the new pickup flow (weighing, "
-     "inspection and signature at the sender's home, weight surcharge, live camera panel, sender no longer sees the "
-     "PIN) and Workflow 2 for paid extensions, the hand-over of the pickup code to the receiver and the removal of "
-     "pickup delegation; testing-only controls such as payment simulation are hidden in all figures."],
+     "Updated the release package to 06/12/2026; re-captured Workflows 1 and 2."],
     ["07/12/2026", "M", "Nguyễn Quốc Bảo Huy",
-     "Re-captured Workflow 3 (required photos when reporting, new technician tabs, cabinet control sheet, rejection "
-     "with a site photo) and Workflow 4 (the schedule's technician follows the device, admin acknowledgement of "
-     "inspections, a substitute technician for an overdue period, directions on the in-app map, drone incident "
-     "report by the admin) on production with demo accounts."],
+     "Re-captured Workflows 3 and 4."],
     ["09/12/2026", "M", "Trần Kim Nhã",
-     "Removed the context, workflow and activity diagrams from the User Manual. Added the process guides (overview), the "
-     "drone return to station (Workflow 1, part G), the close-the-door reminder, the slowed code checking and the refusal "
-     "of sending to oneself (Workflow 2) and the door-left-open ticket (Workflow 3, part G), captured on production with "
-     "demo accounts; Workflow 1 notes the server address lookup of the pickup point."],
+     "Removed diagrams; added process guides, drone return, door-left-open ticket and slowed PIN check."],
 ]
-table(["Date", "A*\nM, D", "In charge", "Change Description"], ROC, [1300, 800, 2300, 4650], center_cols=(0, 1))
+table(["Date", "A*\nM, D", "In charge", "Change Description"], ROC, [1115, 735, 1270, 5930], center_cols=(0, 1))
 P("*A - Added M - Modified D - Deleted")
-page_break()
 
 # ------------------------------------------------------------------------------------------------ II.1
-H(1, "II. Release Package & User Guides")
-H(2, "1. Deliverable Package")
+H(1, "II. Release Package & User Guides", tc_f=True, tc_t=True, page_break_before=True)
+H(2, "1. Deliverable Package", tc_t=True)
 P("The release delivered with this report is the state of the six Lock.R repositories on 06/12/2026. All "
   "repositories belong to the GitHub organization **LockR-Tech** (https://github.com/LockR-Tech). Every change "
   "reaches the `main` branch through a reviewed pull request, and merging to `main` deploys the change to "
@@ -362,7 +353,7 @@ table(["No.", "Deliverable Item", "Description"], DELIV, [700, 2000, 6350], "Del
       center_cols=(0,))
 
 # ------------------------------------------------------------------------------------------------ II.2
-H(2, "2. Installation Guides")
+H(2, "2. Installation Guides", tc_f=True, tc_t=True)
 P("DDSLMS has four installable parts: the back-end on a Linux server, the admin web in the browser, the mobile "
   "app on Android phones, and the locker controller with its kiosk screen on a Raspberry Pi inside each cabinet. "
   "End users only need Section 2.2.1 (mobile app) or 2.2.2 (admin web); the other sections are for developers "
@@ -534,8 +525,8 @@ P("Without a Raspberry Pi, `uv run python simulate_demo_cabinet.py` simulates ca
 H(4, "2.2.7 Continuous deployment to production")
 P("Production is updated only by GitHub Actions; nobody edits the server by hand. A merge to `main` triggers:")
 CD = [
-    ["backend", "Deploy to Azure VM", "mvn verify (build + tests) → package → copy to the VM over SSH → keep the "
-     "running release as .previous → docker compose up → wait for Eureka and the gateway → automatic rollback if "
+    ["backend", "Deploy to Azure VM", "`mvn verify` (build + tests) → package → copy to the VM over SSH → keep the "
+     "running release as `.previous` → `docker compose up` → wait for Eureka and the gateway → automatic rollback if "
      "unhealthy → acceptance checks through https://api.locker-drone.tech"],
     ["backend", "Backend CI · Backend Security", "Unit tests on every pull request; CodeQL, dependency review, SBOM "
      "and Trivy image scan"],
@@ -550,7 +541,7 @@ figure("png/i03-github-actions-deploy.png", "Back-end deployment runs on GitHub 
 page_break()
 
 # ------------------------------------------------------------------------------------------------ II.3
-H(2, "3. User Manual")
+H(2, "3. User Manual", tc_f=True, tc_t=True)
 H(3, "3.1 Overview")
 P("The **Drone Delivery and Smart Locker Management System (DDSLMS)** is a smart locker system with drone delivery. Customers send parcels to receivers through "
   "self-service lockers, rent a box by the hour to keep their belongings, or book a drone that picks a parcel up at "
@@ -681,10 +672,11 @@ ct = ct.replace("</Types>", '<Override PartName="/word/footer1.xml" ContentType=
                             'officedocument.wordprocessingml.footer+xml"/></Types>')
 styles = zin.read("word/styles.xml").decode("utf-8")
 CAP = ('<w:style w:type="paragraph" w:customStyle="1" w:styleId="{id}"><w:name w:val="{id}"/><w:basedOn w:val="Normal"/>'
-       '<w:next w:val="Normal"/><w:qFormat/><w:pPr>{ppr}<w:spacing w:before="60" w:after="160"/>{jc}</w:pPr>'
-       '<w:rPr><w:i/><w:color w:val="595959"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></w:style>')
-styles = styles.replace("</w:styles>", CAP.format(id="TableCaption", ppr="<w:keepNext/>", jc="")
-                        + CAP.format(id="FigureCaption", ppr="", jc='<w:jc w:val="center"/>') + "</w:styles>")
+       '<w:next w:val="Normal"/><w:qFormat/><w:pPr>{ppr}<w:spacing w:before="100" w:after="100"/><w:jc w:val="center"/></w:pPr>'
+       '<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:i/><w:color w:val="7F7F7F"/>'
+       '<w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style>')
+styles = styles.replace("</w:styles>", CAP.format(id="TableCaption", ppr="<w:keepNext/>")
+                        + CAP.format(id="FigureCaption", ppr="") + "</w:styles>")
 FOOTER = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr xmlns:w="http://schemas.openxmlformats.org/'
           'wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="right"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r>'
           '<w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>'
