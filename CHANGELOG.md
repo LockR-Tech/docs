@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-11
+
+- rp5 Unit Test / Test Report / Test Documentation: chỉ ghi test của 4 luồng chính (giao hàng drone, thuê tủ/gửi đồ, báo cáo sự cố, bảo trì). Unit Test viết lại theo sequence của rp4: 43 function, mỗi function là một message service trên sơ đồ (Function Name ghi đúng như sơ đồ, Input = giá trị từng tham số, Return/Exception = mũi tên trả về), 302 UTC đều là JUnit test thật, Passed ở lần chạy 10/12; bỏ các function không có trong sequence (đổi mật khẩu, xoá tài khoản, Kiosk QR, Bluetooth…). Test Report tổ chức theo User Requirements của rp3: 21 sheet UC (UC02–UC37) xếp theo luồng, 256 TC (235 Passed, 8 Failed, 13 Pending), TC ID đánh lại TC<UC>-<n>, cột Note ghi module và mã cũ. Test Documentation: bảng 1.1 phạm vi theo 4 luồng, thêm mục ngoài phạm vi ở 1.2, sửa số liệu mục 4, 5.1, 5.2, bảng 4.1, 5.1–5.4 (mã TC mới), xuất lại 2 hình thống kê (thêm biểu đồ tròn) và PDF. Generator: `ut_seq_data.py` (thay `ut_data.py`), `uc_list.py`, `export_json.py` (gom theo UC, lọc 4 luồng), builder Excel dùng workbook hiện tại làm khuôn, `update_docx_numbers.py`.
+
 ## 2026-12-10
 
 - rp1–rp6: bảng *Record of Changes* để sẵn 4 hàng trống (không ghi nội dung) dưới dòng tiêu đề.

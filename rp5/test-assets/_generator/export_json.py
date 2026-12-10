@@ -1,81 +1,40 @@
-"""Export Report 5 data (system test cases + unit test matrix with real surefire results) to JSON for the Excel builders."""
+"""Export Report 5 data to JSON for the Excel builders.
+
+* Scope: the four main flows only (FLOWS: drone delivery, locker rental / parcel sending, incident reporting,
+  maintenance); use cases and functions of other features are left out.
+* Test Report: one module per user requirement (UC01-UC38 of Report 3, 2.2.2); the system test cases of st_cases_1/2
+  are grouped by the use case they check (UC_OF below) and numbered TC<uc>-<n>.
+* Unit Test: one function per service message of a Report 4 sequence diagram (ut_seq_data.py), with the real result
+  of every JUnit test from the surefire run (ut_results.json).
+
+    py export_json.py <ut_results.json> <backend root> <out json>
+"""
+import collections
 import datetime as dt
 import json
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from st_cases_1 import MODULES_1  # noqa: E402
 from st_cases_2 import MODULES_2  # noqa: E402
-from ut_data import FUNCS  # noqa: E402
+from uc_list import UC  # noqa: E402
+from ut_seq_data import FUNCS  # noqa: E402
 
-UT_RESULTS, UT_AUTHORS, BE_ROOT, OUT = sys.argv[1:5]
+UT_RESULTS, BE_ROOT, OUT = sys.argv[1:4]
 
-PROJECT = dict(name="Lock.R - Smart Locker System with Drone Delivery", code="LockR", creator="binhtntse182370",
-               reviewer="huynqbse180211", issue=dt.date(2026, 12, 10), version="1.3")
-# Record of change on the Cover sheets: (date, version, change item, A/M/D, description, reference)
-ROC_REPORT = [
-    (dt.date(2026, 11, 9), "1.0", "Whole document", "A",
-     "Initial test report: 45 modules, integration / system / acceptance test cases with round 1 results.",
-     "Report3_Software Requirement Specification_LockR; Report3_Project Tracking_LockR"),
-    (dt.date(2026, 11, 30), "1.1", "Test Cases, Test Statistics, Locker Installation", "A",
-     "Added module 46 Locker Installation and Commissioning (F3-G12): 12 test cases, 11 passed in the production E2E "
-     "run of 11/11/2026, 1 pending (second physical cabinet).",
-     "Report3_Software Requirement Specification_LockR (3.3.12, 3.5.3, 3.6.4)"),
-    (dt.date(2026, 12, 7), "1.2", "Kiosk OTP Login, Change PIN, modules 47-53", "M",
-     "Kiosk login rewritten for the OTP sign-in (QR login removed 04/11) and delegated pickup removed from Change PIN "
-     "(27/11); added 7 regression modules run on production with demo accounts on 06-07/12/2026 (drone delivery and "
-     "pickup exceptions, rental, send, incident tickets, periodic inspection, drone maintenance).",
-     "Report6_Software User Guides_LockR (WF-01 to WF-04)"),
-    (dt.date(2026, 12, 7), "1.2", "Test Statistics, Whole document", "M",
-     "Verified 53-module statistics against Report 5 template alignment and re-exported test statistics figure "
-     "(Trương Nguyễn Thái Bình).",
-     "Report5_Test Documentation_LockR"),
-    (dt.date(2026, 12, 8), "1.2", "Kiosk Pickup, Test Cases", "M",
-     "Kiosk Pickup: requirement and expected results of TC15-03 and TC15-04 updated to the PIN lockout fixed on 30/11/2026 (after 5 wrong codes the kiosk is stopped for 15 minutes, the box is not locked), checked on the deployed kiosk path on 30/11/2026 (Lê Thị Yến Vi).",
-     "Research Component Report (C5, E5d)"),
-    (dt.date(2026, 12, 9), "1.2", "Kiosk Pickup, Test Cases", "M",
-     "Kiosk Pickup: requirement and expected result of TC15-04 updated to F2-G15 (backend #184, 09/12/2026): during the 15-minute stop after 5 wrong codes the kiosk still checks codes, one per 20 seconds after a wrong one, and the correct code opens the box (Nguyễn Quốc Bảo Huy).",
-     "Research Component Report (C5); docs flow-2 F2-G15"),
-    (dt.date(2026, 12, 9), "1.2", "Modules 54-57, Test Statistics", "A",
-     "Added modules 54-57 for the flows of 09/12/2026: door left open alert and ticket, drone return to station, send order code protection and slowed code checking, process guides and pickup address lookup; 13 cases run on production with demo accounts on 09/12/2026, 7 not run yet (Pending) (Trần Kim Nhã).",
-     "Report3_Software Requirement Specification_LockR (3.2.7, 3.3.4, 3.4.1, 3.5.1, 3.6.12)"),
-    (dt.date(2026, 12, 10), "1.3", "Modules 54-57, Code Protection, Process Guides, Test Statistics", "M",
-     "Rebuilt workbook with all 57 modules (379 TCs) and verified TC56-02 (sender pickup code hidden) and TC57-03 (server reverse geocoding for pinned pickup point) on production; re-exported Test Statistics figure.",
-     "Report5_Test Documentation_LockR"),
-]
-ROC_UNIT = [
-    (dt.date(2026, 11, 9), "1.0", "Whole document", "A",
-     "Initial unit test document: 38 functions of the backend services, results of the JUnit 5 run on the main branch "
-     "(commit 408d1fd).", "Report4_Software Design Document_LockR"),
-    (dt.date(2026, 11, 30), "1.1", "F039, F040, Functions, Statistics", "A",
-     "Added F039 LockerInstallationService and F040 CabinetCommissioningService (F3-G12, locker installation and "
-     "controller pairing): 29 unit test cases, all passed in the JUnit 5 run of 30/11/2026.",
-     "Report4_Software Design Document_LockR (3.22)"),
-    (dt.date(2026, 12, 7), "1.2", "All function sheets, Statistics", "M",
-     "Results refreshed from the JUnit 5 run of 06/12/2026 on the backend main branch (commit 8968e8c, 1,803 tests in "
-     "all services); test names updated to the current code after delegated pickup was removed.",
-     "Report4_Software Design Document_LockR"),
-    (dt.date(2026, 12, 7), "1.2", "Statistics", "M",
-     "Fixed Statistics header wrapping, clarified backend service/module notes and exported full statistics figure "
-     "with pie charts (Trương Nguyễn Thái Bình).",
-     "Report5_Test Documentation_LockR"),
-    (dt.date(2026, 12, 9), "1.2", "F041-F046, Functions, Statistics", "A",
-     "Added F041 DroneReturnFlightService, F042 DroneGeocodingService, F043 LockerService (door left open), F044 DoorLeftOpenAlertJob, F045 CodeGuessGuard and F046 OrderService (send order code protection): results of the JUnit 5 run of 09/12/2026 on the backend main branch (commit 9407b1a), all passed (Trần Kim Nhã).",
-     "Report4_Software Design Document_LockR (3.14, 3.18, 3.21)"),
-    (dt.date(2026, 12, 10), "1.3", "F038, F041-F046, Statistics", "M",
-     "Executed all PostgreSQL Testcontainers suites with Docker 28.5.1 and JDK 21: all 14 previously untested cases of F038 DroneOrderBookingService (DroneHomePickupFlowPostgresTest) passed (78/78 Docker Testcontainers tests passed, 0 failures). Rebuilt workbook across all 46 functions (517/517 UTCs passed, 100.00% coverage) and re-exported Statistics figure.",
-     "Report5_Test Documentation_LockR"),
-]
+PROJECT = dict(name="Drone Delivery and Smart Locker Management System (DDSLMS)", code="FA26SE002",
+               creator="binhtntse182370", reviewer="huynqbse180211", issue=dt.date(2026, 12, 10), version="1.3")
 
 
 def oadate(d):
     return (d - dt.date(1899, 12, 30)).days
 
 
-# ------------------------------------------------------------------ system tests
+# ------------------------------------------------------------------ system tests grouped by user requirement
 WINDOWS = {1: dt.date(2026, 9, 28), 2: dt.date(2026, 10, 12), 3: dt.date(2026, 10, 26), 4: dt.date(2026, 11, 3),
            5: dt.date(2026, 12, 6)}
 NOTES = {
@@ -89,63 +48,150 @@ NOTES = {
     "Receiver without account gets SMS": "SMS account still in trial: only verified numbers receive SMS.",
     "Second lid axis": "Second TB6600 driver for axis 2 not installed yet.",
 }
-modules = []
+# module number (order of MODULES_1 + MODULES_2) -> use case; None = no use case in Report 3 (case left out)
+MODULE_UC = {1: "UC01", 2: "UC03", 3: "UC03", 4: "UC03", 5: "UC03", 6: "UC02", 7: "UC04", 8: "UC07", 9: "UC07",
+             10: "UC08", 11: "UC09", 12: "UC09", 13: "UC08", 14: "UC08", 15: "UC15", 16: "UC10", 17: "UC10",
+             18: "UC10", 19: "UC12", 20: "UC12", 21: "UC12", 22: "UC14", 23: "UC14", 24: "UC13", 25: "UC11",
+             26: "UC11", 27: "UC11", 28: "UC32", 29: "UC32", 30: "UC33", 31: "UC29", 32: "UC30", 33: "UC31",
+             34: "UC36", 35: "UC24", 36: "UC16", 37: "UC17", 38: "UC19", 39: "UC21", 40: "UC23", 41: "UC25",
+             42: "UC05", 43: "UC06", 44: None, 45: "UC36", 46: "UC18", 47: "UC32", 48: "UC32", 49: "UC10",
+             50: "UC08", 51: "UC30", 52: "UC31", 53: "UC31", 54: "UC36", 55: "UC37", 56: "UC08", 57: "UC38"}
+# (module, case) -> use case, where one module checks several use cases
+CASE_UC = {
+    (18, 1): "UC15", (18, 2): "UC15", (18, 3): "UC15", (18, 5): "UC35",
+    (19, 3): "UC15", (19, 4): "UC15",
+    (27, 2): "UC32", (27, 3): "UC32", (27, 4): "UC32", (27, 5): "UC32",
+    (29, 4): "UC34",
+    (38, 3): "UC20", (38, 4): "UC20", (38, 5): "UC20", (38, 6): "UC20",
+    (41, 4): "UC35",
+    (43, 1): "UC25", (43, 7): "UC25",
+    (46, 4): "UC26", (46, 5): "UC26", (46, 6): "UC26", (46, 7): "UC26", (46, 8): "UC26", (46, 9): "UC26",
+    (46, 12): "UC26",
+    (47, 1): "UC11", (47, 7): "UC15", (47, 8): "UC29", (47, 9): "UC20",
+    (48, 1): "UC11", (48, 4): "UC09",
+    (49, 3): "UC12",
+    (50, 2): "UC09", (50, 6): "UC03", (50, 7): "UC15", (50, 8): "UC15", (50, 9): "UC20",
+    (51, 1): "UC13", (51, 2): "UC13", (51, 3): "UC13", (51, 13): "UC13", (51, 14): "UC22", (51, 15): "UC22",
+    (52, 1): "UC22", (52, 3): "UC30", (52, 4): "UC22", (52, 5): "UC22", (52, 7): "UC36", (52, 8): "UC36",
+    (53, 2): "UC33", (53, 3): "UC22", (53, 4): "UC30", (53, 5): "UC30", (53, 6): "UC30", (53, 7): "UC30",
+    (54, 4): "UC30", (54, 5): "UC30",
+    (56, 3): "UC15", (56, 4): "UC15",
+    (57, 3): "UC11",
+}
+# Report 5 tests the four main flows only; use cases of other features are left out of both workbooks
+FLOWS = [("Drone delivery", ["UC11", "UC19", "UC20", "UC32", "UC34", "UC37"]),
+         ("Locker rental and parcel sending", ["UC02", "UC08", "UC09", "UC10", "UC12", "UC15"]),
+         ("Incident reporting", ["UC13", "UC29", "UC30", "UC36"]),
+         ("Maintenance", ["UC18", "UC22", "UC26", "UC31", "UC33"])]
+FLOW_OF = {uc: name for name, ucs in FLOWS for uc in ucs}
+ORDER = [uc for _, ucs in FLOWS for uc in ucs]
+# sheet names: Excel allows at most 31 characters
+SHORT = {"UC37": "Drone Return to Station", "UC28": "Overdue Parcel to Storage", "UC18": "Locker Installation",
+         "UC26": "Install Commission Locker", "UC31": "Periodic Inspection", "UC20": "Monitor Orders Journeys",
+         "UC24": "Dashboard & Reports", "UC23": "Promotions & Loyalty", "UC22": "Manage Maintenance"}
+
+by_uc = collections.defaultdict(list)
+dropped = []
 for mi, m in enumerate(MODULES_1 + MODULES_2, 1):
     start = WINDOWS[m["it"]]
-    cases = []
     for ci, (desc, proc, exp, pre, res, *note) in enumerate(m["cases"], 1):
+        uc = CASE_UC.get((mi, ci), MODULE_UC[mi])
+        if uc not in FLOW_OF:
+            dropped.append(f"{m['name']}: {desc}")
+            continue
         # modules re-run on production in December carry their real run date ("run")
         day = dt.date.fromisoformat(m["run"]) if m.get("run") else start + dt.timedelta(days=(mi + ci) % 6)
-        cases.append(dict(id=f"TC{mi:02d}-{ci:02d}", desc=desc, proc=proc, exp=exp, pre=pre or m["pre"], res=res,
-                          date=oadate(day) if res != "Pending" else None,
-                          tester=m["tester"] if res != "Pending" else "",
-                          note=note[0] if note else NOTES.get(desc, "")))
-    modules.append(dict(no=mi, name=m["name"], sheet=m["sheet"], req=m["req"], pre=m["pre"], cases=cases))
+        by_uc[uc].append(dict(desc=desc, proc=proc, exp=exp, pre=pre or m["pre"], res=res, module=m["name"],
+                              old=f"TC{mi:02d}-{ci:02d}",
+                              date=oadate(day) if res != "Pending" else None,
+                              tester=m["tester"] if res != "Pending" else "",
+                              note=note[0] if note else NOTES.get(desc, "")))
+modules = []
+for uc in [u for u in ORDER if u in by_uc]:
+    name, actors, desc = UC[uc]
+    cases = by_uc[uc]
+    for k, c in enumerate(cases, 1):
+        c["id"] = f"TC{uc[2:]}-{k:02d}"
+    pres = list(dict.fromkeys(c["pre"] for c in cases))
+    modules.append(dict(uc=uc, flow=FLOW_OF[uc], name=f"{uc} {name}", sheet=f"{uc} {SHORT.get(uc, name)}"[:31], actors=actors,
+                        req=desc, pre=pres[0] if len(pres) == 1 else f"Actor: {actors}. See the pre-conditions of each test case.",
+                        cases=cases))
 
-# ------------------------------------------------------------------ unit tests
+# ------------------------------------------------------------------ unit tests from the Report 4 sequences
 results = {}
 for r in json.load(open(UT_RESULTS, encoding="utf-8")):
     results[(r["cls"].split(".")[-1], r["name"])] = r["st"]
-authors = json.load(open(UT_AUTHORS, encoding="utf-8"))
+
+GIT_ID = {"nqbhuy2004nt@gmail.com": "huynqbse180211", "binhtntse182370@fpt.edu.vn": "binhtntse182370",
+          "viltyse182544@fpt.edu.vn": "viltyse182544", "trankimnha272727@gmail.com": "nhatkse182290",
+          "103258102+Kimnha01@users.noreply.github.com": "nhatkse182290",
+          "BaoHuy-Dev@users.noreply.github.com": "huynqbse180211"}
+FILES = {}
+for root, _, files in os.walk(BE_ROOT):
+    if "target" in root.split(os.sep) or "node_modules" in root or ".git" in root:
+        continue
+    for f in files:
+        if f.endswith(".java"):
+            FILES.setdefault(f[:-5], []).append(os.path.join(root, f))
 
 
-def loc_of(target):
-    for root, _, files in os.walk(BE_ROOT):
-        if os.sep + "test" + os.sep in root + os.sep or "target" in root.split(os.sep):
-            continue
-        if target + ".java" in files:
-            src = open(os.path.join(root, target + ".java"), encoding="utf-8").read()
-            src = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
-            return sum(1 for ln in src.splitlines() if ln.strip() and not ln.strip().startswith("//"))
-    raise SystemExit("class not found: " + target)
+def path_of(cls, test):
+    for p in FILES.get(cls, []):
+        if (os.sep + "test" + os.sep in p) == test:
+            return p
+    raise SystemExit(("test " if test else "") + "class not found: " + cls)
+
+
+def loc_of(cls):
+    src = open(path_of(cls, False), encoding="utf-8").read()
+    src = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
+    return sum(1 for ln in src.splitlines() if ln.strip() and not ln.strip().startswith("//"))
+
+
+def author_of(test_cls):
+    out = subprocess.run(["git", "-C", BE_ROOT, "log", "--format=%ae", "--", os.path.relpath(path_of(test_cls, True), BE_ROOT)],
+                         capture_output=True, text=True, encoding="utf-8").stdout.split()
+    ids = collections.Counter(GIT_ID[e] for e in out if e in GIT_ID)
+    return ids.most_common(1)[0][0] if ids else PROJECT["creator"]
 
 
 def split(s):
     return [x.strip() for x in s.split(";") if x.strip()] if s else []
 
 
+def sheet_name(code, target):
+    return re.sub(r"[\[\]:*?/\\]", "-", f"{code} {target.split(' / ')[0]}")[:31]
+
+
 funcs = []
-for fi, f in enumerate(FUNCS, 1):
-    tests = []
+in_scope = [f for f in FUNCS if f["uc"].split()[0] in FLOW_OF]
+in_scope.sort(key=lambda f: ORDER.index(f["uc"].split()[0]))
+for fi, f in enumerate(in_scope, 1):
+    tests, classes = [], []
     for line in [ln for ln in f["tests"].strip().split("\n") if ln.strip()]:
         p = [x.strip() for x in line.split("|")]
-        p += [""] * (6 - len(p))
-        log = next((x for x in p[6:] if x), "")
-        st = results[(f["cls"], p[0])]
-        tests.append(dict(name=p[0], type=p[1], pre=[f["pre"]] + split(p[2]), inp=split(p[3]), ret=split(p[4]),
-                          exc=split(p[5]), log=[log] if log else [], res={"P": "P", "F": "F", "U": ""}[st]))
-    a = authors[f["cls"]]["authors"]
-    funcs.append(dict(code=f"F{fi:03d}", sheet=f"F{fi:03d} {f['target']}"[:31], req=f["req"], cls=f["target"],
-                      testcls=f["cls"], method=f["method"], desc=f["desc"], pre=f["pre"], loc=loc_of(f["target"]),
-                      creator=a[0][0] if a else PROJECT["creator"], tests=tests))
+        p += [""] * (7 - len(p))
+        cls, name = p[0].split("#")
+        if cls not in classes:
+            classes.append(cls)
+        st = results[(cls, name)]
+        tests.append(dict(name=name, cls=cls, type=p[1], pre=[f["pre"]] + split(p[2]), inp=split(p[3]),
+                          ret=split(p[4]), exc=split(p[5]), log=[p[6]] if p[6] else [],
+                          res={"P": "P", "F": "F", "U": ""}[st]))
+    uc = f["uc"].split()[0]
+    code = f"F{fi:03d}"
+    main_cls = f["target"].split(" / ")[0]
+    funcs.append(dict(code=code, flow=FLOW_OF[uc], sheet=sheet_name(code, f["target"]), req=f"{uc} {UC[uc][0]}", cls=f["target"],
+                      testcls=", ".join(classes), method=f["method"], fig=f["fig"],
+                      desc=f"{f['desc']} Report 4 {f['fig']}.", pre=f["pre"], loc=loc_of(main_cls),
+                      creator=author_of(classes[0]), tests=tests))
 
-def roc(rows):
-    return [dict(date=oadate(d), ver=v, item=i, kind=k, desc=x, ref=r) for d, v, i, k, x, r in rows]
-
-
-json.dump(dict(project=dict(PROJECT, issue=oadate(PROJECT["issue"]), roc_report=roc(ROC_REPORT), roc_unit=roc(ROC_UNIT)),
-               run_date=oadate(dt.date(2026, 12, 10)),
-               modules=modules, funcs=funcs), open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("modules", len(modules), "cases", sum(len(m["cases"]) for m in modules),
+json.dump(dict(project=dict(PROJECT, issue=oadate(PROJECT["issue"]), roc_report=[], roc_unit=[]),
+               run_date=oadate(dt.date(2026, 12, 10)), modules=modules, funcs=funcs),
+          open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("use cases", len(modules), "cases", sum(len(m["cases"]) for m in modules),
       "| funcs", len(funcs), "tests", sum(len(f["tests"]) for f in funcs),
       "untested", sum(t["res"] == "" for f in funcs for t in f["tests"]))
+print("cases left out (outside the four flows):", len(dropped))
+print("functions left out:", [f["target"] + "." + f["method"][:25] for f in FUNCS if f["uc"].split()[0] not in FLOW_OF])
+print("flow use cases without system test:", [u for u in ORDER if u not in by_uc])

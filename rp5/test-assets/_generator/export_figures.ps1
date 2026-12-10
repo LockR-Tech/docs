@@ -1,8 +1,9 @@
-param([string]$unitXls, [string]$reportXlsx, [string]$outDir)
+﻿param([string]$unitXls, [string]$reportXlsx, [string]$outDir)
 # Render the statistics tables of the two workbooks as PNG (figures 4.1 and 4.2 of the test document).
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'ole_retry.ps1')
 $xl = New-Object -ComObject Excel.Application
-$xl.Visible = $false; $xl.DisplayAlerts = $false
+$xl.DisplayAlerts = $false
 
 function Snap($ws, $addr, $png) {
   $rng = $ws.Range($addr)
