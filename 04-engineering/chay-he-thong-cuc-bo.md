@@ -24,7 +24,7 @@ Lệnh để dựng từng thành phần Lock.R trên máy mình, cổng mặc �
 | Admin web | `frontend/fe` | `npm run dev` | 3000 (`strictPort`) |
 | Landing page | `frontend/landingPage` | `npm run dev` | 5173 |
 | Kiosk (màn hình tại tủ) | `iot/ui` | `npm run dev` | 3002 |
-| Bảng thử kiosk ảo (chọn tình huống, tự dựng đơn demo) | `iot/tests/kiosk-thu` | bấm đúp `Chay-thu-kiosk.cmd` | 3010 (+ kiosk 3002) |
+| Bảng thử kiosk ảo (chọn tình huống, tự dựng đơn thử) | `iot/tests/kiosk-thu` | bấm đúp `Chay-thu-kiosk.cmd` | 3010 (+ kiosk 3002) |
 | Mobile (máy ảo) | `mobile` | `flutter run -d emulator-5554` | — |
 | Mobile (trình duyệt) | `mobile` | `flutter run -d chrome` | ngẫu nhiên |
 | Giả lập tủ IoT | `iot` | `uv run python simulate_demo_cabinet.py` | — (MQTT) |
@@ -65,11 +65,19 @@ npm run dev
 
 Muốn thử kiosk theo **tình huống** mà không tự tạo đơn, không cần tủ thật: bấm đúp `iot/tests/kiosk-thu/Chay-thu-kiosk.cmd`. macOS / Linux thì chạy `./tests/kiosk-thu/chay-thu-kiosk.sh` trong thư mục `iot`.
 
-Cần Node.js và uv (hoặc Python 3.10+). Công cụ bật kiosk ở 3002 và bảng điều khiển ở http://127.0.0.1:3010. Lần đầu nhập mật khẩu chung của tài khoản demo; mật khẩu chỉ lưu ở `~/.lockr-kiosk-thu.json`, ngoài repo.
+Cần Node.js và uv (hoặc Python 3.10+). Công cụ bật kiosk ở 3002 và bảng điều khiển ở http://127.0.0.1:3010.
+
+**Chỉ tủ là ảo, còn lại như vận hành thật:** đơn, mã, phiếu, thông báo và email chạy trên production và tới đúng người. Lần đầu mở, ⚙ Cài đặt hỏi tài khoản dùng để thử:
+
+- người gửi / người thuê, người nhận, và (tuỳ chọn) KTV tủ;
+- email hoặc số điện thoại, tài khoản demo `…@demo.lockr.test` hay tài khoản thật của người thử — dùng tài khoản của mình thì điện thoại mình nhận thông báo;
+- mỗi tài khoản một mật khẩu riêng, để trống thì dùng mật khẩu chung (VD của tài khoản demo). Mật khẩu chỉ lưu ở `~/.lockr-kiosk-thu.json`, ngoài repo.
+
+Tài khoản Google / OTP chưa có mật khẩu thì đặt trong app trước. Admin có đặt danh sách "Tài khoản được giả lập thanh toán" thì người gửi / người thuê phải có trong đó.
 
 Có 9 tình huống, chia theo nhóm lấy hàng / gửi hàng / thuê ô / mã sai, mỗi nhóm có **đóng cửa ngay** và **quên đóng cửa** (F3-G26, F3-G27). Chọn một tình huống thì công cụ:
 
-- tạo đơn bằng tài khoản `…@demo.lockr.test`, thanh toán giả lập, cấp mã;
+- tạo đơn bằng tài khoản trong Cài đặt, thanh toán giả lập, cấp mã;
 - điều khiển cửa ô qua MQTT: để cửa tự đóng, hoặc giữ cửa mở như khách quên đóng;
 - theo dõi đơn, ô, phiếu "Cửa ô quên đóng" và thông báo, rồi tự chấm kết quả mong đợi.
 
@@ -79,7 +87,10 @@ Dùng được **mọi tủ ảo**, tức mọi tủ trừ tủ thật CAB-TU01;
 - tủ chưa có bộ điều khiển: công cụ đóng vai bộ điều khiển, trả lời lệnh mở rồi báo cửa mở / đóng;
 - thấy máy giả lập khác đang chạy cho tủ đó (VD `simulate_demo_cabinet.py`), công cụ nhường.
 
-Ô chọn tủ trong ⚙ Cài đặt chia nhóm: **thử trọn vẹn** (KTV phụ trách là tài khoản demo), **KTV là người thật** (phiếu quên đóng cửa tới người đó, công cụ cảnh báo trước), **không nhận đơn mới** (chỉ thử mã sai).
+Ô chọn tủ trong ⚙ Cài đặt chia hai nhóm: **nhận đơn mới** (thử mọi tình huống) và **không nhận đơn mới** (chỉ thử mã sai). Dưới ô chọn ghi KTV phụ trách tủ:
+
+- KTV đó có tài khoản trong Cài đặt: công cụ thấy phiếu "Cửa ô quên đóng", tự chấm và hoàn tất được phiếu;
+- chưa có: phiếu và thông báo vẫn tới KTV đó như vận hành thật; các mục kiểm về phiếu chuyển sang tự nhìn (xem app KTV / web admin), phiếu do KTV đó hoàn tất.
 
 Nút **KTV thử hoàn tất (cửa còn mở)** và **KTV hoàn tất phiếu** dùng thay app KTV. **Dọn đơn thử** trả lại các ô đã dùng.
 
