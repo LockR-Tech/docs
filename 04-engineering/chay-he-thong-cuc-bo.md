@@ -27,7 +27,7 @@ Lệnh để dựng từng thành phần Lock.R trên máy mình, cổng mặc �
 | Bảng thử kiosk ảo (chọn tình huống, tủ ảo = bộ điều khiển Pi thật + phần cứng giả) | `iot/tests/kiosk-thu` | mở https://api.locker-drone.tech/thu-kiosk/ (trạm thử trên VM) · chạy trên máy: `Chay-thu-kiosk.cmd cuc-bo` | — · trên máy: 3010 (+ kiosk 3002) |
 | Mobile (máy ảo) | `mobile` | `flutter run -d emulator-5554` | — |
 | Mobile (trình duyệt) | `mobile` | `flutter run -d chrome` | ngẫu nhiên |
-| Giả lập tủ IoT | `iot` | `uv run python simulate_demo_cabinet.py` | — (MQTT) |
+| Giả lập tủ IoT | `iot` | `SIM_CABINETS=<id tủ> uv run python simulate_demo_cabinet.py` | — (MQTT) |
 | Backend (tuỳ chọn) | `backend` | `mvn -B clean package -DskipTests` → `docker compose up -d --build` | 18080 (gateway) |
 
 Cổng lấy từ `vite.config` của từng repo nên chạy mặc định là đủ, không đụng nhau. Đừng ép `--port` nếu không có lý do.
@@ -76,7 +76,13 @@ Cách thử:
 1. Chọn **tủ** ở thanh trên cùng, chờ chip "Tủ ảo Hoạt động" (ô chọn tủ ghi kèm tủ nào chưa gán, đang bận, có người đang thử).
 2. Chọn một trong 10 **tình huống** (lấy hàng / gửi hàng / thuê ô / mã sai; đóng cửa ngay hay quên đóng — F3-G26, F3-G27; tạo đơn gửi ngay tại kiosk — F2-G16).
 3. Làm phần **Chuẩn bị** trên app / kiosk nếu có (VD gửi một đơn vào tủ để có đơn lấy hàng). Lúc này cửa tự đóng như thường.
-4. Bấm **Bắt đầu**. Ô mở **đầu tiên** sau đó là ô của tình huống: phần cứng giả đóng cửa sau ~6 giây, giữ mở tới khi người thử bấm *Đóng cửa* (quên đóng), hoặc giữ 45 giây rồi đóng. Các lần mở sau tự đóng như khách bình thường. Tình huống không có phần chuẩn bị thì bắt đầu ngay khi chọn. Tình huống quên đóng mà ô mở đầu tiên là **ô drone** ⇒ bảng thử báo ngay lượt này sẽ không có phiếu (máy chủ không mở phiếu cửa quên đóng cho ô drone, F3-G27) — đổi sang đơn ở ô thường rồi chạy lại.
+4. Bấm **Bắt đầu**. Tình huống không có phần chuẩn bị thì bắt đầu ngay khi chọn.
+   - Tình huống **đóng cửa ngay**: ô mở **đầu tiên** sau đó là ô của tình huống, phần cứng giả đóng cửa sau ~6 giây.
+   - Tình huống **quên đóng**: chỉ giữ cửa của đúng loại lần mở. Bảng thử nhận ra lần mở đó theo trạng thái ô trên máy chủ trước lúc mở (lấy hàng / mở lại ô thuê = ô *Đang dùng*, bỏ hàng = ô *Đã giữ chỗ*; trường `giu_o` trong `kich_ban.py`). Cửa được giữ mở tới khi người thử bấm *Đóng cửa*, hoặc giữ 45 giây rồi đóng. Mở ô vì việc khác (VD bỏ hàng lúc chuẩn bị) thì cửa tự đóng như khách bình thường.
+   - Quên bấm Bắt đầu mà đã làm lần mở đó: tình huống tự bắt đầu.
+   - Cửa đã đóng mà làm lại lần mở đó: **vòng mới**, chấm lại từ đầu trên ô mới.
+   - Cửa giữ mở hơn 15 giây mà máy chủ vẫn ghi "đóng": bảng thử báo có nguồn khác gửi tin cửa cho tủ (kiosk sẽ báo đã đóng và không có phiếu).
+   - Tình huống quên đóng mà ô được giữ là **ô drone** ⇒ bảng thử báo ngay lượt này sẽ không có phiếu (máy chủ không mở phiếu cửa quên đóng cho ô drone, F3-G27) — đổi sang đơn ở ô thường rồi chạy lại.
 5. Kết quả mong đợi: mục **tự kiểm** công cụ chấm theo cửa ô và trạng thái ô (sơ đồ công khai của tủ; ô từng "Chờ KTV kiểm tra" = có phiếu cửa quên đóng); mục **tự xem** (đơn, phiếu, thông báo, chữ trên kiosk) người thử xem trên app / web admin rồi bấm Đúng / Sai, có gợi ý xem ở đâu.
 
 Không chọn tình huống vẫn dùng như tủ thật: cửa tự đóng sau vài giây, nút *Giữ mở lần mở tới* để thử khách quên đóng.
@@ -130,19 +136,22 @@ Không có Raspberry Pi + Arduino thì đây là cách duy nhất chạy trọn 
 ```powershell
 cd D:\LockR\iot
 uv sync                                        # lần đầu
+$env:SIM_CABINETS = "5"                        # bắt buộc: tủ giả lập trả lời
 uv run python simulate_demo_cabinet.py
 ```
 
-Nó nối `broker.hivemq.com:1883` — **đúng broker mà `iot-service` production dùng** (`application.yml` → `${MQTT_BROKER_URL:tcp://broker.hivemq.com:1883}`, compose không override) — rồi subscribe `cabinet/+/command/open` và `cabinet/+/command/sync`, trả lời như tủ thật.
+Nó nối `broker.hivemq.com:1883` — **đúng broker mà `iot-service` production dùng** (`application.yml` → `${MQTT_BROKER_URL:tcp://broker.hivemq.com:1883}`, compose không override) — rồi subscribe `cabinet/+/command/…` nhưng **chỉ trả lời các tủ trong `SIM_CABINETS`** (thiếu biến này thì không chạy), như tủ thật.
+
+Tủ đã gán bộ điều khiển (Pi thật, tủ của trạm thử kiosk ảo) thì backend bỏ qua kết quả / trạng thái cửa / nhịp tim không mang đúng MAC đã gán ([mqtt-contract § 2.2](../01-overview/mqtt-contract.md#22-tủ--backend)) — giả lập không có MAC nên chỉ dùng được cho tủ **chưa gán**; tủ đã gán thì chạy `main.py` với `MAC_ADDRESS` đã gán (đoạn dưới) hoặc dùng trạm thử.
 
 | Biến | Tác dụng |
 |---|---|
-| `SIM_HEARTBEAT_CABINETS=1,2,3,4,5` | báo các tủ ONLINE ngay khi kết nối |
+| `SIM_CABINETS=1,2,3,4,5` | **bắt buộc** — tủ giả lập trả lời, báo ONLINE ngay khi kết nối (tên cũ `SIM_HEARTBEAT_CABINETS` vẫn nhận) |
 | `SIM_FORCE_FAIL=true` | luôn trả FAILED — test đường lỗi |
 | `SIM_DELAY_SECONDS=8` | cửa mở chậm; đặt > 20 để ép timeout phía backend |
 
 ```powershell
-$env:SIM_HEARTBEAT_CABINETS = "1,2,3,4,5"
+$env:SIM_CABINETS = "1,2,3,4,5"
 uv run python simulate_demo_cabinet.py
 ```
 
