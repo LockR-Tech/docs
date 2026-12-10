@@ -69,9 +69,17 @@ Cần Node.js và uv (hoặc Python 3.10+). Công cụ bật kiosk ở 3002 và 
 
 Có 9 tình huống, chia theo nhóm lấy hàng / gửi hàng / thuê ô / mã sai, mỗi nhóm có **đóng cửa ngay** và **quên đóng cửa** (F3-G26, F3-G27). Chọn một tình huống thì công cụ:
 
-- tạo đơn bằng tài khoản `…@demo.lockr.test` trên tủ demo 800001–800012, thanh toán giả lập, cấp mã;
-- điều khiển cửa ô qua MQTT: để máy giả lập trên VM tự đóng, hoặc giữ cửa mở như khách quên đóng;
+- tạo đơn bằng tài khoản `…@demo.lockr.test`, thanh toán giả lập, cấp mã;
+- điều khiển cửa ô qua MQTT: để cửa tự đóng, hoặc giữ cửa mở như khách quên đóng;
 - theo dõi đơn, ô, phiếu "Cửa ô quên đóng" và thông báo, rồi tự chấm kết quả mong đợi.
+
+Dùng được **mọi tủ ảo**, tức mọi tủ trừ tủ thật CAB-TU01; công cụ từ chối tủ thật theo cả id lẫn mã tủ. Ai trả lời lệnh "mở ô":
+
+- tủ có bộ điều khiển đăng ký (VD 800001–800012, máy giả lập trên VM): máy đó trả lời;
+- tủ chưa có bộ điều khiển: công cụ đóng vai bộ điều khiển, trả lời lệnh mở rồi báo cửa mở / đóng;
+- thấy máy giả lập khác đang chạy cho tủ đó (VD `simulate_demo_cabinet.py`), công cụ nhường.
+
+Ô chọn tủ trong ⚙ Cài đặt chia nhóm: **thử trọn vẹn** (KTV phụ trách là tài khoản demo), **KTV là người thật** (phiếu quên đóng cửa tới người đó, công cụ cảnh báo trước), **không nhận đơn mới** (chỉ thử mã sai).
 
 Nút **KTV thử hoàn tất (cửa còn mở)** và **KTV hoàn tất phiếu** dùng thay app KTV. **Dọn đơn thử** trả lại các ô đã dùng.
 
