@@ -4,7 +4,9 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-11
 
-- mqtt-contract § 2.2 (mục mới "Chỉ nhận từ bộ điều khiển đã gán", thêm `macAddress` vào ví dụ kết quả mở / trạng thái cửa / kết quả khởi động lại), § 4 (giả lập chỉ trả lời tủ trong `SIM_CABINETS`), chay-he-thong-cuc-bo § Giả lập tủ IoT (`SIM_CABINETS` bắt buộc, giả lập chỉ dùng cho tủ chưa gán), architecture § 3, flow-3 F3-G26, STATUS § 3: iot-service bỏ qua trạng thái cửa / kết quả lệnh / nhịp tim của tủ không mang MAC của bộ điều khiển đã gán (F3-G26, nhánh `fix/f3-g26-chi-nhan-bo-dieu-khien-da-gan`, chưa PR).
+- mqtt-contract § 2.2 (mục mới "Chỉ nhận từ bộ điều khiển đã gán", thêm `macAddress` vào ví dụ kết quả mở / trạng thái cửa / kết quả khởi động lại), § 4 (giả lập chỉ trả lời tủ trong `SIM_CABINETS`), chay-he-thong-cuc-bo § Giả lập tủ IoT (`SIM_CABINETS` bắt buộc, giả lập chỉ dùng cho tủ chưa gán), architecture § 3, flow-3 F3-G26, STATUS § 3: iot-service bỏ qua trạng thái cửa / kết quả lệnh / nhịp tim của tủ không mang MAC của bộ điều khiển đã gán (F3-G26). Đã merge: iot #70, backend #200.
+- chay-he-thong-cuc-bo (§ Kiosk › Bảng thử kiosk ảo, bước 4), flow-3 F3-G26: tình huống quên đóng giữ cửa đúng lần mở theo trạng thái ô trước lúc mở; quên bấm Bắt đầu thì tự bắt đầu; mỗi lần mở khớp sau là vòng mới; báo khi máy chủ ghi cửa đóng lúc tủ ảo giữ mở (iot #70).
+- flow-2 F2-G17 (mới), STATUS § 3 → § 5: app — màn gửi hàng / thuê ô / chi tiết đơn đúng trạng thái (đơn kết thúc không còn PIN, nút mở ô), tự cập nhật theo sự kiện đơn + hỏi lại định kỳ, nút "Tôi đã bỏ hàng vào ô" mờ tới khi ô đã mở; `app.order.send-confirm-requires-open` công khai. Đã merge: backend #201, mobile #185, frontend #170.
 
 ## 2026-12-10
 
