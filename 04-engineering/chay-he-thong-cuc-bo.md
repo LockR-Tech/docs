@@ -63,36 +63,29 @@ npm run dev
 
 ### Bảng thử kiosk ảo
 
-Muốn thử kiosk theo **tình huống** mà không tự tạo đơn, không cần tủ thật: bấm đúp `iot/tests/kiosk-thu/Chay-thu-kiosk.cmd`. macOS / Linux thì chạy `./tests/kiosk-thu/chay-thu-kiosk.sh` trong thư mục `iot`.
+Muốn thử kiosk theo **tình huống** mà không cần tủ thật: bấm đúp `iot/tests/kiosk-thu/Chay-thu-kiosk.cmd`. macOS / Linux thì chạy `./tests/kiosk-thu/chay-thu-kiosk.sh` trong thư mục `iot`.
 
 Cần Node.js và uv (hoặc Python 3.10+; không cần PostgreSQL). Công cụ bật kiosk ở 3002 và bảng điều khiển ở http://127.0.0.1:3010.
 
-**Chỉ giả lập phần cứng, còn lại là thật trên production:** máy người thử chạy đúng bộ điều khiển của Pi (`main.py`) cho tủ đang thử, chỉ khoá và cảm biến cửa là giả. Lệnh mở ô, heartbeat, đơn, mã, phiếu, thông báo và email đi qua production và tới đúng người. Lần đầu mở, ⚙ Cài đặt hỏi tài khoản dùng để thử:
+**Bảng thử chỉ là phần cứng của tủ.** Máy người thử chạy đúng bộ điều khiển của Pi (`main.py`) cho tủ đang thử, chỉ khoá và cảm biến cửa là giả. Công cụ không đăng nhập, không tạo đơn, không lưu mật khẩu: người thử đặt đơn trên app bằng **tài khoản đang có trên production** rồi gõ mã trên kiosk ảo như khách. Lệnh mở ô, heartbeat, đơn, mã, phiếu, thông báo và email đi qua production và tới đúng người.
 
-- người gửi / người thuê, người nhận, và (tuỳ chọn) KTV tủ;
-- email hoặc số điện thoại, tài khoản demo `…@demo.lockr.test` hay tài khoản thật của người thử — dùng tài khoản của mình thì điện thoại mình nhận thông báo;
-- mỗi tài khoản một mật khẩu riêng, để trống thì dùng mật khẩu chung (VD của tài khoản demo). Mật khẩu chỉ lưu ở `~/.lockr-kiosk-thu.json`, ngoài repo.
+Cách thử:
 
-Tài khoản Google / OTP chưa có mật khẩu thì đặt trong app trước. Admin có đặt danh sách "Tài khoản được giả lập thanh toán" thì người gửi / người thuê phải có trong đó.
+1. Chọn **tủ** ở thanh trên cùng, chờ chip "Tủ ảo Hoạt động". Công cụ nhớ tủ ở `~/.lockr-kiosk-thu.json` (chỉ id tủ; file của bản cũ có tài khoản / mật khẩu được ghi lại chỉ còn tủ).
+2. Chọn một trong 9 **tình huống** (lấy hàng / gửi hàng / thuê ô / mã sai; đóng cửa ngay hay quên đóng — F3-G26, F3-G27).
+3. Làm phần **Chuẩn bị** trên app / kiosk nếu có (VD gửi một đơn vào tủ để có đơn lấy hàng). Lúc này cửa tự đóng như thường.
+4. Bấm **Bắt đầu**. Ô mở **đầu tiên** sau đó là ô của tình huống: phần cứng giả đóng cửa sau ~6 giây, giữ mở tới khi người thử bấm *Đóng cửa* (quên đóng), hoặc giữ 45 giây rồi đóng. Các lần mở sau tự đóng như khách bình thường. Tình huống không có phần chuẩn bị thì bắt đầu ngay khi chọn.
+5. Kết quả mong đợi: mục **tự kiểm** công cụ chấm theo cửa ô và trạng thái ô (sơ đồ công khai của tủ; ô từng "Chờ KTV kiểm tra" = có phiếu cửa quên đóng); mục **tự xem** (đơn, phiếu, thông báo, chữ trên kiosk) người thử xem trên app / web admin rồi bấm Đúng / Sai, có gợi ý xem ở đâu.
 
-Có 9 tình huống, chia theo nhóm lấy hàng / gửi hàng / thuê ô / mã sai, mỗi nhóm có **đóng cửa ngay** và **quên đóng cửa** (F3-G26, F3-G27). Chọn một tình huống thì:
-
-- **đơn thử** — mặc định **Tự đặt trên app**: người thử đặt, thanh toán, nhận mã trên app / web như khách, công cụ đọc đơn mới của tài khoản người gửi / người thuê ở tủ đang thử rồi chấm; hoặc **Công cụ tạo giúp**: công cụ tạo đơn, thanh toán giả lập, cấp mã để thử nhanh;
-- **cửa ô** — phần cứng giả để cửa tự đóng sau ~6 giây, hoặc giữ mở như khách quên đóng; ngoài lượt thử, cửa mở nằm yên tới khi người thử bấm *Đóng cửa*;
-- công cụ theo dõi đơn, ô, phiếu "Cửa ô quên đóng" và thông báo, rồi tự chấm kết quả mong đợi.
+Không chọn tình huống vẫn dùng như tủ thật: cửa tự đóng sau vài giây, nút *Giữ mở lần mở tới* để thử khách quên đóng.
 
 Dùng được **mọi tủ ảo**, tức mọi tủ trừ tủ thật CAB-TU01; công cụ (và cả bộ điều khiển ảo) từ chối tủ thật theo cả id lẫn mã tủ. Bộ điều khiển của tủ:
 
-- **tủ chưa có bộ điều khiển nào đang chạy** ⇒ **tủ ảo**: bảng thử chạy `main.py` thật trong tiến trình con (`tests/kiosk-thu/tu_ao.py`) với phần cứng giả, MAC ảo cố định `02:4C:4B` + 3 byte id tủ, dữ liệu ở `~/.lockr-kiosk-thu/tu-ao/tu-<id>/`. Mỗi tủ một người thử tại một thời điểm (tin "có mặt" giữ lại trên broker; máy khác đang chạy thì chỉ xem);
-- **gán một lần**: tủ ảo chỉ "Hoạt động" (app cho đặt đơn) khi admin đã gán MAC ảo vào tủ ở web admin › Thiết bị (bỏ chọn thử mở từng ô). Chưa gán thì bảng thử báo kèm đúng MAC; trong lúc chờ dùng *Công cụ tạo giúp*;
-- **tủ có bộ điều khiển khác đang chạy** (VD 800001–800012, máy giả lập trên VM) ⇒ công cụ gắn vào, chỉ giữ cửa qua MQTT khi tình huống cần.
+- **tủ ảo**: bảng thử chạy `main.py` thật trong tiến trình con (`tests/kiosk-thu/tu_ao.py`) với phần cứng giả, MAC ảo cố định `02:4C:4B` + 3 byte id tủ, dữ liệu ở `~/.lockr-kiosk-thu/tu-ao/tu-<id>/`;
+- **gán một lần**: tủ ảo chỉ "Hoạt động" (app cho đặt đơn) khi admin đã gán MAC ảo vào tủ ở web admin › Thiết bị (bỏ chọn thử mở từng ô). Chưa gán thì bảng thử báo kèm đúng MAC;
+- **tủ đang bận** — máy khác đang chạy tủ ảo đó (tin "có mặt" giữ lại trên broker), hoặc tủ có bộ điều khiển khác đang trả lời (VD 800001–800012, máy giả lập trên VM) ⇒ công cụ không chạy bộ điều khiển thứ hai, người thử chọn tủ khác.
 
-Ô chọn tủ trong ⚙ Cài đặt chia hai nhóm: **nhận đơn mới** (thử mọi tình huống) và **không nhận đơn mới** (chỉ thử mã sai). Dưới ô chọn ghi KTV phụ trách tủ:
-
-- KTV đó có tài khoản trong Cài đặt: công cụ thấy phiếu "Cửa ô quên đóng", tự chấm và hoàn tất được phiếu;
-- chưa có: phiếu và thông báo vẫn tới KTV đó như vận hành thật; các mục kiểm về phiếu chuyển sang tự nhìn (xem app KTV / web admin), phiếu do KTV đó hoàn tất.
-
-Nút **KTV thử hoàn tất (cửa còn mở)** và **KTV hoàn tất phiếu** dùng thay app KTV. **Dọn đơn thử** trả lại các ô đã dùng.
+Ô chọn tủ chia hai nhóm: **nhận đơn mới** (thử mọi tình huống) và **không nhận đơn mới** (chỉ thử mã sai).
 
 Thêm hoặc sửa tình huống trong `kich_ban.py`, chi tiết ở `iot/tests/kiosk-thu/README.md`. Thư mục nằm trong `tests/` nên merge không làm Pi thật khởi động lại dịch vụ.
 
