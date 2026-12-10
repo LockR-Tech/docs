@@ -408,7 +408,7 @@ Bấm đúp `tools/xem-man-hinh-tu/Xem-man-hinh-tu.cmd` trong repo iot ([README]
 
 **Đánh đổi:** ai có link cũng xem được màn kiosk, kể cả số điện thoại hay mã khách đang nhập trên màn, nhưng không ai bấm được vào tủ. Quyết định ngày 10/12/2026: ưu tiên bấm là xem, không đăng nhập. Ngừng phát: `pi-vnc-chi-xem.sh --tat` trên Pi, hoặc `may-chu-man-hinh-tu.sh --tat` trên VM.
 
-VM đã cài 2026-12-10 (đã thử cả chặng VM bằng khoá tạm). Pi chưa cài vì đang tắt: khi bật, `lockr-auto-update` kéo code ở lần chạy đầu (2 phút sau khi khởi động) và cài màn hình ở lần chạy kế tiếp (5 phút sau) — khoảng 10 phút là link lên, không cần ai ở cạnh tủ; kiểm tra từ xa bằng link (HTTP 200). Rủi ro chưa kiểm: bản wayvnc trên Trixie thiếu `--disable-input` (script dừng, không phát), mạng nơi đặt tủ chặn SSH ra ngoài (cổng 22).
+Đã chạy trên CAB-TU01 từ 2026-12-10: VM cài bằng script, Pi tự cài qua `lockr-auto-update` (lần chạy đầu kéo code, lần kế tiếp 5 phút sau cài màn hình — link lên khoảng 9 phút sau merge, không ai ở cạnh tủ). Pi cài lại hệ điều hành ⇒ khoá máy đổi ⇒ chạy lại script VM với khoá mới; kiểm tra từ xa bằng link (HTTP 200). Đã kiểm trên tủ: wayvnc của Pi có `--disable-input`, mạng nơi đặt tủ cho SSH ra cổng 22. Chuyển tủ sang mạng chặn cổng 22 ra ngoài ⇒ link chỉ báo "tủ đang tắt".
 
 ## 5. Kiểm tra từng bước (bring-up)
 
