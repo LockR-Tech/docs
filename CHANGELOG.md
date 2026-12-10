@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-10
 
+- flow-1 F1-G25 → đã merge (iot #65, backend #197, frontend #165, docs #191), thêm mốc "Drone đã về trạm" ở *Nhật ký vị trí bay* với người xác nhận (KTV drone / KTV tủ ở trạm / admin kèm tên, hoặc hệ thống), CSV thêm `confirmed_by`; STATUS § 3.
 - flow-3 F3-G26, STATUS § 5: kiosk — màn "Ô đã mở" (bỏ hàng xong / kết thúc hay tiếp tục thuê) nhắc đóng cửa và tự về màn chính (20 giây sau khi cửa đóng, 60 giây không chạm), đơn giữ nguyên ([iot #67](https://github.com/LockR-Tech/iot/pull/67), [frontend #166](https://github.com/LockR-Tech/frontend/pull/166)).
 - chay-he-thong-cuc-bo (§ Kiosk › Bảng thử kiosk ảo): tình huống quên đóng trúng ô drone ⇒ bảng thử báo ngay lượt này không có phiếu (máy chủ bỏ qua ô drone, F3-G27).
 - flow-1 F1-G25 (mới), drone-telemetry-contract § 2.1 (`battery.percentSource`), § 4 (vị trí / tốc độ lưu ở `drone_devices`, bán kính đáp 3 m), STATUS § 3: Pi ước tính % pin theo điện áp khi Pixhawk không báo (`BATTERY_CELLS`, 4S 16,8 → 14,0 V), lưu vị trí cuối / tốc độ / nguồn % pin của drone cả lúc đứng yên (không lưu độ cao), bảng *Nhật ký vị trí bay* bỏ cột độ cao và tốc độ (chỉ giữ pin, đơn DEMO ghi pin lúc cất cánh), bản đồ theo dõi trên web có nút xem toàn màn hình.
