@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-10
 
+- flow-1 F1-G23 (mới, đã lên production: [backend #195](https://github.com/LockR-Tech/backend/pull/195), [frontend #164](https://github.com/LockR-Tech/frontend/pull/164), [mobile #183](https://github.com/LockR-Tech/mobile/pull/183)), § 3.5 (15a, 17), § 3.6, F1-G22 → đã lên production, STATUS § 3 → § 5 (F1-G22, F1-G23): đơn drone hết hạn chuyển về quầy làm như đơn gửi tủ (thẻ *Đồ đã chuyển về quầy* ở màn theo dõi, người đặt mở *Nhận đồ tại quầy*), KTV tủ phụ trách trạm về xác nhận được drone đã về (tab *Kiểm tra tủ*, `/api/locker-technician/drone-orders/returning`, `…/{id}/return-confirmation`, thông báo `DRONE_RETURN_STATION`)
 - flow-1 F1-G22 (mới), F1-G21 → đã lên production, § 3.6, STATUS § 3 / § 5: rà soát luồng đơn drone — người gửi cho người khác không bị mời ra tủ ở màn theo dõi và chi tiết đơn quá hạn, bản đồ app mở từ lúc khởi phóng tới hết chặng bay về (drone hiện ngay, đậu ở trạm), web admin bỏ bản tin vị trí cũ / sai chặng, nhật ký hành trình có icon drone (cả *Đơn hàng › Lịch sử trạng thái*), người nhận có tài khoản nhận bản tin `/user/queue/orders`, thông báo chặng về loại `DRONE_RETURN_FLIGHT` cho KTV drone, đơn đã hoàn tất vẫn ở tab Điều phối tới khi drone về, đơn DEMO có Pi tắt không còn quá hạn giả. Code + test xong trên nhánh `fix/f1-g22-ra-soat-luong-drone`, chưa PR.
 
 ## 2026-12-09
