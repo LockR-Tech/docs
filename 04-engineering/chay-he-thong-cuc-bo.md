@@ -24,6 +24,7 @@ Lệnh để dựng từng thành phần Lock.R trên máy mình, cổng mặc �
 | Admin web | `frontend/fe` | `npm run dev` | 3000 (`strictPort`) |
 | Landing page | `frontend/landingPage` | `npm run dev` | 5173 |
 | Kiosk (màn hình tại tủ) | `iot/ui` | `npm run dev` | 3002 |
+| Bảng thử kiosk ảo (chọn tình huống, tự dựng đơn demo) | `iot/tests/kiosk-thu` | bấm đúp `Chay-thu-kiosk.cmd` | 3010 (+ kiosk 3002) |
 | Mobile (máy ảo) | `mobile` | `flutter run -d emulator-5554` | — |
 | Mobile (trình duyệt) | `mobile` | `flutter run -d chrome` | ngẫu nhiên |
 | Giả lập tủ IoT | `iot` | `uv run python simulate_demo_cabinet.py` | — (MQTT) |
@@ -59,6 +60,22 @@ npm run dev
 ```
 
 → http://localhost:3002 — chọn tủ ở dropdown đầu trang, hai luồng **Mở Tủ / Nhận Đồ** (mã PIN hoặc QR) và **Gửi Đồ / Thuê Tủ**.
+
+### Bảng thử kiosk ảo
+
+Muốn thử kiosk theo **tình huống** mà không tự tạo đơn, không cần tủ thật: bấm đúp `iot/tests/kiosk-thu/Chay-thu-kiosk.cmd`. macOS / Linux thì chạy `./tests/kiosk-thu/chay-thu-kiosk.sh` trong thư mục `iot`.
+
+Cần Node.js và uv (hoặc Python 3.10+). Công cụ bật kiosk ở 3002 và bảng điều khiển ở http://127.0.0.1:3010. Lần đầu nhập mật khẩu chung của tài khoản demo; mật khẩu chỉ lưu ở `~/.lockr-kiosk-thu.json`, ngoài repo.
+
+Có 9 tình huống, chia theo nhóm lấy hàng / gửi hàng / thuê ô / mã sai, mỗi nhóm có **đóng cửa ngay** và **quên đóng cửa** (F3-G26, F3-G27). Chọn một tình huống thì công cụ:
+
+- tạo đơn bằng tài khoản `…@demo.lockr.test` trên tủ demo 800001–800012, thanh toán giả lập, cấp mã;
+- điều khiển cửa ô qua MQTT: để máy giả lập trên VM tự đóng, hoặc giữ cửa mở như khách quên đóng;
+- theo dõi đơn, ô, phiếu "Cửa ô quên đóng" và thông báo, rồi tự chấm kết quả mong đợi.
+
+Nút **KTV thử hoàn tất (cửa còn mở)** và **KTV hoàn tất phiếu** dùng thay app KTV. **Dọn đơn thử** trả lại các ô đã dùng.
+
+Thêm hoặc sửa tình huống trong `kich_ban.py`, chi tiết ở `iot/tests/kiosk-thu/README.md`. Thư mục nằm trong `tests/` nên merge không làm Pi thật khởi động lại dịch vụ.
 
 ## Mobile
 
