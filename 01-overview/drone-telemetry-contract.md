@@ -82,7 +82,7 @@ Chỉ áp dụng cho mission đang bay của đơn **STANDARD** có `drone_code 
 | LAUNCHING → DEPARTED | `landedState` ∈ IN_AIR / TAKEOFF / LANDING |
 | DEPARTED → EN_ROUTE | cách tủ gửi ≥ `departed-distance-m` (30 m) |
 | EN_ROUTE → APPROACHING | cách tủ nhận ≤ `approach-distance-m` (150 m) |
-| APPROACHING → ARRIVED | `landedState = ON_GROUND` và cách tủ nhận ≤ `arrival-radius-m` (30 m) |
+| APPROACHING → ARRIVED | `landedState = ON_GROUND` và cách tủ nhận ≤ `arrival-radius-m` (mặc định 3 m, admin chỉnh 0,3–3 m ở *Cài đặt › Kết nối tủ & định vị drone › Drone đáp đúng tủ trong bán kính* — F1-G24; cùng thông số dùng để tự xác nhận drone đã về trạm) |
 | ARRIVED → hàng vào ô | **không tự động** — điều phối viên xác nhận (`POST …/advance`); telemetry không biết kiện đã vào ô |
 
 Ba ngưỡng khoảng cách là quy tắc nghiệp vụ admin chỉnh ở nhóm "Kết nối tủ & định vị drone" (`app.drone.telemetry.*`, mặc định như bảng). Tuyến ngắn thì ngưỡng co theo chiều dài tuyến. Tủ thiếu toạ độ hoặc GPS chưa khoá ⇒ chỉ chặng cất cánh tự đẩy; điều phối viên vẫn xác nhận tay được mọi chặng khi mất tín hiệu. Mỗi lần đẩy ghi nhật ký hành trình "Telemetry drone {mã}: …".
