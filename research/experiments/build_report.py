@@ -61,7 +61,7 @@ fifth = ("09/12/2026", "M", "Trương Nguyễn Thái Bình",
          "verified references against Crossref, arXiv and primary URLs; added clickable hyperlinks for every DOI, arXiv ID and URL in References (including RFC 6455 and RFC 8032); "
          "updated Appendix B with all product fix commits.")
 sixth = ("10/12/2026", "M", "Trương Nguyễn Thái Bình",
-         "Removed Zou et al. (2024) (HTTP 403 / paywall) leaving 18 verified references; updated Search record and Table 7 (added C2 timer baseline and C5 Ed25519 token rows); "
+         "Removed Zou et al. (2024), Silva et al. (2025) and Lee et al. (2013) (inaccessible / paywalled) leaving 16 verified references; updated Search record and Table 7 (added C2 timer baseline, C5 online PIN lockout and C5 Ed25519 token rows); "
          "clarified in Table 5 and section 6.3 that CAB-TU01 sliding lids and the S550 drone are operational; updated Table 11, 20 and 22 captions and the 150 s token window explanation; "
          "added kiosk touchscreen, sliding-lid rail and DRONE-S550-07 photos to Appendix C.")
 import copy
@@ -208,7 +208,7 @@ w.table("Research plan", ["Item", "Plan"], [
 ], [3.2, 12.6], bold_first=True)
 w.h3("2.5 Research Plan and Timeline")
 w.table("Activities", ["Activity", "Expected output", "State on 30/11/2026"], [
-    ["Literature review", "Related work and solution comparison (section 3)", "Done; five works still to be read in full (marked †)"],
+    ["Literature review", "Related work and solution comparison (section 3)", "Done; three works still to be read in full (marked †)"],
     ["Problem analysis", "Integration challenge list (Tables 1 and 10)", "Done"],
     ["Solution design and implementation", "Solutions in the product (section 4.4)", "Done for C1–C5"],
     ["Experimental testing", "Test cases and raw data", "Laboratory runs, fixes (deployed 30/11/2026) and field record done; physical repeats on CAB-TU01 planned"],
@@ -224,7 +224,7 @@ w.para(f"**Search record.** The starting point was the twelve works recommended 
        f"OpenAlex. Further works were searched with the keywords _drone parcel locker_, _MQTT QoS duplicate_, _idempotent webhook_, _drone fleet battery assignment_ "
        f"(2013–2026). Inclusion: directly about one of C1–C7 and accessible as full text or abstract. {n_full + n_abs} academic works and {n_doc} standards, official "
        f"documents or news items are cited. {n_full} academic works were consulted in full text; {n_abs} are available to us only as abstract and are marked † until a "
-       f"member has read them. Three recommended works that could not be accessed or opened (Zou et al. 2024; Longo and Redondi 2023; Shu et al. 2026) are not cited.")
+       f"member has read them. Five recommended works that could not be accessed or opened (Zou et al. 2024; Silva et al. 2025; Longo and Redondi 2023; Lee et al. 2013; Shu et al. 2026) are not cited.")
 w.h3("3.1 Drone Delivery Systems")
 w.para(f"The review of Mohamed and Mohamed {cite('mohamed2025')} covers environmental, economic, social and policy aspects, routing, charging and energy, and names missing "
        f"experimental validation as a gap. Raivi et al. {cite('raivi2023')} organise drone routing into trajectory planning, charging and security, and discuss mostly "
@@ -233,13 +233,11 @@ w.para(f"The review of Mohamed and Mohamed {cite('mohamed2025')} covers environm
        f"threshold (battery above 20 %, BR-11); this is constraint-based validation, not optimisation.")
 w.h3("3.2 IoT Smart Locker Systems")
 w.para(f"Zhang and Demir {cite('zhang2025')} find the locker literature concentrated on location and routing and call for empirical work on integration with other urban logistics "
-       f"systems. Two works of one Portuguese group are closer to our problem: communication paths between phone, locker and server compared for convenience, reliability, security and "
-       f"hardware cost {cite('silva2025')}, and a serverless edge runtime for lockers with few resources {cite('seleiro2025')}, which answers in 79 ms on average against 51 ms for Spring services but needs less memory below seven services. DDSLMS uses the same three parties and adds an offline "
+       f"systems. Closer to our architecture, Seleiro et al. {cite('seleiro2025')} study a serverless edge runtime for lockers with few resources, which answers in 79 ms on average against 51 ms for Spring services but needs less memory below seven services. DDSLMS connects phone, locker and server and adds an offline "
        f"path (Bluetooth) whose authority is a signed token rather than the network.")
 w.h3("3.3 IoT and Cloud Integration")
 w.para(f"MQTT offers at-most-once, at-least-once and exactly-once delivery between client and broker {cite('mqtt5')}. Experiments show the price: subscriber QoS 0 has the lowest latency; "
-       f"QoS 1 suits applications that need delivery _and can handle duplicate messages_; QoS 2 should be kept for traffic that tolerates neither {cite('puthiyidam2024')}; loss and delay "
-       f"were analysed for three QoS levels and several payload sizes {cite('lee2013')}. A gateway that pre-processes device data before the cloud is the usual IoT pattern; a review of 67 articles classifies such "
+       f"QoS 1 suits applications that need delivery _and can handle duplicate messages_; QoS 2 should be kept for traffic that tolerates neither {cite('puthiyidam2024')}. A gateway that pre-processes device data before the cloud is the usual IoT pattern; a review of 67 articles classifies such "
        f"gateways from passive to fully automated {cite('beniwal2022')}. MAVLink provides compact messages with checksums and sequence numbers on the vehicle side {cite('mavlink')}. "
        f"For the clients, WebSocket gives a bidirectional channel over one TCP connection whose life cycle must be managed {cite('rfc6455')}.")
 w.h3("3.4 System Reliability and Security")
@@ -256,7 +254,7 @@ w.table("Approaches compared for each problem", ["Approach", "How it works", "Pu
     ["Gateway bridge (C3)", "Companion computer translates and forwards", "Taxonomy of 67 gateway works", "Autopilot stays offline and read-only", "Another computer that can fail", cite("beniwal2022", "mavlink")],
     ["Check then record (C4)", "Look up the id, then write", "—", "Simple; works for sequential retries", "Race between two simultaneous requests", cite("desai2026")],
     ["Unique key (C4)", "Database rejects the second id", "About 1 ms median for a key registry", "Holds under concurrency", "Side effects before commit must also be guarded", cite("juluri2023", "sepay")],
-    ["Phone–locker–server paths (C5)", "Several communication strategies tested", "Trade-offs by environment", "Choice by cost and connectivity", "Offline authorisation not our token scheme", cite("silva2025")],
+    ["Online PIN check with lockout (C5)", "Five failed codes lock or rate-limit further attempts per box/caller", "BR-09 / DDSLMS design", "Works from kiosk with no phone app", "Requires backend reachability; shared caller IP shares attempts", "—"],
     ["Signed offline token (C5)", "Ed25519 token verified offline by public key; used nonce cached", "RFC 8032 specification", "Works offline; public key alone cannot forge tokens", "Single use requires persistent nonce storage across restarts", cite("rfc8032")],
     ["Threshold assignment (C7)", "Deploy above a fixed charge", "Outperformed by learned bidding in simulation", "Simple and explainable", "Not energy-aware", cite("talamali2025")],
 ], [2.6, 3.0, 2.8, 2.5, 3.3, 1.6], size=8.5, bold_first=True, center=(5,))
@@ -266,11 +264,9 @@ w.table("Literature matrix († read as abstract only)", ["Work", "Problem", "Ap
     [cite.mark("raivi2023"), "Drone routing", "Review: trajectory, charging, security", "Comparison of algorithms", "Receiving device not treated", "C3, C5"],
     [cite.mark("talamali2025"), "Assignment under energy limits", "Auction + online learning", "Simulation, 20 runs", "One depot; no lockers", "C7"],
     [cite.mark("zhang2025"), "Parcel lockers", "Systematic review", "PRISMA", "Little evidence on integration and AI", "C2, C5"],
-    [cite.mark("silva2025"), "Phone–locker–server", "Communication strategies", "Implementation and tests", "Full text not yet read", "C5"],
     [cite.mark("seleiro2025"), "Locker edge runtime", "Serverless functions (faasd)", "Memory and latency against Spring services", "Prototype, not yet in a physical locker", "Architecture"],
     [cite.mark("beniwal2022"), "IoT gateways", "Systematic review", "67 of 2,347 papers", "Not drone-specific", "C3"],
     [cite.mark("puthiyidam2024"), "MQTT performance", "QoS, size, clients", "Raspberry Pi 3 broker, ESP32 clients", "Latency only; no actuation", "C1, C3"],
-    [cite.mark("lee2013"), "MQTT loss and delay", "QoS 0–2, payload sizes", "Packet capture", "2013 network", "C1, C3"],
     [cite.mark("juluri2023"), "Duplicate delivery", "Receiver-side semantic idempotency", "Analytical", "No physical effects", "C1, C4"],
     [cite.mark("desai2026"), "Event processing", "Stage-aware retries, idempotency", "Conceptual, no measurements", "Stated by the author", "C1, C2, C4"],
 ], [1.2, 2.8, 3.3, 3.0, 3.6, 2.1], size=8.5, center=(0,))

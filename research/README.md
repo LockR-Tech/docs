@@ -6,7 +6,7 @@
 |---|---|
 | [Research_Component_Report_LockR.docx](Research_Component_Report_LockR.docx) · [.pdf](Research_Component_Report_LockR.pdf) | Báo cáo tiếng Anh (bản nộp), 26 trang |
 | [Research_Component_Report_LockR_VI.docx](Research_Component_Report_LockR_VI.docx) · [.pdf](Research_Component_Report_LockR_VI.pdf) | Bản tiếng Việt, cùng số liệu |
-| [NHAT-KY-DOC-TAI-LIEU.md](NHAT-KY-DOC-TAI-LIEU.md) | 18 nguồn; thành viên đọc và điền ba cột cuối |
+| [NHAT-KY-DOC-TAI-LIEU.md](NHAT-KY-DOC-TAI-LIEU.md) | 16 nguồn; thành viên đọc và điền ba cột cuối |
 | [experiments/](experiments/README.md) | Script, dữ liệu thô, cách chạy lại; báo cáo dựng lại bằng `build_report.py`, `build_report_vi.py` |
 | [figures/](figures/) | Hình (Anh, Việt) và nguồn Mermaid |
 | [DDSLMS_R3_Applied_Research_Guideline.pdf](DDSLMS_R3_Applied_Research_Guideline.pdf) · [DDSLMS_Liturature Review.pdf](DDSLMS_Liturature%20Review.pdf) | Hướng dẫn R3' và hướng dẫn tổng quan tài liệu của GVHD (đề tài và các thách thức C1–C7) |
@@ -17,7 +17,7 @@ Code thí nghiệm viết cho `iot` `9eb7098` và `backend` `5fd0c30` (bản đ�
 ## Việc nhóm còn phải làm trước khi nộp
 
 1. GVHD xác nhận mục 1–4 và các tiêu chí (thí nghiệm đã chạy trước khi xác nhận; tiêu chí đổi thì chạy lại).
-2. Mỗi nguồn có một thành viên mở, đọc và điền nhật ký; 5 nguồn đánh dấu † mới xem tóm tắt, không đọc được thì bỏ.
+2. Mỗi nguồn có một thành viên mở, đọc và điền nhật ký; 3 nguồn đánh dấu † mới xem tóm tắt, không đọc được thì bỏ.
 3. Xác nhận phần khai báo dùng AI (phụ lục D), chép vào Report 2 mục 7 và Report 7 mục VIII.3; thêm việc nghiên cứu vào WBS của Report 2.
 4. Đo nốt N1 (k6 trên staging), N2 (cả chuỗi trên CAB-TU01), N3 (tới điện thoại), N6 (một tháng).
 
