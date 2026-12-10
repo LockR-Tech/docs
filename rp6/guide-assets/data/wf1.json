@@ -22,7 +22,7 @@
      "caption": "Home Screen and Receiving Locker Picker (mobile app)"
     },
     {
-     "text": "The form \"Gửi hàng bằng drone\" opens. Under \"Lấy hàng tại\" (Pick up at) the customer taps \"Chọn điểm lấy hàng\" (Choose pickup point), types an address, taps \"Vị trí hiện tại\" (Current location) or moves the pin, and taps \"Lấy hàng tại đây\" (Pick up here); the chosen point then shows its coordinates and \"chạm để đổi\" (tap to change). The customer may add \"Chỉ dẫn cho kỹ thuật viên\" (Instructions for the technician), checks the \"Người gửi\" (Sender) details filled from the profile and enters the receiver's full name, phone number and email under \"Người nhận\" (Receiver). The note below explains that both sides get an email when the drone launches and that the box code goes to the receiver's email when the parcel is in the locker.",
+     "text": "The form \"Gửi hàng bằng drone\" opens. Under \"Lấy hàng tại\" (Pick up at) the customer taps \"Chọn điểm lấy hàng\" (Choose pickup point), types an address, taps \"Vị trí hiện tại\" (Current location) or moves the pin, and taps \"Lấy hàng tại đây\" (Pick up here); the address of the point and the suggestions while typing are looked up through the server, and when the lookup fails the field shows \"Thử lại\" (Retry). The chosen point then shows its coordinates and \"chạm để đổi\" (tap to change). The customer may add \"Chỉ dẫn cho kỹ thuật viên\" (Instructions for the technician), checks the \"Người gửi\" (Sender) details filled from the profile and enters the receiver's full name, phone number and email under \"Người nhận\" (Receiver). The note below explains that both sides get an email when the drone launches and that the box code goes to the receiver's email when the parcel is in the locker.",
      "images": [
       "png/wf1/s03-pickup-point.png",
       "png/wf1/s04-form-pickup-receiver.png"
@@ -305,12 +305,34 @@
      "caption": "Confirm Parcel Returned (technician) and Cancelled Order (sender) (mobile app)"
     }
    ]
+  },
+  {
+   "heading": "G. Drone returns to its station (drone technician, admin)",
+   "steps": [
+    {
+     "text": "As soon as the parcel is in the receiving box the drone starts flying back to the locker it belongs to and does not take a new order until it is confirmed back. In \"Điều phối\" (Dispatch) > \"Đã giao · chờ khách nhận\" (Delivered · awaiting pickup) the card of the order shows \"Drone đang bay về <trạm> · hạn …\" (Drone flying back to <station> · deadline …) and the button \"Drone đã về trạm\" (Drone back at station). The customer does not see this leg.",
+     "images": [
+      "rp3/srs-assets/mobile-drone-technician/d14-return-card.png"
+     ],
+     "caption": "Drone Flying Back to the Station (drone technician)"
+    },
+    {
+     "text": "When the drone has landed, the technician who launched it taps \"Drone đã về trạm\", enters \"Mức pin hiện tại\" (Current battery level, required) and an optional \"Ghi chú\" (Note) and confirms. The app shows \"Đã ghi nhận drone về trạm\" (Drone return recorded); the drone becomes ready again, or \"Đang sạc\" (Charging) when the battery is at or below the minimum for a new order (20 % by default).",
+     "images": [
+      "rp3/srs-assets/mobile-drone-technician/d14b-return-confirm.png",
+      "rp3/srs-assets/mobile-drone-technician/d14c-return-confirmed.png"
+     ],
+     "caption": "Confirm the Drone Is Back (drone technician)"
+    },
+    {
+     "text": "On the admin web the drone order detail shows the panel \"Drone bay về trạm\" with the station, the time the parcel was dropped and the deadline. When the technician cannot confirm (for example the phone is out of battery), the admin enters the battery level and taps \"Xác nhận drone đã về trạm\". A drone that is not back within the deadline (30 minutes by default) is set to \"Lỗi\" (Fault) with an incident ticket, and the technician and the admins are notified.",
+     "images": [
+      "rp3/srs-assets/admin-web/a07g-drone-return-flight.png"
+     ],
+     "caption": "Drone Return Panel of a Drone Order (admin web)"
+    }
+   ]
   }
  ],
- "diagrams": [
-  {
-   "path": "png/wf1-workflow.png",
-   "caption": "Workflow diagram of drone delivery with home pickup"
-  }
- ]
+ "diagrams": []
 }

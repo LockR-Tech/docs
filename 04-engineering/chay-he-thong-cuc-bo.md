@@ -74,9 +74,9 @@ Chạy trên chính máy mình (sửa công cụ, hoặc khi trạm thử chưa 
 Cách thử:
 
 1. Chọn **tủ** ở thanh trên cùng, chờ chip "Tủ ảo Hoạt động" (ô chọn tủ ghi kèm tủ nào chưa gán, đang bận, có người đang thử).
-2. Chọn một trong 9 **tình huống** (lấy hàng / gửi hàng / thuê ô / mã sai; đóng cửa ngay hay quên đóng — F3-G26, F3-G27).
+2. Chọn một trong 10 **tình huống** (lấy hàng / gửi hàng / thuê ô / mã sai; đóng cửa ngay hay quên đóng — F3-G26, F3-G27; tạo đơn gửi ngay tại kiosk — F2-G16).
 3. Làm phần **Chuẩn bị** trên app / kiosk nếu có (VD gửi một đơn vào tủ để có đơn lấy hàng). Lúc này cửa tự đóng như thường.
-4. Bấm **Bắt đầu**. Ô mở **đầu tiên** sau đó là ô của tình huống: phần cứng giả đóng cửa sau ~6 giây, giữ mở tới khi người thử bấm *Đóng cửa* (quên đóng), hoặc giữ 45 giây rồi đóng. Các lần mở sau tự đóng như khách bình thường. Tình huống không có phần chuẩn bị thì bắt đầu ngay khi chọn.
+4. Bấm **Bắt đầu**. Ô mở **đầu tiên** sau đó là ô của tình huống: phần cứng giả đóng cửa sau ~6 giây, giữ mở tới khi người thử bấm *Đóng cửa* (quên đóng), hoặc giữ 45 giây rồi đóng. Các lần mở sau tự đóng như khách bình thường. Tình huống không có phần chuẩn bị thì bắt đầu ngay khi chọn. Tình huống quên đóng mà ô mở đầu tiên là **ô drone** ⇒ bảng thử báo ngay lượt này sẽ không có phiếu (máy chủ không mở phiếu cửa quên đóng cho ô drone, F3-G27) — đổi sang đơn ở ô thường rồi chạy lại.
 5. Kết quả mong đợi: mục **tự kiểm** công cụ chấm theo cửa ô và trạng thái ô (sơ đồ công khai của tủ; ô từng "Chờ KTV kiểm tra" = có phiếu cửa quên đóng); mục **tự xem** (đơn, phiếu, thông báo, chữ trên kiosk) người thử xem trên app / web admin rồi bấm Đúng / Sai, có gợi ý xem ở đâu.
 
 Không chọn tình huống vẫn dùng như tủ thật: cửa tự đóng sau vài giây, nút *Giữ mở lần mở tới* để thử khách quên đóng.

@@ -390,7 +390,7 @@ def order_shape(m, first, first_label, to_storing, cancel_label, storing_to_comp
     m.edge("A", "CAN", cancel_label, [(can.cx, a.cy)], lseg=0)
     m.edge("STO", "COM", storing_to_completed)
     m.edge("STO", "EXP", "Overdue, moved to storage", [(exp.cx, sto.cy)], lseg=0)
-    m.edge("EXP", "COM", "Pay overdue fee & collect", [(exp.cx, com.cy)], lseg=1)
+    m.edge("EXP", "COM", "Confirm stored, pay & hand over", [(exp.cx, com.cy)], lseg=1)
     m.edge("COM", "E")
     m.edge("CAN", "E", "", [(can.cx, e.cy)])
     return m
@@ -469,7 +469,7 @@ def order():
     y = n["DEP"].cy
     m.edge("FL", "DRP", "Parcel dropped", [(drp.cx, y)], exit=(1, fl.fy(y)), lseg=1)
     # shared ends
-    m.edge("EXP", "COM", "Pay fee & collect")
+    m.edge("EXP", "COM", "Confirm stored, pay & hand over")
     m.edge("COM", "E")
     m.edge("CAN", "E")
     m.edge("FAI", "E", "", [(fai.cx, e.cy)])
@@ -519,7 +519,7 @@ def drone_delivery_stage():
     g = m.group("G", "Delivery In Progress", ["AWD", "PAS", "PUP", "ACC", "FL"], (25, 34, 25, 12))
     m.edge("RFP", "COM", "Receiver picks up")
     m.edge("RFP", "EXP", "Overdue, moved to storage", [(exp.cx, n["RFP"].cy)], lseg=0)
-    m.edge("EXP", "COM", "Pay overdue fee & collect", [(exp.cx, com.cy)], lseg=1)
+    m.edge("EXP", "COM", "Confirm stored, pay & hand over", [(exp.cx, com.cy)], lseg=1)
     for key, port, label in [("AWD", 0.8, "Customer cancels / unpaid"),
                              ("PAS", 0.5, "Customer cancels"),
                              ("ACC", 0.2, "Cancel before launch")]:
@@ -734,7 +734,7 @@ def drone():
 
 def incident_report():
     m = SM("06j-state-machine-incident-report", "State Machine Diagram — Incident Report",
-           "locker_reports.status · locker / cell / drone incident tickets · grey frame = composite state")
+           "locker_reports.status · locker / cell / drone incident & storage retrieval tickets · grey frame = composite state")
     s = m.start(1, -0.7)
     m.state("OPN", "OPEN", 1, 1)
     ipr = m.state("IPR", "IN_PROGRESS", 1, 2)
@@ -746,7 +746,7 @@ def incident_report():
     lane = t.right + 90
     m.edge("S", "IPR", "Auto-assigned<br>report", [(lane, s.cy), (lane, ipr.cy)], lseg=1)
     m.edge("OPN", "IPR", "Claim / assign")
-    m.edge("T", "RES", "Repair done", exit=(t.fx(res.cx), 1))
+    m.edge("T", "RES", "Repair / storage done", exit=(t.fx(res.cx), 1))
     m.edge("T", "REJ", "Rejected", exit=(t.fx(rej.cx), 1))
     m.edge("RES", "E", "", [(res.cx, e.cy)])
     m.edge("REJ", "E", "", [(rej.cx, e.cy)])
@@ -906,7 +906,7 @@ def order_by_type():
     x = sto.port(0.2, 1)[0]
     m.edge("STO", "EXP", "Overdue → storage", [(x, exp.cy)], exit=(0.2, 1), lseg=1)
     m.edge("STO", "COM", "Picked up / rental ended", off=(45, 0))
-    m.edge("EXP", "COM", "Pay fee & collect", [(exp.cx, com.cy)], lseg=0)
+    m.edge("EXP", "COM", "Confirm stored, pay & hand over", [(exp.cx, com.cy)], lseg=0)
     m.edge("COM", "E")
     m.edge("CAN", "E")
     return m
@@ -951,7 +951,7 @@ def drone_delivery_order_full():
     m.edge("ARR", "RFP", "Parcel in cell,<br>PIN sent")
     m.edge("RFP", "EXP", "Overdue →<br>storage")
     m.edge("RFP", "COM", "Receiver picks up", [(rfp.cx, com.cy)], lseg=0)
-    m.edge("EXP", "COM", "Pay fee<br>& collect", [(exp.cx, com.cy)], lseg=0)
+    m.edge("EXP", "COM", "Confirm stored,<br>pay & hand over", [(exp.cx, com.cy)], lseg=0)
     m.edge("COM", "E")
     # cancels: Awaiting Dispatch / Pickup Assigned go over the top, Accepted straight right
     top = g.top

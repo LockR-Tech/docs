@@ -292,7 +292,7 @@ def send_parcel():
     a.action("open1", Y, 5.35, "Send open command to locker &amp; open box", f=up, tone="green")
     a.action("put", S, 6.35, "Put parcel in box, close door &amp; confirm drop-off")
     a.action("stored", Y, 7.35, "Mark box OCCUPIED, order STORING &amp; issue pickup PIN", f=up)
-    a.action("notify", Y, 8.35, "Send pickup PIN to receiver (in-app, email, SMS)", f=up, tone="green")
+    a.action("notify", Y, 8.35, "Send pickup PIN to receiver (in-app, email)", f=up, tone="green")
     a.merge("mpin", R, 8.35, f=0.4)
     a.action("enter", R, 9.15, "Enter pickup PIN at kiosk", f=0.4)
     a.action("check", Y, 10.15, "Validate pickup PIN", f=up)

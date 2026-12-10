@@ -188,7 +188,7 @@ ADMIN_WEB_PKGS = [
 
 MOBILE_PKGS = [
     ("main.dart", "Application entry: Firebase initialisation and the root providers, wired through the per-feature *_injection factories that create data sources, repositories and use cases."),
-    ("features", "One folder per business feature: assistant, auth, delegations, drone_delivery, drone_mission, drone_telemetry, home, locker, locker_ops, maintenance (locker technician), notifications, orders, payment, profile, promotions, qr_login, stores, transactions, vouchers."),
+    ("features", "One folder per business feature: assistant, auth, drone_delivery, drone_mission, drone_telemetry, home, locker, locker_ops, maintenance (locker technician), notifications, onboarding (on-screen guided tours, user manual and process diagrams per role), orders, payment, profile, promotions, qr_login, stores, transactions, vouchers."),
     ("core/network", "dio ApiClient, AuthInterceptor (token refresh), gateway client."),
     ("core/routing", "go_router configuration, role-based routes, main navigation wrapper, notification deep links."),
     ("core/services", "Session and token storage, Firebase auth / messaging, BLE open service, biometric, app event bus."),

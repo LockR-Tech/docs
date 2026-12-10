@@ -45,9 +45,10 @@ Trạng thái đơn hay gặp: `INITIALIZED` (vừa tạo) → `AWAITING_DISPATC
 ## 2. Gửi hàng qua tủ (SEND)
 
 1. **Khách gửi** (app) — "Gửi hàng": chọn tủ, kích cỡ (hoặc chạm một ô trống trên sơ đồ tủ), nhập SĐT / tên / email người nhận, mã giảm giá → "Tạo đơn". **Hệ thống** giữ ô (`RESERVED`), quá hạn giữ thì tự nhả.
+   - **Hoặc ngay tại kiosk** *(F2-G16, từ 2026-12-10)*: "Gửi đồ / Thuê tủ" → đăng nhập OTP → chạm một ô tiêu chuẩn trống → "Tiếp tục đặt tủ" → chọn **"Gửi hàng cho người khác"** ở đầu màn → nhập SĐT + email (bắt buộc) và tên người nhận, thời gian giữ hàng, mã giảm giá → "Tạo đơn gửi hàng" → trả VietQR → kiosk tự mở ô → bỏ hàng → "Đã bỏ hàng xong". Người nhận là chính tài khoản đang đăng nhập ⇒ kiosk và máy chủ đều từ chối (gợi ý "Chuyển sang Thuê ô"); ô lớn (XL) không dùng cho gửi hàng. Kiosk không hiện mã nào cho người gửi (ô tự mở sau khi trả tiền; bỏ mã bỏ hàng từ 10/12) và không bao giờ hiện mã lấy hàng; người nhận chỉ nhận mã khi người gửi bấm "Đã bỏ hàng xong".
 2. **Khách gửi** — trả bằng chuyển khoản VietQR/SePay (mã QR hiện ngay trên màn, hoặc "Thanh toán bằng app ngân hàng" điền sẵn) → webhook SePay xác nhận → đơn `PAID`. Chưa trả trong thời hạn → job tự huỷ, nhả ô.
 3. **Khách gửi** — tới tủ: bấm "Mở ô để bỏ hàng" trên app *hoặc* nhập mã gửi ở kiosk → **tủ** mở ô → bỏ hàng, đóng cửa → "Đã bỏ hàng".
-4. **Hệ thống** — ô `OCCUPIED`, đơn `STORING`; app người gửi hiện mã lấy hàng + nút "Chia sẻ mã cho người nhận" (Zalo/Messenger/SMS); email cho người nhận nếu có. Người nhận có tài khoản trùng SĐT thấy đơn ở tab **"Hàng chờ nhận"** kèm PIN *(mới)*.
+4. **Hệ thống** — ô `OCCUPIED`, đơn `STORING`; cấp mã lấy hàng mới chỉ cho người nhận (email, thông báo app nếu có tài khoản) — người gửi không xem được mã này từ 2026-12-09 (F2-G14). Người nhận có tài khoản trùng SĐT thấy đơn ở tab **"Hàng chờ nhận"** kèm PIN *(mới)*.
 5. **Người nhận** (kiosk) — "Mở tủ / Nhận đồ" → nhập PIN (hoặc mã QR) → tủ mở ô → lấy hàng.
 6. **Hệ thống** — đơn `COMPLETED`, nhả ô; cộng điểm thưởng cho người gửi *(mới)*.
 
