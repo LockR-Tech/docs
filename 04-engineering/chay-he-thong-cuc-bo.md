@@ -27,7 +27,7 @@ Lệnh để dựng từng thành phần Lock.R trên máy mình, cổng mặc �
 | Bảng thử kiosk ảo (chọn tình huống, tủ ảo = bộ điều khiển Pi thật + phần cứng giả) | `iot/tests/kiosk-thu` | mở https://api.locker-drone.tech/thu-kiosk/ (trạm thử trên VM) · chạy trên máy: `Chay-thu-kiosk.cmd cuc-bo` | — · trên máy: 3010 (+ kiosk 3002) |
 | Mobile (máy ảo) | `mobile` | `flutter run -d emulator-5554` | — |
 | Mobile (trình duyệt) | `mobile` | `flutter run -d chrome` | ngẫu nhiên |
-| Giả lập tủ IoT | `iot` | `uv run python simulate_demo_cabinet.py` | — (MQTT) |
+| Giả lập tủ IoT | `iot` | `SIM_CABINETS=<id tủ> uv run python simulate_demo_cabinet.py` | — (MQTT) |
 | Backend (tuỳ chọn) | `backend` | `mvn -B clean package -DskipTests` → `docker compose up -d --build` | 18080 (gateway) |
 
 Cổng lấy từ `vite.config` của từng repo nên chạy mặc định là đủ, không đụng nhau. Đừng ép `--port` nếu không có lý do.
@@ -130,19 +130,22 @@ Không có Raspberry Pi + Arduino thì đây là cách duy nhất chạy trọn 
 ```powershell
 cd D:\LockR\iot
 uv sync                                        # lần đầu
+$env:SIM_CABINETS = "5"                        # bắt buộc: tủ giả lập trả lời
 uv run python simulate_demo_cabinet.py
 ```
 
-Nó nối `broker.hivemq.com:1883` — **đúng broker mà `iot-service` production dùng** (`application.yml` → `${MQTT_BROKER_URL:tcp://broker.hivemq.com:1883}`, compose không override) — rồi subscribe `cabinet/+/command/open` và `cabinet/+/command/sync`, trả lời như tủ thật.
+Nó nối `broker.hivemq.com:1883` — **đúng broker mà `iot-service` production dùng** (`application.yml` → `${MQTT_BROKER_URL:tcp://broker.hivemq.com:1883}`, compose không override) — rồi subscribe `cabinet/+/command/…` nhưng **chỉ trả lời các tủ trong `SIM_CABINETS`** (thiếu biến này thì không chạy), như tủ thật.
+
+Tủ đã gán bộ điều khiển (Pi thật, tủ của trạm thử kiosk ảo) thì backend bỏ qua kết quả / trạng thái cửa / nhịp tim không mang đúng MAC đã gán ([mqtt-contract § 2.2](../01-overview/mqtt-contract.md#22-tủ--backend)) — giả lập không có MAC nên chỉ dùng được cho tủ **chưa gán**; tủ đã gán thì chạy `main.py` với `MAC_ADDRESS` đã gán (đoạn dưới) hoặc dùng trạm thử.
 
 | Biến | Tác dụng |
 |---|---|
-| `SIM_HEARTBEAT_CABINETS=1,2,3,4,5` | báo các tủ ONLINE ngay khi kết nối |
+| `SIM_CABINETS=1,2,3,4,5` | **bắt buộc** — tủ giả lập trả lời, báo ONLINE ngay khi kết nối (tên cũ `SIM_HEARTBEAT_CABINETS` vẫn nhận) |
 | `SIM_FORCE_FAIL=true` | luôn trả FAILED — test đường lỗi |
 | `SIM_DELAY_SECONDS=8` | cửa mở chậm; đặt > 20 để ép timeout phía backend |
 
 ```powershell
-$env:SIM_HEARTBEAT_CABINETS = "1,2,3,4,5"
+$env:SIM_CABINETS = "1,2,3,4,5"
 uv run python simulate_demo_cabinet.py
 ```
 

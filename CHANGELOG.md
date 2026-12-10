@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-11
+
+- mqtt-contract § 2.2 (mục mới "Chỉ nhận từ bộ điều khiển đã gán", thêm `macAddress` vào ví dụ kết quả mở / trạng thái cửa / kết quả khởi động lại), § 4 (giả lập chỉ trả lời tủ trong `SIM_CABINETS`), chay-he-thong-cuc-bo § Giả lập tủ IoT (`SIM_CABINETS` bắt buộc, giả lập chỉ dùng cho tủ chưa gán), architecture § 3, flow-3 F3-G26, STATUS § 3: iot-service bỏ qua trạng thái cửa / kết quả lệnh / nhịp tim của tủ không mang MAC của bộ điều khiển đã gán (F3-G26, nhánh `fix/f3-g26-chi-nhan-bo-dieu-khien-da-gan`, chưa PR).
+
 ## 2026-12-10
 
 - research (EN + VI docx/pdf, `report_refs.py`, `build_report*.py`, `NHAT-KY-DOC-TAI-LIEU.md`, `README.md`): bỏ nguồn `Zou et al. (2024)`, `Silva et al. (2025)` và `Lee et al. (2013)` (không truy cập được / paywall) còn 16 tài liệu; thay nguồn Viet Nam News bằng Cổng Thông tin điện tử Chính phủ – Trang TP.HCM (`tphcm.chinhphu.vn`); cập nhật mục 3, Bảng 7 (thêm đối chứng C2 hẹn giờ, C5 khoá PIN trực tuyến và C5 token Ed25519), chú thích Bảng 11/20/22 và giải thích cửa sổ 150 s; làm rõ nắp trượt CAB-TU01 trượt được và drone S550 bay được; để trống bảng `Record of Changes` theo mẫu và bổ sung 3 ảnh thực tế (kiosk, thanh trượt nắp, drone `DRONE-S550-07`) vào Phụ lục C.

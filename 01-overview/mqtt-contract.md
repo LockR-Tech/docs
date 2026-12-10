@@ -91,6 +91,8 @@ Pi đổi `slotIndex` ra chân phần cứng: `GPIO_RELAY_PINS[slotIndex]` và `
 
 ### 2.2 Tủ → backend
 
+**Chỉ nhận từ bộ điều khiển đã gán.** Kết quả lệnh, trạng thái cửa và nhịp tim đều mang `macAddress` của Pi. Tủ đã có bộ điều khiển admin gán (`gateway_devices.locker_id`, § 3) ⇒ iot-service chỉ nhận ba loại tin này khi `macAddress` trùng MAC đã gán (không phân biệt hoa thường); thiếu MAC hoặc MAC khác ⇒ bỏ qua và ghi cảnh báo (mỗi nguồn, mỗi tủ tối đa 10 phút một dòng): kết quả không hoàn tất lệnh đang chờ, trạng thái cửa không ghi vào `box_hardware_status`, nhịp tim không giữ tủ "Hoạt động" (thiết bị có MAC vẫn được cập nhật "thấy lần cuối"). Tủ chưa gán bộ điều khiển ⇒ nhận như cũ (chạy cục bộ, giả lập). MAC đã gán được nhớ 30 giây, gán / gỡ có hiệu lực sau tối đa chừng đó; không tra được DB ⇒ giữ MAC đã biết, chưa biết thì nhận. `event/control` không lọc (bỏ trùng bằng `eventId`); kết quả lệnh nắp drone mà order-service tự nghe cũng không qua bộ lọc này. Pi bản cũ không gửi MAC ⇒ cập nhật iot trước backend (`CabinetControllerGuard`, F3-G26).
+
 **Kết quả mở** — `cabinet/{lockerId}/command/open/result` (QoS 1)
 
 ```json
@@ -98,6 +100,7 @@ Pi đổi `slotIndex` ra chân phần cứng: `GPIO_RELAY_PINS[slotIndex]` và `
   "commandId": "5f0c…", "boxId": 12, "slotIndex": 3,
   "status": "SUCCESS", "hwState": "OPEN",
   "errorCode": null, "errorMessage": "Door opened",
+  "macAddress": "2C:CF:67:DB:C5:C3",
   "timestamp": "2026-09-27T10:00:03+00:00"
 }
 ```
@@ -124,7 +127,7 @@ Lệnh mở xếp hàng trên Pi: mỗi lúc chỉ một khoá có điện, lệ
 **Trạng thái cửa** — `cabinet/{lockerId}/locker/{slotIndex}/status` (QoS 1), gửi mỗi khi cảm biến đổi trạng thái
 
 ```json
-{ "slotIndex": 3, "boxId": 12, "hwState": "OPEN", "doorOpen": true, "timestamp": "…" }
+{ "slotIndex": 3, "boxId": 12, "hwState": "OPEN", "doorOpen": true, "macAddress": "2C:CF:67:DB:C5:C3", "timestamp": "…" }
 ```
 
 - `hwState` ∈ `OPEN | CLOSED`. locker-service coi `OPEN` kéo dài là "cửa quên đóng".
@@ -146,7 +149,7 @@ Backend ghi `device_statuses` với `deviceId` = `macAddress` (nếu thiếu th�
 **Kết quả khởi động lại** — `cabinet/{lockerId}/command/restart/result` (QoS 1)
 
 ```json
-{ "commandId": "9a1e…", "status": "ACCEPTED" }
+{ "commandId": "9a1e…", "status": "ACCEPTED", "macAddress": "2C:CF:67:DB:C5:C3" }
 ```
 
 - `status` ∈ `ACCEPTED | FAILED`; `FAILED` kèm `errorMessage`. Pi chờ broker xác nhận kết quả tối đa 5 giây rồi vẫn thoát.
@@ -241,7 +244,7 @@ File mật khẩu của Mosquitto cấm dấu `:` trong tên, nên tên đăng n
 | Pi `2CCF67DBC5C3` gắn tủ `{lockerId}` | `cabinet/{lockerId}/command/#`, `iot/{MAC}/command/#`, `iot/{MAC}/discovery/start` | `cabinet/{lockerId}/command/+/result`, `cabinet/{lockerId}/locker/+/status`, `cabinet/{lockerId}/heartbeat`, `cabinet/{lockerId}/event/control`, `iot/{MAC}/discovery/result`, `iot/{MAC}/setup/#` |
 | Tài khoản không phải MAC (giả lập) | `cabinet/{lockerId}/command/#` | `cabinet/{lockerId}/command/+/result`, `…/locker/+/status`, `…/heartbeat` |
 
-Thiết bị **không** ghi được `…/command/open` và không nhận lệnh của tủ khác. Mosquitto vẫn trả SUBACK thành công khi subscribe ngoài quyền nhưng không giao tin — muốn kiểm quyền thì xem tin có tới hay không. `lockerId` = `*` cho quyền mọi tủ, chỉ dùng cho giả lập `simulate_demo_cabinet.py` (nó nghe `cabinet/+/command/open`).
+Thiết bị **không** ghi được `…/command/open` và không nhận lệnh của tủ khác. Mosquitto vẫn trả SUBACK thành công khi subscribe ngoài quyền nhưng không giao tin — muốn kiểm quyền thì xem tin có tới hay không. `lockerId` = `*` cho quyền mọi tủ, chỉ dùng cho giả lập `simulate_demo_cabinet.py` (nó nghe `cabinet/+/command/…` nhưng chỉ trả lời các tủ liệt kê trong `SIM_CABINETS`).
 
 Lệnh khởi động lại không cần đổi ACL: Pi đã đọc `cabinet/{lockerId}/command/#` (gồm `…/command/restart`) và ghi `cabinet/{lockerId}/command/+/result` (gồm `…/restart/result`); `iot-service` ghi `cabinet/#`. Thiết bị vẫn không gửi được lệnh restart cho tủ khác.
 

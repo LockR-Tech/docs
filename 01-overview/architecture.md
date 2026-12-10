@@ -113,7 +113,7 @@ Chi tiết deploy, rollback, migration: [release-deploy.md](../04-engineering/re
 | backend | `mvn -B clean package` | `docker compose up -d --build` → gateway :18080, Eureka :8761, RabbitMQ UI :15672 | `mvn -B test` |
 | frontend/fe | `npm ci` | `npm run dev` (:3000, proxy `/api` → production) | `npm run lint` · `npm run build` |
 | mobile | `flutter pub get` | `flutter run` (emulator + backend local: `API_BASE_URL=http://10.0.2.2:18080` rồi `dart run build_runner build --delete-conflicting-outputs`) | `flutter test` |
-| iot | `uv sync` | `docker compose -f docker-compose.postgres.yml up -d` · `SIMULATION=true LOCKER_ID=<id tủ> uv run python main.py` · `uv run python simulate_demo_cabinet.py` · kiosk `cd ui && npm run dev` | `uv run python -m unittest tests.test_mqtt_contract tests.test_gpio_hardware` (unittest, không cần Pi) |
+| iot | `uv sync` | `docker compose -f docker-compose.postgres.yml up -d` · `SIMULATION=true LOCKER_ID=<id tủ> uv run python main.py` · `SIM_CABINETS=<id tủ> uv run python simulate_demo_cabinet.py` · kiosk `cd ui && npm run dev` | `uv run python -m unittest tests.test_mqtt_contract tests.test_gpio_hardware` (unittest, không cần Pi) |
 | docs | `npm ci` | `npm run diagrams` | `npm run diagrams:check` |
 
 ## 9. Ngôn ngữ chữ server soạn
