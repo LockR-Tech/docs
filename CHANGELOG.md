@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-10
 
+- rp1–rp6: bảng *Record of Changes* để sẵn 4 hàng trống (không ghi nội dung) dưới dòng tiêu đề.
 - rp3: thay thêm 67 ảnh màn cũ (khách hàng 3.2.9–3.2.20, KTV tủ 3.3.1–3.3.11, KTV drone 3.4.1–3.4.7) bằng ảnh gốc trong `rp6/guide-assets/png/wf1`–`wf4`; các màn không có ảnh tương ứng (cửa hàng, tab tủ, hoàn tiền, giao dịch, ưu đãi, hồ sơ, cài đặt, trợ lý AI…) giữ nguyên.
 - rp1–rp6, rp5 Test Report / Unit Test: bảng *Record of Changes* chỉ còn dòng tiêu đề (bỏ hết nội dung); rp3 thay 22 ảnh màn khách hàng header đen cũ bằng ảnh mới lấy từ rp6 (3.2.6–3.2.25); rp2 khôi phục mục *7. Use of AI Tools* bị xoá nhầm; rp5 Test Report: cột *Test Case Procedure* của 79 test case bỏ giá trị mẫu cụ thể, ghi theo biên (min − 1 / min / max / max + 1) và mô tả chung.
 - flow-1 F1-G25 (mới), drone-telemetry-contract § 2.1 (`battery.percentSource`), § 4 (vị trí / tốc độ lưu ở `drone_devices`, bán kính đáp 3 m), STATUS § 3: Pi ước tính % pin theo điện áp khi Pixhawk không báo (`BATTERY_CELLS`, 4S 16,8 → 14,0 V), lưu vị trí cuối / tốc độ / nguồn % pin của drone cả lúc đứng yên (không lưu độ cao), bảng *Nhật ký vị trí bay* bỏ cột độ cao và tốc độ (chỉ giữ pin, đơn DEMO ghi pin lúc cất cánh), bản đồ theo dõi trên web có nút xem toàn màn hình.
