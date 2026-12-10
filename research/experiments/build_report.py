@@ -44,35 +44,7 @@ def P(i):
 # ---------------------------------------------------------------- title page, record of changes
 set_text(P(20), "– Ho Chi Minh, December 2026 –")
 rec = Table(body[24], doc)
-first = ("30/11/2026", "A", "Nguyễn Quốc Bảo Huy",
-         "First complete version: sections 1–6 following the SEP490 Research Component template and the supervisor's R3' "
-         "guideline; laboratory results of challenges C1–C5 on PostgreSQL 16, field record of CAB-TU01, fixes measured first on a copy of the code, then adopted in the product on 30/11/2026 and measured again.")
-second = ("08/12/2026", "M", "Nguyễn Quốc Bảo Huy",
-          "Field delivery of 04/12/2026 (order #251) added to sections 5.2.2 and 5.2.3 from the production log; statements on the field "
-          "flight and on telemetry over the mobile network in 5.4, 6.3 and 6.5 aligned with that record.")
-third = ("08/12/2026", "M", "Lê Thị Yến Vi",
-         "RQ2 and RQ3 merged into one question (the guideline asks for 1–2); requirements measured only in part named in Table 23 "
-         "and section 6.3 instead of cells to be measured; research tasks linked to WBS 9 of Report 2 and the use of AI to Report 2 section 7; "
-         "Table 24 refers to the test cases of Report 5; back end described as 10 business services behind a gateway and service discovery.")
-fourth = ("09/12/2026", "M", "Trần Kim Nhã",
-          "Reviewed kiosk PIN guessing (E5d), SePay payment webhook (E4) and physical hardware setup (CAB-TU01 kiosk touchscreen, dual sliding-lid rails and DRONE-S550-07); verified alignment with the deployed system.")
-fifth = ("09/12/2026", "M", "Trương Nguyễn Thái Bình",
-         "Added the 09/12/2026 PIN lock update (backend #184: slow-rate code verification during lock so valid codes still open) to sections 4.4, 5.2.5 and 6.6; "
-         "verified references against Crossref, arXiv and primary URLs; added clickable hyperlinks for every DOI, arXiv ID and URL in References (including RFC 6455 and RFC 8032); "
-         "updated Appendix B with all product fix commits.")
-sixth = ("10/12/2026", "M", "Trương Nguyễn Thái Bình",
-         "Removed Zou et al. (2024), Silva et al. (2025) and Lee et al. (2013) (inaccessible / paywalled) leaving 16 verified references; replaced Viet Nam News with the official Government News Portal (tphcm.chinhphu.vn); updated Search record and Table 7 (added C2 timer baseline, C5 online PIN lockout and C5 Ed25519 token rows); "
-         "clarified in Table 5 and section 6.3 that CAB-TU01 sliding lids and the S550 drone are operational; updated Table 11, 20 and 22 captions and the 150 s token window explanation; "
-         "added kiosk touchscreen, sliding-lid rail and DRONE-S550-07 photos to Appendix C.")
-import copy
-while len(rec.rows) < 7:
-    rec._tbl.append(copy.deepcopy(rec.rows[-1]._tr))
-for i, row in ((1, first), (2, second), (3, third), (4, fourth), (5, fifth), (6, sixth)):
-    for c, t in zip(rec.rows[i].cells, row):
-        p = c.paragraphs[0]
-        r = p.add_run(t)
-        r.font.size = Pt(8.5)
-for row in list(rec.rows)[7:]:
+for row in list(rec.rows)[6:]:
     delete(row._tr)
 from docx.shared import Cm
 for row in rec.rows:

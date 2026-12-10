@@ -80,34 +80,7 @@ for c, t in zip(rec.rows[0].cells, ("Ngày", "A*\nM, D", "Phụ trách", "Nội 
     set_text(c.paragraphs[0], t)
     for extra in c.paragraphs[1:]:
         delete(extra._element)
-first = ("30/11/2026", "A", "Nguyễn Quốc Bảo Huy",
-         "Bản đầy đủ đầu tiên: mục 1–6 theo mẫu Research Component của SEP490 và hướng dẫn R3' của GVHD; kết quả phòng thí nghiệm của C1–C5 trên PostgreSQL 16, "
-         "hồ sơ thực địa CAB-TU01, các bản sửa đo trước trên bản sao của code, rồi đưa vào sản phẩm ngày 30/11/2026 và đo lại. Bản dịch tiếng Việt của bản tiếng Anh cùng ngày.")
-second = ("08/12/2026", "M", "Nguyễn Quốc Bảo Huy",
-          "Thêm chuyến giao ngày 04/12/2026 (đơn #251) vào mục 5.2.2 và 5.2.3 từ log production; sửa các câu về chuyến bay thực địa và telemetry "
-          "qua mạng di động ở 5.4, 6.3 và 6.5 cho khớp với bản ghi đó.")
-third = ("08/12/2026", "M", "Lê Thị Yến Vi",
-         "Gộp RQ2 và RQ3 thành một câu hỏi (hướng dẫn yêu cầu 1–2); các yêu cầu mới đo một phần được nêu ở Bảng 23 và mục 6.3 thay cho ô chưa đo; "
-         "công việc nghiên cứu nối với WBS 9 của Report 2 và việc dùng AI với Report 2 mục 7; Bảng 24 dẫn tới test case của Report 5; "
-         "backend ghi là 10 dịch vụ nghiệp vụ sau API gateway và service discovery.")
-fourth = ("09/12/2026", "M", "Trần Kim Nhã",
-          "Kiểm tra luồng dò mã PIN ở kiosk (E5d), webhook SePay (E4) và phần cứng thực tế (màn hình kiosk CAB-TU01, hai thanh nắp trượt và drone DRONE-S550-07); đối chiếu khớp với hệ thống đã triển khai.")
-fifth = ("09/12/2026", "M", "Trương Nguyễn Thái Bình",
-         "Cập nhật thay đổi khoá PIN ngày 09/12/2026 (backend #184: vẫn kiểm mã chậm lại khi đang khoá để mã đúng vẫn mở) ở mục 4.4, 5.2.5 và 6.6; "
-         "kiểm tra lại tài liệu tham khảo trên Crossref, arXiv và URL gốc; gắn liên kết bấm mở tab cho mọi DOI, arXiv và URL ở mục Tài liệu tham khảo (kể cả RFC 6455 và RFC 8032); "
-         "bổ sung đầy đủ mã commit các bản sửa ở Phụ lục B.")
-sixth = ("10/12/2026", "M", "Trương Nguyễn Thái Bình",
-         "Bỏ nguồn Zou et al. (2024), Silva et al. (2025) và Lee et al. (2013) (không truy cập được / paywall), còn 16 tài liệu đã kiểm chứng; thay nguồn Viet Nam News bằng Cổng Thông tin điện tử Chính phủ (tphcm.chinhphu.vn); cập nhật mục 3 và Bảng 7 (thêm dòng so sánh C2 hẹn giờ, C5 khoá PIN trực tuyến và C5 token Ed25519); "
-         "làm rõ ở Bảng 5 và mục 6.3 rằng nắp trượt CAB-TU01 trượt được và drone S550 bay được; cập nhật chú thích Bảng 11, 20, 22 và giải thích cửa sổ token 150 s; "
-         "bổ sung ảnh màn hình kiosk, thanh trượt nắp và drone DRONE-S550-07 vào Phụ lục C.")
-import copy
-while len(rec.rows) < 7:
-    rec._tbl.append(copy.deepcopy(rec.rows[-1]._tr))
-for i, row in ((1, first), (2, second), (3, third), (4, fourth), (5, fifth), (6, sixth)):
-    for c, t in zip(rec.rows[i].cells, row):
-        r = c.paragraphs[0].add_run(t)
-        r.font.size = Pt(8.5)
-for row in list(rec.rows)[7:]:
+for row in list(rec.rows)[6:]:
     delete(row._tr)
 for row in rec.rows:
     for c, cm in zip(row.cells, (2.3, 1.3, 3.0, 8.9)):
