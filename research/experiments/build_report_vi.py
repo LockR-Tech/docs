@@ -80,34 +80,7 @@ for c, t in zip(rec.rows[0].cells, ("Ngày", "A*\nM, D", "Phụ trách", "Nội 
     set_text(c.paragraphs[0], t)
     for extra in c.paragraphs[1:]:
         delete(extra._element)
-first = ("30/11/2026", "A", "Nguyễn Quốc Bảo Huy",
-         "Bản đầy đủ đầu tiên: mục 1–6 theo mẫu Research Component của SEP490 và hướng dẫn R3' của GVHD; kết quả phòng thí nghiệm của C1–C5 trên PostgreSQL 16, "
-         "hồ sơ thực địa CAB-TU01, các bản sửa đo trước trên bản sao của code, rồi đưa vào sản phẩm ngày 30/11/2026 và đo lại. Bản dịch tiếng Việt của bản tiếng Anh cùng ngày.")
-second = ("08/12/2026", "M", "Nguyễn Quốc Bảo Huy",
-          "Thêm chuyến giao ngày 04/12/2026 (đơn #251) vào mục 5.2.2 và 5.2.3 từ log production; sửa các câu về chuyến bay thực địa và telemetry "
-          "qua mạng di động ở 5.4, 6.3 và 6.5 cho khớp với bản ghi đó.")
-third = ("08/12/2026", "M", "Lê Thị Yến Vi",
-         "Gộp RQ2 và RQ3 thành một câu hỏi (hướng dẫn yêu cầu 1–2); các yêu cầu mới đo một phần được nêu ở Bảng 23 và mục 6.3 thay cho ô chưa đo; "
-         "công việc nghiên cứu nối với WBS 9 của Report 2 và việc dùng AI với Report 2 mục 7; Bảng 24 dẫn tới test case của Report 5; "
-         "backend ghi là 10 dịch vụ nghiệp vụ sau API gateway và service discovery.")
-fourth = ("09/12/2026", "M", "Trần Kim Nhã",
-          "Kiểm tra luồng dò mã PIN ở kiosk (E5d), webhook SePay (E4) và phần cứng thực tế (màn hình kiosk CAB-TU01, hai thanh nắp trượt và drone DRONE-S550-07); đối chiếu khớp với hệ thống đã triển khai.")
-fifth = ("09/12/2026", "M", "Trương Nguyễn Thái Bình",
-         "Cập nhật thay đổi khoá PIN ngày 09/12/2026 (backend #184: vẫn kiểm mã chậm lại khi đang khoá để mã đúng vẫn mở) ở mục 4.4, 5.2.5 và 6.6; "
-         "kiểm tra lại tài liệu tham khảo trên Crossref, arXiv và URL gốc; gắn liên kết bấm mở tab cho mọi DOI, arXiv và URL ở mục Tài liệu tham khảo (kể cả RFC 6455 và RFC 8032); "
-         "bổ sung đầy đủ mã commit các bản sửa ở Phụ lục B.")
-sixth = ("10/12/2026", "M", "Trương Nguyễn Thái Bình",
-         "Bỏ nguồn Zou et al. (2024) (lỗi HTTP 403 / paywall), còn 18 tài liệu đã kiểm chứng; cập nhật mục 3 và Bảng 7 (thêm dòng so sánh C2 hẹn giờ và C5 token Ed25519); "
-         "làm rõ ở Bảng 5 và mục 6.3 rằng nắp trượt CAB-TU01 trượt được và drone S550 bay được; cập nhật chú thích Bảng 11, 20, 22 và giải thích cửa sổ token 150 s; "
-         "bổ sung ảnh màn hình kiosk, thanh trượt nắp và drone DRONE-S550-07 vào Phụ lục C.")
-import copy
-while len(rec.rows) < 7:
-    rec._tbl.append(copy.deepcopy(rec.rows[-1]._tr))
-for i, row in ((1, first), (2, second), (3, third), (4, fourth), (5, fifth), (6, sixth)):
-    for c, t in zip(rec.rows[i].cells, row):
-        r = c.paragraphs[0].add_run(t)
-        r.font.size = Pt(8.5)
-for row in list(rec.rows)[7:]:
+for row in list(rec.rows)[6:]:
     delete(row._tr)
 for row in rec.rows:
     for c, cm in zip(row.cells, (2.3, 1.3, 3.0, 8.9)):
@@ -146,7 +119,7 @@ w.para(f"Thành phần này đi theo định hướng nghiên cứu ứng dụng
 w.h3("1.1 Bối cảnh nghiên cứu")
 w.para(f"Phương tiện bay không người lái được dùng ngày càng nhiều trong giao kiện; một bài tổng quan năm 2025 trên bảy lĩnh vực thấy số liệu phát thải và chi phí hứa hẹn nhưng cũng chỉ ra _sự thiếu kiểm chứng bằng thực nghiệm_ {cite('mohamed2025')}. "
        f"Tủ nhận hàng bỏ được yêu cầu phải có người ở nhà và được nghiên cứu chủ yếu về vị trí đặt và định tuyến {cite('zhang2025')}. Hai ý tưởng này đã được kết hợp trong bài toán định tuyến xe tải–drone "
-       f"trong đó tủ còn là điểm đỗ và đổi pin {cite('liu2026')}. Ở Việt Nam, TP. Hồ Chí Minh bắt đầu thử nghiệm có kiểm soát giao hàng bằng drone tại Khu Công nghệ cao từ tháng 1/2026 {cite('vns2026')}.")
+       f"trong đó tủ còn là điểm đỗ và đổi pin {cite('liu2026')}. Ở Việt Nam, TP. Hồ Chí Minh bắt đầu thử nghiệm có kiểm soát giao hàng bằng drone tại Khu Công nghệ cao từ tháng 1/2026 {cite('hcmgov2026')}.")
 w.para("Trong DDSLMS, một lượt giao cần app của khách, ngân hàng, backend trên đám mây, kỹ thuật viên, drone có máy tính riêng, broker MQTT và một tủ phải mở nắp đúng lúc. Từng phần chạy riêng đều được; cái khó là chúng hỏng độc lập, "
        "có đồng hồ khác nhau, nhận tin trễ, hai lần hoặc không nhận được, trong khi một số tác động là vật lý và không hoàn tác được: kiện hàng rơi lên nắp đóng không phải là một giao dịch có thể làm lại.")
 w.h3("1.2 Phát biểu vấn đề")
@@ -228,7 +201,7 @@ w.table("Kế hoạch nghiên cứu", ["Mục", "Kế hoạch"], [
 ], [3.2, 12.6], bold_first=True)
 w.h3("2.5 Kế hoạch và tiến độ")
 w.table("Các hoạt động", ["Hoạt động", "Kết quả mong đợi", "Tình trạng ngày 30/11/2026"], [
-    ["Tổng quan tài liệu", "Công trình liên quan và so sánh giải pháp (mục 3)", "Xong; còn năm bài phải đọc toàn văn (đánh dấu †)"],
+    ["Tổng quan tài liệu", "Công trình liên quan và so sánh giải pháp (mục 3)", "Xong; còn ba bài phải đọc toàn văn (đánh dấu †)"],
     ["Phân tích vấn đề", "Danh sách thách thức tích hợp (Bảng 1 và 10)", "Xong"],
     ["Thiết kế và hiện thực giải pháp", "Giải pháp trong sản phẩm (mục 4.4)", "Xong cho C1–C5"],
     ["Thử nghiệm", "Test case và dữ liệu thô", "Xong phòng thí nghiệm, các bản sửa (triển khai 30/11/2026) và hồ sơ thực địa; dự kiến lặp lại vật lý trên CAB-TU01"],
@@ -242,18 +215,17 @@ n_abs = sum(1 for k, (r, _) in REFS.items() if r == "abstract")
 n_doc = sum(1 for k, (r, _) in REFS.items() if r == "doc")
 w.para(f"**Cách tìm tài liệu.** Xuất phát từ mười hai công trình GVHD gợi ý; thông tin thư mục được kiểm trong Crossref và OpenAlex. Tìm thêm bằng các từ khoá _drone parcel locker_, _MQTT QoS duplicate_, _idempotent webhook_, _drone fleet battery assignment_ (2013–2026). "
        f"Tiêu chí chọn: nói trực tiếp về một trong C1–C7 và mở được toàn văn hoặc tóm tắt. Trích dẫn {n_full + n_abs} công trình học thuật và {n_doc} tiêu chuẩn, tài liệu chính thức hoặc tin tức. {n_full} công trình học thuật được xem toàn văn; {n_abs} công trình chỉ mở được tóm tắt, "
-       f"đánh dấu † cho tới khi một thành viên đọc. Ba công trình được gợi ý nhưng không truy cập hoặc không mở được (Zou và cộng sự 2024; Longo và Redondi 2023; Shu và cộng sự 2026) không được trích.")
+       f"đánh dấu † cho tới khi một thành viên đọc. Năm công trình được gợi ý nhưng không truy cập hoặc không mở được (Zou và cộng sự 2024; Silva và cộng sự 2025; Longo và Redondi 2023; Lee và cộng sự 2013; Shu và cộng sự 2026) không được trích.")
 w.h3("3.1 Hệ thống giao hàng bằng drone")
 w.para(f"Bài tổng quan của Mohamed và Mohamed {cite('mohamed2025')} bao quát khía cạnh môi trường, kinh tế, xã hội, chính sách, định tuyến, sạc và năng lượng, và nêu thiếu kiểm chứng thực nghiệm là một khoảng trống. Raivi và cộng sự {cite('raivi2023')} chia định tuyến drone thành lập quỹ đạo, "
        f"sạc và bảo mật, trong đó bảo mật chủ yếu bàn về bảo vệ dữ liệu giao hàng bằng blockchain; tương tác với thiết bị nhận không được xét. Gán đội bay dưới giới hạn năng lượng được Talamali và cộng sự {cite('talamali2025')} nghiên cứu: UAV tự quyết định theo mức pin, khối lượng kiện và "
        f"quãng đường cho kết quả tốt hơn ngưỡng cố định trong mô phỏng. DDSLMS dùng ngưỡng cố định (pin trên 20 %, BR-11); đây là kiểm tra ràng buộc, không phải tối ưu.")
 w.h3("3.2 Hệ thống tủ thông minh IoT")
-w.para(f"Zhang và Demir {cite('zhang2025')} thấy tài liệu về tủ tập trung vào vị trí và định tuyến, và kêu gọi nghiên cứu thực nghiệm về tích hợp với các hệ thống logistics đô thị khác. Hai công trình của một nhóm Bồ Đào Nha gần với bài toán của chúng tôi hơn: so sánh các đường truyền giữa điện thoại, tủ và máy chủ "
-       f"về tiện lợi, độ tin cậy, bảo mật và chi phí phần cứng {cite('silva2025')}, và nền chạy serverless ở biên cho tủ ít tài nguyên {cite('seleiro2025')}, trả lời trung bình 79 ms so với 51 ms của dịch vụ Spring nhưng tốn ít bộ nhớ hơn khi có dưới bảy dịch vụ. DDSLMS có cùng ba bên và thêm "
+w.para(f"Zhang và Demir {cite('zhang2025')} thấy tài liệu về tủ tập trung vào vị trí và định tuyến, và kêu gọi nghiên cứu thực nghiệm về tích hợp với các hệ thống logistics đô thị khác. Gần với kiến trúc của chúng tôi, Seleiro và cộng sự {cite('seleiro2025')} nghiên cứu nền chạy serverless ở biên cho tủ ít tài nguyên, trả lời trung bình 79 ms so với 51 ms của dịch vụ Spring nhưng tốn ít bộ nhớ hơn khi có dưới bảy dịch vụ. DDSLMS kết nối điện thoại, tủ và máy chủ, đồng thời thêm "
        f"một đường ngoại tuyến (Bluetooth), trong đó quyền mở nằm ở token có chữ ký chứ không ở mạng.")
 w.h3("3.3 Tích hợp IoT và đám mây")
 w.para(f"MQTT có ba mức: nhiều nhất một lần, ít nhất một lần và đúng một lần giữa client và broker {cite('mqtt5')}. Thí nghiệm cho thấy cái giá: subscriber QoS 0 có độ trễ thấp nhất; QoS 1 hợp với ứng dụng cần nhận tin _và xử lý được tin trùng_; QoS 2 chỉ nên dùng khi không chấp nhận cả mất lẫn trùng "
-       f"{cite('puthiyidam2024')}; mất tin và độ trễ đã được phân tích cho ba mức QoS và nhiều kích thước tin {cite('lee2013')}. Cổng xử lý dữ liệu thiết bị trước khi lên đám mây là mẫu IoT thường gặp; một tổng quan 67 bài phân loại các cổng từ thụ động tới hoàn toàn tự động {cite('beniwal2022')}. "
+       f"{cite('puthiyidam2024')}. Cổng xử lý dữ liệu thiết bị trước khi lên đám mây là mẫu IoT thường gặp; một tổng quan 67 bài phân loại các cổng từ thụ động tới hoàn toàn tự động {cite('beniwal2022')}. "
        f"MAVLink cung cấp tin gọn có mã kiểm và số thứ tự ở phía phương tiện {cite('mavlink')}. Với phía dùng, WebSocket cho kênh hai chiều trên một kết nối TCP mà vòng đời phải được quản lý {cite('rfc6455')}.")
 w.h3("3.4 Độ tin cậy và bảo mật hệ thống")
 w.para(f"Juluri và Nune {cite('juluri2023')} cho rằng hiệu ứng nghiệp vụ đúng một lần nên xây trên đường truyền ít nhất một lần bằng cách khử trùng ở bên nhận, với sổ khoá và thời gian lưu. Desai {cite('desai2026')} bổ sung rằng gửi lại, giao diện luỹ đẳng, điểm kiểm và đối soát chống những lỗi khác nhau và đều cần. "
@@ -267,7 +239,7 @@ w.table("Các cách tiếp cận cho từng vấn đề", ["Cách tiếp cận",
     ["Cổng cầu nối (C3)", "Máy tính đi kèm dịch và chuyển tiếp", "Phân loại 67 công trình về cổng", "Autopilot không lên mạng và chỉ bị đọc", "Thêm một máy tính có thể hỏng", cite("beniwal2022", "mavlink")],
     ["Kiểm rồi ghi (C4)", "Tra mã, rồi ghi", "—", "Đơn giản; đúng với gửi lại lần lượt", "Tranh chấp giữa hai yêu cầu cùng lúc", cite("desai2026")],
     ["Khoá duy nhất (C4)", "CSDL từ chối mã thứ hai", "Trung vị khoảng 1 ms cho sổ khoá", "Đúng khi chạy song song", "Tác động trước khi commit cũng phải được bảo vệ", cite("juluri2023", "sepay")],
-    ["Đường điện thoại–tủ–máy chủ (C5)", "Thử nhiều chiến lược truyền", "Đánh đổi theo môi trường", "Chọn theo chi phí và kết nối", "Uỷ quyền ngoại tuyến không phải kiểu token của chúng tôi", cite("silva2025")],
+    ["Kiểm PIN trực tuyến kèm khoá (C5)", "Năm mã sai sẽ khoá hoặc giới hạn tốc độ thử tiếp theo theo ô / nơi gọi", "BR-09 / thiết kế DDSLMS", "Dùng được ở kiosk không cần điện thoại", "Cần kết nối tới backend; các nơi dùng chung IP dùng chung lượt thử", "—"],
     ["Token ký ngoại tuyến (C5)", "Token Ed25519 kiểm bằng khoá công khai khi mất mạng; nhớ nonce đã dùng", "Đặc tả RFC 8032", "Chạy ngoại tuyến; lộ khoá công khai không làm giả được token", "Dùng một lần đòi hỏi lưu nonce bền vững qua khởi động lại", cite("rfc8032")],
     ["Gán theo ngưỡng (C7)", "Cho bay khi pin trên mức cố định", "Kém hơn cách đấu giá có học trong mô phỏng", "Đơn giản, giải thích được", "Không xét năng lượng", cite("talamali2025")],
 ], [2.6, 3.0, 2.8, 2.5, 3.3, 1.6], size=8.5, bold_first=True, center=(5,))
@@ -277,11 +249,9 @@ w.table("Ma trận tài liệu († chỉ đọc tóm tắt)", ["Nguồn", "Bài
     [cite.mark("raivi2023"), "Định tuyến drone", "Tổng quan: quỹ đạo, sạc, bảo mật", "So sánh thuật toán", "Không xét thiết bị nhận", "C3, C5"],
     [cite.mark("talamali2025"), "Gán dưới giới hạn năng lượng", "Đấu giá + học trực tuyến", "Mô phỏng, 20 lần chạy", "Một kho; không có tủ", "C7"],
     [cite.mark("zhang2025"), "Tủ nhận hàng", "Tổng quan hệ thống", "PRISMA", "Ít bằng chứng về tích hợp và AI", "C2, C5"],
-    [cite.mark("silva2025"), "Điện thoại–tủ–máy chủ", "Chiến lược truyền", "Hiện thực và thử", "Chưa đọc toàn văn", "C5"],
     [cite.mark("seleiro2025"), "Nền chạy ở biên của tủ", "Hàm serverless (faasd)", "Bộ nhớ và độ trễ so với dịch vụ Spring", "Nguyên mẫu, chưa gắn vào tủ thật", "Kiến trúc"],
     [cite.mark("beniwal2022"), "Cổng IoT", "Tổng quan hệ thống", "67 trên 2,347 bài", "Không riêng cho drone", "C3"],
     [cite.mark("puthiyidam2024"), "Hiệu năng MQTT", "QoS, kích thước, số client", "Broker Raspberry Pi 3, client ESP32", "Chỉ độ trễ; không có cơ cấu chấp hành", "C1, C3"],
-    [cite.mark("lee2013"), "Mất tin và trễ của MQTT", "QoS 0–2, kích thước tin", "Bắt gói", "Mạng năm 2013", "C1, C3"],
     [cite.mark("juluri2023"), "Chuyển tin trùng", "Luỹ đẳng ngữ nghĩa ở bên nhận", "Phân tích", "Không có tác động vật lý", "C1, C4"],
     [cite.mark("desai2026"), "Xử lý sự kiện", "Gửi lại theo chặng, luỹ đẳng", "Khái niệm, không có số đo", "Tác giả tự nêu", "C1, C2, C4"],
 ], [1.2, 2.8, 3.3, 3.0, 3.6, 2.1], size=8.5, center=(0,))
