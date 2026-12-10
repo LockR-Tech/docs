@@ -7,12 +7,7 @@
   "Locker Technician (mobile app)",
   "Drone Technician (mobile app)"
  ],
- "diagrams": [
-  {
-   "path": "rp3/srs-assets/drawio/06g-activity-periodic-maintenance.png",
-   "caption": "Activity diagram of periodic maintenance for lockers and drones"
-  }
- ],
+ "diagrams": [],
  "parts": [
   {
    "heading": "A. Admin creates an inspection schedule and assigns technicians (admin web)",

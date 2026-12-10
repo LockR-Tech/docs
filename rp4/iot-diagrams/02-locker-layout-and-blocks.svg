@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="600" viewBox="0 0 1260 600">
+
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+      .title { font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 12px; font-weight: 600; fill: #334155; }
+      .sec-hdr { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+      .box-title { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .box-sub { font-size: 10.5px; fill: #475569; }
+      .label { font-size: 10.5px; font-weight: 600; fill: #1E293B; }
+      .small { font-size: 9.8px; fill: #475569; }
+      .mono { font-family: Consolas, "Courier New", monospace; font-size: 10px; fill: #0F172A; }
+      .badge { font-size: 9.5px; font-weight: 700; fill: #FFFFFF; }
+      .pin { font-family: Consolas, "Courier New", monospace; font-size: 9.5px; font-weight: 700; fill: #1E293B; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C2410C"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6D28D9"/>
+    </marker>
+  </defs>
+
+  <rect width="1260" height="600" fill="#FFFFFF"/>
+
+  <text x="630" y="30" text-anchor="middle" class="title">Smart Locker CAB-TU01: Physical Compartment Layout &amp; Electrical Isolation</text>
+  <text x="630" y="49" text-anchor="middle" class="small">Left: 3×3 Front Face Mapping (7 Active Compartments + 2 Motorized Drone Sliding Lids) · Right: Power vs. Logic Isolation Architecture</text>
+
+  <!-- LEFT PANEL: CABINET FRONT FACE -->
+  <rect x="24" y="68" width="470" height="508" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.5"/>
+  <text x="259" y="94" text-anchor="middle" class="sec-hdr">A. Cabinet Front Layout (7 Active Boxes)</text>
+
+  <!-- Top Sliding Lid Rails Indicator -->
+  <rect x="190" y="110" width="134" height="32" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+  <text x="257" y="124" text-anchor="middle" class="label" style="fill:#92400E">Lid Axis 2 (Motor 2)</text>
+  <text x="257" y="137" text-anchor="middle" class="small" style="fill:#78350F">PUL G22 · DIR G23</text>
+
+  <rect x="334" y="110" width="134" height="32" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+  <text x="401" y="124" text-anchor="middle" class="label" style="fill:#92400E">Lid Axis 1 (Motor 1)</text>
+  <text x="401" y="137" text-anchor="middle" class="small" style="fill:#78350F">PUL G17 · DIR G27</text>
+
+  <!-- Arrows pointing down to Drone boxes -->
+  <line x1="257" y1="142" x2="257" y2="158" stroke="#D97706" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+  <line x1="401" y1="142" x2="401" y2="158" stroke="#D97706" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+
+  <!-- Cabinet Frame -->
+  <rect x="40" y="160" width="436" height="360" rx="8" fill="#E2E8F0" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Row 1, Col 1: Cover Panel / Electronics -->
+  <rect x="50" y="170" width="132" height="106" rx="6" fill="#CBD5E1" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <text x="116" y="206" text-anchor="middle" class="box-title" style="fill:#334155">Cover Panel</text>
+  <text x="116" y="224" text-anchor="middle" class="small">Electronics / Kiosk Bay</text>
+  <text x="116" y="241" text-anchor="middle" class="small">(No Solenoid Lock)</text>
+
+  <!-- Row 1, Col 2: Box 2 DRONE -->
+  <rect x="192" y="170" width="132" height="106" rx="6" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.6"/>
+  <rect x="200" y="178" width="52" height="18" rx="4" fill="#6D28D9"/>
+  <text x="226" y="190" text-anchor="middle" class="badge">DRONE</text>
+  <text x="258" y="217" text-anchor="middle" class="box-title" style="font-size:15px">Box 2</text>
+  <text x="258" y="236" text-anchor="middle" class="mono">Relay IN2 (G6)</text>
+  <text x="258" y="252" text-anchor="middle" class="small">Feedback: G18 (Pin 12)</text>
+  <text x="258" y="267" text-anchor="middle" class="small" style="fill:#5B21B6">Top Open · ArUco Pad</text>
+
+  <!-- Row 1, Col 3: Box 3 DRONE -->
+  <rect x="334" y="170" width="132" height="106" rx="6" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.6"/>
+  <rect x="342" y="178" width="52" height="18" rx="4" fill="#6D28D9"/>
+  <text x="368" y="190" text-anchor="middle" class="badge">DRONE</text>
+  <text x="400" y="217" text-anchor="middle" class="box-title" style="font-size:15px">Box 3</text>
+  <text x="400" y="236" text-anchor="middle" class="mono">Relay IN3 (G13)</text>
+  <text x="400" y="252" text-anchor="middle" class="small">Feedback: G24 (Pin 18)</text>
+  <text x="400" y="267" text-anchor="middle" class="small" style="fill:#5B21B6">Top Open · ArUco Pad</text>
+
+  <!-- Row 2-3, Col 1: Box 1 XL -->
+  <rect x="50" y="286" width="132" height="224" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>
+  <rect x="58" y="294" width="38" height="18" rx="4" fill="#1D4ED8"/>
+  <text x="77" y="306" text-anchor="middle" class="badge">XL</text>
+  <text x="116" y="378" text-anchor="middle" class="box-title" style="font-size:16px">Box 1</text>
+  <text x="116" y="398" text-anchor="middle" class="small">Tall Luggage (Rental)</text>
+  <text x="116" y="418" text-anchor="middle" class="mono">Relay IN1 (G5)</text>
+  <text x="116" y="434" text-anchor="middle" class="small">Feedback: G4 (Pin 7)</text>
+
+  <!-- Row 2, Col 2: Box 4 STANDARD -->
+  <rect x="192" y="286" width="132" height="107" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+  <rect x="200" y="294" width="66" height="18" rx="4" fill="#0F766E"/>
+  <text x="233" y="306" text-anchor="middle" class="badge">STANDARD</text>
+  <text x="258" y="336" text-anchor="middle" class="box-title" style="font-size:15px">Box 4</text>
+  <text x="258" y="355" text-anchor="middle" class="mono">Relay IN4 (G19)</text>
+  <text x="258" y="371" text-anchor="middle" class="small">Feedback: G25 (Pin 22)</text>
+
+  <!-- Row 2, Col 3: Box 7 STANDARD -->
+  <rect x="334" y="286" width="132" height="107" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+  <rect x="342" y="294" width="66" height="18" rx="4" fill="#0F766E"/>
+  <text x="375" y="306" text-anchor="middle" class="badge">STANDARD</text>
+  <text x="400" y="336" text-anchor="middle" class="box-title" style="font-size:15px">Box 7</text>
+  <text x="400" y="355" text-anchor="middle" class="mono">Relay IN7 (G20)</text>
+  <text x="400" y="371" text-anchor="middle" class="small">Feedback: G8 (Pin 24)</text>
+
+  <!-- Row 3, Col 2: Box 6 STANDARD -->
+  <rect x="192" y="403" width="132" height="107" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+  <rect x="200" y="411" width="66" height="18" rx="4" fill="#0F766E"/>
+  <text x="233" y="423" text-anchor="middle" class="badge">STANDARD</text>
+  <text x="258" y="453" text-anchor="middle" class="box-title" style="font-size:15px">Box 6</text>
+  <text x="258" y="472" text-anchor="middle" class="mono">Relay IN6 (G16)</text>
+  <text x="258" y="488" text-anchor="middle" class="small">Feedback: G21 (Pin 40)</text>
+
+  <!-- Row 3, Col 3: Box 5 STANDARD -->
+  <rect x="334" y="403" width="132" height="107" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+  <rect x="342" y="411" width="66" height="18" rx="4" fill="#0F766E"/>
+  <text x="375" y="423" text-anchor="middle" class="badge">STANDARD</text>
+  <text x="400" y="453" text-anchor="middle" class="box-title" style="font-size:15px">Box 5</text>
+  <text x="400" y="472" text-anchor="middle" class="mono">Relay IN5 (G26)</text>
+  <text x="400" y="488" text-anchor="middle" class="small">Feedback: G12 (Pin 32)</text>
+
+  <!-- Legend -->
+  <text x="259" y="548" text-anchor="middle" class="small">Convention: Admin Box N = Lock N = Relay IN N (slot = N − 1 in controller firmware)</text>
+  <text x="259" y="564" text-anchor="middle" class="small">Relay Ch. 8 unused · Boot state held LOW via /boot/firmware/config.txt</text>
+
+  <!-- RIGHT PANEL: ELECTRICAL ISOLATION BLOCK DIAGRAM -->
+  <rect x="518" y="68" width="718" height="508" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.5"/>
+  <text x="877" y="94" text-anchor="middle" class="sec-hdr">B. Electrical Block Diagram &amp; Ground Isolation</text>
+
+  <!-- Logic Domain Box -->
+  <rect x="538" y="112" width="302" height="444" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
+  <text x="689" y="135" text-anchor="middle" class="box-title" style="fill:#1E3A8A">5 V / 3.3 V Control Logic Domain (Pi GND)</text>
+
+  <rect x="558" y="152" width="262" height="92" rx="7" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="689" y="175" text-anchor="middle" class="box-title">Raspberry Pi 5 (5 V USB-C Supply)</text>
+  <text x="689" y="193" text-anchor="middle" class="small">40-Pin GPIO Header (3.3 V I/O)</text>
+  <text x="689" y="210" text-anchor="middle" class="mono">Pin 2 (5V) → Driver PUL+/DIR+</text>
+  <text x="689" y="226" text-anchor="middle" class="mono">Pin 4 (5V) + Pin 39 (GND) → Relay</text>
+
+  <rect x="558" y="276" width="262" height="92" rx="7" fill="#FFFFFF" stroke="#B45309" stroke-width="1.4"/>
+  <text x="689" y="298" text-anchor="middle" class="box-title" style="fill:#92400E">4 × C1815 NPN Transistor Stage</text>
+  <text x="689" y="316" text-anchor="middle" class="small">4 × 1 kΩ Base Resistors (T1–T4)</text>
+  <text x="689" y="332" text-anchor="middle" class="mono">GPIO 17, 27 (Axis 1) · 22, 23 (Axis 2)</text>
+  <text x="689" y="349" text-anchor="middle" class="small">Active-high sinks PUL− / DIR− to Pi GND</text>
+  <line x1="689" y1="244" x2="689" y2="273" stroke="#B45309" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+
+  <rect x="558" y="398" width="262" height="68" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="689" y="420" text-anchor="middle" class="box-title" style="fill:#115E59">Relay Logic Inputs (IN1–IN7)</text>
+  <text x="689" y="438" text-anchor="middle" class="mono">GPIO 5, 6, 13, 19, 26, 16, 20</text>
+  <text x="689" y="454" text-anchor="middle" class="small">Jumper = High-Level Trigger · 1 s pulse</text>
+
+  <rect x="558" y="482" width="262" height="58" rx="7" fill="#F0FDF4" stroke="#15803D" stroke-width="1.4"/>
+  <text x="689" y="503" text-anchor="middle" class="box-title" style="fill:#166534">Door Feedback Inputs (7 Channels)</text>
+  <text x="689" y="520" text-anchor="middle" class="mono">GPIO 4, 18, 24, 25, 12, 21, 8 + Pin 30 GND</text>
+  <text x="689" y="534" text-anchor="middle" class="small">Dry contact switches (LOW = closed)</text>
+
+  <!-- ISOLATION BARRIER -->
+  <line x1="876" y1="114" x2="876" y2="554" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="8,5"/>
+  <rect x="845" y="198" width="62" height="24" rx="4" fill="#DC2626"/>
+  <text x="876" y="214" text-anchor="middle" class="badge">ISOLATED</text>
+  <rect x="847" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="876" y="248" text-anchor="middle" class="small" style="fill:#991B1B;font-weight:700">Pi GND</text>
+  <text x="876" y="261" text-anchor="middle" class="small" style="fill:#991B1B;font-weight:700">≠</text>
+  <text x="876" y="274" text-anchor="middle" class="small" style="fill:#991B1B;font-weight:700">12 V −V</text>
+
+  <!-- Power Domain Box -->
+  <rect x="912" y="112" width="304" height="444" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="1064" y="135" text-anchor="middle" class="box-title" style="fill:#991B1B">12 V 10 A Power Domain (Isolated −V)</text>
+
+  <rect x="932" y="152" width="264" height="68" rx="7" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="1064" y="174" text-anchor="middle" class="box-title" style="fill:#991B1B">12 V 10 A Switching PSU</text>
+  <text x="1064" y="192" text-anchor="middle" class="small">AC 220 V Input → Regulated +12 V / −12 V</text>
+  <text x="1064" y="208" text-anchor="middle" class="small">Dedicated heavy-gauge power bus</text>
+
+  <rect x="932" y="246" width="264" height="122" rx="7" fill="#FFFFFF" stroke="#B45309" stroke-width="1.4"/>
+  <text x="1064" y="267" text-anchor="middle" class="box-title" style="fill:#92400E">2 × TB6600 Stepper Drivers (Opto-In)</text>
+  <text x="1064" y="285" text-anchor="middle" class="small">VCC / GND ← 12 V PSU · DIP: 200 stp/rev, 1 A</text>
+  <line x1="946" y1="296" x2="1182" y2="296" stroke="#CBD5E1"/>
+  <text x="1064" y="314" text-anchor="middle" class="box-title" style="font-size:11.5px">Driver 1 → NEMA 17 Axis 1 (Box 3)</text>
+  <text x="1064" y="330" text-anchor="middle" class="small">36 rev travel (~21 s @ 1.79 rps, open DIR=HIGH)</text>
+  <text x="1064" y="348" text-anchor="middle" class="box-title" style="font-size:11.5px">Driver 2 → NEMA 17 Axis 2 (Box 2)</text>
+  <text x="1064" y="362" text-anchor="middle" class="small">36 rev travel (open DIR=LOW, step-counted)</text>
+
+  <rect x="932" y="398" width="264" height="142" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="1064" y="420" text-anchor="middle" class="box-title" style="fill:#115E59">Relay Output Contacts (COM / NO)</text>
+  <text x="1064" y="438" text-anchor="middle" class="small">+12 V → Solenoid Lock 1–7 (+) → Lock (−)</text>
+  <text x="1064" y="454" text-anchor="middle" class="small">→ Relay COM1–7 → NO1–7 → −12 V PSU</text>
+  <line x1="946" y1="466" x2="1182" y2="466" stroke="#CBD5E1"/>
+  <text x="1064" y="485" text-anchor="middle" class="box-title" style="font-size:11.5px">7 × 12 V Electromagnetic Locks</text>
+  <text x="1064" y="502" text-anchor="middle" class="small">Single-lock activation only (&lt;10 s safety cap)</text>
+  <text x="1064" y="518" text-anchor="middle" class="small">Integrated dry-contact door switches feed back</text>
+  <text x="1064" y="532" text-anchor="middle" class="small">to Pi GPIO without sharing 12 V ground</text>
+
+  <!-- Cross-barrier opto/relay arrows -->
+  <line x1="820" y1="316" x2="929" y2="316" stroke="#B45309" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <rect x="843" y="297" width="66" height="16" rx="3" fill="#FFFFFF"/>
+  <text x="876" y="309" text-anchor="middle" class="small" style="fill:#92400E;font-weight:700">Optocoupler</text>
+
+  <line x1="820" y1="432" x2="929" y2="432" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <rect x="847" y="412" width="58" height="16" rx="3" fill="#FFFFFF"/>
+  <text x="876" y="424" text-anchor="middle" class="small" style="fill:#115E59;font-weight:700">Relay Coil</text>
+
+  <line x1="932" y1="512" x2="823" y2="512" stroke="#15803D" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arr-green)"/>
+  <rect x="843" y="492" width="66" height="16" rx="3" fill="#FFFFFF"/>
+  <text x="876" y="504" text-anchor="middle" class="small" style="fill:#166534;font-weight:700">Dry Contact</text>
+
+  <!-- PSU arrows -->
+  <line x1="1064" y1="220" x2="1064" y2="243" stroke="#DC2626" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <path d="M 1196 186 L 1208 186 L 1208 430 L 1199 430" fill="none" stroke="#DC2626" stroke-width="1.6" marker-end="url(#arr-red)"/>
+</svg>

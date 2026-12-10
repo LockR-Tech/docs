@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="720" viewBox="0 0 1260 720">
+
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+      .title { font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 12px; font-weight: 600; fill: #334155; }
+      .sec-hdr { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+      .box-title { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .box-sub { font-size: 10.5px; fill: #475569; }
+      .label { font-size: 10.5px; font-weight: 600; fill: #1E293B; }
+      .small { font-size: 9.8px; fill: #475569; }
+      .mono { font-family: Consolas, "Courier New", monospace; font-size: 10px; fill: #0F172A; }
+      .badge { font-size: 9.5px; font-weight: 700; fill: #FFFFFF; }
+      .pin { font-family: Consolas, "Courier New", monospace; font-size: 9.5px; font-weight: 700; fill: #1E293B; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C2410C"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6D28D9"/>
+    </marker>
+  </defs>
+
+  <rect width="1260" height="720" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="630" y="30" text-anchor="middle" class="title">Lock.R End-to-End IoT Hardware &amp; Communication Architecture</text>
+  <text x="630" y="49" text-anchor="middle" class="small">Dual-Edge Raspberry Pi 5 Architecture: Smart Locker Cabinet (CAB-TU01) + Drone Companion Unit (lockr-drone) Coordinated via Cloud MQTT + TLS</text>
+
+  <!-- LEFT CONTAINER: SMART LOCKER CABINET -->
+  <rect x="22" y="68" width="370" height="472" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
+  <rect x="22" y="68" width="370" height="34" rx="10" fill="#0F172A"/>
+  <rect x="22" y="88" width="370" height="14" fill="#0F172A"/>
+  <text x="207" y="90" text-anchor="middle" class="sec-hdr" style="fill:#FFFFFF">1. Smart Locker Cabinet (CAB-TU01)</text>
+
+  <!-- Locker Pi 5 -->
+  <rect x="44" y="118" width="326" height="96" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="207" y="139" text-anchor="middle" class="box-title" style="fill:#1E3A8A">Raspberry Pi 5 (Cabinet Controller)</text>
+  <text x="207" y="157" text-anchor="middle" class="box-sub">lockr-controller (Python) + React Kiosk Touch UI</text>
+  <text x="207" y="173" text-anchor="middle" class="small">Local SQLite control log &amp; offline command idempotency</text>
+  <text x="207" y="190" text-anchor="middle" class="mono">hardware_config.json · lid_position.json · /service panel</text>
+  <text x="207" y="205" text-anchor="middle" class="small" style="fill:#1D4ED8;font-weight:600">5 V Logic Rail (Pi GND isolated from 12 V PSU)</text>
+
+  <!-- Relay & Locks -->
+  <rect x="44" y="256" width="154" height="114" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.3"/>
+  <text x="121" y="276" text-anchor="middle" class="box-title">8-Ch 5 V Relay</text>
+  <text x="121" y="292" text-anchor="middle" class="small">IN1–IN7 (Active-High)</text>
+  <text x="121" y="307" text-anchor="middle" class="small">1000 ms unlock pulse</text>
+  <line x1="56" y1="316" x2="186" y2="316" stroke="#CBD5E1"/>
+  <text x="121" y="332" text-anchor="middle" class="box-title" style="font-size:11.5px">7 × 12 V Solenoid Locks</text>
+  <text x="121" y="347" text-anchor="middle" class="small">1 XL · 2 Drone · 4 Std</text>
+  <text x="121" y="361" text-anchor="middle" class="small">+ 7 Door Reed Sensors</text>
+
+  <!-- TB6600 & Lids -->
+  <rect x="216" y="256" width="154" height="114" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.3"/>
+  <text x="293" y="276" text-anchor="middle" class="box-title" style="fill:#92400E">2 × TB6600 Drivers</text>
+  <text x="293" y="292" text-anchor="middle" class="small">4 × C1815 NPN (1 kΩ)</text>
+  <text x="293" y="307" text-anchor="middle" class="small">200 steps/rev · 1.0 A</text>
+  <line x1="228" y1="316" x2="358" y2="316" stroke="#CBD5E1"/>
+  <text x="293" y="332" text-anchor="middle" class="box-title" style="font-size:11.5px">2 × NEMA 17 Lids</text>
+  <text x="293" y="347" text-anchor="middle" class="small">Axis 1 → Box 3 (Drone)</text>
+  <text x="293" y="361" text-anchor="middle" class="small">Axis 2 → Box 2 (Drone)</text>
+
+  <!-- Arrows Pi -> Relay & TB6600 -->
+  <line x1="121" y1="214" x2="121" y2="253" stroke="#1E293B" stroke-width="1.4" marker-end="url(#arr-dark)" marker-start="url(#arr-dark)"/>
+  <text x="82" y="238" text-anchor="middle" class="small">GPIO + Feedback</text>
+  <line x1="293" y1="214" x2="293" y2="253" stroke="#B45309" stroke-width="1.4" marker-end="url(#arr-orange)"/>
+  <text x="333" y="238" text-anchor="middle" class="small" style="fill:#92400E">PUL / DIR</text>
+
+  <!-- 12V PSU -->
+  <rect x="44" y="400" width="326" height="52" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="207" y="421" text-anchor="middle" class="box-title" style="fill:#991B1B">12 V 10 A Switching PSU (Isolated Power Domain)</text>
+  <text x="207" y="439" text-anchor="middle" class="small" style="fill:#7F1D1D">Powers 2 × TB6600 + 7 × 12 V Locks · Opto/Relay Isolated from Pi GND</text>
+  <line x1="121" y1="400" x2="121" y2="373" stroke="#DC2626" stroke-width="1.4" marker-end="url(#arr-red)"/>
+  <line x1="293" y1="400" x2="293" y2="373" stroke="#DC2626" stroke-width="1.4" marker-end="url(#arr-red)"/>
+
+  <!-- Kiosk Touch Screen -->
+  <rect x="44" y="468" width="326" height="56" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.3"/>
+  <text x="207" y="489" text-anchor="middle" class="box-title" style="fill:#166534">Kiosk Touch Display (React Web UI)</text>
+  <text x="207" y="508" text-anchor="middle" class="small">PIN / QR Pickup · Rent Box · Report Broken Box · Controller Pairing</text>
+
+  <!-- CENTER CONTAINER: CLOUD BACKEND & MQTT -->
+  <rect x="442" y="68" width="376" height="472" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
+  <rect x="442" y="68" width="376" height="34" rx="10" fill="#1E3A8A"/>
+  <rect x="442" y="88" width="376" height="14" fill="#1E3A8A"/>
+  <text x="630" y="90" text-anchor="middle" class="sec-hdr" style="fill:#FFFFFF">2. Cloud Backend &amp; Message Broker</text>
+
+  <!-- Mosquitto Broker -->
+  <rect x="466" y="120" width="328" height="92" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="630" y="141" text-anchor="middle" class="box-title" style="fill:#1E3A8A">MQTT Broker (Mosquitto · MQTT 5 + TLS)</text>
+  <text x="630" y="159" text-anchor="middle" class="mono">Port 8883 (TLS) / WSS 443 (/mqtt via Nginx)</text>
+  <text x="630" y="177" text-anchor="middle" class="small">Cabinet Channel: cabinet/{lockerId}/command/* &amp; event/*</text>
+  <text x="630" y="194" text-anchor="middle" class="small">Drone Channel: lockr/drones/{id}/telemetry · delivery/events|commands</text>
+
+  <!-- iot-service -->
+  <rect x="466" y="246" width="156" height="120" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="544" y="267" text-anchor="middle" class="box-title" style="fill:#115E59">iot-service</text>
+  <text x="544" y="284" text-anchor="middle" class="small">Cabinet MQTT Bridge</text>
+  <text x="544" y="301" text-anchor="middle" class="small">• Unlock &amp; Lid commands</text>
+  <text x="544" y="316" text-anchor="middle" class="small">• 20 s ACK timeout</text>
+  <text x="544" y="331" text-anchor="middle" class="small">• Heartbeat &amp; door state</text>
+  <text x="544" y="346" text-anchor="middle" class="small">• Gateway provisioning</text>
+
+  <!-- order-service -->
+  <rect x="638" y="246" width="156" height="120" rx="8" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.4"/>
+  <text x="716" y="267" text-anchor="middle" class="box-title" style="fill:#5B21B6">order-service</text>
+  <text x="716" y="284" text-anchor="middle" class="small">Drone Mission Engine</text>
+  <text x="716" y="301" text-anchor="middle" class="small">• HMAC-SHA256 sig check</text>
+  <text x="716" y="316" text-anchor="middle" class="small">• Stage progression (GPS)</text>
+  <text x="716" y="331" text-anchor="middle" class="small">• ArUco lid coordination</text>
+  <text x="716" y="346" text-anchor="middle" class="small">• Signed camera link</text>
+
+  <line x1="544" y1="212" x2="544" y2="243" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arr-dark)" marker-start="url(#arr-dark)"/>
+  <line x1="716" y1="212" x2="716" y2="243" stroke="#6D28D9" stroke-width="1.4" marker-end="url(#arr-purple)" marker-start="url(#arr-purple)"/>
+  <!-- Feign link between order-service & iot-service -->
+  <line x1="638" y1="306" x2="624" y2="306" stroke="#1E293B" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+
+  <!-- Realtime & Storage -->
+  <rect x="466" y="394" width="328" height="58" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3"/>
+  <text x="630" y="415" text-anchor="middle" class="box-title" style="fill:#5B21B6">notification-service &amp; locker-service</text>
+  <text x="630" y="433" text-anchor="middle" class="small">STOMP /topic/deliveries/{orderId}/position (1 Hz) · Battery sync (30 s)</text>
+  <line x1="716" y1="366" x2="716" y2="391" stroke="#6D28D9" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#arr-purple)"/>
+
+  <!-- Cloudflare Tunnel -->
+  <rect x="466" y="468" width="328" height="56" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.3"/>
+  <text x="630" y="489" text-anchor="middle" class="box-title" style="fill:#9A3412">Cloudflare Tunnel (Live Camera Proxy)</text>
+  <text x="630" y="507" text-anchor="middle" class="mono" style="fill:#7C2D12">drone-cam.locker-drone.tech/stream.mjpg?drone&amp;exp&amp;sig</text>
+
+  <!-- RIGHT CONTAINER: DRONE COMPANION UNIT -->
+  <rect x="868" y="68" width="370" height="472" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
+  <rect x="868" y="68" width="370" height="34" rx="10" fill="#4C1D95"/>
+  <rect x="868" y="88" width="370" height="14" fill="#4C1D95"/>
+  <text x="1053" y="90" text-anchor="middle" class="sec-hdr" style="fill:#FFFFFF">3. Drone Companion Unit (lockr-drone)</text>
+
+  <!-- Drone Pi 5 -->
+  <rect x="890" y="118" width="326" height="96" rx="8" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.6"/>
+  <text x="1053" y="139" text-anchor="middle" class="box-title" style="fill:#4C1D95">Raspberry Pi 5 (Companion Computer)</text>
+  <text x="1053" y="157" text-anchor="middle" class="box-sub">lockr-drone (Python systemd) + cloudflared daemon</text>
+  <text x="1053" y="173" text-anchor="middle" class="small">MAVLink Reader · OpenCV ArUco · MQTT 5 HMAC Signer</text>
+  <text x="1053" y="190" text-anchor="middle" class="mono">DEVICE_KEY (chmod 600) · NTP sync (&lt;120 s skew)</text>
+  <text x="1053" y="205" text-anchor="middle" class="small" style="fill:#6D28D9;font-weight:600">No direct Pi-to-Cabinet link (all commands routed via Cloud)</text>
+
+  <!-- Pixhawk 6C -->
+  <rect x="890" y="256" width="154" height="122" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"/>
+  <text x="967" y="276" text-anchor="middle" class="box-title">Pixhawk 6C</text>
+  <text x="967" y="292" text-anchor="middle" class="small">(ArduPilot Autopilot)</text>
+  <text x="967" y="309" text-anchor="middle" class="small">• GPS (fixType ≥ 3)</text>
+  <text x="967" y="324" text-anchor="middle" class="small">• Battery (V / A / %)</text>
+  <text x="967" y="339" text-anchor="middle" class="small">• Alt, speed, landedState</text>
+  <text x="967" y="356" text-anchor="middle" class="small" style="fill:#DC2626;font-weight:600">Read-Only to Pi 5</text>
+  <text x="967" y="370" text-anchor="middle" class="small">(No arm / mode cmd)</text>
+
+  <!-- Camera + Servo -->
+  <rect x="1062" y="256" width="154" height="56" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.3"/>
+  <text x="1139" y="276" text-anchor="middle" class="box-title" style="fill:#1E3A8A">Pi Camera (CSI)</text>
+  <text x="1139" y="292" text-anchor="middle" class="small">ArUco DICT_4X4_50</text>
+  <text x="1139" y="305" text-anchor="middle" class="small">MJPEG :8080/stream</text>
+
+  <rect x="1062" y="322" width="154" height="56" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.3"/>
+  <text x="1139" y="342" text-anchor="middle" class="box-title" style="fill:#166534">MG996R Drop Servo</text>
+  <text x="1139" y="358" text-anchor="middle" class="small">Pin 12 (GPIO 18) PWM</text>
+  <text x="1139" y="371" text-anchor="middle" class="small">5 V 3 A UBEC + Pi GND</text>
+
+  <!-- Arrows Drone Pi -> Pixhawk, Camera, Servo -->
+  <line x1="967" y1="256" x2="967" y2="217" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <text x="927" y="238" text-anchor="middle" class="small">USB MAVLink 2</text>
+  <line x1="1115" y1="256" x2="1115" y2="217" stroke="#1D4ED8" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <text x="1080" y="238" text-anchor="middle" class="small" style="fill:#1D4ED8">CSI Frames</text>
+  <path d="M 1185 214 L 1185 244 L 1226 244 L 1226 350 L 1219 350" fill="none" stroke="#15803D" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <text x="1206" y="238" text-anchor="middle" class="small" style="fill:#15803D">PWM</text>
+
+  <!-- Manual Flight + Power Note -->
+  <rect x="890" y="400" width="326" height="52" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="1053" y="421" text-anchor="middle" class="box-title" style="fill:#92400E">Manual RC Flight Control (Human Drone Technician)</text>
+  <text x="1053" y="439" text-anchor="middle" class="small" style="fill:#78350F">RC Tx → Receiver → Pixhawk 6C → 4 × ESC/Motors (Manual)</text>
+  <line x1="967" y1="400" x2="967" y2="381" stroke="#D97706" stroke-width="1.4" marker-end="url(#arr-orange)"/>
+
+  <!-- Battery / UBEC -->
+  <rect x="890" y="468" width="326" height="56" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="1053" y="489" text-anchor="middle" class="box-title" style="fill:#991B1B">LiPo Battery + Power Module + Dedicated 5 V UBECs</text>
+  <text x="1053" y="507" text-anchor="middle" class="small" style="fill:#7F1D1D">5 V 5 A (Pi 5) &amp; 5 V 3 A UBEC (Servo) — prevents brownout</text>
+
+  <!-- CROSS-COLUMN MQTT & TUNNEL LINKS -->
+  <!-- Locker <-> Broker -->
+  <line x1="392" y1="166" x2="463" y2="166" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/>
+  <rect x="396" y="138" width="64" height="22" rx="4" fill="#EFF6FF"/>
+  <text x="428" y="153" text-anchor="middle" class="small" style="fill:#1E3A8A;font-weight:700">MQTT TLS</text>
+
+  <!-- Drone <-> Broker -->
+  <line x1="794" y1="166" x2="865" y2="166" stroke="#6D28D9" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-purple)" marker-start="url(#arr-purple)"/>
+  <rect x="798" y="138" width="66" height="22" rx="4" fill="#F5F3FF"/>
+  <text x="831" y="153" text-anchor="middle" class="small" style="fill:#5B21B6;font-weight:700">MQTT5+sig</text>
+
+  <!-- Drone Pi -> Cloudflare Tunnel -->
+  <path d="M 890 198 L 842 198 L 842 496 L 797 496" fill="none" stroke="#EA580C" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-orange)"/>
+  <rect x="832" y="256" width="20" height="176" rx="4" fill="#FFFFFF"/>
+  <text x="845" y="344" text-anchor="middle" class="small" style="fill:#9A3412;font-weight:700" transform="rotate(-90 845 344)">Outbound HTTPS Tunnel (MJPEG)</text>
+
+  <!-- BOTTOM FLOW STRIP: CLOSED-LOOP ARUCO PARCEL DROP -->
+  <rect x="22" y="560" width="1216" height="142" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.3"/>
+  <text x="40" y="584" class="sec-hdr">Closed-Loop ArUco Parcel Drop Handshake (No Direct Drone-to-Cabinet RF/BLE Command)</text>
+  <text x="1220" y="584" text-anchor="end" class="small">Every step awaits hardware ACK; 5× retry cap &amp; 120 s NTP clock-skew guard</text>
+
+  <!-- 6 step cards -->
+  <g transform="translate(36, 598)">
+    <rect x="0" y="0" width="182" height="86" rx="7" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.3"/>
+    <rect x="0" y="0" width="24" height="22" rx="5" fill="#6D28D9"/>
+    <text x="12" y="15" text-anchor="middle" class="badge">1</text>
+    <text x="32" y="16" class="label" style="fill:#5B21B6">Target Poll</text>
+    <text x="10" y="36" class="small">Drone Pi polls backend</text>
+    <text x="10" y="51" class="mono">TARGET_REQUEST</text>
+    <text x="10" y="67" class="small">Receives box ArUco ID</text>
+    <text x="10" y="80" class="small">&amp; dictionary (4x4_50)</text>
+
+    <line x1="182" y1="43" x2="199" y2="43" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+    <rect x="202" y="0" width="182" height="86" rx="7" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.3"/>
+    <rect x="202" y="0" width="24" height="22" rx="5" fill="#1D4ED8"/>
+    <text x="214" y="15" text-anchor="middle" class="badge">2</text>
+    <text x="234" y="16" class="label" style="fill:#1E3A8A">ArUco Lock-On</text>
+    <text x="212" y="36" class="small">Camera sees target ID</text>
+    <text x="212" y="51" class="small">stable ≥ 5 frames &amp; 0.6 s</text>
+    <text x="212" y="67" class="mono">MARKER_DETECTED</text>
+    <text x="212" y="80" class="small">Signed with DEVICE_KEY</text>
+
+    <line x1="384" y1="43" x2="401" y2="43" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+    <rect x="404" y="0" width="182" height="86" rx="7" fill="#FFFFFF" stroke="#B45309" stroke-width="1.3"/>
+    <rect x="404" y="0" width="24" height="22" rx="5" fill="#B45309"/>
+    <text x="416" y="15" text-anchor="middle" class="badge">3</text>
+    <text x="436" y="16" class="label" style="fill:#92400E">Open Sliding Lid</text>
+    <text x="414" y="36" class="small">Backend validates stage</text>
+    <text x="414" y="51" class="mono">command/open lid:true</text>
+    <text x="414" y="67" class="small">TB6600 runs 36 rev (~21 s)</text>
+    <text x="414" y="80" class="small">Cabinet ACKs SUCCESS</text>
+
+    <line x1="586" y1="43" x2="603" y2="43" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+    <rect x="606" y="0" width="182" height="86" rx="7" fill="#FFFFFF" stroke="#15803D" stroke-width="1.3"/>
+    <rect x="606" y="0" width="24" height="22" rx="5" fill="#15803D"/>
+    <text x="618" y="15" text-anchor="middle" class="badge">4</text>
+    <text x="638" y="16" class="label" style="fill:#166534">Authorize Release</text>
+    <text x="616" y="36" class="small">Backend sends signed</text>
+    <text x="616" y="51" class="mono">LID_OPENED</text>
+    <text x="616" y="67" class="mono">parcelRelease: true</text>
+    <text x="616" y="80" class="small">Idempotent per sessionId</text>
+
+    <line x1="788" y1="43" x2="805" y2="43" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+    <rect x="808" y="0" width="182" height="86" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.3"/>
+    <rect x="808" y="0" width="24" height="22" rx="5" fill="#0F766E"/>
+    <text x="820" y="15" text-anchor="middle" class="badge">5</text>
+    <text x="840" y="16" class="label" style="fill:#115E59">Servo Drop</text>
+    <text x="818" y="36" class="small">Pi 5 drives MG996R</text>
+    <text x="818" y="51" class="small">Open latch → hold 5 s →</text>
+    <text x="818" y="66" class="small">close (0°), publishes</text>
+    <text x="818" y="80" class="mono">DROP_PHASE_COMPLETED</text>
+
+    <line x1="990" y1="43" x2="1007" y2="43" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+    <rect x="1010" y="0" width="178" height="86" rx="7" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>
+    <rect x="1010" y="0" width="24" height="22" rx="5" fill="#0F172A"/>
+    <text x="1022" y="15" text-anchor="middle" class="badge">6</text>
+    <text x="1042" y="16" class="label">Close &amp; Notify</text>
+    <text x="1020" y="36" class="small">Backend commands</text>
+    <text x="1020" y="51" class="mono">command/close lid:true</text>
+    <text x="1020" y="67" class="small">Lid returns home → Order</text>
+    <text x="1020" y="80" class="small">READY_FOR_PICKUP + PIN</text>
+  </g>
+</svg>

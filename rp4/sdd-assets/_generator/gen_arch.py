@@ -38,7 +38,7 @@ def tile(name, sub, x, y, icon=None, color="#000000", badge=None, w=TW):
     ix, iy = x + (w - IC) / 2, y + 10
     if icon:
         d.v("", ix, iy, IC, IC, icon_style(icon, color))
-    elif badge:  # brand without a public icon: coloured text badge
+    elif badge:  # brand without a public icon: brand-colour badge
         d.v(badge, ix - 6, iy + 4, IC + 12, IC - 8,
             f"rounded=1;arcSize=20;html=1;fontStyle=1;fontSize=12;fontColor=#ffffff;fillColor={color};strokeColor=none;")
     return cid
@@ -79,7 +79,7 @@ tile("OpenStreetMap", "OSRM routing", 20, 385, "openstreetmap", "#7EBC6F")
 
 # ---------------------------------------------------------------- clients
 fe = group("Client Applications", 190, 190, 160, 450)
-tile("Mobile App", "Flutter · Android / iOS", 220, 230, "flutter", "#02569B")
+tile("Mobile App", "Flutter · Android", 220, 230, "flutter", "#02569B")
 tile("Admin Web", "React", 220, 360, "react", "#149ECA")
 tile("Kiosk Screen", "React", 220, 490, "react", "#149ECA")
 
@@ -95,7 +95,7 @@ vec = tile("pgvector", "assistant-db", 720, 535, "postgresql", "#4169E1")
 mq = tile("RabbitMQ", "laundry.events", 845, 535, "rabbitmq", "#FF6600")
 
 # ---------------------------------------------------------------- cabinet & drone
-# Real cabinet CAB-TU01: Pi 5 drives relays / TB6600 straight from GPIO (ADR-0007, HARDWARE_BACKEND=gpio);
+# Real cabinet CAB-TU01: Pi 4 drives relays / TB6600 straight from GPIO (ADR-0007, HARDWARE_BACKEND=gpio);
 # the Arduino + RS485 path is only an optional code path, not deployed hardware.
 SUBG = ("rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=12;spacingTop=2;"
         "fillColor=#f7f7f7;strokeColor=#666666;dashed=1;")
@@ -103,21 +103,21 @@ iot = group("IoT Devices", 190, 715, 790, 335)
 node("Smart Locker Cabinet (CAB-TU01)", 205, 745, 360, 295, SUBG)
 lck = tile("Relay &amp; 7 Locks", "12 V · door sensors", 240, 775, badge="Relay", color="#555555")
 lid = tile("Lid Motors", "2× TB6600 · lead screw", 240, 885, badge="TB6600", color="#8A6D3B")
-pi = tile("Raspberry Pi 5", "cabinet controller", 455, 830, "raspberrypi", "#A22846")
+pi = tile("Raspberry Pi 4", "cabinet controller", 455, 830, "raspberrypi", "#A22846")
 node("Drone", 585, 745, 380, 295, SUBG)
 drn = tile("Raspberry Pi 5", "drone controller", 625, 790, "raspberrypi", "#A22846")
 srv = tile("Drop Servo", "MG996R · latch", 625, 925, badge="Servo", color="#2E7D32")
-fc = tile("Pixhawk 6C", "ArduPilot autopilot", 830, 775, badge="Pixhawk", color="#2B2B2B")
+fc = tile("Pixhawk 6C", "ArduPilot flight controller", 830, 775, badge="Pixhawk", color="#2B2B2B")
 cam = tile("Camera", "OpenCV ArUco", 830, 900, "opencv", "#5C3EE8")
 
 # ---------------------------------------------------------------- external services (right)
 X = 1060
 ai = group("AI Services", X, 0, 260, 155)
-tile("Claude", "Anthropic · answers", X + 20, 38, "anthropic", "#191919")
+tile("Claude", "Anthropic · answers", X + 20, 38, "anthropic", "#D97757")
 tile("Voyage AI", "embeddings", X + 140, 38, badge="Voyage", color="#5B4BDB")
 
 ntf = group("Authentication &amp; Notification", X, 180, 380, 155)
-tile("Firebase", "Auth · FCM push", X + 20, 218, "firebase", "#DD2C00")
+tile("Firebase", "Auth · FCM push", X + 20, 218, "firebase", "#F57C00")
 tile("SMTP", "email OTP", X + 140, 218, "gmail", "#EA4335")
 tile("Twilio", "SMS pickup code", X + 260, 218, "twilio", "#F22F46")
 

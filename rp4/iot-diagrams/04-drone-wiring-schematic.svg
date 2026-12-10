@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="650" viewBox="0 0 1260 650">
+
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+      .title { font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 12px; font-weight: 600; fill: #334155; }
+      .sec-hdr { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+      .box-title { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .box-sub { font-size: 10.5px; fill: #475569; }
+      .label { font-size: 10.5px; font-weight: 600; fill: #1E293B; }
+      .small { font-size: 9.8px; fill: #475569; }
+      .mono { font-family: Consolas, "Courier New", monospace; font-size: 10px; fill: #0F172A; }
+      .badge { font-size: 9.5px; font-weight: 700; fill: #FFFFFF; }
+      .pin { font-family: Consolas, "Courier New", monospace; font-size: 9.5px; font-weight: 700; fill: #1E293B; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C2410C"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6D28D9"/>
+    </marker>
+  </defs>
+
+  <rect width="1260" height="650" fill="#FFFFFF"/>
+
+  <text x="630" y="30" text-anchor="middle" class="title">Drone Companion Unit (lockr-drone): Hardware Wiring &amp; Power Distribution</text>
+  <text x="630" y="49" text-anchor="middle" class="small">Raspberry Pi 5 Companion Computer + Pixhawk 6C (Read-Only MAVLink 2) + CSI Camera (ArUco &amp; Live Stream) + MG996R Release Servo</text>
+
+  <!-- LEFT: POWER DISTRIBUTION -->
+  <rect x="24" y="72" width="280" height="552" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <rect x="24" y="72" width="280" height="32" rx="10" fill="#991B1B"/>
+  <rect x="24" y="90" width="280" height="14" fill="#991B1B"/>
+  <text x="164" y="93" text-anchor="middle" class="sec-hdr" style="fill:#FFFFFF">Power Distribution (LiPo)</text>
+
+  <!-- LiPo Battery -->
+  <rect x="44" y="122" width="240" height="74" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
+  <text x="164" y="145" text-anchor="middle" class="box-title" style="fill:#991B1B">Flight LiPo Battery (4S ~14.8–16.8 V)</text>
+  <text x="164" y="164" text-anchor="middle" class="small">Main Energy Source (Min 20% launch /</text>
+  <text x="164" y="180" text-anchor="middle" class="small">15% return threshold per BR-62)</text>
+
+  <!-- Power Module (Flight) -->
+  <rect x="44" y="226" width="240" height="90" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+  <text x="164" y="248" text-anchor="middle" class="box-title" style="fill:#92400E">Pixhawk Power Module</text>
+  <text x="164" y="266" text-anchor="middle" class="small">• Regulated 5.3 V + V/I sense → Pixhawk</text>
+  <text x="164" y="282" text-anchor="middle" class="small">• Main LiPo bus → 4 × ESC &amp; Motors</text>
+  <text x="164" y="299" text-anchor="middle" class="small" style="fill:#92400E;font-weight:600">Isolated from companion load spikes</text>
+
+  <!-- 5V 5A Regulator for Pi 5 -->
+  <rect x="44" y="346" width="240" height="90" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
+  <text x="164" y="368" text-anchor="middle" class="box-title" style="fill:#1E3A8A">Dedicated 5 V 5 A Buck BEC</text>
+  <text x="164" y="387" text-anchor="middle" class="small">Powers Raspberry Pi 5 (USB-C / 5 V)</text>
+  <text x="164" y="403" text-anchor="middle" class="small">Stable supply for OpenCV vision,</text>
+  <text x="164" y="419" text-anchor="middle" class="small">MQTT TLS &amp; Cloudflare Tunnel</text>
+
+  <!-- 5V 3A UBEC for Servo -->
+  <rect x="44" y="466" width="240" height="136" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+  <text x="164" y="488" text-anchor="middle" class="box-title" style="fill:#166534">Dedicated 5 V 3 A Step-Down UBEC</text>
+  <text x="164" y="506" text-anchor="middle" class="small">Prevents servo stall current from</text>
+  <text x="164" y="520" text-anchor="middle" class="small">rebooting Pi 5 or Pixhawk</text>
+  <line x1="56" y1="530" x2="272" y2="530" stroke="#86EFAC"/>
+  <text x="164" y="548" text-anchor="middle" class="mono" style="fill:#DC2626">OUT+ ──▶ Servo RED (VCC 5 V)</text>
+  <text x="164" y="566" text-anchor="middle" class="mono">OUT− ──▶ Servo BROWN (GND)</text>
+  <text x="164" y="584" text-anchor="middle" class="mono" style="fill:#1E3A8A;font-weight:700">OUT− ──▶ Pi 5 Pin 6 (Common GND!)</text>
+
+  <!-- LiPo distribution lines -->
+  <line x1="164" y1="196" x2="164" y2="223" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <path d="M 44 160 L 34 160 L 34 391 L 41 391" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <path d="M 34 391 L 34 534 L 41 534" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <!-- CENTER: RASPBERRY PI 5 COMPANION -->
+  <rect x="366" y="256" width="380" height="236" rx="10" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2"/>
+  <rect x="366" y="256" width="380" height="34" rx="10" fill="#5B21B6"/>
+  <rect x="366" y="276" width="380" height="14" fill="#5B21B6"/>
+  <text x="556" y="278" text-anchor="middle" class="sec-hdr" style="fill:#FFFFFF">Raspberry Pi 5 (Companion Computer)</text>
+
+  <text x="384" y="312" class="label" style="fill:#4C1D95">Services &amp; Runtime (systemd: lockr-drone.service):</text>
+  <text x="384" y="330" class="small">• mavlink_reader.py: USB serial reader (115200 baud, read-only)</text>
+  <text x="384" y="346" class="small">• camera.py: OpenCV ArUco detector (DICT_4X4_50, 5 fr / 0.6 s)</text>
+  <text x="384" y="362" class="small">• release.py: Dedicated servo thread (lgpio, 50 Hz PWM, 5 s hold)</text>
+  <text x="384" y="378" class="small">• mqtt_publisher.py: MQTT 5 + TLS + HMAC-SHA256 (DEVICE_KEY)</text>
+  <text x="384" y="394" class="small">• cloudflared-camera.service: Outbound tunnel for :8080/stream.mjpg</text>
+
+  <rect x="384" y="408" width="344" height="68" rx="6" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="556" y="427" text-anchor="middle" class="label" style="fill:#5B21B6">Physical Ports Used on Raspberry Pi 5</text>
+  <text x="396" y="445" class="mono">USB-A  : /dev/serial/by-id/usb-Holybro_Pixhawk6C…-if00</text>
+  <text x="396" y="460" class="mono">CSI    : Pi Camera Ribbon  ·  Pin 12 (GPIO18): Servo PWM</text>
+  <text x="396" y="472" class="mono">Pin 6  : Common GND (UBEC OUT−) · Wi-Fi/4G: Cloud Uplink</text>
+
+  <!-- Power line 5V5A -> Pi 5 -->
+  <line x1="284" y1="391" x2="363" y2="391" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="324" y="383" text-anchor="middle" class="small" style="fill:#1E3A8A;font-weight:700">5 V 5 A</text>
+
+  <!-- TOP CENTER/RIGHT: FLIGHT SUBSYSTEM (PIXHAWK 6C) -->
+  <rect x="366" y="72" width="484" height="148" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="608" y="95" text-anchor="middle" class="sec-hdr" style="fill:#92400E">Flight Controller Subsystem (Human-Piloted — Non-Autonomous)</text>
+
+  <rect x="382" y="108" width="226" height="96" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="495" y="129" text-anchor="middle" class="box-title">Pixhawk 6C (ArduPilot)</text>
+  <text x="495" y="146" text-anchor="middle" class="small">Stabilizes attitude &amp; telemetry:</text>
+  <text x="495" y="162" text-anchor="middle" class="small">GPS_FIX_TYPE ≥ 3 · Battery V/A/%</text>
+  <text x="495" y="177" text-anchor="middle" class="small">Alt, heading, EXTENDED_SYS_STATE</text>
+  <text x="495" y="194" text-anchor="middle" class="small" style="fill:#DC2626;font-weight:700">No arm / flight-mode cmds from Pi</text>
+
+  <rect x="632" y="108" width="204" height="96" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.3"/>
+  <text x="734" y="129" text-anchor="middle" class="box-title" style="fill:#92400E">Flight Peripherals</text>
+  <text x="734" y="148" text-anchor="middle" class="small">• RC Receiver ← Pilot Tx</text>
+  <text x="734" y="164" text-anchor="middle" class="small">• GPS + Compass Mast</text>
+  <text x="734" y="180" text-anchor="middle" class="small">• 4 × ESCs &amp; Brushless Motors</text>
+  <text x="734" y="196" text-anchor="middle" class="small">• Safety Switch &amp; Buzzer</text>
+
+  <line x1="632" y1="156" x2="611" y2="156" stroke="#D97706" stroke-width="1.6" marker-end="url(#arr-orange)" marker-start="url(#arr-orange)"/>
+  <!-- Power Module -> Pixhawk -->
+  <path d="M 284 252 L 336 252 L 336 156 L 379 156" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <rect x="309" y="135" width="54" height="16" rx="3" fill="#FFFFFF"/>
+  <text x="336" y="146" text-anchor="middle" class="small" style="fill:#92400E;font-weight:700">5.3 V+I/V</text>
+
+  <!-- USB MAVLink 2 Pixhawk -> Pi 5 -->
+  <line x1="495" y1="204" x2="495" y2="253" stroke="#0F172A" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <rect x="504" y="224" width="222" height="22" rx="4" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="615" y="239" text-anchor="middle" class="small" style="font-weight:700">USB Serial · MAVLink 2 (115200, Read-Only)</text>
+
+  <!-- RIGHT: CLOUD UPLINK & PERIPHERALS -->
+  <!-- Cloud MQTT + Tunnel -->
+  <rect x="930" y="72" width="306" height="176" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="1083" y="96" text-anchor="middle" class="sec-hdr" style="fill:#1E3A8A">Cloud Connectivity (Wi-Fi / 4G)</text>
+  <rect x="948" y="108" width="270" height="60" rx="6" fill="#FFFFFF" stroke="#6D28D9"/>
+  <text x="1083" y="128" text-anchor="middle" class="box-title" style="fill:#5B21B6">MQTT 5 + TLS (order-service)</text>
+  <text x="1083" y="144" text-anchor="middle" class="mono">lockr/drones/{id}/telemetry (1 Hz)</text>
+  <text x="1083" y="159" text-anchor="middle" class="mono">lockr/drone/delivery/events|cmds</text>
+
+  <rect x="948" y="178" width="270" height="56" rx="6" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="1083" y="198" text-anchor="middle" class="box-title" style="fill:#9A3412">Cloudflare Tunnel (HTTPS)</text>
+  <text x="1083" y="214" text-anchor="middle" class="small">Live signed MJPEG stream for</text>
+  <text x="1083" y="227" text-anchor="middle" class="small">Customer, Drone Tech &amp; Admin Web</text>
+
+  <path d="M 746 300 L 888 300 L 888 160 L 927 160" fill="none" stroke="#6D28D9" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-purple)" marker-start="url(#arr-purple)"/>
+  <rect x="878" y="188" width="20" height="92" rx="4" fill="#FFFFFF"/>
+  <text x="891" y="234" text-anchor="middle" class="small" style="fill:#5B21B6;font-weight:700" transform="rotate(-90 891 234)">TLS + HMAC sig</text>
+
+  <!-- Pi Camera -->
+  <rect x="930" y="276" width="306" height="122" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="1083" y="299" text-anchor="middle" class="box-title" style="fill:#1E3A8A">Downward Pi Camera (CSI Ribbon)</text>
+  <text x="1083" y="319" text-anchor="middle" class="small">• Mounted downward facing cabinet landing pad</text>
+  <text x="1083" y="336" text-anchor="middle" class="small">• Detects target ArUco ID (DICT_4X4_50, 8 cm)</text>
+  <text x="1083" y="353" text-anchor="middle" class="small">• Stability filter: ≥ 5 frames &amp; ≥ 0.6 s continuous</text>
+  <text x="1083" y="370" text-anchor="middle" class="small">• Streams HTTP MJPEG on localhost:8080</text>
+  <text x="1083" y="387" text-anchor="middle" class="small">• Ignores non-target markers &amp; idle flights</text>
+
+  <line x1="930" y1="348" x2="749" y2="348" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="838" y="340" text-anchor="middle" class="small" style="fill:#1E3A8A;font-weight:700">CSI Video Frames</text>
+
+  <!-- MG996R Servo -->
+  <rect x="930" y="424" width="306" height="198" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+  <text x="1083" y="448" text-anchor="middle" class="box-title" style="fill:#166534">MG996R Parcel Release Servo</text>
+  <text x="1083" y="466" text-anchor="middle" class="small">(Under-Belly Mechanical Drop Latch)</text>
+
+  <rect x="948" y="478" width="270" height="66" rx="6" fill="#FFFFFF" stroke="#15803D"/>
+  <text x="960" y="497" class="mono" style="fill:#EA580C;font-weight:700">ORANGE (PWM) ← Pi 5 Pin 12 (GPIO 18)</text>
+  <text x="960" y="515" class="mono" style="fill:#DC2626;font-weight:700">RED    (VCC) ← 5 V 3 A UBEC OUT+</text>
+  <text x="960" y="533" class="mono" style="fill:#334155;font-weight:700">BROWN  (GND) ← UBEC OUT− (+ Pi Pin 6)</text>
+
+  <text x="1083" y="563" text-anchor="middle" class="small">50 Hz PWM (500–2500 µs via lgpio)</text>
+  <text x="1083" y="579" text-anchor="middle" class="small">Lock: 0° · Drop: 110°–180° · Hold: 5 s · Retries: 2</text>
+  <text x="1083" y="596" text-anchor="middle" class="small" style="fill:#166534;font-weight:600">PWM stopped after move (0.8 s) to prevent jitter</text>
+  <text x="1083" y="611" text-anchor="middle" class="small">Triggered ONLY by signed LID_OPENED command</text>
+
+  <!-- PWM Signal Line Pi 5 -> Servo -->
+  <path d="M 746 456 L 856 456 L 856 494 L 927 494" fill="none" stroke="#EA580C" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <text x="838" y="448" text-anchor="middle" class="small" style="fill:#C2410C;font-weight:700">GPIO 18 (Pin 12) PWM</text>
+
+  <!-- UBEC 5V + Common GND Lines to Servo & Pi Pin 6 -->
+  <path d="M 284 548 L 927 548" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <text x="580" y="541" text-anchor="middle" class="small" style="fill:#991B1B;font-weight:700">5 V 3 A UBEC OUT+ (Red VCC) → Servo</text>
+
+  <path d="M 284 574 L 927 574" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="580" y="591" text-anchor="middle" class="small" style="fill:#1E293B;font-weight:700">UBEC OUT− (Brown GND) → Servo + Mandatory Common GND Bridge to Pi 5 Pin 6</text>
+  <line x1="480" y1="574" x2="480" y2="495" stroke="#334155" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arr-dark)"/>
+  <circle cx="480" cy="574" r="4" fill="#334155"/>
+  <text x="444" y="520" text-anchor="middle" class="small" style="font-weight:700">Pin 6 GND</text>
+</svg>

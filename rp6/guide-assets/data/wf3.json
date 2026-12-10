@@ -7,16 +7,7 @@
   "Locker Technician (mobile app)",
   "Admin (admin web)"
  ],
- "diagrams": [
-  {
-   "path": "rp3/srs-assets/drawio/06f-activity-report-incident.png",
-   "caption": "Activity diagram of reporting a box incident"
-  },
-  {
-   "path": "rp3/srs-assets/drawio/06f-activity-handle-incident-ticket.png",
-   "caption": "Activity diagram of handling an incident ticket"
-  }
- ],
+ "diagrams": [],
  "parts": [
   {
    "heading": "A. Customer reports a faulty box (mobile app)",
@@ -273,6 +264,39 @@
       "png/admin/wf3-a05-technician-detail.png"
      ],
      "caption": "Technician Detail with Ticket Actions (admin web)"
+    }
+   ]
+  },
+  {
+   "heading": "G. Door left open: automatic ticket (kiosk, locker technician, admin)",
+   "steps": [
+    {
+     "text": "Nobody has to report a door that was left open. After a box is opened the kiosk asks the customer to close the door (see Workflow 2, part B); if the door of a box (not a drone box) stays open longer than \"Báo cửa ô quên đóng sau\" (Report a door left open after, 120 seconds by default, set by the admin in the business settings), the system opens the ticket \"Cửa ô #N quên đóng\" (Door of box N left open) by itself, with the system as reporter. It goes straight to the locker technician in charge (\"Việc của tôi\"), or waits in the queue for any locker technician when the locker has none; an empty box is held as \"Chờ kiểm tra\" (Pending check) so that it is not given to a new customer, and the technician and every admin get the notification \"Cửa ô chưa đóng\" (Box door not closed). A box that already has an open ticket only gets a log line.",
+     "images": [
+      "rp3/srs-assets/mobile-kiosk-technician/lt-door-ticket-detail.png"
+     ],
+     "caption": "Door Left Open Ticket (locker technician)"
+    },
+    {
+     "text": "The admin sees the same ticket in \"Bảo trì & sự cố tủ\" and opens its record from the list or the notification: the reporter content explains how long the door was open, and the record shows the assigned technician and the SLA. The admin can reassign the ticket or close it from the web.",
+     "images": [
+      "rp3/srs-assets/admin-web/a06d-door-left-open-ticket.png"
+     ],
+     "caption": "Door Left Open Ticket Record (admin web)"
+    },
+    {
+     "text": "At the cabinet the technician closes the door, checks the box and taps \"Nghiệm thu & Hoàn tất xử lý\". For this ticket the photos are \"Tuỳ chọn\" (optional). While the door sensor still reads open, \"Xác nhận & Hoàn tất sửa chữa\" is refused with \"Cửa ô #N vẫn đang mở theo cảm biến — đóng khít cửa rồi bấm hoàn tất…\" (The sensor still says the door is open; close it fully, then complete).",
+     "images": [
+      "rp3/srs-assets/mobile-kiosk-technician/lt-door-ticket-still-open.png"
+     ],
+     "caption": "Completing While the Door Is Still Open (locker technician)"
+    },
+    {
+     "text": "With the door closed the technician confirms again: \"Đã nghiệm thu và hoàn tất sự cố! Ô tủ đã hoạt động lại.\" (Ticket completed; the box is back in service). The ticket becomes \"Đã xong\" (Done) and the box is offered to customers again.",
+     "images": [
+      "rp3/srs-assets/mobile-kiosk-technician/lt-door-ticket-resolved.png"
+     ],
+     "caption": "Door Left Open Ticket Completed (locker technician)"
     }
    ]
   }

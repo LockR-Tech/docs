@@ -24,13 +24,13 @@ TOP = {
 # body on a 7-column grid: name -> (col, row, col_span, row_span)
 LAYOUT = {
     "UserProfile": (0, 2, 7, 1),
-    "Promotion": (0, 3, 1, 1), "LockerOrder": (1, 3, 1, 11), "DronePickup": (2, 3, 1, 1),
+    "Promotion": (0, 3, 1, 1), "Order": (1, 3, 1, 11), "DronePickup": (2, 3, 1, 1),
     "LoyaltyAccount": (3, 3, 1, 1), "TechnicianPresence": (4, 3, 1, 1), "DroneTechnicianPresence": (5, 3, 1, 1),
-    "LockerUnit": (6, 3, 1, 11),
-    # left of LockerOrder
+    "LockerUnit": (6, 3, 1, 12),
+    # left of Order
     "OrderStatusHistory": (0, 4, 1, 1), "OrderDetail": (0, 5, 1, 1), "OrderRating": (0, 6, 1, 1),
     "OrderComplaint": (0, 7, 1, 1), "PaymentRecord": (0, 8, 1, 1), "RefundRecord": (0, 9, 1, 1),
-    "DroneFlightBlock": (0, 10, 1, 1),
+    "DroneFlightBlock": (0, 10, 1, 1), "StorageHandover": (0, 11, 1, 1),
     # order / drone area
     "PointTransaction": (3, 4, 1, 1),
     "DroneMission": (2, 5, 1, 5),
@@ -45,10 +45,12 @@ LAYOUT = {
     "GatewayDevice": (5, 4, 1, 1), "CabinetHardwareConfig": (5, 5, 1, 1), "DeviceStatus": (5, 6, 1, 1),
     "CabinetControlLog": (5, 7, 1, 1), "MaintenanceInspectionLog": (5, 8, 1, 1), "MaintenanceSchedule": (5, 9, 1, 1),
     "DroneStationSuspension": (5, 11, 1, 1), "DroneStationSuspensionLog": (5, 12, 1, 1),
+    "LockerInstallation": (5, 14, 1, 1),
     # bottom
     "LockerBox": (2, 13, 4, 1),
-    "LockerReport": (1, 14, 3, 1), "StoreLocation": (6, 14, 1, 1),
+    "LockerReport": (1, 14, 3, 1), "StoreLocation": (6, 15, 1, 1),
     "RepairLog": (1, 15, 1, 1), "ReportAttachment": (2, 15, 1, 1), "LockerReportRating": (3, 15, 1, 1),
+    "LockerInstallationCheck": (5, 15, 1, 1),
 }
 M, O, NN = "many", "one", "n:n"   # 1 : N, 1 : 1, or N : N drawn directly (no associative table)
 # (child, parent, child side, FK NOT NULL?, label, fk column(s) — from the entities / migrations)
@@ -69,22 +71,23 @@ REL = [
     ("DroneTechnicianPresence", "UserProfile", O, True, "", "user_id PK"),
     ("LoyaltyAccount", "UserProfile", O, True, "", "user_id UNIQUE"),
     ("PointTransaction", "LoyaltyAccount", M, True, "", "user_id"),
-    ("PointTransaction", "LockerOrder", M, False, "", "order_id"),
-    # N : N  UserProfile — LockerBox through LockerOrder (a box is booked by many users at different times,
+    ("PointTransaction", "Order", M, False, "", "order_id"),
+    # N : N  UserProfile — LockerBox through Order (a box is booked by many users at different times,
     # a user books many boxes)
-    ("LockerOrder", "UserProfile", M, True, "places", "user_id"),
-    ("LockerOrder", "UserProfile", M, False, "receives", "receiver_user_id"),
-    ("LockerOrder", "LockerBox", M, False, "", "reserved_box_id / send_box_id / receive_box_id"),
+    ("Order", "UserProfile", M, True, "places", "user_id"),
+    ("Order", "UserProfile", M, False, "receives", "receiver_user_id"),
+    ("Order", "LockerBox", M, False, "", "reserved_box_id / send_box_id / receive_box_id"),
     # N : N drawn directly — code: promotion_claims (UNIQUE promotion_id, user_id) / promotion_usages
     ("Promotion", "UserProfile", NN, True, "claims", "promotion_claims"),
-    ("Promotion", "LockerOrder", NN, True, "", "promotion_usages"),
-    ("OrderStatusHistory", "LockerOrder", M, True, "", "order_id"),
-    ("OrderDetail", "LockerOrder", M, True, "", "order_id"),
-    ("OrderRating", "LockerOrder", O, True, "", "order_id UNIQUE"),
-    ("OrderComplaint", "LockerOrder", M, True, "", "order_id"),
-    ("PaymentRecord", "LockerOrder", M, True, "", "order_id"),
+    ("Promotion", "Order", NN, True, "", "promotion_usages"),
+    ("OrderStatusHistory", "Order", M, True, "", "order_id"),
+    ("OrderDetail", "Order", M, True, "", "order_id"),
+    ("OrderRating", "Order", O, True, "", "order_id UNIQUE"),
+    ("OrderComplaint", "Order", M, True, "", "order_id"),
+    ("PaymentRecord", "Order", M, True, "", "order_id"),
     ("RefundRecord", "PaymentRecord", M, True, "", "payment_id"),
-    ("DroneFlightBlock", "LockerOrder", M, False, "", "order_id"),
+    ("DroneFlightBlock", "Order", M, False, "", "order_id"),
+    ("StorageHandover", "Order", O, True, "", "order_id UNIQUE"),
     # locker
     ("LockerUnit", "StoreLocation", M, False, "", "store_id"),
     ("LockerUnit", "UserProfile", M, False, "manages", "assigned_technician_id"),
@@ -98,12 +101,14 @@ REL = [
     ("MaintenanceSchedule", "LockerUnit", M, False, "", "locker_id"),
     ("MaintenanceSchedule", "DroneUnit", M, False, "", "drone_unit_id"),
     ("MaintenanceInspectionLog", "MaintenanceSchedule", M, True, "", "schedule_id"),
+    ("LockerInstallation", "LockerUnit", M, True, "", "locker_id"),
+    ("LockerInstallationCheck", "LockerInstallation", M, True, "", "installation_id"),
     ("BoxHardwareStatus", "LockerBox", O, True, "", "box_id PK"),
     ("AccessAttempt", "LockerBox", M, True, "", "box_id"),
     ("BoxAccessLog", "LockerBox", M, True, "", "box_id"),
-    ("BoxAccessLog", "LockerOrder", M, False, "", "order_id"),
+    ("BoxAccessLog", "Order", M, False, "", "order_id"),
     ("LockerReport", "LockerBox", M, False, "", "box_id"),
-    ("LockerReport", "LockerOrder", M, False, "", "order_id"),
+    ("LockerReport", "Order", M, False, "", "order_id"),
     ("LockerReport", "UserProfile", M, True, "", "user_id"),
     ("RepairLog", "LockerReport", M, True, "", "report_id"),
     ("ReportAttachment", "LockerReport", M, True, "", "report_id"),
@@ -113,9 +118,9 @@ REL = [
     ("DroneDevice", "DroneUnit", O, False, "", "drone_id UNIQUE"),
     ("DroneIotLog", "DroneUnit", M, True, "", "drone_id"),
     ("DroneMaintenanceLog", "DroneUnit", M, True, "", "drone_unit_id"),
-    ("DroneMission", "LockerOrder", O, True, "", "order_id UNIQUE"),
+    ("DroneMission", "Order", O, True, "", "order_id UNIQUE"),
     ("DroneMission", "DroneUnit", M, False, "", "drone_unit_id"),
-    ("DronePickup", "LockerOrder", O, True, "", "order_id UNIQUE"),
+    ("DronePickup", "Order", O, True, "", "order_id UNIQUE"),
     ("DronePickup", "UserProfile", NN, True, "offered to", "drone_pickup_offers"),
     ("DroneFlightTrackPoint", "DroneMission", M, False, "", "mission_id"),
     ("DroneDeliverySession", "DroneMission", M, True, "", "mission_id"),
@@ -268,22 +273,21 @@ print(len(routes), "relationships,", len(boxes), "entities")
 # N : N note + legend under the diagram (stacked, full width — portrait page)
 W = 7 * CW - (CW - BW)
 ly = max(b[1] + b[3] for b in boxes.values()) + 40
-nn = ("<b>N : N relationships</b> (drawn directly; the logical ERD resolves each through a table)<br>"
+nn = ("<b>N : N relationships &amp; Notes</b> (N : N drawn directly; the logical ERD resolves each through a table)<br>"
       "• UserProfile N : N Promotion — a user claims many vouchers, a voucher is claimed by many users "
       "(<i>promotion_claims</i>)<br>"
-      "• Promotion N : N LockerOrder — an order applies many vouchers, a voucher is applied to many orders "
+      "• Promotion N : N Order — an order applies many vouchers, a voucher is applied to many orders "
       "(<i>promotion_usages</i>)<br>"
       "• UserProfile (drone technician) N : N DronePickup — a home pickup is offered to many technicians "
       "(<i>drone_pickup_offers</i>)<br>"
-      "• UserProfile — LockerBox: a user books many boxes, a box is booked by many users at different times; "
-      "kept as the <b>LockerOrder</b> entity because the order has its own data and relationships "
-      "(payment, status history, rating, drone mission …)<br>"
-      "<b>SystemSetting</b>: unit prices set by the admin (send base fee, rental hourly / daily rate standard · XL, "
-      "drone delivery fee, overtime fee per hour, weight-step fee …) and other business rules; "
-      "every change is kept in SystemSettingAudit")
-d.vertex(nn, X0, ly, W, 128, "text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;"
+      "• <b>Order</b> (table <i>orders</i>): covers SEND, RENTAL and DRONE_DELIVERY; overdue orders move to counter "
+      "storage (STORAGE_RETRIEVAL <b>LockerReport</b> + <b>StorageHandover</b> on pickup)<br>"
+      "• <b>SystemSetting</b>: per-service key–value business rules set by the admin (unit prices, overtime &amp; "
+      "weight fees, SLA, flight limits …), audited in <b>SystemSettingAudit</b>; <b>Order</b> reads unit prices as a "
+      "snapshot at creation (no FK)")
+d.vertex(nn, X0, ly, W, 140, "text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;"
                              "fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;spacing=10;")
-ly += 140
+ly += 152
 dot = "text;html=1;strokeColor=none;fillColor=none;"
 items = [("ERmandOne", "exactly one (parent side, FK NOT NULL)"),
          ("ERzeroToOne", "zero or one (parent side when the FK is nullable · child side of a 1 : 1)"),

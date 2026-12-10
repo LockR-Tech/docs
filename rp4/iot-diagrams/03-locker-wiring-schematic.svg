@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="720" viewBox="0 0 1260 720">
+
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+      .title { font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 12px; font-weight: 600; fill: #334155; }
+      .sec-hdr { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+      .box-title { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .box-sub { font-size: 10.5px; fill: #475569; }
+      .label { font-size: 10.5px; font-weight: 600; fill: #1E293B; }
+      .small { font-size: 9.8px; fill: #475569; }
+      .mono { font-family: Consolas, "Courier New", monospace; font-size: 10px; fill: #0F172A; }
+      .badge { font-size: 9.5px; font-weight: 700; fill: #FFFFFF; }
+      .pin { font-family: Consolas, "Courier New", monospace; font-size: 9.5px; font-weight: 700; fill: #1E293B; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C2410C"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6D28D9"/>
+    </marker>
+  </defs>
+
+  <rect width="1260" height="720" fill="#FFFFFF"/>
+
+  <text x="630" y="29" text-anchor="middle" class="title">Smart Locker CAB-TU01: Detailed Control &amp; Actuator Wiring Diagram</text>
+  <text x="630" y="47" text-anchor="middle" class="small">Top: Drone Sliding Lid Stepper Wiring (C1815 Signal Stage + 2 × TB6600 + NEMA 17) · Bottom: 8-Channel Relay &amp; 7 Solenoid Locks + Door Feedback</text>
+
+  <!-- ==================== TOP SECTION: STEPPER LIDS ==================== -->
+  <rect x="22" y="62" width="1216" height="304" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text x="40" y="85" class="sec-hdr" style="fill:#92400E">1. Motorized Sliding Lids Wiring (2 × TB6600 Stepper Drivers + 4 × C1815 NPN Level Shifters)</text>
+  <text x="1222" y="85" text-anchor="end" class="small" style="fill:#78350F">DIP Switch (both drivers): S1=ON, S2=ON, S3=OFF (200 steps/rev) · S4=ON, S5=OFF, S6=ON (1.0 A)</text>
+
+  <!-- Pi 5 Motor Pins Block -->
+  <rect x="40" y="102" width="218" height="246" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="149" y="123" text-anchor="middle" class="box-title" style="fill:#1E3A8A">Raspberry Pi 5 GPIO</text>
+  <text x="149" y="139" text-anchor="middle" class="small">(Lid Control Pins)</text>
+
+  <rect x="54" y="150" width="190" height="24" rx="4" fill="#FEE2E2" stroke="#DC2626"/>
+  <text x="149" y="166" text-anchor="middle" class="pin" style="fill:#991B1B">Pin 2 (5 V) → PUL+ / DIR+</text>
+
+  <rect x="54" y="180" width="190" height="22" rx="4" fill="#FFFFFF" stroke="#64748B"/>
+  <text x="149" y="195" text-anchor="middle" class="pin">Pin 11 (GPIO 17) → Axis 1 PUL</text>
+  <rect x="54" y="206" width="190" height="22" rx="4" fill="#FFFFFF" stroke="#64748B"/>
+  <text x="149" y="221" text-anchor="middle" class="pin">Pin 13 (GPIO 27) → Axis 1 DIR</text>
+
+  <rect x="54" y="236" width="190" height="22" rx="4" fill="#FFFFFF" stroke="#64748B"/>
+  <text x="149" y="251" text-anchor="middle" class="pin">Pin 15 (GPIO 22) → Axis 2 PUL</text>
+  <rect x="54" y="262" width="190" height="22" rx="4" fill="#FFFFFF" stroke="#64748B"/>
+  <text x="149" y="277" text-anchor="middle" class="pin">Pin 16 (GPIO 23) → Axis 2 DIR</text>
+
+  <rect x="54" y="292" width="190" height="22" rx="4" fill="#E2E8F0" stroke="#334155"/>
+  <text x="149" y="307" text-anchor="middle" class="pin">Pin 9 &amp; 14 (GND) → T1–T4 E</text>
+
+  <text x="149" y="336" text-anchor="middle" class="small" style="fill:#475569">Reserved Limit SW: G2,G3 / G9,G11</text>
+
+  <!-- C1815 Stage Box -->
+  <rect x="304" y="102" width="232" height="246" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+  <text x="420" y="123" text-anchor="middle" class="box-title">C1815 NPN Driver Stage</text>
+  <text x="420" y="139" text-anchor="middle" class="small">3.3 V GPIO → 1 kΩ → Base (Active-High)</text>
+
+  <!-- 4 transistor rows -->
+  <g transform="translate(318, 174)">
+    <rect x="0" y="0" width="204" height="28" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="102" y="18" text-anchor="middle" class="mono">T1: 1kΩ → B · E=Pin9 · C→PUL1−</text>
+    <rect x="0" y="34" width="204" height="28" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="102" y="52" text-anchor="middle" class="mono">T2: 1kΩ → B · E=Pin9 · C→DIR1−</text>
+    <rect x="0" y="72" width="204" height="28" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="102" y="90" text-anchor="middle" class="mono">T3: 1kΩ → B · E=Pin14 · C→PUL2−</text>
+    <rect x="0" y="106" width="204" height="28" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="102" y="124" text-anchor="middle" class="mono">T4: 1kΩ → B · E=Pin14 · C→DIR2−</text>
+  </g>
+  <text x="420" y="335" text-anchor="middle" class="small">GPIO HIGH ⇒ V_CE ≈ 0.1–0.2 V (Opto ON)</text>
+
+  <!-- Arrows Pi -> C1815 -->
+  <line x1="244" y1="191" x2="315" y2="188" stroke="#1D4ED8" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <line x1="244" y1="217" x2="315" y2="222" stroke="#1D4ED8" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <line x1="244" y1="247" x2="315" y2="260" stroke="#1D4ED8" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <line x1="244" y1="273" x2="315" y2="294" stroke="#1D4ED8" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <!-- 5V common bus over C1815 to both TB6600 -->
+  <path d="M 244 162 L 570 162 L 570 128 L 598 128" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+  <path d="M 570 162 L 570 250 L 598 250" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+  <!-- TB6600 Driver 1 -->
+  <rect x="602" y="102" width="252" height="114" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+  <text x="728" y="122" text-anchor="middle" class="box-title" style="fill:#92400E">TB6600 Driver 1 (Axis 1 — Box 3)</text>
+  <text x="614" y="142" class="mono">PUL+ / DIR+ ← Pi 5 V (Pin 2)</text>
+  <text x="614" y="159" class="mono">PUL− / DIR− ← C(T1) / C(T2)</text>
+  <text x="614" y="176" class="mono">ENA+ / ENA− : Unconnected</text>
+  <text x="614" y="194" class="mono" style="fill:#991B1B">VCC / GND  ← 12 V 10 A PSU (+V/−V)</text>
+  <text x="614" y="209" class="small">open_dir_high = true · 36 rev travel</text>
+
+  <!-- TB6600 Driver 2 -->
+  <rect x="602" y="232" width="252" height="114" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+  <text x="728" y="252" text-anchor="middle" class="box-title" style="fill:#92400E">TB6600 Driver 2 (Axis 2 — Box 2)</text>
+  <text x="614" y="272" class="mono">PUL+ / DIR+ ← Pi 5 V (Pin 2)</text>
+  <text x="614" y="289" class="mono">PUL− / DIR− ← C(T3) / C(T4)</text>
+  <text x="614" y="306" class="mono">ENA+ / ENA− : Unconnected</text>
+  <text x="614" y="324" class="mono" style="fill:#991B1B">VCC / GND  ← 12 V 10 A PSU (+V/−V)</text>
+  <text x="614" y="339" class="small">open_dir_high = false · 36 rev travel</text>
+
+  <!-- Arrows C1815 -> TB6600 -->
+  <line x1="522" y1="188" x2="599" y2="155" stroke="#B45309" stroke-width="1.4" marker-end="url(#arr-orange)"/>
+  <line x1="522" y1="222" x2="599" y2="165" stroke="#B45309" stroke-width="1.4" marker-end="url(#arr-orange)"/>
+  <line x1="522" y1="260" x2="599" y2="285" stroke="#B45309" stroke-width="1.4" marker-end="url(#arr-orange)"/>
+  <line x1="522" y1="294" x2="599" y2="295" stroke="#B45309" stroke-width="1.4" marker-end="url(#arr-orange)"/>
+
+  <!-- NEMA 17 Motor 1 & 2 -->
+  <rect x="928" y="106" width="290" height="106" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"/>
+  <text x="1073" y="128" text-anchor="middle" class="box-title">NEMA 17 Stepper — Lid Axis 1</text>
+  <text x="1073" y="146" text-anchor="middle" class="small">Lead-Screw Sliding Lid above Box 3 (DRONE)</text>
+  <text x="1073" y="167" text-anchor="middle" class="mono">Coil A (A+ / A−): Red / Black (~11.6 Ω)</text>
+  <text x="1073" y="184" text-anchor="middle" class="mono">Coil B (B+ / B−): Blue / Yellow</text>
+  <text x="1073" y="201" text-anchor="middle" class="small">Ramp profile "chaydan" → 1.79 rps steady</text>
+
+  <rect x="928" y="236" width="290" height="106" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"/>
+  <text x="1073" y="258" text-anchor="middle" class="box-title">NEMA 17 Stepper — Lid Axis 2</text>
+  <text x="1073" y="276" text-anchor="middle" class="small">Lead-Screw Sliding Lid above Box 2 (DRONE)</text>
+  <text x="1073" y="297" text-anchor="middle" class="mono">Coil A (A+ / A−): Green / Black (~11.6 Ω)</text>
+  <text x="1073" y="314" text-anchor="middle" class="mono">Coil B (B+ / B−): Blue / Red</text>
+  <text x="1073" y="331" text-anchor="middle" class="small">Step-counted position saved to lid_position.json</text>
+
+  <line x1="854" y1="159" x2="925" y2="159" stroke="#0F172A" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="890" y="152" text-anchor="middle" class="small">4-wire</text>
+  <line x1="854" y1="289" x2="925" y2="289" stroke="#0F172A" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="890" y="282" text-anchor="middle" class="small">4-wire</text>
+
+  <!-- ==================== BOTTOM SECTION: RELAY & LOCKS ==================== -->
+  <rect x="22" y="384" width="1216" height="318" rx="10" fill="#F0FDF4" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="40" y="407" class="sec-hdr" style="fill:#115E59">2. Compartment Locks &amp; Door Sensors Wiring (8-Channel 5 V Relay + 7 × 12 V Solenoid Locks)</text>
+  <text x="1222" y="407" text-anchor="end" class="small" style="fill:#115E59">Active-High Trigger (Jumper = H) · 1000 ms Unlock Pulse · Single Lock Active at a Time</text>
+
+  <!-- Pi 5 Relay & Feedback Pins -->
+  <rect x="36" y="422" width="332" height="256" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="202" y="443" text-anchor="middle" class="box-title" style="fill:#1E3A8A">Raspberry Pi 5 GPIO (Locks &amp; Sensors)</text>
+
+  <text x="48" y="465" class="label" style="fill:#0F766E">Relay Trigger Outputs (Active-High):</text>
+  <text x="48" y="482" class="mono" style="font-size:9.5px">IN1 (Box 1): P29 (G5)  · IN5 (Box 5): P37 (G26)</text>
+  <text x="48" y="498" class="mono" style="font-size:9.5px">IN2 (Box 2): P31 (G6)  · IN6 (Box 6): P36 (G16)</text>
+  <text x="48" y="514" class="mono" style="font-size:9.5px">IN3 (Box 3): P33 (G13) · IN7 (Box 7): P38 (G20)</text>
+  <text x="48" y="530" class="mono" style="font-size:9.5px">IN4 (Box 4): P35 (G19) · Power: P4 (5V) / P39</text>
+
+  <line x1="48" y1="541" x2="356" y2="541" stroke="#93C5FD"/>
+  <text x="48" y="559" class="label" style="fill:#166534">Door Feedback Inputs (LOW = Closed):</text>
+  <text x="48" y="576" class="mono" style="font-size:9.5px">Lock 1: P7  (G4)  · Lock 5: P32 (G12)</text>
+  <text x="48" y="592" class="mono" style="font-size:9.5px">Lock 2: P12 (G18) · Lock 6: P40 (G21)</text>
+  <text x="48" y="608" class="mono" style="font-size:9.5px">Lock 3: P18 (G24) · Lock 7: P24 (G8)</text>
+  <text x="48" y="624" class="mono" style="font-size:9.5px">Lock 4: P22 (G25) · Common Return: P30 (GND)</text>
+
+  <rect x="48" y="638" width="308" height="28" rx="5" fill="#DBEAFE" stroke="#1D4ED8"/>
+  <text x="202" y="656" text-anchor="middle" class="small" style="fill:#1E3A8A;font-weight:600">Boot guard: gpio=5,6,13,19,26,16,20=op,dl</text>
+
+  <!-- 8-Channel Relay Module -->
+  <rect x="424" y="422" width="252" height="256" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="550" y="443" text-anchor="middle" class="box-title" style="fill:#115E59">8-Channel 5 V Relay Module</text>
+  <text x="550" y="460" text-anchor="middle" class="small">DC+ = Pin 4 (5 V) · DC− = Pin 39 (Pi GND)</text>
+  <text x="550" y="476" text-anchor="middle" class="small">Trigger Jumper = H (HIGH closes COM–NO)</text>
+
+  <rect x="438" y="489" width="106" height="174" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="491" y="507" text-anchor="middle" class="label">Logic Side</text>
+  <text x="491" y="527" text-anchor="middle" class="mono">IN1 (Box 1 XL)</text>
+  <text x="491" y="545" text-anchor="middle" class="mono">IN2 (Box 2 DR)</text>
+  <text x="491" y="563" text-anchor="middle" class="mono">IN3 (Box 3 DR)</text>
+  <text x="491" y="581" text-anchor="middle" class="mono">IN4 (Box 4 ST)</text>
+  <text x="491" y="599" text-anchor="middle" class="mono">IN5 (Box 5 ST)</text>
+  <text x="491" y="617" text-anchor="middle" class="mono">IN6 (Box 6 ST)</text>
+  <text x="491" y="635" text-anchor="middle" class="mono">IN7 (Box 7 ST)</text>
+  <text x="491" y="653" text-anchor="middle" class="small">(IN8 spare)</text>
+
+  <rect x="556" y="489" width="106" height="174" rx="5" fill="#FEF2F2" stroke="#DC2626"/>
+  <text x="609" y="507" text-anchor="middle" class="label" style="fill:#991B1B">12 V Contacts</text>
+  <text x="609" y="535" text-anchor="middle" class="mono" style="fill:#991B1B">COM1..COM7</text>
+  <text x="609" y="553" text-anchor="middle" class="small">to Lock 1..7 (−)</text>
+  <line x1="566" y1="569" x2="652" y2="569" stroke="#FCA5A5"/>
+  <text x="609" y="591" text-anchor="middle" class="mono" style="fill:#991B1B">NO1..NO7</text>
+  <text x="609" y="609" text-anchor="middle" class="small">daisy-chained</text>
+  <text x="609" y="625" text-anchor="middle" class="small">to −12 V PSU</text>
+  <text x="609" y="649" text-anchor="middle" class="small" style="fill:#991B1B;font-weight:700">Isolated</text>
+
+  <!-- Arrow Pi -> Relay -->
+  <line x1="368" y1="504" x2="421" y2="504" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="395" y="496" text-anchor="middle" class="small">7× GPIO</text>
+
+  <!-- 12V PSU + 7 Solenoid Locks -->
+  <rect x="734" y="422" width="484" height="148" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="976" y="444" text-anchor="middle" class="box-title" style="fill:#991B1B">7 × 12 V Solenoid Locks (High-Current Loop)</text>
+
+  <rect x="750" y="458" width="164" height="94" rx="6" fill="#FEF2F2" stroke="#DC2626"/>
+  <text x="832" y="482" text-anchor="middle" class="box-title" style="fill:#991B1B">12 V 10 A PSU</text>
+  <text x="832" y="503" text-anchor="middle" class="mono" style="fill:#991B1B">+V → Common Lock (+)</text>
+  <text x="832" y="521" text-anchor="middle" class="mono" style="fill:#991B1B">−V → Relay NO1..NO7</text>
+  <text x="832" y="540" text-anchor="middle" class="small">Isolated from Pi GND</text>
+
+  <rect x="936" y="458" width="266" height="94" rx="6" fill="#F8FAFC" stroke="#334155"/>
+  <text x="1069" y="480" text-anchor="middle" class="box-title">Solenoid Locks 1 – 7</text>
+  <text x="1069" y="499" text-anchor="middle" class="small">Thick (+) wire → +12 V bus</text>
+  <text x="1069" y="515" text-anchor="middle" class="small">Thick (−) wire N → Relay COM N</text>
+  <text x="1069" y="532" text-anchor="middle" class="small">Relay closes 1000 ms → latch pops open</text>
+  <text x="1069" y="546" text-anchor="middle" class="small" style="fill:#DC2626">Safety: never energize &gt;10 s continuously</text>
+
+  <!-- Power arrows Relay <-> Locks -->
+  <line x1="676" y1="518" x2="747" y2="518" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red)" marker-start="url(#arr-red)"/>
+  <text x="708" y="510" text-anchor="middle" class="small" style="fill:#991B1B">NO / COM</text>
+  <line x1="914" y1="505" x2="933" y2="505" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <!-- Door Feedback Bus Box -->
+  <rect x="734" y="586" width="484" height="92" rx="8" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
+  <text x="976" y="608" text-anchor="middle" class="box-title" style="fill:#166534">7 × Integrated Lock Door Feedback Switches (Non-Polarized Dry Contacts)</text>
+  <text x="976" y="628" text-anchor="middle" class="small">Wire A of Locks 1–7 → Pi GPIO 4, 18, 24, 25, 12, 21, 8 (internal pull-up enabled)</text>
+  <text x="976" y="645" text-anchor="middle" class="small">Wire B of all 7 Locks → Common Terminal Block → Raspberry Pi Pin 30 (GND)</text>
+  <text x="976" y="663" text-anchor="middle" class="mono" style="fill:#166534">State: Door Closed = LOW (0 V) · Door Open / Unlatched = HIGH (3.3 V)</text>
+
+  <!-- Feedback return arrow -->
+  <path d="M 734 634 L 700 634 L 700 692 L 202 692 L 202 681" fill="none" stroke="#15803D" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+  <rect x="336" y="683" width="268" height="16" rx="3" fill="#F0FDF4"/>
+  <text x="470" y="695" text-anchor="middle" class="small" style="fill:#166534;font-weight:700">7 Signal Wires + Common GND (Pin 30) back to Pi 5</text>
+</svg>
