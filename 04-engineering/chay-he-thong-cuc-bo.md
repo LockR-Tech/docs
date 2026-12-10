@@ -24,6 +24,7 @@ Lệnh để dựng từng thành phần Lock.R trên máy mình, cổng mặc �
 | Admin web | `frontend/fe` | `npm run dev` | 3000 (`strictPort`) |
 | Landing page | `frontend/landingPage` | `npm run dev` | 5173 |
 | Kiosk (màn hình tại tủ) | `iot/ui` | `npm run dev` | 3002 |
+| Bảng thử kiosk ảo (chọn tình huống, tủ ảo = bộ điều khiển Pi thật + phần cứng giả) | `iot/tests/kiosk-thu` | bấm đúp `Chay-thu-kiosk.cmd` | 3010 (+ kiosk 3002) |
 | Mobile (máy ảo) | `mobile` | `flutter run -d emulator-5554` | — |
 | Mobile (trình duyệt) | `mobile` | `flutter run -d chrome` | ngẫu nhiên |
 | Giả lập tủ IoT | `iot` | `uv run python simulate_demo_cabinet.py` | — (MQTT) |
@@ -59,6 +60,41 @@ npm run dev
 ```
 
 → http://localhost:3002 — chọn tủ ở dropdown đầu trang, hai luồng **Mở Tủ / Nhận Đồ** (mã PIN hoặc QR) và **Gửi Đồ / Thuê Tủ**.
+
+### Bảng thử kiosk ảo
+
+Muốn thử kiosk theo **tình huống** mà không tự tạo đơn, không cần tủ thật: bấm đúp `iot/tests/kiosk-thu/Chay-thu-kiosk.cmd`. macOS / Linux thì chạy `./tests/kiosk-thu/chay-thu-kiosk.sh` trong thư mục `iot`.
+
+Cần Node.js và uv (hoặc Python 3.10+; không cần PostgreSQL). Công cụ bật kiosk ở 3002 và bảng điều khiển ở http://127.0.0.1:3010.
+
+**Chỉ giả lập phần cứng, còn lại là thật trên production:** máy người thử chạy đúng bộ điều khiển của Pi (`main.py`) cho tủ đang thử, chỉ khoá và cảm biến cửa là giả. Lệnh mở ô, heartbeat, đơn, mã, phiếu, thông báo và email đi qua production và tới đúng người. Lần đầu mở, ⚙ Cài đặt hỏi tài khoản dùng để thử:
+
+- người gửi / người thuê, người nhận, và (tuỳ chọn) KTV tủ;
+- email hoặc số điện thoại, tài khoản demo `…@demo.lockr.test` hay tài khoản thật của người thử — dùng tài khoản của mình thì điện thoại mình nhận thông báo;
+- mỗi tài khoản một mật khẩu riêng, để trống thì dùng mật khẩu chung (VD của tài khoản demo). Mật khẩu chỉ lưu ở `~/.lockr-kiosk-thu.json`, ngoài repo.
+
+Tài khoản Google / OTP chưa có mật khẩu thì đặt trong app trước. Admin có đặt danh sách "Tài khoản được giả lập thanh toán" thì người gửi / người thuê phải có trong đó.
+
+Có 9 tình huống, chia theo nhóm lấy hàng / gửi hàng / thuê ô / mã sai, mỗi nhóm có **đóng cửa ngay** và **quên đóng cửa** (F3-G26, F3-G27). Chọn một tình huống thì:
+
+- **đơn thử** — mặc định **Tự đặt trên app**: người thử đặt, thanh toán, nhận mã trên app / web như khách, công cụ đọc đơn mới của tài khoản người gửi / người thuê ở tủ đang thử rồi chấm; hoặc **Công cụ tạo giúp**: công cụ tạo đơn, thanh toán giả lập, cấp mã để thử nhanh;
+- **cửa ô** — phần cứng giả để cửa tự đóng sau ~6 giây, hoặc giữ mở như khách quên đóng; ngoài lượt thử, cửa mở nằm yên tới khi người thử bấm *Đóng cửa*;
+- công cụ theo dõi đơn, ô, phiếu "Cửa ô quên đóng" và thông báo, rồi tự chấm kết quả mong đợi.
+
+Dùng được **mọi tủ ảo**, tức mọi tủ trừ tủ thật CAB-TU01; công cụ (và cả bộ điều khiển ảo) từ chối tủ thật theo cả id lẫn mã tủ. Bộ điều khiển của tủ:
+
+- **tủ chưa có bộ điều khiển nào đang chạy** ⇒ **tủ ảo**: bảng thử chạy `main.py` thật trong tiến trình con (`tests/kiosk-thu/tu_ao.py`) với phần cứng giả, MAC ảo cố định `02:4C:4B` + 3 byte id tủ, dữ liệu ở `~/.lockr-kiosk-thu/tu-ao/tu-<id>/`. Mỗi tủ một người thử tại một thời điểm (tin "có mặt" giữ lại trên broker; máy khác đang chạy thì chỉ xem);
+- **gán một lần**: tủ ảo chỉ "Hoạt động" (app cho đặt đơn) khi admin đã gán MAC ảo vào tủ ở web admin › Thiết bị (bỏ chọn thử mở từng ô). Chưa gán thì bảng thử báo kèm đúng MAC; trong lúc chờ dùng *Công cụ tạo giúp*;
+- **tủ có bộ điều khiển khác đang chạy** (VD 800001–800012, máy giả lập trên VM) ⇒ công cụ gắn vào, chỉ giữ cửa qua MQTT khi tình huống cần.
+
+Ô chọn tủ trong ⚙ Cài đặt chia hai nhóm: **nhận đơn mới** (thử mọi tình huống) và **không nhận đơn mới** (chỉ thử mã sai). Dưới ô chọn ghi KTV phụ trách tủ:
+
+- KTV đó có tài khoản trong Cài đặt: công cụ thấy phiếu "Cửa ô quên đóng", tự chấm và hoàn tất được phiếu;
+- chưa có: phiếu và thông báo vẫn tới KTV đó như vận hành thật; các mục kiểm về phiếu chuyển sang tự nhìn (xem app KTV / web admin), phiếu do KTV đó hoàn tất.
+
+Nút **KTV thử hoàn tất (cửa còn mở)** và **KTV hoàn tất phiếu** dùng thay app KTV. **Dọn đơn thử** trả lại các ô đã dùng.
+
+Thêm hoặc sửa tình huống trong `kich_ban.py`, chi tiết ở `iot/tests/kiosk-thu/README.md`. Thư mục nằm trong `tests/` nên merge không làm Pi thật khởi động lại dịch vụ.
 
 ## Mobile
 
