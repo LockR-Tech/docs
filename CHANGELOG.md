@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-10
 
+- chay-he-thong-cuc-bo (§ Kiosk › Bảng thử kiosk ảo): tình huống quên đóng trúng ô drone ⇒ bảng thử báo ngay lượt này không có phiếu (máy chủ bỏ qua ô drone, F3-G27).
 - flow-1 F1-G25 (mới), drone-telemetry-contract § 2.1 (`battery.percentSource`), § 4 (vị trí / tốc độ lưu ở `drone_devices`, bán kính đáp 3 m), STATUS § 3: Pi ước tính % pin theo điện áp khi Pixhawk không báo (`BATTERY_CELLS`, 4S 16,8 → 14,0 V), lưu vị trí cuối / tốc độ / nguồn % pin của drone cả lúc đứng yên (không lưu độ cao), bảng *Nhật ký vị trí bay* bỏ cột độ cao và tốc độ (chỉ giữ pin, đơn DEMO ghi pin lúc cất cánh), bản đồ theo dõi trên web có nút xem toàn màn hình.
 - flow-1 F1-G24 (mới), § 3.5 (15a, đơn DEMO), § 3.6 (nhật ký thao tác, KTV drone), STATUS § 3: đơn DEMO không còn tự xác nhận drone đã về trạm — KTV / KTV tủ ở trạm / admin phải bấm, quá 30 phút báo sự cố như đơn thật; nhật ký và thẻ app KTV ghi rõ người xác nhận; nhật ký thao tác web có nhãn cho chặng bay về, cân kiện, duyệt chênh cân, trạng thái chặng về không còn hiện "Đã trả kiện"; bán kính "Drone đáp đúng tủ" (tủ nhận + trạm về) thành số thập phân 0,3–3 m, mặc định 3 m (drone-telemetry-contract § chặng).
 - architecture § 3 (dòng Trạm thử kiosk ảo): backend phải nhận origin `https://api.locker-drone.tech` trong `APP_CORS_ALLOWED_ORIGINS` — thiếu thì kiosk của trạm thử bị 403 khi nhập mã / gửi OTP (đã thêm vào .env VM 10/12, F3-G27).
