@@ -58,6 +58,7 @@ Quyền thêm cho KTV (F3-G19, [flow-3 F3-G19](../02-flows/flow-3-roles-maintena
 | Postgres vector (trợ lý) | `pgvector/pgvector:pg16` (`assistant-db`) `127.0.0.1:15433`, volume `assistant_db_data` | cùng image, `shared_buffers=64MB`; mật khẩu `ASSISTANT_DB_PASSWORD` (chỉ có tác dụng lần đầu tạo volume) |
 | RabbitMQ | `rabbitmq:3-management-alpine` :5672 / :15672 | cùng image |
 | MQTT broker | `eclipse-mosquitto:2` (`mosquitto`), profile `mqtt` — chỉ chạy khi `COMPOSE_PROFILES=mqtt` | cùng container khi bật: iot-service vào `tcp://mosquitto:1883`, Pi vào `wss://api.locker-drone.tech/mqtt` (Nginx → `127.0.0.1:9001`); tài khoản Pi ở `/etc/lockr/mosquitto` (`infra/mosquitto/mqtt-device.sh`). **Chưa bật** ⇒ vẫn HiveMQ công khai. Biến: `MQTT_IOT_SERVICE_PASSWORD`, `MQTT_BROKER_URL`, `MQTT_USERNAME`, `MQTT_PASSWORD` (secret) — [mqtt-contract § 6](mqtt-contract.md#6-bật-broker-riêng-trên-vm) |
+| Màn hình tủ (F3-G28) | — | `https://api.locker-drone.tech/man-hinh-tu01/` công khai, chỉ xem: Nginx `^~ /man-hinh-tu01/` → `127.0.0.1:16080` = SSH ngược từ Pi (user `tu-man-hinh`, khoá chỉ được `permitlisten` cổng này) → noVNC trên Pi → wayvnc `--disable-input`. Cài/gỡ: `iot/scripts/may-chu-man-hinh-tu.sh` — [controller-wiring-guide § 4.7](../03-hardware/controller-wiring-guide.md#47-xem-màn-hình-kiosk-từ-xa-f3-g28) |
 | Cấu hình | mặc định trong compose | `/opt/laundry-locker-microservices/.env` (giữ qua các lần deploy) |
 
 ## 4. Xác thực & phân quyền
