@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-10
 
+- flow-2 F2-G16 (mới), chay-he-thong-cuc-bo (§ Kiosk › Bảng thử kiosk ảo: thêm tình huống `gui-tai-kiosk`, 10 tình huống), tom-tat-luong-nghiep-vu § 2 (thêm đường tạo đơn gửi tại kiosk; bước 4 sửa theo F2-G14 — người gửi không thấy mã lấy hàng), STATUS § 5: kiosk tạo đơn gửi hàng cho người khác ngay tại tủ — công tắc *Thuê ô cất đồ / Gửi hàng cho người khác* ở màn thông tin đơn, người nhận (SĐT + email bắt buộc), thời gian giữ hàng theo `app.order.send-*`, chặn gửi cho chính mình, chỉ ô tiêu chuẩn, trả VietQR rồi bỏ hàng; người gửi không thấy mã lấy hàng. Đã merge: iot #68, frontend #168, backend #198, docs #195.
 - flow-1 F1-G25 → đã merge (iot #65, backend #197, frontend #165, docs #191), thêm mốc "Drone đã về trạm" ở *Nhật ký vị trí bay* với người xác nhận (KTV drone / KTV tủ ở trạm / admin kèm tên, hoặc hệ thống), CSV thêm `confirmed_by`; STATUS § 3.
 - flow-3 F3-G26, STATUS § 5: kiosk — màn "Ô đã mở" (bỏ hàng xong / kết thúc hay tiếp tục thuê) nhắc đóng cửa và tự về màn chính (20 giây sau khi cửa đóng, 60 giây không chạm), đơn giữ nguyên ([iot #67](https://github.com/LockR-Tech/iot/pull/67), [frontend #166](https://github.com/LockR-Tech/frontend/pull/166)).
 - chay-he-thong-cuc-bo (§ Kiosk › Bảng thử kiosk ảo): tình huống quên đóng trúng ô drone ⇒ bảng thử báo ngay lượt này không có phiếu (máy chủ bỏ qua ô drone, F3-G27).
