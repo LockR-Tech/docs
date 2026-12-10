@@ -24,7 +24,7 @@ Lệnh để dựng từng thành phần Lock.R trên máy mình, cổng mặc �
 | Admin web | `frontend/fe` | `npm run dev` | 3000 (`strictPort`) |
 | Landing page | `frontend/landingPage` | `npm run dev` | 5173 |
 | Kiosk (màn hình tại tủ) | `iot/ui` | `npm run dev` | 3002 |
-| Bảng thử kiosk ảo (chọn tình huống, tủ ảo = bộ điều khiển Pi thật + phần cứng giả) | `iot/tests/kiosk-thu` | bấm đúp `Chay-thu-kiosk.cmd` | 3010 (+ kiosk 3002) |
+| Bảng thử kiosk ảo (chọn tình huống, tủ ảo = bộ điều khiển Pi thật + phần cứng giả) | `iot/tests/kiosk-thu` | mở https://api.locker-drone.tech/thu-kiosk/ (trạm thử trên VM) · chạy trên máy: `Chay-thu-kiosk.cmd cuc-bo` | — · trên máy: 3010 (+ kiosk 3002) |
 | Mobile (máy ảo) | `mobile` | `flutter run -d emulator-5554` | — |
 | Mobile (trình duyệt) | `mobile` | `flutter run -d chrome` | ngẫu nhiên |
 | Giả lập tủ IoT | `iot` | `uv run python simulate_demo_cabinet.py` | — (MQTT) |
@@ -63,15 +63,17 @@ npm run dev
 
 ### Bảng thử kiosk ảo
 
-Muốn thử kiosk theo **tình huống** mà không cần tủ thật: bấm đúp `iot/tests/kiosk-thu/Chay-thu-kiosk.cmd`. macOS / Linux thì chạy `./tests/kiosk-thu/chay-thu-kiosk.sh` trong thư mục `iot`.
+Muốn thử kiosk theo **tình huống** mà không cần tủ thật: mở **https://api.locker-drone.tech/thu-kiosk/** (bấm đúp `iot/tests/kiosk-thu/Chay-thu-kiosk.cmd` cũng chỉ mở link này). Không cài gì, không đăng nhập; link công khai, không mật khẩu.
 
-Cần Node.js và uv (hoặc Python 3.10+; không cần PostgreSQL). Công cụ bật kiosk ở 3002 và bảng điều khiển ở http://127.0.0.1:3010.
+**Trạm thử trên VM** chạy sẵn mọi tủ ảo, ngày đêm (container `lockr-thu-kiosk`); bảng thử và kiosk ảo nằm chung một trang. Mỗi người chọn một tủ; hai người chọn cùng tủ thì thấy chung một lượt (lượt của người khác có dòng báo, chạy tình huống mới phải xác nhận). Trang nhớ tủ đã chọn (`?tu=<id>` trên địa chỉ).
 
-**Bảng thử chỉ là phần cứng của tủ.** Máy người thử chạy đúng bộ điều khiển của Pi (`main.py`) cho tủ đang thử, chỉ khoá và cảm biến cửa là giả. Công cụ không đăng nhập, không tạo đơn, không lưu mật khẩu: người thử đặt đơn trên app bằng **tài khoản đang có trên production** rồi gõ mã trên kiosk ảo như khách. Lệnh mở ô, heartbeat, đơn, mã, phiếu, thông báo và email đi qua production và tới đúng người.
+Chạy trên chính máy mình (sửa công cụ, hoặc khi trạm thử chưa cài): `Chay-thu-kiosk.cmd cuc-bo` hoặc `./tests/kiosk-thu/chay-thu-kiosk.sh cuc-bo` trong thư mục `iot`. Cần Node.js và uv (hoặc Python 3.10+; không cần PostgreSQL); kiosk ở 3002, bảng điều khiển ở http://127.0.0.1:3010, một tủ ảo chạy trên máy đó (tủ nào trạm thử đang chạy thì báo "Tủ đang bận").
+
+**Bảng thử chỉ là phần cứng của tủ.** Mỗi tủ ảo chạy đúng bộ điều khiển của Pi (`main.py`), chỉ khoá và cảm biến cửa là giả. Công cụ không đăng nhập, không tạo đơn, không lưu mật khẩu: người thử đặt đơn trên app bằng **tài khoản đang có trên production** rồi gõ mã trên kiosk ảo như khách. Lệnh mở ô, heartbeat, đơn, mã, phiếu, thông báo và email đi qua production và tới đúng người.
 
 Cách thử:
 
-1. Chọn **tủ** ở thanh trên cùng, chờ chip "Tủ ảo Hoạt động". Công cụ nhớ tủ ở `~/.lockr-kiosk-thu.json` (chỉ id tủ; file của bản cũ có tài khoản / mật khẩu được ghi lại chỉ còn tủ).
+1. Chọn **tủ** ở thanh trên cùng, chờ chip "Tủ ảo Hoạt động" (ô chọn tủ ghi kèm tủ nào chưa gán, đang bận, có người đang thử).
 2. Chọn một trong 9 **tình huống** (lấy hàng / gửi hàng / thuê ô / mã sai; đóng cửa ngay hay quên đóng — F3-G26, F3-G27).
 3. Làm phần **Chuẩn bị** trên app / kiosk nếu có (VD gửi một đơn vào tủ để có đơn lấy hàng). Lúc này cửa tự đóng như thường.
 4. Bấm **Bắt đầu**. Ô mở **đầu tiên** sau đó là ô của tình huống: phần cứng giả đóng cửa sau ~6 giây, giữ mở tới khi người thử bấm *Đóng cửa* (quên đóng), hoặc giữ 45 giây rồi đóng. Các lần mở sau tự đóng như khách bình thường. Tình huống không có phần chuẩn bị thì bắt đầu ngay khi chọn.
@@ -81,9 +83,11 @@ Không chọn tình huống vẫn dùng như tủ thật: cửa tự đóng sau 
 
 Dùng được **mọi tủ ảo**, tức mọi tủ trừ tủ thật CAB-TU01; công cụ (và cả bộ điều khiển ảo) từ chối tủ thật theo cả id lẫn mã tủ. Bộ điều khiển của tủ:
 
-- **tủ ảo**: bảng thử chạy `main.py` thật trong tiến trình con (`tests/kiosk-thu/tu_ao.py`) với phần cứng giả, MAC ảo cố định `02:4C:4B` + 3 byte id tủ, dữ liệu ở `~/.lockr-kiosk-thu/tu-ao/tu-<id>/`;
-- **gán một lần**: tủ ảo chỉ "Hoạt động" (app cho đặt đơn) khi admin đã gán MAC ảo vào tủ ở web admin › Thiết bị (bỏ chọn thử mở từng ô). Chưa gán thì bảng thử báo kèm đúng MAC;
-- **tủ đang bận** — máy khác đang chạy tủ ảo đó (tin "có mặt" giữ lại trên broker), hoặc tủ có bộ điều khiển khác đang trả lời (VD 800001–800012, máy giả lập trên VM) ⇒ công cụ không chạy bộ điều khiển thứ hai, người thử chọn tủ khác.
+- **tủ ảo**: `main.py` thật chạy trong tiến trình con (`tests/kiosk-thu/tu_ao.py`) với phần cứng giả và MAC cố định: MAC ảo `02:4C:4B` + 3 byte id tủ, riêng tủ demo 800001–800013 dùng đúng MAC demo đã gán sẵn;
+- **gán một lần**: tủ dùng MAC ảo chỉ "Hoạt động" (app cho đặt đơn) khi admin đã gán MAC đó vào tủ ở web admin › Thiết bị (bỏ chọn thử mở từng ô). Chưa gán thì bảng thử báo kèm đúng MAC;
+- **tủ đang bận** — tủ có bộ điều khiển khác đang trả lời (bảng thử cục bộ của ai đó, hay bộ điều khiển cũ vừa tắt — máy chủ còn ghi "Hoạt động" tới 150 giây) ⇒ không chạy bộ điều khiển thứ hai; trạm thử tự nhận lại tủ mỗi phút.
+
+Trạm thử thay container máy giả lập demo cũ `lockr-demo-sim`: các tủ demo giờ chạy bằng `main.py` thật như mọi tủ ảo khác. Cài / cập nhật / gỡ bằng `iot/tests/kiosk-thu/vm/cai-tren-vm.sh` (kiểm RAM — mỗi tủ ảo khoảng 50–60 MB —, build image, Nginx `/thu-kiosk/` → `127.0.0.1:3011`; lỗi thì tự gỡ và bật lại máy giả lập cũ); trạm thử không tự cập nhật theo `main`, sửa công cụ xong thì cài lại. Chi tiết ở README của công cụ.
 
 Ô chọn tủ chia hai nhóm: **nhận đơn mới** (thử mọi tình huống) và **không nhận đơn mới** (chỉ thử mã sai).
 
