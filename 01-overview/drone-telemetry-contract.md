@@ -38,7 +38,7 @@ Telemetry không gửi bù: Pi mất kết nối broker lúc nào thì bản tin
   "link":     { "mavlink": "connected", "heartbeatAgeMs": 642 },
   "position": { "lat": 10.8412345, "lng": 106.8098765, "relativeAltM": 25.34, "headingDeg": 87.5, "ageMs": 109, "stale": false },
   "gps":      { "fixType": 3, "satellites": 14, "ageMs": 109, "stale": false },
-  "battery":  { "percent": 76, "voltageV": 15.83, "currentA": 12.5, "ageMs": 109, "stale": false },
+  "battery":  { "percent": 76, "percentSource": "AUTOPILOT", "voltageV": 15.83, "currentA": 12.5, "ageMs": 109, "stale": false },
   "velocity": { "groundSpeedMs": 6.23, "climbMs": -0.5, "ageMs": 109, "stale": false },
   "flight":   { "mode": "AUTO", "armed": true, "systemStatus": "ACTIVE", "ageMs": 642, "stale": false },
   "landed":   { "landedState": "IN_AIR", "ageMs": 109, "stale": false },
@@ -53,6 +53,7 @@ Telemetry không gửi bù: Pi mất kết nối broker lúc nào thì bản tin
 - `landed.landedState` ∈ `ON_GROUND | IN_AIR | TAKEOFF | LANDING | null` (MAVLink `EXTENDED_SYS_STATE`). Đây là căn cứ **duy nhất** để nói drone đang bay hay đã đáp — không suy từ `armed` hay độ cao.
 - `gps.fixType` theo MAVLink `GPS_FIX_TYPE`; backend chỉ dùng toạ độ khi ≥ 3.
 - `battery.voltageV` < 1 V (drone cấp điện qua USB, chưa cắm pin) ⇒ backend bỏ qua `percent`.
+- `battery.percentSource` (F1-G25, thêm field — vẫn schemaVersion 1, backend bỏ qua field lạ): `AUTOPILOT` = Pixhawk tự báo (cần `BATT_MONITOR` + `BATT_CAPACITY`; ArduPilot coi pin đầy lúc khởi động) · `VOLTAGE_ESTIMATE` = Pixhawk không báo % nên Pi ước tính theo điện áp, mỗi cell 4,2 V đầy → 3,5 V cạn (`BATTERY_CELLS` trong `.env`, mặc định 4 ⇒ 16,8 V → 14,0 V; điện áp vô lý với số cell ⇒ `null`) · `null` = không biết. Lúc bay điện áp tụt nên số ước tính thấp hơn thực tế.
 
 ### 2.2 Status
 
@@ -82,12 +83,14 @@ Chỉ áp dụng cho mission đang bay của đơn **STANDARD** có `drone_code 
 | LAUNCHING → DEPARTED | `landedState` ∈ IN_AIR / TAKEOFF / LANDING |
 | DEPARTED → EN_ROUTE | cách tủ gửi ≥ `departed-distance-m` (30 m) |
 | EN_ROUTE → APPROACHING | cách tủ nhận ≤ `approach-distance-m` (150 m) |
-| APPROACHING → ARRIVED | `landedState = ON_GROUND` và cách tủ nhận ≤ `arrival-radius-m` (30 m) |
+| APPROACHING → ARRIVED | `landedState = ON_GROUND` và cách tủ nhận ≤ `arrival-radius-m` (3 m, F1-G24: admin chỉnh 0,3–3 m) |
 | ARRIVED → hàng vào ô | **không tự động** — điều phối viên xác nhận (`POST …/advance`); telemetry không biết kiện đã vào ô |
 
 Ba ngưỡng khoảng cách là quy tắc nghiệp vụ admin chỉnh ở nhóm "Kết nối tủ & định vị drone" (`app.drone.telemetry.*`, mặc định như bảng). Tuyến ngắn thì ngưỡng co theo chiều dài tuyến. Tủ thiếu toạ độ hoặc GPS chưa khoá ⇒ chỉ chặng cất cánh tự đẩy; điều phối viên vẫn xác nhận tay được mọi chặng khi mất tín hiệu. Mỗi lần đẩy ghi nhật ký hành trình "Telemetry drone {mã}: …".
 
 Ngoài ra: vị trí thật phát lên STOMP tối đa 1 lần/giây (ETA = quãng còn lại ÷ tốc độ đo được); pin thật đồng bộ về `drone_units.battery_percent` khi đổi, tối đa 30 giây/lần; read model trả `liveTracking` để app chỉ mời xem bản đồ khi có tín hiệu.
+
+F1-G25 — mọi bản tin (cả khi drone đứng yên ở trạm, không có chuyến) được chuyển sang locker-service tối đa 3 giây/lần (`POST /internal/drones/telemetry`): `drone_devices` lưu vị trí cuối cùng (`last_latitude`, `last_longitude`, `position_updated_at` — chỉ khi GPS khoá 3D, **không lưu độ cao**; mất GPS thì giữ vị trí cũ), `ground_speed_ms`, `battery_percent_source` (mất autopilot ⇒ xoá tốc độ và nguồn pin). Admin xem ở trang chi tiết drone › phần cứng.
 
 ## 5. Biến môi trường
 
