@@ -7,7 +7,6 @@ record only, the full text is behind a paywall or a bot check) or "doc" (standar
 REFS = {
     "mohamed2025": ("abstract", 'A. Mohamed and M. Mohamed, "Unmanned Aerial Vehicles in Last-Mile Parcel Delivery: A State-of-the-Art Review," _Drones_, vol. 9, no. 6, Art. no. 413, Jun. 2025, doi: 10.3390/drones9060413.'),
     "zhang2025": ("full", 'Q. Zhang and E. Demir, "Parcel locker solutions for last mile delivery: a systematic literature review and future research directions," _Frontiers in Future Transportation_, vol. 6, Art. no. 1654621, 2025, doi: 10.3389/ffutr.2025.1654621.'),
-    "zou2024": ("abstract", 'B. Zou, S. Wu, Y. Gong, Z. Yuan, and Y. Shi, "Delivery network design of a locker-drone delivery system," _International Journal of Production Research_, vol. 62, no. 11, pp. 4097–4121, 2024, doi: 10.1080/00207543.2023.2254402.'),
     "liu2026": ("full", 'X. Liu, H. Hu, J. Zhao, Z. Wang, and Z. He, "Locker-based Truck-Drone Routing with Integrated Considerations of Pickups, Deliveries, and No-Fly Zones," arXiv:2606.30680, 2026.'),
     "vns2026": ("doc", '"HCM City pilots drone delivery under controlled sandbox programme," _Viet Nam News_, Jan. 5, 2026. [Online]. Available: https://vietnamnews.vn/society/1743191/hcm-city-pilots-drone-delivery-under-controlled-sandbox-programme.html'),
     "mqtt5": ("doc", 'A. Banks, E. Briggs, K. Borgendale, and R. Gupta, Eds., _MQTT Version 5.0_, OASIS Standard, Mar. 7, 2019. [Online]. Available: https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html'),
