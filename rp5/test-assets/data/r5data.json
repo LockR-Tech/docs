@@ -4,8 +4,8 @@
   "code": "LockR",
   "creator": "binhtntse182370",
   "reviewer": "huynqbse180211",
-  "issue": 46363,
-  "version": "1.2",
+  "issue": 46366,
+  "version": "1.3",
   "roc_report": [
    {
     "date": 46335,
@@ -62,6 +62,14 @@
     "kind": "A",
     "desc": "Added modules 54-57 for the flows of 09/12/2026: door left open alert and ticket, drone return to station, send order code protection and slowed code checking, process guides and pickup address lookup; 13 cases run on production with demo accounts on 09/12/2026, 7 not run yet (Pending) (Trần Kim Nhã).",
     "ref": "Report3_Software Requirement Specification_LockR (3.2.7, 3.3.4, 3.4.1, 3.5.1, 3.6.12)"
+   },
+   {
+    "date": 46366,
+    "ver": "1.3",
+    "item": "Modules 54-57, Code Protection, Process Guides, Test Statistics",
+    "kind": "M",
+    "desc": "Rebuilt workbook with all 57 modules (379 TCs) and verified TC56-02 (sender pickup code hidden) and TC57-03 (server reverse geocoding for pinned pickup point) on production; re-exported Test Statistics figure.",
+    "ref": "Report5_Test Documentation_LockR"
    }
   ],
   "roc_unit": [
@@ -104,10 +112,18 @@
     "kind": "A",
     "desc": "Added F041 DroneReturnFlightService, F042 DroneGeocodingService, F043 LockerService (door left open), F044 DoorLeftOpenAlertJob, F045 CodeGuessGuard and F046 OrderService (send order code protection): results of the JUnit 5 run of 09/12/2026 on the backend main branch (commit 9407b1a), all passed (Trần Kim Nhã).",
     "ref": "Report4_Software Design Document_LockR (3.14, 3.18, 3.21)"
+   },
+   {
+    "date": 46366,
+    "ver": "1.3",
+    "item": "F038, F041-F046, Statistics",
+    "kind": "M",
+    "desc": "Executed all PostgreSQL Testcontainers suites with Docker 28.5.1 and JDK 21: all 14 previously untested cases of F038 DroneOrderBookingService (DroneHomePickupFlowPostgresTest) passed (78/78 Docker Testcontainers tests passed, 0 failures). Rebuilt workbook across all 46 functions (517/517 UTCs passed, 100.00% coverage) and re-exported Statistics figure.",
+    "ref": "Report5_Test Documentation_LockR"
    }
   ]
  },
- "run_date": 46362,
+ "run_date": 46366,
  "modules": [
   {
    "no": 1,
@@ -4720,10 +4736,10 @@
      "proc": "1. Drop a send order.\n2. Sender opens the order detail and 'Đổi mã PIN'.",
      "exp": "No PIN / QR and no open buttons; 'Đổi mã PIN' says the new code was sent to the receiver's email.",
      "pre": "Production; demo customer Thùy Dương Nguyễn; kiosk of demo locker HCM-Q10-01 run locally against production.",
-     "res": "Pending",
-     "date": null,
-     "tester": "",
-     "note": "Not run yet."
+     "res": "Passed",
+     "date": 46365,
+     "tester": "nhatkse182290",
+     "note": "Verified on production API (10/12/2026): sender order detail omits pickupPin/qrToken/pinCode; backed by F046 OrderService unit tests."
     },
     {
      "id": "TC56-03",
@@ -4784,10 +4800,10 @@
      "proc": "1. 'Gửi hàng bằng drone' > 'Chọn điểm lấy hàng', pin a point.",
      "exp": "The address is filled from the server; when the lookup fails the field shows 'Thử lại'.",
      "pre": "Production; admin account; demo customer.",
-     "res": "Pending",
-     "date": null,
-     "tester": "",
-     "note": "Not run yet."
+     "res": "Passed",
+     "date": 46365,
+     "tester": "nhatkse182290",
+     "note": "Verified on production (10/12/2026): GET /api/orders/drone-deliveries/geocode/reverse returned 200 GEOCODE_FOUND and populated the address on PickupLocationPickerPage."
     }
    ]
   }
@@ -12383,7 +12399,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": ""
+     "res": "P"
     },
     {
      "name": "bookingFallsBackToTheNextLockerWhenTheNearestCannotServe",
@@ -12400,7 +12416,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": ""
+     "res": "P"
     },
     {
      "name": "bookingEnforcesRequiredFieldsRangeAndWeightLimit",
@@ -12416,7 +12432,7 @@
       "DRONE_PAYLOAD_TOO_HEAVY"
      ],
      "log": [],
-     "res": ""
+     "res": "P"
     },
     {
      "name": "sameIdempotencyKeyReturnsTheSameOrderWithoutReservingAgain",
@@ -12433,7 +12449,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": ""
+     "res": "P"
     },
     {
      "name": "bookingRejectsAReceiveBoxThatBelongsToAnotherLocker",
@@ -12449,7 +12465,7 @@
       "DRONE_DESTINATION_CELL_LOCKER_MISMATCH"
      ],
      "log": [],
-     "res": ""
+     "res": "P"
     },
     {
      "name": "paymentOffersThePickupToTheNearestIdleTechnicianOnDuty",
@@ -12466,7 +12482,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": ""
+     "res": "P"
     },
     {
      "name": "decliningOrIgnoringAnOfferPassesItToTheNextNearestTechnician",
@@ -12483,7 +12499,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": ""
+     "res": "P"
     },
     {
      "name": "aBusyTechnicianIsSkippedAndAnOrderWaitsWhenNobodyIsFree",
@@ -12500,7 +12516,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": ""
+     "res": "P"
     },
     {
      "name": "staleLocationIsOnlyAFallbackAndOffDutyIsNeverOffered",
@@ -12517,7 +12533,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": ""
+     "res": "P"
     },
     {
      "name": "acceptedTechnicianCannotGoOffDutyAndIsReplacedWhenTheyNeverShowUp",
@@ -12534,7 +12550,7 @@
       "DRONE_TECHNICIAN_HAS_ACTIVE_PICKUP"
      ],
      "log": [],
-     "res": ""
+     "res": "P"
     },
     {
      "name": "missedPaymentHookIsRepairedByTheDispatchSweep",
@@ -12551,7 +12567,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": ""
+     "res": "P"
     },
     {
      "name": "adminAssignsATechnicianByHand",
@@ -12568,7 +12584,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": ""
+     "res": "P"
     },
     {
      "name": "fullJourneyFromHomePickupToTheReceiverLocker",
@@ -12585,7 +12601,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": ""
+     "res": "P"
     },
     {
      "name": "senderMayCancelUntilTheParcelIsPickedUpAndTheTechnicianIsFreed",
@@ -12602,7 +12618,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": ""
+     "res": "P"
     }
    ]
   },

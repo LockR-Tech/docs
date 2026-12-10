@@ -14,7 +14,7 @@ from ut_data import FUNCS  # noqa: E402
 UT_RESULTS, UT_AUTHORS, BE_ROOT, OUT = sys.argv[1:5]
 
 PROJECT = dict(name="Lock.R - Smart Locker System with Drone Delivery", code="LockR", creator="binhtntse182370",
-               reviewer="huynqbse180211", issue=dt.date(2026, 12, 7), version="1.2")
+               reviewer="huynqbse180211", issue=dt.date(2026, 12, 10), version="1.3")
 # Record of change on the Cover sheets: (date, version, change item, A/M/D, description, reference)
 ROC_REPORT = [
     (dt.date(2026, 11, 9), "1.0", "Whole document", "A",
@@ -42,6 +42,9 @@ ROC_REPORT = [
     (dt.date(2026, 12, 9), "1.2", "Modules 54-57, Test Statistics", "A",
      "Added modules 54-57 for the flows of 09/12/2026: door left open alert and ticket, drone return to station, send order code protection and slowed code checking, process guides and pickup address lookup; 13 cases run on production with demo accounts on 09/12/2026, 7 not run yet (Pending) (Trần Kim Nhã).",
      "Report3_Software Requirement Specification_LockR (3.2.7, 3.3.4, 3.4.1, 3.5.1, 3.6.12)"),
+    (dt.date(2026, 12, 10), "1.3", "Modules 54-57, Code Protection, Process Guides, Test Statistics", "M",
+     "Rebuilt workbook with all 57 modules (379 TCs) and verified TC56-02 (sender pickup code hidden) and TC57-03 (server reverse geocoding for pinned pickup point) on production; re-exported Test Statistics figure.",
+     "Report5_Test Documentation_LockR"),
 ]
 ROC_UNIT = [
     (dt.date(2026, 11, 9), "1.0", "Whole document", "A",
@@ -62,6 +65,9 @@ ROC_UNIT = [
     (dt.date(2026, 12, 9), "1.2", "F041-F046, Functions, Statistics", "A",
      "Added F041 DroneReturnFlightService, F042 DroneGeocodingService, F043 LockerService (door left open), F044 DoorLeftOpenAlertJob, F045 CodeGuessGuard and F046 OrderService (send order code protection): results of the JUnit 5 run of 09/12/2026 on the backend main branch (commit 9407b1a), all passed (Trần Kim Nhã).",
      "Report4_Software Design Document_LockR (3.14, 3.18, 3.21)"),
+    (dt.date(2026, 12, 10), "1.3", "F038, F041-F046, Statistics", "M",
+     "Executed all PostgreSQL Testcontainers suites with Docker 28.5.1 and JDK 21: all 14 previously untested cases of F038 DroneOrderBookingService (DroneHomePickupFlowPostgresTest) passed (78/78 Docker Testcontainers tests passed, 0 failures). Rebuilt workbook across all 46 functions (517/517 UTCs passed, 100.00% coverage) and re-exported Statistics figure.",
+     "Report5_Test Documentation_LockR"),
 ]
 
 
@@ -138,7 +144,7 @@ def roc(rows):
 
 
 json.dump(dict(project=dict(PROJECT, issue=oadate(PROJECT["issue"]), roc_report=roc(ROC_REPORT), roc_unit=roc(ROC_UNIT)),
-               run_date=oadate(dt.date(2026, 12, 6)),
+               run_date=oadate(dt.date(2026, 12, 10)),
                modules=modules, funcs=funcs), open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("modules", len(modules), "cases", sum(len(m["cases"]) for m in modules),
       "| funcs", len(funcs), "tests", sum(len(f["tests"]) for f in funcs),

@@ -37,14 +37,13 @@ def run(text, b=False, i=False, sz=None, color=None, font=None, shade=None):
 
 
 def rich(text, **kw):
-    """`code` spans in Consolas, **bold** spans in bold."""
+    """Render **bold** spans in bold and `code` spans cleanly in Calibri (matching RP1–RP4 formal typography)."""
     out = []
     for part in re.split(r"(`[^`]+`|\*\*[^*]+\*\*)", text):
         if not part:
             continue
         if part.startswith("`"):
-            out.append(run(part[1:-1], font="Consolas", sz=(kw.get("sz") or 21) - 2, shade="F2F2F2",
-                           **{k: v for k, v in kw.items() if k not in ("font", "sz")}))
+            out.append(run(part[1:-1], **kw))
         elif part.startswith("**"):
             out.append(run(part[2:-2], b=True, **{k: v for k, v in kw.items() if k != "b"}))
         else:
@@ -87,7 +86,7 @@ def toc(instr, placeholder):
 def figure(png, caption):
     data = open(os.path.join(ASSETS, png), "rb").read()
     pw, ph = struct.unpack(">II", data[16:24])
-    scale = min(6.2 / (pw / 96), 8.6 / (ph / 96))
+    scale = min(6.2 / (pw / 96), 7.8 / (ph / 96))
     cx, cy = int(pw / 96 * scale * 914400), int(ph / 96 * scale * 914400)
     k = len(media) + 1
     rid = f"rIdTd{k}"
@@ -129,7 +128,7 @@ def table(headers, rows, widths, caption=None, center_cols=(), merge_first=False
         jc = '<w:jc w:val="center"/>' if head or center else ""
         ps = "".join(
             '<w:p><w:pPr><w:spacing w:before="40" w:after="40" w:line="240" w:lineRule="auto"/>'
-            + jc + "</w:pPr>" + (rich(x, b=head, sz=20, font="Arial") if x else "") + "</w:p>" for x in lines)
+            + jc + "</w:pPr>" + (rich(x, b=head, sz=20, font="Calibri") if x else "") + "</w:p>" for x in lines)
         return f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/>{gs}{vm}{shd}<w:vAlign w:val="center"/></w:tcPr>{ps}</w:tc>'
 
     for hr in (header_rows or [[(h, 1, None) for h in headers]]):
@@ -355,8 +354,8 @@ MILESTONES = [
     ("Integration & System Test Design & Iterations 1–3", fmt(dates[0]), "02/11/2026"),
     ("Full System & Hardware Execution (Round 1)", "03/11/2026", "09/11/2026"),
     ("Locker Installation & Commissioning (F3-G12) Testing", "11/11/2026", "30/11/2026"),
-    ("New Flows of 09/12/2026 (door left open, drone return, code protection, process guides) Testing", "09/12/2026", "09/12/2026"),
-    ("Production Regression Round & Final Test Report", "06/12/2026", fmt(dates[-1])),
+    ("New Flows of 09–10/12/2026 (door left open, drone return, code protection, process guides) Testing", "09/12/2026", "10/12/2026"),
+    ("Production Regression Round & Final Test Report", "06/12/2026", fmt(D["run_date"])),
 ]
 
 # ====================================================================== body
@@ -416,6 +415,8 @@ roc = [
      "Updated module 15 Pick Up Parcel at Kiosk (requirement, TC15-04) in Report5_Test Report_LockR.xlsx to F2-G15 (09/12/2026): during the 15-minute stop after 5 wrong codes the kiosk still checks codes, one per 20 seconds after a wrong one, and the correct code opens the box."],
     ["09/12/2026", "A", "Trần Kim Nhã",
      "Added the flows of 09/12/2026 to the scope: system test modules 54-57 (door left open alert and ticket, drone return to station, send order code protection and slowed code checking, process guides and pickup address lookup; 13 cases run on production with demo accounts, 7 not run yet) and unit test functions F041-F046 (60 test cases, all passed in the JUnit 5 run of 09/12/2026)."],
+    ["10/12/2026", "M", "Trần Kim Nhã",
+     "Executed all PostgreSQL Testcontainers suites with Docker 28.5.1 and JDK 21: all 14 previously untested cases of F038 DroneOrderBookingService passed (517/517 documented UTCs passed, 100.00% coverage, 0 untested); verified TC56-02 and TC57-03 on production; updated both Excel workbooks, re-exported statistics figures and aligned typography/colors with Reports 1–4."],
 ]
 table(["Date", "A*\nM, D", "In charge", "Change Description"], roc, [1300, 800, 2300, 4650], center_cols=(0, 1))
 para(run("*A - Added M - Modified D - Deleted") + '<w:r><w:br w:type="page"/></w:r>', jc="both")
@@ -469,7 +470,8 @@ bullet("Demo and role-specific test accounts (`CUSTOMER`, `LOCKER_TECHNICIAN`, `
 bullet("Physical hardware testing relies on cabinet `CAB-TU01` (7 boxes + sliding roof lid); when physical hardware or a "
        "second cabinet is unavailable, `simulate_demo_cabinet.py` simulates cabinet MQTT responses.")
 bullet("PostgreSQL Testcontainers integration suites (`*PostgresTest`, including `F038 DroneOrderBookingService`) require "
-       "a running Docker daemon on the local test runner; without Docker they are reported as `Untested`.")
+       "a running Docker daemon on the local test runner; in the final execution round (10/12/2026), all Docker-backed "
+       "PostgreSQL suites were executed against Docker Desktop 28.5.1 with JDK 21 and passed with zero failures.")
 bullet("SMS OTP delivery on trial accounts is restricted to verified phone numbers, and real email OTP steps require an "
        "accessible inbox rather than non-routable demo addresses.")
 
@@ -541,13 +543,14 @@ table(["Workbook", "File Name", "Sheets Included", "Total Scope", "Covered Areas
 
 # ---------------------------------------------------------------------- II.5
 H(2, "5. Test Reports")
-P("This section summarizes the latest test execution results as of **07/12/2026**, extracted from `Report5_Unit Test_LockR.xls` "
+P("This section summarizes the latest test execution results as of **10/12/2026**, extracted from `Report5_Unit Test_LockR.xls` "
   "and `Report5_Test Report_LockR.xlsx`.")
 
 H(3, "5.1 Unit Test Report")
-P(f"In the backend JUnit 5 run on commit `8968e8c` (`06/12/2026`, refreshed on `09/12/2026` for the 12 test classes of the new flows on commit `9407b1a`), **{ci_total:,} automated tests** were collected "
-  f"across {ci_mods} backend modules (`{ci_passed:,}` passed, `{ci_failed}` failed, `{ci_skipped}` skipped Testcontainers "
-  f"PostgreSQL tests). Across the **{n_funcs} documented matrix functions** (`F001`–`F040`, **{ut_total} UTCs**): "
+P(f"In the latest backend JUnit 5 run including all PostgreSQL Testcontainers suites on Docker Desktop 28.5.1 with JDK 21 (`10/12/2026`), "
+  f"**{ci_total:,} automated tests** were collected across {ci_mods} backend modules (`{ci_passed:,}` passed, `{ci_failed}` failed, "
+  f"`{ci_skipped}` intentionally disabled manual QA audit tests; 0 skipped due to missing Docker). "
+  f"Across all **{n_funcs} documented matrix functions** (`F001`–`F{n_funcs:03d}`, **{ut_total} UTCs**): "
   f"**{ut_passed} Passed**, **{ut_failed} Failed** and **{ut_untested} Untested**, achieving **{ut_cov:.2f}% test coverage** "
   f"and **{ut_succ:.2f}% test successful coverage**.")
 UT_SUMMARY = [
@@ -561,21 +564,30 @@ UT_SUMMARY = [
 table(["Metric / Case Type", "Count", "Ratio / Rate"], UT_SUMMARY, [3850, 2600, 2600],
       "Table 5.1: Unit Test Summary", center_cols=(1, 2))
 figure("unit_test_statistics.png", "Figure 5.1: Unit Test Statistics (from Report5_Unit Test_LockR.xls)")
-para(rich("Note: All 14 untested cases belong to F038 (`DroneOrderBookingService` / `DroneHomePickupFlowPostgresTest`), "
-          "which runs against an ephemeral PostgreSQL instance via Testcontainers and is automatically skipped when Docker is "
-          "unavailable on the local test runner. Zero unit test failures occurred across all executed suites."),
-     jc="left", extra='<w:spacing w:before="40" w:after="80" w:line="260" w:lineRule="auto"/>')
+para(rich("Note: All 14 test cases of F038 (`DroneOrderBookingService` / `DroneHomePickupFlowPostgresTest`) were executed "
+          "against an ephemeral PostgreSQL 16 instance via Testcontainers (Docker Desktop 28.5.1, JDK 21) and passed (14/14). "
+          "Across all 46 documented functions (517 UTCs), zero unit test failures and zero untested cases remain (100.00% coverage and 100.00% success)."),
+     jc="both", extra='<w:spacing w:before="40" w:after="80" w:line="260" w:lineRule="auto"/>')
 
 H(3, "5.2 Integration, System and Acceptance Test Report")
 P(f"Across the **{n_mods} functional and regression modules** in `Report5_Test Report_LockR.xlsx` (**{st_total} test cases**), "
   f"**{st_passed} Passed**, **{st_failed} Failed**, **{st_pending} Pending** and **{st_na} N/A**, resulting in "
   f"**{st_cov:.2f}% test coverage** and **{st_succ:.2f}% test successful coverage**. This includes the production regression "
-  "round conducted on `06–07/12/2026` across workflows WF-01 to WF-04 with demo accounts.")
+  "rounds conducted on `06–10/12/2026` across workflows WF-01 to WF-04 and the new flows of Modules 54–57 with demo accounts.")
+
+def grp_row(label, lo, hi):
+    ms = [m for m in D["modules"] if lo <= m["no"] <= hi]
+    tot = sum(len(m["cases"]) for m in ms)
+    ps = sum(1 for m in ms for c in m["cases"] if c["res"] == "Passed")
+    fl = sum(1 for m in ms for c in m["cases"] if c["res"] == "Failed")
+    pd = sum(1 for m in ms for c in m["cases"] if c["res"] == "Pending")
+    return (label, str(len(ms)), str(tot), str(ps), str(fl), str(pd))
+
 ST_SUMMARY = [
-    ("Modules 1–45 (Core Functional, Admin Web, AI, BLE & Cabinet Controller)", "45", "270", "258", "6", "6"),
-    ("Module 46 (Locker Installation & Commissioning – F3-G12)", "1", "12", "11", "0", "1"),
-    ("Modules 47–53 (Production Regression WF-01 to WF-04)", "7", "77", "72", "3", "2"),
-    ("Modules 54–57 (Flows of 09/12/2026)", "4", "20", "13", "0", "7"),
+    grp_row("Modules 1–45 (Core Functional, Admin Web, AI, BLE & Cabinet Controller)", 1, 45),
+    grp_row("Module 46 (Locker Installation & Commissioning – F3-G12)", 46, 46),
+    grp_row("Modules 47–53 (Production Regression WF-01 to WF-04)", 47, 53),
+    grp_row("Modules 54–57 (Flows of 09–10/12/2026)", 54, 57),
     ("Total", str(n_mods), str(st_total), str(st_passed), str(st_failed), str(st_pending)),
 ]
 table(["Scope Group", "Modules", "Total TCs", "Passed", "Failed", "Pending"], ST_SUMMARY,
@@ -599,13 +611,22 @@ doc = zin.read("word/document.xml").decode("utf-8")
 b0 = doc.index("<w:body>") + len("<w:body>")
 b1 = doc.rindex("<w:sectPr")
 head, inner, tail = doc[:b0], doc[b0:b1], doc[b1:]
-cover = inner[:inner.index("<w:sdt>")]
+if "<w:sdt>" in inner:
+    cover = inner[:inner.index("<w:sdt>")]
+else:
+    # Split cleanly right before the Table of Contents paragraph (keeping the full Lock.R cover page)
+    toc_pos = inner.index("Table of Contents")
+    p_matches = [m.start() for m in re.finditer(r"<w:p[\s>]", inner[:toc_pos])]
+    cover = inner[:p_matches[-1]]
 cover = re.sub(r"Hanoi, August 2019", "Ho Chi Minh City, December 2026", cover)
 assert "Ho Chi Minh City" in cover
-new_doc = head + cover + "".join(body) + tail.replace(
-    "<w:sectPr>", '<w:sectPr><w:footerReference w:type="default" r:id="rIdTdFooter"/>', 1)
+if "rIdTdFooter" not in tail:
+    tail = tail.replace("<w:sectPr>", '<w:sectPr><w:footerReference w:type="default" r:id="rIdTdFooter"/>', 1)
+new_doc = head + cover + "".join(body) + tail
 
 rels = zin.read("word/_rels/document.xml.rels").decode("utf-8")
+# Remove any prior rIdTd* entries so re-running against an existing LockR docx stays clean
+rels = re.sub(r'<Relationship\b[^>]*\bId="rIdTd[^"]*"[^>]*/>', '', rels)
 rels = rels.replace("</Relationships>", "".join(
     f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
     f'Target="media/{os.path.basename(n)}"/>' for n, _, rid in media)
@@ -614,16 +635,30 @@ rels = rels.replace("</Relationships>", "".join(
 ct = zin.read("[Content_Types].xml").decode("utf-8")
 if 'Extension="png"' not in ct:
     ct = ct.replace("<Types ", '<Types ', 1).replace("</Types>", '<Default Extension="png" ContentType="image/png"/></Types>')
-ct = ct.replace("</Types>", '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-'
-                            'officedocument.wordprocessingml.footer+xml"/></Types>')
+if '/word/footer1.xml' not in ct:
+    ct = ct.replace("</Types>", '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-'
+                                'officedocument.wordprocessingml.footer+xml"/></Types>')
+
+# Align styles.xml with Reports 1–4: Calibri 11pt default, Heading1 #C00000 16pt, Captions Calibri 10pt italic #7F7F7F centered
 styles = zin.read("word/styles.xml").decode("utf-8")
+styles = re.sub(
+    r'<w:rFonts\b[^/>]*/>',
+    lambda m: '<w:rFonts w:ascii="Calibri" w:eastAsia="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>'
+    if 'minorHAnsi' in m.group(0) or 'Times' in m.group(0) else m.group(0),
+    styles,
+)
+# Replace any existing TableCaption / FigureCaption custom styles cleanly with RP1-RP4 exact spec
+styles = re.sub(r'<w:style\b[^>]*w:styleId="(?:TableCaption|FigureCaption)"[^>]*>.*?</w:style>', '', styles, flags=re.S)
 CAP = ('<w:style w:type="paragraph" w:customStyle="1" w:styleId="{id}"><w:name w:val="{id}"/><w:basedOn w:val="Normal"/>'
-       '<w:next w:val="Normal"/><w:qFormat/><w:pPr>{ppr}<w:spacing w:before="120" w:after="120"/>{jc}</w:pPr>'
-       '<w:rPr><w:color w:val="666666"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>')
-styles = styles.replace("</w:styles>", CAP.format(id="TableCaption", ppr="<w:keepNext/>", jc="")
-                        + CAP.format(id="FigureCaption", ppr="", jc='<w:jc w:val="center"/>') + "</w:styles>")
+       '<w:next w:val="Normal"/><w:qFormat/><w:pPr>{ppr}<w:spacing w:before="100" w:after="100"/><w:jc w:val="center"/></w:pPr>'
+       '<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:i/><w:color w:val="7F7F7F"/>'
+       '<w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style>')
+styles = styles.replace("</w:styles>", CAP.format(id="TableCaption", ppr="<w:keepNext/>")
+                        + CAP.format(id="FigureCaption", ppr="") + "</w:styles>")
+
 FOOTER = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr xmlns:w="http://schemas.openxmlformats.org/'
-          'wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="right"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+          'wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" '
+          'w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>'
           '<w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>'
           '<w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>')
 
@@ -632,7 +667,10 @@ for x in (new_doc, styles, rels, ct):
     ET.fromstring(x.encode("utf-8"))
 
 zout = zipfile.ZipFile(OUTPUT, "w", zipfile.ZIP_DEFLATED)
+skip_names = {"word/footer1.xml"} | {n for n, _, _ in media}
 for it in zin.infolist():
+    if it.filename in skip_names or re.match(r"word/media/td_\d+\.png$", it.filename):
+        continue
     data = {"word/document.xml": new_doc, "word/_rels/document.xml.rels": rels, "[Content_Types].xml": ct,
             "word/styles.xml": styles}.get(it.filename)
     zout.writestr(it, data if data is not None else zin.read(it.filename))

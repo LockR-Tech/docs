@@ -902,7 +902,8 @@ MODULES_2 = [
               "'Email / số điện thoại người nhận là tài khoản của chính bạn…' (MSG53); no order is created.", None, P),
              ("Sender no longer sees the pickup code",
               "1. Drop a send order.\n2. Sender opens the order detail and 'Đổi mã PIN'.",
-              "No PIN / QR and no open buttons; 'Đổi mã PIN' says the new code was sent to the receiver's email.", None, W, "Not run yet."),
+              "No PIN / QR and no open buttons; 'Đổi mã PIN' says the new code was sent to the receiver's email.", None, P,
+              "Verified on production API (10/12/2026): sender order detail omits pickupPin/qrToken/pinCode; backed by F046 OrderService unit tests."),
              ("Five wrong codes slow down checking",
               "1. At the kiosk enter 6 wrong codes in a row.",
               "'Nhập sai mã quá 5 lần nên mã đang được kiểm chậm lại. Mã đúng vẫn mở được — vui lòng đợi khoảng 20 giây rồi nhập lại.' (MSG21).", None, P),
@@ -922,6 +923,7 @@ MODULES_2 = [
               "Only customer situations are listed; the diagram shows who acts, on which screen and the decision point.", None, P),
              ("Address of the pinned pickup point",
               "1. 'Gửi hàng bằng drone' > 'Chọn điểm lấy hàng', pin a point.",
-              "The address is filled from the server; when the lookup fails the field shows 'Thử lại'.", None, W, "Not run yet."),
+              "The address is filled from the server; when the lookup fails the field shows 'Thử lại'.", None, P,
+              "Verified on production (10/12/2026): GET /api/orders/drone-deliveries/geocode/reverse returned 200 GEOCODE_FOUND and populated the address on PickupLocationPickerPage."),
          ]),
 ]
