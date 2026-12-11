@@ -15,7 +15,7 @@
 %% @row T10 | IDLE ⇄ CHARGING | <code>POST /api/drone-technician/drones/{id}/status</code> | DRONE_TECHNICIAN (đã claim) | rời CHARGING ghi <code>lastChargedAt</code>; không tự động
 %% @row T11 | IDLE · CHARGING · RESERVED · IN_FLIGHT → FAULT | cùng endpoint trên | DRONE_TECHNICIAN (đã claim) | bắt buộc lý do → mở ticket; drone đang bay phải báo qua FAIL của đơn
 %% @row T12 | FAULT → MAINTENANCE · IDLE | cùng endpoint trên | DRONE_TECHNICIAN (đã claim) | rời FAULT → tự đóng ticket
-%% @row T13 · T16 | MAINTENANCE → IDLE | endpoint trên · T16: biên bản ĐẠT / xoá lịch | DRONE_TECHNICIAN (đã claim) · KTV của kỳ | T17: biên bản KHÔNG ĐẠT ⇒ FAULT + phiếu
+%% @row T13 · T16 | MAINTENANCE → IDLE | endpoint trên · T16: ADMIN ghi nhận biên bản ĐẠT / xoá lịch | DRONE_TECHNICIAN (đã claim) · ADMIN | đang chờ nghiệm thu thì KTV không tự về IDLE; T17: KHÔNG ĐẠT ⇒ FAULT + phiếu
 %% @row T14 | mọi → MAINTENANCE, active=false | <code>DELETE /api/admin/drones/{id}</code> | ADMIN | chặn khi drone RESERVED / IN_FLIGHT / RETURNING
 %% @row T15 | IDLE · CHARGING → MAINTENANCE | KTV bắt đầu kiểm tra định kỳ <code>…/schedules/{id}/start</code> · Chuyển sang Bảo trì | KTV của kỳ · ADMIN | F3-G31: tạo lịch không khoá drone
 %% @note RESERVED, IN_FLIGHT và RETURNING do workflow điều phối quản lý; endpoint thủ công không được đặt hoặc thoát ba trạng thái này, ngoại trừ báo FAULT khẩn cấp.

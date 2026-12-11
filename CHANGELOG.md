@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-12
 
+- flow-3 § 5 + F3-G31, diagrams/drone-status (T13 · T16; PDF render lại): drone kiểm tra định kỳ chỉ về `IDLE` khi quản trị viên ghi nhận ĐẠT (KTV nộp ĐẠT vẫn `MAINTENANCE`, KTV không tự đổi về `IDLE` / `CHARGING` khi đang chờ).
 - flow-3 § 5 + F3-G31 (mới), diagrams/drone-status (T15, T16, T17; PDF render lại), STATUS § 3: drone chỉ chuyển `MAINTENANCE` khi KTV bắt đầu kiểm tra định kỳ (`POST /api/maintenance/schedules/{id}/start`), tạo lịch không còn khoá drone; sửa câu cũ "lịch drone luôn dời hạn" (nay KHÔNG ĐẠT mở phiếu như lịch tủ).
 
 ## 2026-12-11
