@@ -48,6 +48,8 @@ Lắp đặt & nghiệm thu tủ (F3-G12, [flow-3 § 8](../02-flows/flow-3-roles
 
 Quyền thêm cho KTV (F3-G19, [flow-3 F3-G19](../02-flows/flow-3-roles-maintenance.md)): KTV tủ `GET /api/locker-technician/cabinet/{lockerId}/access-logs` → iot (nhật ký mở ô, ẩn mã người mở); lệnh `…/cabinet/{lockerId}/lid/{axis}/home|stop`, `…/boxes/{boxId}/open`, `…/logs` cho KTV phụ trách tủ hoặc KTV đang giữ phiếu IN_PROGRESS của tủ (iot hỏi locker `GET /internal/lockers/{id}/reports/in-progress/holder?userId=`); `…/lid/{axis}/jog` và `…/lid/{axis}/tuning` chỉ ADMIN. KTV drone → order: `GET /api/drone-technician/drone-orders/history`, `GET …/drone-orders/drones/{droneUnitId}/flights`, `GET …/drone-orders/{orderId}/comm-logs`, `GET …/drone-orders/stations/mine`, `PUT …/drone-orders/stations/{lockerId}/suspension` (chỉ dừng; báo mọi admin bằng thông báo `DRONE_STATION_SUSPENDED`, `referenceType` `DRONE_STATION`).
 
+Wi-Fi và màn kiosk của Pi tủ (F3-G30, [mqtt-contract § 2.1](mqtt-contract.md#21-backend--tủ-qos-1)): `GET /api/locker-technician/cabinet/{lockerId}/network` (ADMIN + KTV phụ trách tủ; `live` hỏi thẳng Pi + `lastReport` từ `network` của nhịp tim, giữ trong bộ nhớ iot-service), `POST …/network/wifi/{scan|switch|add|delete|priority|auto}`, `POST …/kiosk` (chỉ ADMIN) → iot. Topic MQTT mới `cabinet/{lockerId}/command/wifi|kiosk` (+ `/result`) nằm trong ACL `command/#` / `command/+/result` sẵn có. API cục bộ trên Pi: `GET /kiosk/display` (kiosk hỏi mỗi 3 giây), `GET /network` (chỉ từ chính Pi).
+
 ## 3. Hạ tầng
 
 | | Local | Production |

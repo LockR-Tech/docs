@@ -410,6 +410,15 @@ Bấm đúp `tools/xem-man-hinh-tu/Xem-man-hinh-tu.cmd` trong repo iot ([README]
 
 Đã chạy trên CAB-TU01 từ 2026-12-10: VM cài bằng script, Pi tự cài qua `lockr-auto-update` (lần chạy đầu kéo code, lần kế tiếp 5 phút sau cài màn hình — link lên khoảng 9 phút sau merge, không ai ở cạnh tủ). Pi cài lại hệ điều hành ⇒ khoá máy đổi ⇒ chạy lại script VM với khoá mới; kiểm tra từ xa bằng link (HTTP 200). Đã kiểm trên tủ: wayvnc của Pi có `--disable-input`, mạng nơi đặt tủ cho SSH ra cổng 22. Chuyển tủ sang mạng chặn cổng 22 ra ngoài ⇒ link chỉ báo "tủ đang tắt".
 
+### 4.8 Wi-Fi và màn kiosk điều khiển từ admin web (F3-G30)
+
+Admin vào **Điều khiển tủ › Mạng & màn hình**: xem Wi-Fi đang dùng + sóng, chuyển mạng, lưu mạng mới, bật tự chuyển sang mạng mạnh hơn, đổi màn kiosk (màn khách / trạng thái kỹ thuật / tạm ngưng phục vụ), tải lại kiosk. Lệnh đi qua MQTT ([mqtt-contract § 2.1](../01-overview/mqtt-contract.md#21-backend--tủ-qos-1)), không cần SSH.
+
+- Pi cần NetworkManager (`nmcli`) và `sudo -n` cho `nmcli` + `systemd-run` (như tab Wi-Fi của bảng `/service`). Không có ⇒ web báo "Bộ điều khiển này không quản lý được Wi-Fi", màn kiosk vẫn điều khiển được.
+- Chuyển mạng luôn có đường lui: mạng mới không có IPv4 hoặc không ping được gateway trong ~60 giây ⇒ Pi tự vào lại mạng cũ. Mạng chưa lưu thì không chuyển được — lưu trước (mật khẩu được mã hoá bằng khoá riêng của Pi `config/wifi_key.pem`).
+- **Tự chuyển sang Wi-Fi mạnh hơn** mặc định tắt. CAB-TU01 còn timer cũ `wifi-prefer.timer` (mỗi 60 giây kéo về "TH HOUSE P1") — bật tự chuyển thì tắt timer đó, không hai bên giành nhau: `sudo systemctl disable --now wifi-prefer.timer`.
+- Trạng thái lưu trên Pi (`config/wifi_auto.json`, `config/kiosk_display.json`), giữ qua khởi động lại; không commit.
+
 ## 5. Kiểm tra từng bước (bring-up)
 
 Làm đúng thứ tự; mỗi bước xanh mới sang bước sau. Các script đều có sẵn trong repo.
