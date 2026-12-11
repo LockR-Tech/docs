@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-11
 
+- flow-1 F1-G26 (mới), drone-telemetry-contract § battery: hộp "Drone đã về trạm" hiện sẵn % pin Pi đọc từ Pixhawk (bản tin ≤ 60 giây), KTV chỉ bấm xác nhận; `batteryPercent` của `return-confirmation` thành tuỳ chọn, bỏ trống thì máy chủ dùng pin sống; STATUS § 5. Đã merge: backend #203, mobile #187, frontend #172.
 - flow-3 F3-G29 (mới): app khách chỉ hiện đánh giá KTV khi phiếu Đã xong (ẩn ở phiếu Không xác nhận); popup "Kiểm tra ô & Xử lý sự cố" của KTV chỉ hiện ô khách đã báo (ô khác thử ở Kiểm tra tủ), máy chủ chặn mở khẩn cấp theo phiếu cho ô khác (`FORCE_OPEN_REPORT_BOX_MISMATCH`); form báo sự cố ghi "Mô tả chi tiết (Bắt buộc)"; tab Kiểm tra tủ của KTV tủ cập nhật sơ đồ / cảm biến cửa / drone về trạm theo tin realtime và hỏi lại 30 giây khi đang mở; STATUS § 5. Đã merge: backend #202, mobile #186, frontend #171.
 - Trạm thử kiosk ảo (iot #71): tình huống quên đóng cửa — thẻ Cửa ô ghi "Chưa mở", không có đồng hồ / thanh mốc phiếu dù cửa đang được giữ mở (lúc mở ghi bằng lúc bắt đầu giữ, trễ vài ms sau tin "mở"); nay lấy lúc của tin "mở". Đã cài lại trạm thử. Không đổi tài liệu hành vi.
 - rp3 SRS (`Report3_Software Requirement Specification_LockR.docx`) mục 3.2 Customer: chụp lại 124/126 ảnh màn hình từ app bản mới (production, tài khoản demo), giữ tên file, định dạng và cỡ ảnh; giữ ảnh cũ 3.2.15.3 / 3.2.15.4 (giao diện khiếu nại đang ẩn trong app); làm mờ tên và số tài khoản trên VietQR; phần chữ và các mục khác không đổi.

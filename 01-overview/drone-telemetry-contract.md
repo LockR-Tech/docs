@@ -53,7 +53,7 @@ Telemetry không gửi bù: Pi mất kết nối broker lúc nào thì bản tin
 - `landed.landedState` ∈ `ON_GROUND | IN_AIR | TAKEOFF | LANDING | null` (MAVLink `EXTENDED_SYS_STATE`). Đây là căn cứ **duy nhất** để nói drone đang bay hay đã đáp — không suy từ `armed` hay độ cao.
 - `gps.fixType` theo MAVLink `GPS_FIX_TYPE`; backend chỉ dùng toạ độ khi ≥ 3.
 - `battery.voltageV` < 1 V (drone cấp điện qua USB, chưa cắm pin) ⇒ backend bỏ qua `percent`.
-- `battery.percentSource` (F1-G25, thêm field — vẫn schemaVersion 1, backend bỏ qua field lạ): `AUTOPILOT` = Pixhawk tự báo (cần `BATT_MONITOR` + `BATT_CAPACITY`; ArduPilot coi pin đầy lúc khởi động) · `VOLTAGE_ESTIMATE` = Pixhawk không báo % nên Pi ước tính theo điện áp, mỗi cell 4,2 V đầy → 3,5 V cạn (`BATTERY_CELLS` trong `.env`, mặc định 4 ⇒ 16,8 V → 14,0 V; điện áp vô lý với số cell ⇒ `null`) · `null` = không biết. Lúc bay điện áp tụt nên số ước tính thấp hơn thực tế.
+- `battery.percentSource` (F1-G25, thêm field — vẫn schemaVersion 1, backend bỏ qua field lạ): `AUTOPILOT` = Pixhawk tự báo (cần `BATT_MONITOR` + `BATT_CAPACITY`; ArduPilot coi pin đầy lúc khởi động) · `VOLTAGE_ESTIMATE` = Pixhawk không báo % nên Pi ước tính theo điện áp, mỗi cell 4,2 V đầy → 3,5 V cạn (`BATTERY_CELLS` trong `.env`, mặc định 4 ⇒ 16,8 V → 14,0 V; điện áp vô lý với số cell ⇒ `null`) · `null` = không biết. Lúc bay điện áp tụt nên số ước tính thấp hơn thực tế. Từ F1-G26 hộp "Drone đã về trạm" của app hiện sẵn số pin này (bản tin nhận trong 60 giây gần nhất, `batteryPercent()` dùng được) và máy chủ dùng nó khi KTV không nhập pin.
 
 ### 2.2 Status
 
