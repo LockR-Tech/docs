@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-11
 
+- Trạm thử kiosk ảo (iot #71): tình huống quên đóng cửa — thẻ Cửa ô ghi "Chưa mở", không có đồng hồ / thanh mốc phiếu dù cửa đang được giữ mở (lúc mở ghi bằng lúc bắt đầu giữ, trễ vài ms sau tin "mở"); nay lấy lúc của tin "mở". Đã cài lại trạm thử. Không đổi tài liệu hành vi.
 - rp3 SRS (`Report3_Software Requirement Specification_LockR.docx`) mục 3.2 Customer: chụp lại 124/126 ảnh màn hình từ app bản mới (production, tài khoản demo), giữ tên file, định dạng và cỡ ảnh; giữ ảnh cũ 3.2.15.3 / 3.2.15.4 (giao diện khiếu nại đang ẩn trong app); làm mờ tên và số tài khoản trên VietQR; phần chữ và các mục khác không đổi.
 - mqtt-contract § 2.2 (mục mới "Chỉ nhận từ bộ điều khiển đã gán", thêm `macAddress` vào ví dụ kết quả mở / trạng thái cửa / kết quả khởi động lại), § 4 (giả lập chỉ trả lời tủ trong `SIM_CABINETS`), chay-he-thong-cuc-bo § Giả lập tủ IoT (`SIM_CABINETS` bắt buộc, giả lập chỉ dùng cho tủ chưa gán), architecture § 3, flow-3 F3-G26, STATUS § 3: iot-service bỏ qua trạng thái cửa / kết quả lệnh / nhịp tim của tủ không mang MAC của bộ điều khiển đã gán (F3-G26). Đã merge: iot #70, backend #200.
 - chay-he-thong-cuc-bo (§ Kiosk › Bảng thử kiosk ảo, bước 4), flow-3 F3-G26: tình huống quên đóng giữ cửa đúng lần mở theo trạng thái ô trước lúc mở; quên bấm Bắt đầu thì tự bắt đầu; mỗi lần mở khớp sau là vòng mới; báo khi máy chủ ghi cửa đóng lúc tủ ảo giữ mở (iot #70).
