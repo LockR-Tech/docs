@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-12
+
+- flow-3 § 5 + F3-G31 (mới), diagrams/drone-status (T15, T16, T17; PDF render lại), STATUS § 3: drone chỉ chuyển `MAINTENANCE` khi KTV bắt đầu kiểm tra định kỳ (`POST /api/maintenance/schedules/{id}/start`), tạo lịch không còn khoá drone; sửa câu cũ "lịch drone luôn dời hạn" (nay KHÔNG ĐẠT mở phiếu như lịch tủ).
+
 ## 2026-12-11
 
 - mqtt-contract § 2.1 (lệnh `wifi`, `kiosk`), § 2.2 (`network` trong nhịp tim), architecture § 3, controller-wiring-guide § 4.8 (mới), flow-3 F3-G30 (mới), STATUS § 3: admin điều khiển Wi-Fi của Pi tủ từ web (tình trạng + sóng, chuyển mạng có đường lui, lưu mạng với mật khẩu mã hoá RSA-OAEP bằng khoá riêng của Pi, tự chuyển sang mạng mạnh hơn — mặc định tắt) và màn kiosk (khách / trạng thái kỹ thuật / tạm ngưng phục vụ, tải lại, về màn chính, đổi ngôn ngữ). Chưa push.
