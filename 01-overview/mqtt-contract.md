@@ -89,6 +89,39 @@ Pi đổi `slotIndex` ra chân phần cứng: `GPIO_RELAY_PINS[slotIndex]` và `
 - Cùng file đó sửa được ngay trên Pi: bảng `/service` (chỉ nhận từ 127.0.0.1 / SSH tunnel) có `GET`/`PUT /service/api/hardware` `{config, wiring}` — cùng luật hợp lệ; đổi bản đồ chân thì Pi tự khởi động lại, chỉ sửa sơ đồ đấu dây thì không. Lệnh `hw-config` từ admin **giữ nguyên** sơ đồ đấu dây đã ghi trên Pi (file có thêm khoá `wiring`, Pi không dùng để chạy).
 - iot-service lưu cấu hình theo tủ ở `iot_schema.cabinet_hardware_configs` (Flyway V9; kèm `wiring` = sơ đồ đấu dây chỉ để tra cứu). API: `GET` / `PUT /api/locker-technician/cabinet/{lockerId}/hardware`, `POST …/hardware/apply` — xem: ADMIN và KTV phụ trách tủ; lưu và áp dụng: **chỉ ADMIN**. Tủ chưa lưu ⇒ trả mẫu TU01 (`defaultTemplate: true`). Mỗi lần áp dụng ghi một dòng nhật ký `HW_CONFIG` (§ 2.2).
 
+**Wi-Fi của Pi** — `cabinet/{lockerId}/command/wifi` (ADMIN ở tab *Mạng & màn hình* của trang Điều khiển tủ; xem trạng thái: cả KTV phụ trách tủ)
+
+```json
+{ "commandId": "…", "action": "status" }
+{ "commandId": "…", "action": "scan" }
+{ "commandId": "…", "action": "switch",   "name": "FPTU_Library" }
+{ "commandId": "…", "action": "add",      "ssid": "Phong lab", "passwordEnc": "<base64>", "priority": 30 }
+{ "commandId": "…", "action": "delete",   "name": "Anh Huy" }
+{ "commandId": "…", "action": "priority", "name": "TH HOUSE P1", "priority": 100 }
+{ "commandId": "…", "action": "auto",     "auto": { "enabled": true, "marginPercent": 20, "minSignal": 50, "intervalSeconds": 60 } }
+```
+
+- Pi trả `…/wifi/result` `{commandId, status: SUCCESS, action, result}` hoặc `FAILED` kèm `errorCode` (`UNKNOWN_ACTION`, `NO_WIFI` — máy không có NetworkManager, `NOT_FOUND`, `INVALID`, `WIFI_ERROR`) + `errorMessage`. Lệnh Wi-Fi chạy hàng đợi riêng trên Pi (`NetCmd`), không bắt lệnh mở ô chờ quét sóng.
+- `status` ⇒ `result = {current, saved[], visible[], lastSwitch, auto, publicKey}`: `current` như `network` của nhịp tim; `saved` = mạng đã lưu `{name, ssid, autoconnect, priority, active}`; `visible` = sóng NetworkManager đang giữ (không quét lại) `{ssid, signal, channel, band, security, inUse}`; `lastSwitch` = kết quả lần chuyển gần nhất `{target, previous, trigger: manual|admin|auto, ok, reverted, error, at}`; `auto` = cấu hình + quyết định gần nhất của bộ tự chuyển. `scan` quét lại sóng (vài giây) ⇒ `result = {visible[]}`.
+- `switch` trả `SUCCESS {switching, from, to, trigger: "admin"}` ngay; Pi chờ 2 giây (cho kết quả kịp tới broker) rồi chạy `scripts/wifi_switch.py` tách rời: mạng mới không có IPv4 / không ping được gateway trong ~60 giây ⇒ tự quay về mạng cũ. Kết quả ghi `config/wifi_switch_result.json`, thấy lại ở `lastSwitch`.
+- **Mật khẩu không đi qua broker dạng rõ:** Pi giữ khoá RSA-2048 riêng (`config/wifi_key.pem`, tạo lần đầu) và gửi khoá công khai (SPKI DER base64) ở `status.result.publicKey`; iot-service mã hoá mật khẩu bằng RSA-OAEP SHA-256 / MGF1 SHA-256 thành `passwordEnc`. Không có `passwordEnc` ⇒ mạng mở. `add` chỉ lưu, không chuyển ngay. Mật khẩu không ghi vào nhật ký.
+- **Tự chuyển sang Wi-Fi mạnh hơn** (`iot/services/wifi_auto.py`, cấu hình `config/wifi_auto.json`, mặc định **tắt**): mỗi `intervalSeconds` (30–900) Pi quét sóng; chuyển sang mạng **đã lưu, còn tự nối** khi sóng ≥ `minSignal` % (20–95) và hơn mạng đang dùng ≥ `marginPercent` điểm (5–60), đúng 2 lần quét liên tiếp, và đã qua 10 phút từ lần chuyển gần nhất (bằng tay hay tự động). Chuyển bằng cùng script có đường lui (`trigger: auto`). Pi tủ TU01 còn timer cũ `wifi-prefer.timer` luôn kéo về "TH HOUSE P1" — bật tính năng này thì tắt timer đó.
+- iot-service: `GET /api/locker-technician/cabinet/{lockerId}/network` ⇒ `{live, lastReport}` (`live` = kết quả `status`, đã bỏ `publicKey`; `lastReport` = `network` của nhịp tim gần nhất, giữ trong bộ nhớ); `POST …/network/wifi/{scan|switch|add|delete|priority|auto}` (chỉ ADMIN, body như trên nhưng `add` gửi `password` thường qua HTTPS). Mỗi lệnh đổi Wi-Fi ghi nhật ký `WIFI_<ACTION>`.
+
+**Màn kiosk** — `cabinet/{lockerId}/command/kiosk` (chỉ ADMIN)
+
+```json
+{ "commandId": "…", "mode": "maintenance", "message": "Tủ bảo trì tới 15:00" }
+{ "commandId": "…", "action": "reload" }
+{ "commandId": "…", "action": "lang", "lang": "en" }
+{ "commandId": "…" }
+```
+
+- `mode` ∈ `customer` (màn khách) · `status` (trạng thái kỹ thuật: Wi-Fi, IP, MAC, tủ đang phục vụ) · `maintenance` (tạm ngưng phục vụ + `message` ≤ 200 ký tự; khách không thao tác được). `action` (làm một lần) ∈ `reload` (tải lại trang kiosk) · `home` (bỏ phiên khách đang dở, về màn chính) · `lang` (đổi ngôn ngữ, `lang` vi | en). Không có `mode`/`action` ⇒ chỉ trả trạng thái.
+- Pi lưu `config/kiosk_display.json` (giữ qua khởi động lại), trả `…/kiosk/result` `{commandId, status, kiosk}` với `kiosk = {mode, message, lang, reloadSeq, homeSeq, langSeq, updatedAt, kioskOnline, kioskSeenSecondsAgo, showing}`. Sai ⇒ `FAILED / INVALID`. `panel` trả thêm `kiosk` (trang web poll 4 giây).
+- Kiosk (`iot/ui`) hỏi `GET /kiosk/display?showing=<màn đang hiện>` trên API cục bộ của Pi mỗi 3 giây; action là bộ đếm tăng dần, kiosk chỉ làm khi bộ đếm đổi so với lúc mở trang. `kioskOnline` = kiosk hỏi trong 20 giây gần nhất. Pi chưa gán tủ thì kiosk luôn hiện mã QR gán.
+- iot-service: `POST /api/locker-technician/cabinet/{lockerId}/kiosk` `{mode?, message?, action?, lang?}`; ghi nhật ký `KIOSK_<MODE|ACTION>`.
+
 ### 2.2 Tủ → backend
 
 **Chỉ nhận từ bộ điều khiển đã gán.** Kết quả lệnh, trạng thái cửa và nhịp tim đều mang `macAddress` của Pi. Tủ đã có bộ điều khiển admin gán (`gateway_devices.locker_id`, § 3) ⇒ iot-service chỉ nhận ba loại tin này khi `macAddress` trùng MAC đã gán (không phân biệt hoa thường); thiếu MAC hoặc MAC khác ⇒ bỏ qua và ghi cảnh báo (mỗi nguồn, mỗi tủ tối đa 10 phút một dòng): kết quả không hoàn tất lệnh đang chờ, trạng thái cửa không ghi vào `box_hardware_status`, nhịp tim không giữ tủ "Hoạt động" (thiết bị có MAC vẫn được cập nhật "thấy lần cuối"). Tủ chưa gán bộ điều khiển ⇒ nhận như cũ (chạy cục bộ, giả lập). MAC đã gán được nhớ 30 giây, gán / gỡ có hiệu lực sau tối đa chừng đó; không tra được DB ⇒ giữ MAC đã biết, chưa biết thì nhận. `event/control` không lọc (bỏ trùng bằng `eventId`); kết quả lệnh nắp drone mà order-service tự nghe cũng không qua bộ lọc này. Pi bản cũ không gửi MAC ⇒ cập nhật iot trước backend (`CabinetControllerGuard`, F3-G26).
@@ -140,9 +173,13 @@ Lệnh mở xếp hàng trên Pi: mỗi lúc chỉ một khoá có điện, lệ
   "cabinetId": "1", "status": "online", "macAddress": "2C:CF:67:DB:C5:C3",
   "firmwareVersion": "v1.0.0", "uptime": 3600,
   "lockers": [ { "slotIndex": 0, "boxId": 12, "hwState": "CLOSED" } ],
+  "network": { "connected": true, "connection": "TH HOUSE P1", "ssid": "TH HOUSE P1", "signal": 72,
+               "band": "2.4 GHz", "channel": 11, "ip": "192.168.0.102", "autoSwitch": false },
   "timestamp": "…"
 }
 ```
+
+`network` (Pi có NetworkManager; không có thì thiếu khoá): Wi-Fi đang dùng, đọc không quét lại. iot-service giữ bản gần nhất mỗi tủ trong bộ nhớ (`CabinetNetworkCache`) để admin web vẫn thấy khi tủ vừa mất kết nối.
 
 Backend ghi `device_statuses` với `deviceId` = `macAddress` (nếu thiếu thì lấy đoạn `{lockerId}` của topic) và `lockerId` = đoạn topic; đồng thời cập nhật "thấy lần cuối" của thiết bị trong `gateway_devices`. Pi gửi một nhịp ngay mỗi lần (lại) kết nối broker.
 
