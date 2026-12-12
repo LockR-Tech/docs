@@ -4,6 +4,8 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-12
 
+- flow-1 F1-G27 (mới), drone-parcel-drop-incidents § 2 + § 4 Admin, STATUS § 3: kiện rơi KTV đã niêm phong về hub hiện ở trang Đồ lưu kho của admin (thẻ "Kiện rơi về hub", nút "Xử lý sự cố" mở trang sự cố), tới khi sự cố xong hoặc kiện đã giao lại; `GET /api/admin/orders/search` thêm `storageReason`, đơn drone có `dropIncident`. Chưa push.
+- flow-1 F1-G28 (mới), STATUS § 3: màn đặt đơn drone không báo khách vừa đặt + thanh toán ô của chính mình là "vừa được người khác giữ"; khách khác chọn đúng ô đó vẫn được báo. Chưa push.
 - flow-3 F3-G32 (mới): rà soát realtime kiosk / web admin / app — kiosk dừng màn VietQR khi đơn bị huỷ, khoá thuê khi tủ ngưng nhận đơn hoặc mất kết nối, nhãn kết nối thật; web admin tải bù khi kết nối lại và tự làm mới các bảng chưa có tin realtime; app nạp lại khi nối lại / mở lại. Chưa push.
 - flow-4 F4-G13 (mới), số công cụ ở § sơ đồ: trợ lý đọc thêm cấu hình nghiệp vụ theo nhóm (mọi vai trò), Wi-Fi / bảng điều khiển tủ, drone về trạm, hồ sơ lắp đặt, phiên drone ↔ tủ (144 công cụ); sửa 3 câu trượt của kho tri thức.
 - flow-3 F3-G31: thêm câu báo của app KTV drone sau khi nộp biên bản đạt (drone chờ quản trị viên ghi nhận).
