@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-12
 
+- flow-4 F4-G13 (mới), số công cụ ở § sơ đồ: trợ lý đọc thêm cấu hình nghiệp vụ theo nhóm (mọi vai trò), Wi-Fi / bảng điều khiển tủ, drone về trạm, hồ sơ lắp đặt, phiên drone ↔ tủ (144 công cụ); sửa 3 câu trượt của kho tri thức.
 - flow-3 F3-G31: thêm câu báo của app KTV drone sau khi nộp biên bản đạt (drone chờ quản trị viên ghi nhận).
 - flow-3 § 5 + F3-G31, diagrams/drone-status (T13 · T16; PDF render lại): drone kiểm tra định kỳ chỉ về `IDLE` khi quản trị viên ghi nhận ĐẠT (KTV nộp ĐẠT vẫn `MAINTENANCE`, KTV không tự đổi về `IDLE` / `CHARGING` khi đang chờ).
 - flow-3 § 5 + F3-G31 (mới), diagrams/drone-status (T15, T16, T17; PDF render lại), STATUS § 3: drone chỉ chuyển `MAINTENANCE` khi KTV bắt đầu kiểm tra định kỳ (`POST /api/maintenance/schedules/{id}/start`), tạo lịch không còn khoá drone; sửa câu cũ "lịch drone luôn dời hạn" (nay KHÔNG ĐẠT mở phiếu như lịch tủ).
