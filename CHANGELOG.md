@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-12
 
+- flow-3 F3-G32 (mới): rà soát realtime kiosk / web admin / app — kiosk dừng màn VietQR khi đơn bị huỷ, khoá thuê khi tủ ngưng nhận đơn hoặc mất kết nối, nhãn kết nối thật; web admin tải bù khi kết nối lại và tự làm mới các bảng chưa có tin realtime; app nạp lại khi nối lại / mở lại. Chưa push.
 - flow-4 F4-G13 (mới), số công cụ ở § sơ đồ: trợ lý đọc thêm cấu hình nghiệp vụ theo nhóm (mọi vai trò), Wi-Fi / bảng điều khiển tủ, drone về trạm, hồ sơ lắp đặt, phiên drone ↔ tủ (144 công cụ); sửa 3 câu trượt của kho tri thức.
 - flow-3 F3-G31: thêm câu báo của app KTV drone sau khi nộp biên bản đạt (drone chờ quản trị viên ghi nhận).
 - flow-3 § 5 + F3-G31, diagrams/drone-status (T13 · T16; PDF render lại): drone kiểm tra định kỳ chỉ về `IDLE` khi quản trị viên ghi nhận ĐẠT (KTV nộp ĐẠT vẫn `MAINTENANCE`, KTV không tự đổi về `IDLE` / `CHARGING` khi đang chờ).
