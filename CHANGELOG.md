@@ -4,7 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-13
 
-- flow-2 F2-G18 (mới), F2-G16 (ghi chú bỏ chặn ô XL), tom-tat-luong-nghiep-vu § 2, STATUS § 3: gửi hàng vào ô vali (XL) — phí gửi như nhau mọi loại ô, giờ giữ vượt mức tính theo giá thuê của loại ô (ô vali theo `rental-rate-xl` + trần ngày XL); máy chủ đọc loại ô thật, lưu `rentalCellType` cho gia hạn và trả cho app; kiosk chỉ khoá ô drone; app có thẻ Ô vali ở màn Gửi hàng và nút Gửi hàng ở ô vali. Chưa push.
+- flow-2 F2-G18 (mới), F2-G16 (ghi chú bỏ chặn ô XL), tom-tat-luong-nghiep-vu § 2, STATUS § 3: gửi hàng vào ô vali (XL) — ô vali có phí gửi riêng, đắt hơn ô thường (cài đặt mới `app.order.send-base-fee-xl`, mặc định 30.000 đ), giờ giữ vượt mức tính theo giá thuê của loại ô (ô vali theo `rental-rate-xl` + trần ngày XL); máy chủ đọc loại ô thật, lưu `rentalCellType` cho gia hạn và trả cho app; kiosk chỉ khoá ô drone; app có thẻ Ô vali ở màn Gửi hàng và nút Gửi hàng ở ô vali. Chưa push.
 
 ## 2026-12-12
 
