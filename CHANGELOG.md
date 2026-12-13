@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-13
+
+- flow-2 F2-G18 (mới), F2-G16 (ghi chú bỏ chặn ô XL), tom-tat-luong-nghiep-vu § 2, STATUS § 3: gửi hàng vào ô vali (XL) — phí gửi như nhau mọi loại ô, giờ giữ vượt mức tính theo giá thuê của loại ô (ô vali theo `rental-rate-xl` + trần ngày XL); máy chủ đọc loại ô thật, lưu `rentalCellType` cho gia hạn và trả cho app; kiosk chỉ khoá ô drone; app có thẻ Ô vali ở màn Gửi hàng và nút Gửi hàng ở ô vali. Chưa push.
+
 ## 2026-12-12
 
 - flow-1 F1-G27 (mới), drone-parcel-drop-incidents § 2 + § 4 Admin, STATUS § 3: kiện rơi KTV đã niêm phong về hub hiện ở trang Đồ lưu kho của admin (thẻ "Kiện rơi về hub", nút "Xử lý sự cố" mở trang sự cố), tới khi sự cố xong hoặc kiện đã giao lại; `GET /api/admin/orders/search` thêm `storageReason`, đơn drone có `dropIncident`. Chưa push.
