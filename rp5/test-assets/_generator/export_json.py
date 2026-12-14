@@ -13,8 +13,8 @@ from ut_data import FUNCS  # noqa: E402
 
 UT_RESULTS, UT_AUTHORS, BE_ROOT, OUT = sys.argv[1:5]
 
-PROJECT = dict(name="Lock.R - Smart Locker System with Drone Delivery", code="LockR", creator="binhtntse182370",
-               reviewer="huynqbse180211", issue=dt.date(2026, 12, 14), version="1.4")
+PROJECT = dict(name="Drone Delivery and Smart Locker Management System", code="FA26SE002", creator="binhtntse182370",
+               reviewer="huynqbse180211", issue=dt.date(2026, 12, 14), version="1.3")
 # Record of change on the Cover sheets: (date, version, change item, A/M/D, description, reference)
 ROC_REPORT = [
     (dt.date(2026, 11, 9), "1.0", "Whole document", "A",

@@ -37,6 +37,8 @@ try {
 
   # ---------------------------------------------------------------- Functions list
   $fl = $wb.Worksheets.Item('Functions')
+  SetV $fl.Range('E4') ([string]$p.name)
+  SetV $fl.Range('E5') ([string]$p.code)
   SetV $fl.Range('E6') ('N/A')
   SetV $fl.Range('E7') ("1. Server / build: JDK 21, Maven 3.9, Spring Boot 3 test slice`n2. Framework: JUnit 5, Mockito, AssertJ, Spring MockMvc`n3. Database: H2 / mocked repositories; PostgreSQL tests use Testcontainers (Docker)`n4. Command: mvn -B test on the backend repository (main branch)")
   $fl.Rows(7).RowHeight = 62
@@ -171,6 +173,8 @@ try {
 
   # ---------------------------------------------------------------- Statistics
   $st = $wb.Worksheets.Item('Statistics')
+  SetV $st.Range('C4') ([string]$p.name)
+  SetV $st.Range('B5') ([string]$p.code)
   $st.Range('B4:C4').WrapText = $true
   $st.Rows(4).RowHeight = 28
   SetV $st.Range('F4') ([string]$p.creator)

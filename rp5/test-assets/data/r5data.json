@@ -1,11 +1,11 @@
 {
  "project": {
-  "name": "Lock.R - Smart Locker System with Drone Delivery",
-  "code": "LockR",
+  "name": "Drone Delivery and Smart Locker Management System",
+  "code": "FA26SE002",
   "creator": "binhtntse182370",
   "reviewer": "huynqbse180211",
   "issue": 46370,
-  "version": "1.4",
+  "version": "1.3",
   "roc_report": [
    {
     "date": 46335,
