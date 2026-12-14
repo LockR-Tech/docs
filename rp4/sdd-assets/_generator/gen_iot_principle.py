@@ -1,6 +1,7 @@
 """Operating-principle figures of the SDD, section 1.2.9-1.2.16 (cabinet and drone), same style as gen_iot_svg.py.
 
-    py gen_iot_principle.py      -> sdd-assets/svg/iot_p_*.svg and sdd-assets/png/iot_p_*.png (Chrome headless, 2x)
+    py gen_iot_principle.py      -> sdd-assets/svg/iot_p_*.svg and sdd-assets/png/iot_p_*.png (Chrome headless, 2x), grey
+    py gen_iot_principle.py --color   same figures in colour (slides)
 
 Sources (checked 2026-12-13): iot hardware/gpio_locker.py (pulse 1000 ms, poll 100 ms, debounce 200 ms),
 hardware/lid_controller.py (profile "chaydan"), services/ble_open_token.py, docs/01-overview/mqtt-contract.md,
@@ -440,7 +441,31 @@ def seq_drop():
     q.save()
 
 
+# Report figures are printed in grey (no colour); slides use their own colour copies.
+MONO = {
+    "#1565c0": "#374151", "#d32f2f": "#111111", "#2e7d32": "#4b5563", "#6a1b9a": "#3f3f46", "#ef6c00": "#8a8a8a",
+    "#546e7a": "#6b7280", "#e3f2fd": "#f3f4f6", "#fffde7": "#fafafa", "#e8f5e9": "#f3f4f6", "#ffebee": "#f3f4f6",
+    "#fff3e0": "#f5f5f5", "#fff8e1": "#fafafa", "#f3e5f5": "#f3f4f6", "#ede7f6": "#e5e7eb", "#eceff1": "#eeeeee",
+    "#f1f5f9": "#f4f4f5", "#e2e8f0": "#e5e7eb", "#cbd5e1": "#d1d5db", "#f8fafc": "#fafafa",
+}
+
+
+def use_mono():
+    import re
+    hexes = re.compile(r"#[0-9a-fA-F]{6}\b")
+    save = Svg.save
+
+    def mono_save(self, name):
+        self.p = [hexes.sub(lambda m: MONO.get(m.group(0).lower(), m.group(0)), part) for part in self.p]
+        return save(self, name)
+
+    Svg.save = mono_save
+
+
 if __name__ == "__main__":
+    import sys
+    if "--color" not in sys.argv:
+        use_mono()
     channel()
     lid()
     seq_open()

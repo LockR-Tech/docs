@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
 <rect x="0" y="0" width="1240" height="700" fill="#ffffff"/>
-<rect x="30" y="60" width="230" height="110" rx="8" fill="#ffebee" stroke="#d32f2f" stroke-width="1.8"/>
-<text x="44" y="86" font-size="16" text-anchor="start" font-weight="700" fill="#d32f2f">4S LiPo battery</text>
+<rect x="30" y="60" width="230" height="110" rx="8" fill="#f3f4f6" stroke="#111111" stroke-width="1.8"/>
+<text x="44" y="86" font-size="16" text-anchor="start" font-weight="700" fill="#111111">4S LiPo battery</text>
 <text x="44" y="110" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">16.8 V full · 14.0 V empty</text>
-<rect x="330" y="60" width="230" height="110" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.8"/>
+<rect x="330" y="60" width="230" height="110" rx="8" fill="#f5f5f5" stroke="#8a8a8a" stroke-width="1.8"/>
 <text x="344" y="86" font-size="16" text-anchor="start" font-weight="700" fill="#1f2937">Power module</text>
 <text x="344" y="110" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">measures voltage and</text>
 <text x="344" y="130" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">current for the Pixhawk</text>
-<rect x="330" y="230" width="230" height="130" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
-<text x="344" y="256" font-size="16" text-anchor="start" font-weight="700" fill="#1565c0">Pixhawk 6C</text>
+<rect x="330" y="230" width="230" height="130" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="1.8"/>
+<text x="344" y="256" font-size="16" text-anchor="start" font-weight="700" fill="#374151">Pixhawk 6C</text>
 <text x="344" y="280" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">flight controller</text>
 <text x="344" y="300" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">ArduPilot firmware</text>
 <text x="344" y="320" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">flies the drone</text>
@@ -20,8 +20,8 @@
 <rect x="330" y="420" width="230" height="90" rx="8" fill="#fff" stroke="#212121" stroke-width="1.8"/>
 <text x="344" y="446" font-size="16" text-anchor="start" font-weight="700" fill="#1f2937">GPS module</text>
 <text x="344" y="470" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">position, fix type, satellites</text>
-<rect x="680" y="230" width="250" height="170" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/>
-<text x="694" y="256" font-size="16" text-anchor="start" font-weight="700" fill="#2e7d32">Raspberry Pi 5</text>
+<rect x="680" y="230" width="250" height="170" rx="8" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.8"/>
+<text x="694" y="256" font-size="16" text-anchor="start" font-weight="700" fill="#4b5563">Raspberry Pi 5</text>
 <text x="694" y="280" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">companion computer</text>
 <text x="694" y="300" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">reads, never flies:</text>
 <text x="694" y="320" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">no arm, no mode change</text>
@@ -30,53 +30,53 @@
 <text x="694" y="496" font-size="16" text-anchor="start" font-weight="700" fill="#1f2937">Camera</text>
 <text x="694" y="520" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">640 × 480 · 30 fps</text>
 <text x="694" y="540" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">looks down for ArUco</text>
-<rect x="1010" y="470" width="200" height="120" rx="8" fill="#fff" stroke="#6a1b9a" stroke-width="1.8"/>
-<text x="1024" y="496" font-size="16" text-anchor="start" font-weight="700" fill="#6a1b9a">MG996R servo</text>
+<rect x="1010" y="470" width="200" height="120" rx="8" fill="#fff" stroke="#3f3f46" stroke-width="1.8"/>
+<text x="1024" y="496" font-size="16" text-anchor="start" font-weight="700" fill="#3f3f46">MG996R servo</text>
 <text x="1024" y="520" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">holds the parcel latch</text>
 <text x="1024" y="540" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">0° locked · 180° open</text>
-<rect x="1010" y="230" width="200" height="130" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.8"/>
+<rect x="1010" y="230" width="200" height="130" rx="8" fill="#f5f5f5" stroke="#8a8a8a" stroke-width="1.8"/>
 <text x="1024" y="256" font-size="16" text-anchor="start" font-weight="700" fill="#1f2937">Buck converter</text>
 <text x="1024" y="280" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">5 V 3 A</text>
 <text x="1024" y="300" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">servo power only</text>
-<rect x="680" y="40" width="250" height="110" rx="8" fill="#f1f5f9" stroke="#1565c0" stroke-width="1.8"/>
+<rect x="680" y="40" width="250" height="110" rx="8" fill="#f4f4f5" stroke="#374151" stroke-width="1.8"/>
 <text x="694" y="66" font-size="16" text-anchor="start" font-weight="700" fill="#1f2937">Backend</text>
 <text x="694" y="90" font-size="14" text-anchor="start" font-weight="400" fill="#1f2937">order-service via MQTT broker</text>
 <text x="694" y="110" font-size="14" text-anchor="start" font-weight="400" fill="#6b7280">(TLS, every message signed)</text>
-<polyline points="260,115 330,115" fill="none" stroke="#d32f2f" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<polyline points="445,170 445,230" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<text x="455" y="205" font-size="12" text-anchor="start" font-weight="400" fill="#d32f2f">power + sense</text>
-<polyline points="300,115 300,200 145,200 145,230" fill="none" stroke="#d32f2f" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<polyline points="560,100 620,100 620,20 1110,20 1110,230" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<text x="960" y="14" font-size="12" text-anchor="start" font-weight="400" fill="#d32f2f">battery → buck</text>
-<polyline points="330,300 260,300" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<text x="270" y="292" font-size="12" text-anchor="start" font-weight="400" fill="#1565c0">PWM</text>
-<polyline points="445,420 445,360" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<polyline points="560,300 680,300" fill="none" stroke="#546e7a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<rect x="562.8" y="276" width="114.39999999999999" height="20" rx="4" fill="#546e7a" stroke="#546e7a" stroke-width="1"/>
+<polyline points="260,115 330,115" fill="none" stroke="#111111" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polyline points="445,170 445,230" fill="none" stroke="#111111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="455" y="205" font-size="12" text-anchor="start" font-weight="400" fill="#111111">power + sense</text>
+<polyline points="300,115 300,200 145,200 145,230" fill="none" stroke="#111111" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polyline points="560,100 620,100 620,20 1110,20 1110,230" fill="none" stroke="#111111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="960" y="14" font-size="12" text-anchor="start" font-weight="400" fill="#111111">battery → buck</text>
+<polyline points="330,300 260,300" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="270" y="292" font-size="12" text-anchor="start" font-weight="400" fill="#374151">PWM</text>
+<polyline points="445,420 445,360" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polyline points="560,300 680,300" fill="none" stroke="#6b7280" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="562.8" y="276" width="114.39999999999999" height="20" rx="4" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
 <text x="620.0" y="289" font-size="12" text-anchor="middle" font-weight="600" fill="#fff">USB · MAVLink 2</text>
 <text x="568" y="330" font-size="12" text-anchor="start" font-weight="400" fill="#6b7280">telemetry only</text>
 <polyline points="805,470 805,400" fill="none" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
 <text x="815" y="445" font-size="12" text-anchor="start" font-weight="400" fill="#6b7280">frames</text>
-<polyline points="915,400 915,440 975,440 975,520 1010,520" fill="none" stroke="#6a1b9a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<text x="984" y="436" font-size="12" text-anchor="start" font-weight="400" fill="#6a1b9a">GPIO18 · PWM 50 Hz</text>
-<polyline points="1110,360 1110,470" fill="none" stroke="#ef6c00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<text x="1120" y="420" font-size="12" text-anchor="start" font-weight="400" fill="#ef6c00">5 V</text>
+<polyline points="915,400 915,440 975,440 975,520 1010,520" fill="none" stroke="#3f3f46" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="984" y="436" font-size="12" text-anchor="start" font-weight="400" fill="#3f3f46">GPIO18 · PWM 50 Hz</text>
+<polyline points="1110,360 1110,470" fill="none" stroke="#8a8a8a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1120" y="420" font-size="12" text-anchor="start" font-weight="400" fill="#8a8a8a">5 V</text>
 <polyline points="1060,360 1060,380 930,380" fill="none" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="940" y="372" font-size="12" text-anchor="start" font-weight="400" fill="#212121">common GND</text>
-<polyline points="780,230 780,150" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<polyline points="840,150 840,230" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<text x="770" y="196" font-size="12" text-anchor="end" font-weight="400" fill="#1565c0">1 Hz telemetry,</text>
-<text x="770" y="212" font-size="12" text-anchor="end" font-weight="400" fill="#1565c0">delivery events</text>
-<text x="850" y="196" font-size="12" text-anchor="start" font-weight="400" fill="#1565c0">delivery</text>
-<text x="850" y="212" font-size="12" text-anchor="start" font-weight="400" fill="#1565c0">commands</text>
-<rect x="30" y="560" width="280" height="126" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<polyline points="780,230 780,150" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polyline points="840,150 840,230" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="770" y="196" font-size="12" text-anchor="end" font-weight="400" fill="#374151">1 Hz telemetry,</text>
+<text x="770" y="212" font-size="12" text-anchor="end" font-weight="400" fill="#374151">delivery events</text>
+<text x="850" y="196" font-size="12" text-anchor="start" font-weight="400" fill="#374151">delivery</text>
+<text x="850" y="212" font-size="12" text-anchor="start" font-weight="400" fill="#374151">commands</text>
+<rect x="30" y="560" width="280" height="126" rx="8" fill="#fafafa" stroke="#d1d5db" stroke-width="1.5"/>
 <text x="44" y="582" font-size="13" text-anchor="start" font-weight="700" fill="#1f2937">Legend</text>
-<line x1="44" y1="600" x2="88" y2="600" stroke="#d32f2f" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="44" y1="600" x2="88" y2="600" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
 <text x="98" y="604" font-size="12" text-anchor="start" font-weight="400" fill="#1f2937">battery power</text>
-<line x1="44" y1="624" x2="88" y2="624" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="44" y1="624" x2="88" y2="624" stroke="#8a8a8a" stroke-width="3" stroke-linecap="round"/>
 <text x="98" y="628" font-size="12" text-anchor="start" font-weight="400" fill="#1f2937">5 V servo supply</text>
-<line x1="44" y1="648" x2="88" y2="648" stroke="#1565c0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="44" y1="648" x2="88" y2="648" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
 <text x="98" y="652" font-size="12" text-anchor="start" font-weight="400" fill="#1f2937">signals and data</text>
-<line x1="44" y1="672" x2="88" y2="672" stroke="#546e7a" stroke-width="3" stroke-linecap="round"/>
+<line x1="44" y1="672" x2="88" y2="672" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/>
 <text x="98" y="676" font-size="12" text-anchor="start" font-weight="400" fill="#1f2937">USB (MAVLink)</text>
 </svg>
