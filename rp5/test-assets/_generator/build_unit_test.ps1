@@ -173,7 +173,7 @@ try {
 
   # ---------------------------------------------------------------- Statistics
   $st = $wb.Worksheets.Item('Statistics')
-  SetV $st.Range('C4') ([string]$p.name)
+  SetV $st.Range('B4') ([string]$p.name)
   SetV $st.Range('B5') ([string]$p.code)
   $st.Range('B4:C4').WrapText = $true
   $st.Rows(4).RowHeight = 28
