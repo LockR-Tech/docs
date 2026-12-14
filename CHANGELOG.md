@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-14
+
+- rp4 § 1.2 (Report 4 SDD, docx + PDF): thêm đoạn dẫn cho 1.2–1.2.8 và mục mới 1.2.9–1.2.17 về nguyên lý hoạt động của tủ (mạch khoá một ô, nắp trượt động cơ bước, chuỗi mở ô, mở ô qua Bluetooth, các lớp an toàn) và drone (phần cứng, telemetry và chặng bay, nhận diện marker và thả hàng, chuỗi thả hàng) — 8 hình + 9 bảng, sinh bởi `sdd-assets/_generator/gen_iot_principle.py`; tủ dùng Raspberry Pi 4, drone dùng Raspberry Pi 5.
+
 ## 2026-12-13
 
 - flow-2 F2-G18 (mới), F2-G16 (ghi chú bỏ chặn ô XL), tom-tat-luong-nghiep-vu § 2, STATUS § 3: gửi hàng vào ô vali (XL) — ô vali có phí gửi riêng, đắt hơn ô thường (cài đặt mới `app.order.send-base-fee-xl`, mặc định 30.000 đ), giờ giữ vượt mức tính theo giá thuê của loại ô (ô vali theo `rental-rate-xl` + trần ngày XL); máy chủ đọc loại ô thật, lưu `rentalCellType` cho gia hạn và trả cho app; kiosk chỉ khoá ô drone; app có thẻ Ô vali ở màn Gửi hàng và nút Gửi hàng ở ô vali. Chưa push.

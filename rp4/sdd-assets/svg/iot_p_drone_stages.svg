@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1240" height="560" fill="#ffffff"/>
+<rect x="30" y="30" width="270" height="100" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="44" y="58" font-size="15" text-anchor="start" font-weight="700" fill="#1f2937">Pixhawk 6C</text>
+<text x="44" y="84" font-size="13" text-anchor="start" font-weight="400" fill="#1f2937">MAVLink messages</text>
+<rect x="338" y="30" width="270" height="100" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="352" y="58" font-size="15" text-anchor="start" font-weight="700" fill="#1f2937">Pi 5</text>
+<text x="352" y="84" font-size="13" text-anchor="start" font-weight="400" fill="#1f2937">1 message / s, HMAC-signed</text>
+<polyline points="302,80 336,80" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="646" y="30" width="270" height="100" rx="8" fill="#fff8e1" stroke="#ef6c00" stroke-width="1.8"/>
+<text x="660" y="58" font-size="15" text-anchor="start" font-weight="700" fill="#1f2937">order-service filter</text>
+<text x="660" y="84" font-size="13" text-anchor="start" font-weight="400" fill="#1f2937">bad signature · clock skew &gt; 120 s ·</text>
+<text x="660" y="102" font-size="13" text-anchor="start" font-weight="400" fill="#1f2937">group older than 5 s → ignored</text>
+<polyline points="610,80 644,80" fill="none" stroke="#ef6c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="954" y="30" width="270" height="100" rx="8" fill="#f1f5f9" stroke="#212121" stroke-width="1.8"/>
+<text x="968" y="58" font-size="15" text-anchor="start" font-weight="700" fill="#1f2937">Stage rules</text>
+<text x="968" y="84" font-size="13" text-anchor="start" font-weight="400" fill="#1f2937">move the mission forward only</text>
+<polyline points="918,80 952,80" fill="none" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="30" y="250" width="152" height="60" rx="30" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="106.0" y="286" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2937">LAUNCHING</text>
+<polyline points="182,280 230,280" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="206.0" y="340" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">landedState IN_AIR,</text>
+<text x="206.0" y="358" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">TAKEOFF or LANDING</text>
+<rect x="230" y="250" width="152" height="60" rx="30" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="306.0" y="286" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2937">DEPARTED</text>
+<polyline points="382,280 430,280" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="406.0" y="340" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">≥ 30 m from the</text>
+<text x="406.0" y="358" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">sending cabinet</text>
+<rect x="430" y="250" width="152" height="60" rx="30" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="506.0" y="286" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2937">EN_ROUTE</text>
+<polyline points="582,280 630,280" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="606.0" y="340" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">≤ 150 m from the</text>
+<text x="606.0" y="358" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">target cabinet</text>
+<rect x="630" y="250" width="152" height="60" rx="30" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="706.0" y="286" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2937">APPROACHING</text>
+<polyline points="782,280 830,280" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="806.0" y="340" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">ON_GROUND and ≤ 3 m,</text>
+<text x="806.0" y="358" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">or camera sees the</text>
+<text x="806.0" y="376" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">target ArUco marker</text>
+<rect x="830" y="250" width="152" height="60" rx="30" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="906.0" y="286" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2937">ARRIVED</text>
+<polyline points="982,280 1030,280" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1006.0" y="340" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">parcel dropped and</text>
+<text x="1006.0" y="358" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">lid closed again</text>
+<text x="1006.0" y="376" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">(Figure 1.2.17)</text>
+<rect x="1030" y="250" width="166" height="60" rx="30" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="1113.0" y="286" font-size="13" text-anchor="middle" font-weight="700" fill="#1f2937">READY_FOR_PICKUP</text>
+<text x="30" y="210" font-size="15" text-anchor="start" font-weight="700" fill="#1f2937">Flight stages of a drone mission (each rule needs a fresh message; a stage never moves back)</text>
+<rect x="30" y="450" width="1180" height="90" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="50" y="478.0" font-size="13.5" text-anchor="start" font-weight="400" fill="#1f2937">The Pi only reads the autopilot. It never arms the motors or changes the flight mode; the only thing it sends</text>
+<text x="50" y="496.5" font-size="13.5" text-anchor="start" font-weight="400" fill="#1f2937">to the Pixhawk is a request for message rates. The operator can always confirm a stage by hand when the</text>
+<text x="50" y="515.0" font-size="13.5" text-anchor="start" font-weight="400" fill="#1f2937">signal is lost. Distances are business settings (defaults shown) and shrink on short routes.</text>
+</svg>
