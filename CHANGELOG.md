@@ -4,7 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-14
 
-- rp5 (Test Report xlsx, Test Documentation docx/pdf, generator): bổ sung Round 2 (11/11–07/12/2026) và Round 3 (08/12–13/12/2026) từ `Bien_ban_hop_nhom_LockR_v2.docx`; xác nhận sửa 3 lỗi F3-G21 (`TC51-13`, `TC51-15`, `TC52-08`), thêm module 58–62 cho luồng họp 15–16 (62 module / 408 TCs: Round 1 96,49%, Round 2 94,99%, Round 3 95,83%); xuất lại `test_statistics.png`.
+- rp5 (Test Report xlsx, Unit Test xls, Test Documentation docx/pdf, generator): bổ sung Round 2 (11/11–07/12/2026) và Round 3 (08/12–13/12/2026) từ `Bien_ban_hop_nhom_LockR_v2.docx` (62 module / 408 TCs: Round 1 96,49%, Round 2 94,99%, Round 3 95,83%); chạy lại `mvn -B test` trên backend `b9e73194` (2.012 JUnit tests: 1.928 passed, 0 failed, 84 skipped không Docker) và cập nhật Unit Test lên 50 hàm / 559 UTCs (bổ sung `F3-G31`, `F3-G30`, `F2-G18`, `F1-G24/26/27`, `F4-G13`, `F3-G32`); xuất lại 2 biểu đồ thống kê.
 - rp4 § 1.2.9–1.2.17 (docx + PDF): 8 hình nguyên lý tủ / drone chuyển sang tông xám cho bản in báo cáo (`gen_iot_principle.py` mặc định xám, `--color` ra bản màu cho slide).
 - rp7 (mới): Report 7 Final Project Report ghép từ rp1–rp6 + research (chương IV), có § 1.2.9–1.2.17 mới của rp4 (515 trang); docx 159 MB lưu bằng Git LFS (`.gitattributes`), kèm PDF.
 - rp4 § 1.2 (Report 4 SDD, docx + PDF): thêm đoạn dẫn cho 1.2–1.2.8 và mục mới 1.2.9–1.2.17 về nguyên lý hoạt động của tủ (mạch khoá một ô, nắp trượt động cơ bước, chuỗi mở ô, mở ô qua Bluetooth, các lớp an toàn) và drone (phần cứng, telemetry và chặng bay, nhận diện marker và thả hàng, chuỗi thả hàng) — 8 hình + 9 bảng, sinh bởi `sdd-assets/_generator/gen_iot_principle.py`; tủ dùng Raspberry Pi 4, drone dùng Raspberry Pi 5.

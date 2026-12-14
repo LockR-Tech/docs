@@ -389,7 +389,7 @@ ENV = [
 
 MILESTONES = [
     ("Test Plan & Strategy Definition", "28/09/2026", "02/10/2026"),
-    ("Backend Unit Test Development & CI Runs", "13/09/2026", "10/12/2026"),
+    ("Backend Unit Test Development & CI Runs", "13/09/2026", "14/12/2026"),
     ("System & Hardware Execution — Round 1 (Modules 1–46)", "28/09/2026", "08/11/2026"),
     ("Post-Review 2, F3-G12 (11/11), WF-04 (28/11) & Regression — Round 2 (Modules 1–53)", "11/11/2026", "07/12/2026"),
     ("Fix Verification (F3-G21, F2-G15) & Meeting 16 Flows — Round 3 (Modules 1–62)", "08/12/2026", "13/12/2026"),
@@ -507,7 +507,7 @@ H(2, "4. Test Cases", tc_t=True)
 P("Detailed test specifications and execution logs are maintained in two Microsoft Excel workbooks accompanying this "
   "report:")
 bullet(f"**Unit Test Cases** (Report5_Unit Test_LockR.xls): Documents **{n_funcs} representative backend functions** "
-       f"(F001–F046) totaling **{ut_total} unit test cases** structured with Precondition, Input, Return, Exception and "
+       f"(F001–F{n_funcs:03d}) totaling **{ut_total} unit test cases** structured with Precondition, Input, Return, Exception and "
        "Log Message matrices, classified into Normal (N), Abnormal (A) and Boundary (B) cases. Execution results are "
        f"collected directly from Surefire XML reports of the full backend `mvn -B test` run ({ci_total:,} tests across "
        f"{ci_mods} backend modules).")
@@ -518,9 +518,9 @@ bullet(f"**Integration, System & Acceptance Test Cases** (Report5_Test Report_Lo
 
 WORKBOOK_SUMMARY = [
     ("Unit Test Workbook", "Report5_Unit Test_LockR.xls",
-     "Cover, Functions, Statistics, F001–F046",
+     f"Cover, Functions, Statistics, F001–F{n_funcs:03d}",
      f"{n_funcs} functions / {ut_total} UTCs (backed by {ci_total:,} CI JUnit tests)",
-     "Auth, User, Store, Order, Payment, Loyalty, Notification, Locker, IoT, Assistant & Commissioning"),
+     "Auth, User, Store, Order, Payment, Loyalty, Notification, Locker, IoT, Assistant, Commissioning, Wi-Fi & Live Data"),
     ("System & Integration Test Workbook", "Report5_Test Report_LockR.xlsx",
      "Cover, Test Cases, Test Statistics, 62 Module Sheets (Rounds 1–3)",
      f"{n_mods} modules / {st_total} TCs (3 rounds)",
@@ -535,10 +535,10 @@ P("This section summarizes the latest test execution results as of **14/12/2026*
   "in Bien_ban_hop_nhom_LockR_v2.docx), extracted from Report5_Unit Test_LockR.xls and Report5_Test Report_LockR.xlsx.")
 
 H(3, "5.1 Unit Test Report")
-P(f"In the latest backend JUnit 5 run including all PostgreSQL Testcontainers suites on Docker Desktop 28.5.1 with JDK 21 (10/12/2026), "
-  f"**{ci_total:,} automated tests** were collected across {ci_mods} backend modules ({ci_passed:,} passed, {ci_failed} failed, "
-  f"{ci_skipped} intentionally disabled manual QA audit tests; 0 skipped due to missing Docker). "
-  f"Across all **{n_funcs} documented matrix functions** (F001–F{n_funcs:03d}, **{ut_total} UTCs**): "
+P(f"In the latest backend `mvn -B test` run on branch `main` (commit `b9e73194`, 14/12/2026), "
+  f"**{ci_total:,} automated tests** were collected across {ci_mods} backend modules (**{ci_passed:,} passed**, **{ci_failed} failed**, "
+  f"**{ci_skipped} skipped**: 78 PostgreSQL Testcontainers suites skipped because Docker was unavailable in this run, plus 6 intentionally disabled QA audit tests). "
+  f"Across all **{n_funcs} documented matrix functions** (F001–F{n_funcs:03d}, **{ut_total} UTCs**, including F3-G31, F3-G30, F2-G18, F1-G24/26/27, F4-G13, F3-G32): "
   f"**{ut_passed} Passed**, **{ut_failed} Failed** and **{ut_untested} Untested**, achieving **{ut_cov:.2f}% test coverage** "
   f"and **{ut_succ:.2f}% test successful coverage**.")
 UT_SUMMARY = [
@@ -552,9 +552,8 @@ UT_SUMMARY = [
 table(["Metric / Case Type", "Count", "Ratio / Rate"], UT_SUMMARY, [3850, 2600, 2600],
       "Table 5.1: Unit Test Summary", center_cols=(1, 2))
 figure("unit_test_statistics.png", "Figure 5.1: Unit Test Statistics (from Report5_Unit Test_LockR.xls)")
-para(rich("Note: All 14 test cases of F038 (`DroneOrderBookingService` / `DroneHomePickupFlowPostgresTest`) were executed "
-          "against an ephemeral PostgreSQL 16 instance via Testcontainers (Docker Desktop 28.5.1, JDK 21) and passed (14/14). "
-          "Across all 46 documented functions (517 UTCs), zero unit test failures and zero untested cases remain (100.00% coverage and 100.00% success)."),
+para(rich(f"Note: All {ut_passed} non-Docker unit test cases across the {n_funcs} documented functions passed with zero failures on 14/12/2026. "
+          f"The {ut_untested} Untested cases belong to F038 (`DroneOrderBookingService` / `DroneHomePickupFlowPostgresTest`), which requires a running Docker daemon for Testcontainers (previously verified 14/14 Passed on 10/12/2026 against Docker Desktop 28.5.1)."),
      jc="both", extra='<w:spacing w:before="40" w:after="80" w:line="260" w:lineRule="auto"/>')
 
 H(3, "5.2 Integration, System and Acceptance Test Report")

@@ -1,11 +1,11 @@
 {
  "project": {
-  "name": "Lock.R - Smart Locker System with Drone Delivery",
-  "code": "LockR",
+  "name": "Drone Delivery and Smart Locker Management System",
+  "code": "FA26SE002",
   "creator": "binhtntse182370",
   "reviewer": "huynqbse180211",
   "issue": 46370,
-  "version": "1.4",
+  "version": "1.3",
   "roc_report": [
    {
     "date": 46335,
@@ -128,10 +128,25 @@
     "kind": "M",
     "desc": "Executed all PostgreSQL Testcontainers suites with Docker 28.5.1 and JDK 21: all 14 previously untested cases of F038 DroneOrderBookingService (DroneHomePickupFlowPostgresTest) passed (78/78 Docker Testcontainers tests passed, 0 failures). Rebuilt workbook across all 46 functions (517/517 UTCs passed, 100.00% coverage) and re-exported Statistics figure.",
     "ref": "Report5_Test Documentation_LockR"
+   },
+   {
+    "date": 46370,
+    "ver": "1.4",
+    "item": "F028, F039, F041, F046, F047-F050, Statistics",
+    "kind": "A",
+    "desc": "Refreshed results from mvn -B test on backend main (commit b9e73194, 2,012 tests: 1,928 passed, 0 failures, 84 skipped without Docker). Updated F028 (F3-G31 drone maintenance lifecycle), F039 (manual installation check), F041 (F1-G24/G26 Pixhawk battery), F046 (F2-G18 XL box), and added F047 CabinetNetworkService, F048 AdminOrderQueryService, F049 LiveDataService, F050 PublicLockerEventStreamService (50 functions).",
+    "ref": "Bien_ban_hop_nhom_LockR_v2; Report5_Test Documentation_LockR"
    }
   ]
  },
  "run_date": 46370,
+ "ci_summary": {
+  "total": 2012,
+  "passed": 1928,
+  "failed": 0,
+  "skipped": 84,
+  "mods": 12
+ },
  "modules": [
   {
    "no": 1,
@@ -16848,6 +16863,83 @@
      "exc": [],
      "log": [],
      "res": "P"
+    },
+    {
+     "name": "startingDroneInspectionHoldsDroneInMaintenanceUntilAdminAcceptsPass",
+     "type": "N",
+     "pre": [
+      "Inspection schedule exists",
+      "Drone IDLE, schedule due"
+     ],
+     "inp": [
+      "Start inspection",
+      "Tech PASS",
+      "Tech IDLE",
+      "Admin PASS"
+     ],
+     "ret": [
+      "Drone MAINTENANCE until Admin PASS -> IDLE"
+     ],
+     "exc": [
+      "DRONE_INSPECTION_AWAITING_REVIEW"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "failedDroneInspectionStaysOutOfServiceUntilAdminAcceptsAfterRepair",
+     "type": "N",
+     "pre": [
+      "Inspection schedule exists",
+      "Drone IDLE, schedule due"
+     ],
+     "inp": [
+      "Start inspection",
+      "Tech FAIL",
+      "Resolve ticket",
+      "Admin PASS"
+     ],
+     "ret": [
+      "Drone FAULT -> MAINTENANCE -> IDLE"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "droneInspectionCannotStartBeforeDueOrByAnotherTechnician",
+     "type": "A",
+     "pre": [
+      "Inspection schedule exists",
+      "Drone schedule not due / other tech"
+     ],
+     "inp": [
+      "Start inspection"
+     ],
+     "ret": [],
+     "exc": [
+      "SCHEDULE_NOT_DUE",
+      "SCHEDULE_NOT_ASSIGNED"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "droneInspectionCannotStartWhileDroneIsFlying",
+     "type": "A",
+     "pre": [
+      "Inspection schedule exists",
+      "Drone IN_FLIGHT"
+     ],
+     "inp": [
+      "Start inspection"
+     ],
+     "ret": [],
+     "exc": [
+      "DRONE_ACTIVE_MISSION"
+     ],
+     "log": [],
+     "res": "P"
     }
    ]
   },
@@ -18891,7 +18983,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": "P"
+     "res": ""
     },
     {
      "name": "bookingFallsBackToTheNextLockerWhenTheNearestCannotServe",
@@ -18908,7 +19000,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": "P"
+     "res": ""
     },
     {
      "name": "bookingEnforcesRequiredFieldsRangeAndWeightLimit",
@@ -18924,7 +19016,7 @@
       "DRONE_PAYLOAD_TOO_HEAVY"
      ],
      "log": [],
-     "res": "P"
+     "res": ""
     },
     {
      "name": "sameIdempotencyKeyReturnsTheSameOrderWithoutReservingAgain",
@@ -18941,7 +19033,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": "P"
+     "res": ""
     },
     {
      "name": "bookingRejectsAReceiveBoxThatBelongsToAnotherLocker",
@@ -18957,7 +19049,7 @@
       "DRONE_DESTINATION_CELL_LOCKER_MISMATCH"
      ],
      "log": [],
-     "res": "P"
+     "res": ""
     },
     {
      "name": "paymentOffersThePickupToTheNearestIdleTechnicianOnDuty",
@@ -18974,7 +19066,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": "P"
+     "res": ""
     },
     {
      "name": "decliningOrIgnoringAnOfferPassesItToTheNextNearestTechnician",
@@ -18991,7 +19083,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": "P"
+     "res": ""
     },
     {
      "name": "aBusyTechnicianIsSkippedAndAnOrderWaitsWhenNobodyIsFree",
@@ -19008,7 +19100,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": "P"
+     "res": ""
     },
     {
      "name": "staleLocationIsOnlyAFallbackAndOffDutyIsNeverOffered",
@@ -19025,7 +19117,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": "P"
+     "res": ""
     },
     {
      "name": "acceptedTechnicianCannotGoOffDutyAndIsReplacedWhenTheyNeverShowUp",
@@ -19042,7 +19134,7 @@
       "DRONE_TECHNICIAN_HAS_ACTIVE_PICKUP"
      ],
      "log": [],
-     "res": "P"
+     "res": ""
     },
     {
      "name": "missedPaymentHookIsRepairedByTheDispatchSweep",
@@ -19059,7 +19151,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": "P"
+     "res": ""
     },
     {
      "name": "adminAssignsATechnicianByHand",
@@ -19076,7 +19168,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": "P"
+     "res": ""
     },
     {
      "name": "fullJourneyFromHomePickupToTheReceiverLocker",
@@ -19093,7 +19185,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": "P"
+     "res": ""
     },
     {
      "name": "senderMayCancelUntilTheParcelIsPickedUpAndTheTechnicianIsFreed",
@@ -19110,7 +19202,7 @@
      ],
      "exc": [],
      "log": [],
-     "res": "P"
+     "res": ""
     }
    ]
   },
@@ -19179,19 +19271,21 @@
      "res": "P"
     },
     {
-     "name": "technicianCannotTickStepsTheSystemVerifies",
-     "type": "A",
+     "name": "technicianCanVerifyAutoStepsManuallyAndSubmitWithoutIotHardware",
+     "type": "N",
      "pre": [
       "Repositories, IotClient and LockerService mocked",
-      "Record IN_PROGRESS"
+      "Record IN_PROGRESS",
+      "IoT offline"
      ],
      "inp": [
-      "Confirm an automatic step"
+      "Tech verifies auto + manual steps + 2 site photos"
      ],
-     "ret": [],
-     "exc": [
-      "INSTALLATION_CHECK_AUTO"
+     "ret": [
+      "Steps PASSED by TECHNICIAN",
+      "Submitted"
      ],
+     "exc": [],
      "log": [],
      "res": "P"
     },
@@ -19960,17 +20054,91 @@
      "res": "P"
     },
     {
-     "name": "demoOrderWithoutPiReturnsBySimulatorAfterThreeStages",
+     "name": "demoOrderWaitsForTechnicianLikeRealOrder",
      "type": "N",
      "pre": [
       "Drone order with a mission",
       "DEMO order without telemetry"
      ],
      "inp": [
-      "Sweep after 3 stage delays"
+      "Sweep after 10 min"
      ],
      "ret": [
-      "RETURNED by SIMULATOR"
+      "Still RETURNING",
+      "Waits for technician"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "demoOrderOverdueFaultsDroneWithIncident",
+     "type": "N",
+     "pre": [
+      "Drone order with a mission",
+      "DEMO order RETURNING past 30 min"
+     ],
+     "inp": [
+      "Sweep"
+     ],
+     "ret": [
+      "OVERDUE",
+      "Drone FAULT with ticket"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "missingBatteryUsesLiveTelemetryFromThePi",
+     "type": "N",
+     "pre": [
+      "Drone order with a mission",
+      "Mission RETURNING",
+      "Pixhawk battery 18 %"
+     ],
+     "inp": [
+      "Tech confirms without battery"
+     ],
+     "ret": [
+      "Battery 18 % from telemetry",
+      "Drone CHARGING"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "enteredBatteryWinsOverTelemetry",
+     "type": "B",
+     "pre": [
+      "Drone order with a mission",
+      "Mission RETURNING",
+      "Pixhawk 18 %"
+     ],
+     "inp": [
+      "Tech confirms with 70 %"
+     ],
+     "ret": [
+      "Battery 70 % saved"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "stationLockerTechnicianConfirmsAndLaunchingTechnicianIsNotified",
+     "type": "N",
+     "pre": [
+      "Drone order with a mission",
+      "Mission RETURNING"
+     ],
+     "inp": [
+      "Station locker tech confirms with 70 %"
+     ],
+     "ret": [
+      "RETURNED by STATION_TECHNICIAN",
+      "Launching tech notified"
      ],
      "exc": [],
      "log": [],
@@ -20658,11 +20826,11 @@
   {
    "code": "F046",
    "sheet": "F046 OrderService",
-   "req": "Send Order Code Protection",
+   "req": "Send Order Code Protection & XL Box",
    "cls": "OrderService",
    "testcls": "OrderServiceSendStorageTest",
-   "method": "createSend() / status() / completeAfterLockerPickup()",
-   "desc": "A send order cannot target the sender; after drop-off only the receiver gets the pickup code.",
+   "method": "createSend() / extendSend() / completeAfterLockerPickup()",
+   "desc": "A send order cannot target the sender, enforces XL suitcase rates/guards, and hides pickup code from sender.",
    "pre": "Customer account",
    "loc": 3472,
    "creator": "binhtntse182370",
@@ -20785,6 +20953,662 @@
       "Rental still STORING"
      ],
      "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "sendingIntoALuggageCellChargesExtraHoursAtTheLuggageRate",
+     "type": "N",
+     "pre": [
+      "Customer account",
+      "XL suitcase box"
+     ],
+     "inp": [
+      "Create send (48 h / 72 h)"
+     ],
+     "ret": [
+      "30,000 VND base",
+      "XL overtime + cap"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "extendingALuggageSendChargesTheLuggageRate",
+     "type": "N",
+     "pre": [
+      "Customer account",
+      "XL send order STORING"
+     ],
+     "inp": [
+      "Extend +24 h"
+     ],
+     "ret": [
+      "XL daily cap 80,000 VND"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "lockerWithoutTechnicianRejectsNewSendOrder",
+     "type": "A",
+     "pre": [
+      "Customer account",
+      "Locker has no assigned technician"
+     ],
+     "inp": [
+      "Create send order"
+     ],
+     "ret": [],
+     "exc": [
+      "LOCKER_NO_TECHNICIAN"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "hiddenDemoLockerRejectsNewSendOrder",
+     "type": "A",
+     "pre": [
+      "Customer account",
+      "Demo locker hidden"
+     ],
+     "inp": [
+      "Create send order"
+     ],
+     "ret": [],
+     "exc": [
+      "LOCKER_NOT_AVAILABLE"
+     ],
+     "log": [],
+     "res": "P"
+    }
+   ]
+  },
+  {
+   "code": "F047",
+   "sheet": "F047 CabinetNetworkService",
+   "req": "Cabinet Wi-Fi & Kiosk Remote Control",
+   "cls": "CabinetNetworkService",
+   "testcls": "CabinetNetworkServiceTest",
+   "method": "network() / wifi() / kiosk()",
+   "desc": "Admin manages cabinet Wi-Fi with RSA-OAEP encrypted passwords and controls kiosk screen modes over MQTT.",
+   "pre": "Locker controller configured",
+   "loc": 227,
+   "creator": "nhatkse182290",
+   "tests": [
+    {
+     "name": "technicianSeesLiveAndLastReportWithoutPublicKey",
+     "type": "N",
+     "pre": [
+      "Locker controller configured",
+      "Caller LOCKER_TECHNICIAN"
+     ],
+     "inp": [
+      "Read network status"
+     ],
+     "ret": [
+      "Current SSID + signal",
+      "No publicKey exposed"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "onlyAdminChangesWifiOrKiosk",
+     "type": "A",
+     "pre": [
+      "Locker controller configured",
+      "Caller LOCKER_TECHNICIAN"
+     ],
+     "inp": [
+      "Switch Wi-Fi / change kiosk"
+     ],
+     "ret": [],
+     "exc": [
+      "CABINET_ADMIN_ONLY"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "switchSendsNameAndIsLogged",
+     "type": "N",
+     "pre": [
+      "Locker controller configured",
+      "Caller ADMIN"
+     ],
+     "inp": [
+      "Switch Wi-Fi network"
+     ],
+     "ret": [
+      "MQTT switch sent",
+      "Audit logged"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "addEncryptsPasswordWithCabinetKeyAndNeverLogsIt",
+     "type": "N",
+     "pre": [
+      "Locker controller configured",
+      "Caller ADMIN",
+      "Pi public key"
+     ],
+     "inp": [
+      "Save Wi-Fi SSID + password"
+     ],
+     "ret": [
+      "passwordEnc RSA-OAEP",
+      "Plain password omitted from log"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "addRefusesWhenCabinetHasNoKey",
+     "type": "A",
+     "pre": [
+      "Locker controller configured",
+      "Caller ADMIN",
+      "No Pi public key"
+     ],
+     "inp": [
+      "Save Wi-Fi"
+     ],
+     "ret": [],
+     "exc": [
+      "WIFI_KEY_MISSING"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "invalidWifiInputIsRejectedBeforeSending",
+     "type": "A",
+     "pre": [
+      "Locker controller configured",
+      "Caller ADMIN"
+     ],
+     "inp": [
+      "Invalid action / SSID / password / priority"
+     ],
+     "ret": [],
+     "exc": [
+      "WIFI_ACTION_INVALID",
+      "WIFI_NAME_REQUIRED",
+      "WIFI_SSID_INVALID",
+      "WIFI_PASSWORD_INVALID",
+      "WIFI_PRIORITY_INVALID",
+      "WIFI_AUTO_INVALID"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "autoSendsOnlyKnownSettings",
+     "type": "N",
+     "pre": [
+      "Locker controller configured",
+      "Caller ADMIN"
+     ],
+     "inp": [
+      "Set Wi-Fi auto-switch"
+     ],
+     "ret": [
+      "Only enabled + marginPercent sent"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "kioskModeAndActionsAreValidatedSentAndLogged",
+     "type": "N",
+     "pre": [
+      "Locker controller configured",
+      "Caller ADMIN"
+     ],
+     "inp": [
+      "Set kiosk mode / lang",
+      "Invalid inputs"
+     ],
+     "ret": [
+      "MQTT kiosk sent",
+      "Invalid rejected"
+     ],
+     "exc": [
+      "BusinessException"
+     ],
+     "log": [],
+     "res": "P"
+    }
+   ]
+  },
+  {
+   "code": "F048",
+   "sheet": "F048 AdminOrderQueryService",
+   "req": "Storage & Dropped Parcel Queries",
+   "cls": "AdminOrderQueryService",
+   "testcls": "AdminOrderQueryServiceTest",
+   "method": "search() / detail()",
+   "desc": "Admin searches orders, enriches expired storage metadata and links returned dropped parcels in Storage.",
+   "pre": "Order, mission and incident repositories mocked",
+   "loc": 598,
+   "creator": "viltyse182544",
+   "tests": [
+    {
+     "name": "searchEnrichesWholePageWithOneBatchCallPerSource",
+     "type": "N",
+     "pre": [
+      "Order, mission and incident repositories mocked",
+      "Multiple orders"
+     ],
+     "inp": [
+      "Search page"
+     ],
+     "ret": [
+      "Enriched in one batch per source"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "searchStillReturnsOrdersWhenLookupsAreUnavailable",
+     "type": "A",
+     "pre": [
+      "Order, mission and incident repositories mocked",
+      "External lookups fail"
+     ],
+     "inp": [
+      "Search page"
+     ],
+     "ret": [
+      "Orders returned without failing"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "searchUsesCreatedAtDescendingByDefaultAndValidatesPaging",
+     "type": "B",
+     "pre": [
+      "Order, mission and incident repositories mocked",
+      "Page size 101 / bad sort"
+     ],
+     "inp": [
+      "Search page"
+     ],
+     "ret": [
+      "Default sort createdAt DESC"
+     ],
+     "exc": [
+      "INVALID_PAGE_SIZE",
+      "INVALID_SORT"
+     ],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "detailIncludesTimelineWithActorNamesAndDroneMission",
+     "type": "N",
+     "pre": [
+      "Order, mission and incident repositories mocked",
+      "Drone order with mission"
+     ],
+     "inp": [
+      "Get order detail"
+     ],
+     "ret": [
+      "Timeline actor names + drone mission"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "searchAddsStorageInfoForExpiredOrdersWithOneHistoryQuery",
+     "type": "N",
+     "pre": [
+      "Order, mission and incident repositories mocked",
+      "EXPIRED orders"
+     ],
+     "inp": [
+      "Search storage"
+     ],
+     "ret": [
+      "Storage info from history"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "detailEnrichesStaffSourceBoxDelegatePolicyRatingComplaintsAndParcelReturn",
+     "type": "N",
+     "pre": [
+      "Order, mission and incident repositories mocked",
+      "Order with rating, complaints, return"
+     ],
+     "inp": [
+      "Get order detail"
+     ],
+     "ret": [
+      "Full enrichment returned"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "dropParcelAtHubCarriesIncidentLinkForStoragePage",
+     "type": "N",
+     "pre": [
+      "Order, mission and incident repositories mocked",
+      "Dropped parcel RETURNED_TO_HUB"
+     ],
+     "inp": [
+      "Filter storageReason DRONE_DROP"
+     ],
+     "ret": [
+      "atHub true while unresolved, false when RESOLVED"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "unknownStorageReasonIsRejected",
+     "type": "A",
+     "pre": [
+      "Order, mission and incident repositories mocked"
+     ],
+     "inp": [
+      "Filter storageReason LOST"
+     ],
+     "ret": [],
+     "exc": [
+      "INVALID_STORAGE_REASON"
+     ],
+     "log": [],
+     "res": "P"
+    }
+   ]
+  },
+  {
+   "code": "F049",
+   "sheet": "F049 LiveDataService",
+   "req": "Role-Scoped Assistant Live Tools",
+   "cls": "LiveDataService",
+   "testcls": "LiveDataServiceTest",
+   "method": "forAsker() / call()",
+   "desc": "AI assistant exposes read-only tools scoped strictly by caller role and validates paths and settings scopes.",
+   "pre": "DataToolCatalog and BusinessSettings loaded",
+   "loc": 201,
+   "creator": "huynqbse180211",
+   "tests": [
+    {
+     "name": "everyToolStaysInsideItsRolesApiPrefixes",
+     "type": "N",
+     "pre": [
+      "DataToolCatalog and BusinessSettings loaded",
+      "All 4 roles"
+     ],
+     "inp": [
+      "Validate DataToolCatalog prefixes"
+     ],
+     "ret": [
+      "Every tool matches role API prefixes"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "pathTextCannotEscapeToAnotherApi",
+     "type": "A",
+     "pre": [
+      "DataToolCatalog and BusinessSettings loaded",
+      "CUSTOMER / ADMIN"
+     ],
+     "inp": [
+      "Path traversal / query in param"
+     ],
+     "ret": [
+      "Blocked before service call"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "toolNamesAreUniqueAndValid",
+     "type": "N",
+     "pre": [
+      "DataToolCatalog and BusinessSettings loaded"
+     ],
+     "inp": [
+      "Check tool names"
+     ],
+     "ret": [
+      "Unique lowercase <= 64 chars"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "unknownRoleHasNoTools",
+     "type": "A",
+     "pre": [
+      "DataToolCatalog and BusinessSettings loaded",
+      "Role null / STAFF"
+     ],
+     "inp": [
+      "forAsker()"
+     ],
+     "ret": [
+      "Empty tool list"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "sendsOnlyTheActiveRoleAndTheAskersId",
+     "type": "N",
+     "pre": [
+      "DataToolCatalog and BusinessSettings loaded",
+      "Caller LOCKER_TECHNICIAN"
+     ],
+     "inp": [
+      "Call ktv_reports"
+     ],
+     "ret": [
+      "Headers carry only caller id and active role"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "fillsPathParametersFixedQueryAndPageSize",
+     "type": "N",
+     "pre": [
+      "DataToolCatalog and BusinessSettings loaded",
+      "Caller DRONE_TECHNICIAN"
+     ],
+     "inp": [
+      "Call drone_flights / drone_schedules"
+     ],
+     "ret": [
+      "Path filled",
+      "size capped at 50"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "customerSeesOnlyTheirOwnMoneyVouchersAndNotifications",
+     "type": "N",
+     "pre": [
+      "DataToolCatalog and BusinessSettings loaded",
+      "Caller CUSTOMER"
+     ],
+     "inp": [
+      "Call customer tools",
+      "Bad period"
+     ],
+     "ret": [
+      "Own headers sent",
+      "Bad period rejected"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "settingsToolsCallTheServiceThatOwnsTheScope",
+     "type": "N",
+     "pre": [
+      "DataToolCatalog and BusinessSettings loaded",
+      "ADMIN / CUSTOMER / KTV"
+     ],
+     "inp": [
+      "Call settings tools",
+      "Bad scope"
+     ],
+     "ret": [
+      "Routed to owning service",
+      "Bad scope rejected"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "invalidParametersNeverReachTheService",
+     "type": "A",
+     "pre": [
+      "DataToolCatalog and BusinessSettings loaded",
+      "Caller ADMIN"
+     ],
+     "inp": [
+      "Missing / invalid params"
+     ],
+     "ret": [
+      "Error returned without HTTP call"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "defaultPageSizeIsSentForPagedSearches",
+     "type": "B",
+     "pre": [
+      "DataToolCatalog and BusinessSettings loaded",
+      "Caller ADMIN"
+     ],
+     "inp": [
+      "Search without size"
+     ],
+     "ret": [
+      "Default size 20 sent"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "serviceErrorsBecomeToolErrors",
+     "type": "A",
+     "pre": [
+      "DataToolCatalog and BusinessSettings loaded",
+      "Downstream 403 / 404 / failure"
+     ],
+     "inp": [
+      "Call tool"
+     ],
+     "ret": [
+      "Human-readable tool error"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "customerCanReadLivePublicRefundAndOrderPolicyRules",
+     "type": "N",
+     "pre": [
+      "DataToolCatalog and BusinessSettings loaded",
+      "Caller CUSTOMER"
+     ],
+     "inp": [
+      "Read public refund/order rules"
+     ],
+     "ret": [
+      "Policy summary returned"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    }
+   ]
+  },
+  {
+   "code": "F050",
+   "sheet": "F050 PublicLockerEventStreamSer",
+   "req": "Public Kiosk SSE Realtime Sync",
+   "cls": "PublicLockerEventStreamService",
+   "testcls": "PublicLockerEventStreamServiceTest",
+   "method": "subscribe() / publishLockerUpdate()",
+   "desc": "Public SSE stream tracks active locker subscribers and broadcasts availability/status updates safely.",
+   "pre": "PublicLockerEventStreamService initialized",
+   "loc": 103,
+   "creator": "binhtntse182370",
+   "tests": [
+    {
+     "name": "subscribeAndPublishTrackSubscribersSafely",
+     "type": "N",
+     "pre": [
+      "PublicLockerEventStreamService initialized",
+      "Valid lockerId"
+     ],
+     "inp": [
+      "Subscribe",
+      "Publish update",
+      "Complete emitter"
+     ],
+     "ret": [
+      "Subscriber counted then cleaned on complete"
+     ],
+     "exc": [],
+     "log": [],
+     "res": "P"
+    },
+    {
+     "name": "rejectNonPositiveLockerIds",
+     "type": "A",
+     "pre": [
+      "PublicLockerEventStreamService initialized"
+     ],
+     "inp": [
+      "Subscribe lockerId 0 / -1"
+     ],
+     "ret": [],
+     "exc": [
+      "IllegalArgumentException"
+     ],
      "log": [],
      "res": "P"
     }

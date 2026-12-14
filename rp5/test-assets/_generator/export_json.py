@@ -13,8 +13,8 @@ from ut_data import FUNCS  # noqa: E402
 
 UT_RESULTS, UT_AUTHORS, BE_ROOT, OUT = sys.argv[1:5]
 
-PROJECT = dict(name="Lock.R - Smart Locker System with Drone Delivery", code="LockR", creator="binhtntse182370",
-               reviewer="huynqbse180211", issue=dt.date(2026, 12, 14), version="1.4")
+PROJECT = dict(name="Drone Delivery and Smart Locker Management System", code="FA26SE002", creator="binhtntse182370",
+               reviewer="huynqbse180211", issue=dt.date(2026, 12, 14), version="1.3")
 # Record of change on the Cover sheets: (date, version, change item, A/M/D, description, reference)
 ROC_REPORT = [
     (dt.date(2026, 11, 9), "1.0", "Whole document", "A",
@@ -71,6 +71,9 @@ ROC_UNIT = [
     (dt.date(2026, 12, 10), "1.3", "F038, F041-F046, Statistics", "M",
      "Executed all PostgreSQL Testcontainers suites with Docker 28.5.1 and JDK 21: all 14 previously untested cases of F038 DroneOrderBookingService (DroneHomePickupFlowPostgresTest) passed (78/78 Docker Testcontainers tests passed, 0 failures). Rebuilt workbook across all 46 functions (517/517 UTCs passed, 100.00% coverage) and re-exported Statistics figure.",
      "Report5_Test Documentation_LockR"),
+    (dt.date(2026, 12, 14), "1.4", "F028, F039, F041, F046, F047-F050, Statistics", "A",
+     "Refreshed results from mvn -B test on backend main (commit b9e73194, 2,012 tests: 1,928 passed, 0 failures, 84 skipped without Docker). Updated F028 (F3-G31 drone maintenance lifecycle), F039 (manual installation check), F041 (F1-G24/G26 Pixhawk battery), F046 (F2-G18 XL box), and added F047 CabinetNetworkService, F048 AdminOrderQueryService, F049 LiveDataService, F050 PublicLockerEventStreamService (50 functions).",
+     "Bien_ban_hop_nhom_LockR_v2; Report5_Test Documentation_LockR"),
 ]
 
 
@@ -199,9 +202,17 @@ for mi, m in enumerate(MODULES_1 + MODULES_2, 1):
     modules.append(dict(no=mi, name=m["name"], sheet=m["sheet"], req=m["req"], pre=m["pre"], cases=cases))
 
 # ------------------------------------------------------------------ unit tests
+ut_raw = json.load(open(UT_RESULTS, encoding="utf-8"))
 results = {}
-for r in json.load(open(UT_RESULTS, encoding="utf-8")):
+for r in ut_raw:
     results[(r["cls"].split(".")[-1], r["name"])] = r["st"]
+ci_summary = dict(
+    total=len(ut_raw),
+    passed=sum(1 for r in ut_raw if r["st"] == "P"),
+    failed=sum(1 for r in ut_raw if r["st"] == "F"),
+    skipped=sum(1 for r in ut_raw if r["st"] == "U"),
+    mods=len({r["svc"] for r in ut_raw}),
+)
 authors = json.load(open(UT_AUTHORS, encoding="utf-8"))
 
 
@@ -241,6 +252,7 @@ def roc(rows):
 
 json.dump(dict(project=dict(PROJECT, issue=oadate(PROJECT["issue"]), roc_report=roc(ROC_REPORT), roc_unit=roc(ROC_UNIT)),
                run_date=oadate(dt.date(2026, 12, 14)),
+               ci_summary=ci_summary,
                modules=modules, funcs=funcs), open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("modules", len(modules), "cases", sum(len(m["cases"]) for m in modules),
       "| funcs", len(funcs), "tests", sum(len(f["tests"]) for f in funcs),
