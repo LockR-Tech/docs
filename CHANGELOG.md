@@ -4,6 +4,8 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-14
 
+- rp4 § 1.2.9–1.2.17 (docx + PDF): 8 hình nguyên lý tủ / drone chuyển sang tông xám cho bản in báo cáo (`gen_iot_principle.py` mặc định xám, `--color` ra bản màu cho slide).
+- rp7 (mới): Report 7 Final Project Report ghép từ rp1–rp6 + research (chương IV), có § 1.2.9–1.2.17 mới của rp4 (515 trang); docx 159 MB lưu bằng Git LFS (`.gitattributes`), kèm PDF.
 - rp4 § 1.2 (Report 4 SDD, docx + PDF): thêm đoạn dẫn cho 1.2–1.2.8 và mục mới 1.2.9–1.2.17 về nguyên lý hoạt động của tủ (mạch khoá một ô, nắp trượt động cơ bước, chuỗi mở ô, mở ô qua Bluetooth, các lớp an toàn) và drone (phần cứng, telemetry và chặng bay, nhận diện marker và thả hàng, chuỗi thả hàng) — 8 hình + 9 bảng, sinh bởi `sdd-assets/_generator/gen_iot_principle.py`; tủ dùng Raspberry Pi 4, drone dùng Raspberry Pi 5.
 
 ## 2026-12-13
