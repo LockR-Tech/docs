@@ -32,7 +32,22 @@ try {
   }
 
   # ---------------------------------------------------------------- module sheets
-  $tpl = $wb.Worksheets.Item('Feature 1')
+  $hasFeature1 = $false
+  foreach ($ws in $wb.Worksheets) { if ($ws.Name -eq 'Feature 1') { $hasFeature1 = $true; break } }
+  if ($hasFeature1) {
+    $tpl = $wb.Worksheets.Item('Feature 1')
+  } else {
+    # Rebuilding from an existing Report5_Test Report_LockR.xlsx: clone 'Sign Up' as __TPL__ and remove old module sheets
+    $src = $wb.Worksheets.Item(4)
+    $src.Copy([Type]::Missing, $wb.Worksheets.Item($wb.Worksheets.Count))
+    $tpl = $wb.Worksheets.Item($wb.Worksheets.Count)
+    $tpl.Name = '__TPL__'
+    for ($idx = $wb.Worksheets.Count - 1; $idx -ge 4; $idx--) {
+      $ws = $wb.Worksheets.Item($idx)
+      if ($ws.Name -ne '__TPL__') { $ws.Delete() }
+    }
+  }
+
   $tpl.PageSetup.LeftHeader = $p.code + '_Test Report'
   $last = $wb.Worksheets.Item($wb.Worksheets.Count)
   foreach ($m in $d.modules) {
@@ -44,20 +59,40 @@ try {
     SetV $ws.Range('B2') ($m.name)
     SetV $ws.Range('B3') ($m.req)
     SetV $ws.Range('A11') ($m.name)
-    # rows 12..11+n take the plain format of template row 13
-    $ws.Range('A14:O19').Clear()
-    $ws.Rows(13).Copy($ws.Range("A12:A$(11 + $n)").EntireRow) | Out-Null
+    # Clear any excess old rows and format rows 12..(11+n) cleanly from row 12
+    if ($ws.UsedRange.Rows.Count -gt 12) {
+      $ws.Range("A13:O$($ws.UsedRange.Rows.Count + 5)").Clear() | Out-Null
+    }
+    $ws.Rows(12).Copy($ws.Range("A12:A$(11 + $n)").EntireRow) | Out-Null
     $ws.Range("A12:O$(11 + $n)").ClearContents() | Out-Null
     for ($i = 0; $i -lt $n; $i++) {
       $t = $m.cases[$i]; $r = 12 + $i
-      $vals = @([string]$t.id, [string]$t.desc, [string]$t.proc, [string]$t.exp, [string]$t.pre, [string]$t.res)
-      for ($k = 0; $k -lt 6; $k++) { SetV $ws.Cells.Item($r, $k + 1) ($vals[$k]) }
-      if ($t.date) { SetV $ws.Cells.Item($r, 7) ([double]$t.date) }
-      if ($t.tester) { SetV $ws.Cells.Item($r, 8) ([string]$t.tester) }
+      SetV $ws.Cells.Item($r, 1) ([string]$t.id)
+      SetV $ws.Cells.Item($r, 2) ([string]$t.desc)
+      SetV $ws.Cells.Item($r, 3) ([string]$t.proc)
+      SetV $ws.Cells.Item($r, 4) ([string]$t.exp)
+      SetV $ws.Cells.Item($r, 5) ([string]$t.pre)
+
+      # Round 1 (cols F, G, H)
+      SetV $ws.Cells.Item($r, 6) ([string]$t.r1.res)
+      if ($t.r1.date) { SetV $ws.Cells.Item($r, 7) ([double]$t.r1.date) }
+      if ($t.r1.tester) { SetV $ws.Cells.Item($r, 8) ([string]$t.r1.tester) }
+
+      # Round 2 (cols I, J, K)
+      SetV $ws.Cells.Item($r, 9) ([string]$t.r2.res)
+      if ($t.r2.date) { SetV $ws.Cells.Item($r, 10) ([double]$t.r2.date) }
+      if ($t.r2.tester) { SetV $ws.Cells.Item($r, 11) ([string]$t.r2.tester) }
+
+      # Round 3 (cols L, M, N)
+      SetV $ws.Cells.Item($r, 12) ([string]$t.r3.res)
+      if ($t.r3.date) { SetV $ws.Cells.Item($r, 13) ([double]$t.r3.date) }
+      if ($t.r3.tester) { SetV $ws.Cells.Item($r, 14) ([string]$t.r3.tester) }
+
+      # Note (col O)
       if ($t.note) { SetV $ws.Cells.Item($r, 15) ([string]$t.note) }
     }
-    # template counts column F (round 1) for every round: round 2 = column I, round 3 = column L
-    foreach ($pair in @(@(7, 'I'), @(8, 'L'))) {
+    # Round 1 = F, Round 2 = I, Round 3 = L
+    foreach ($pair in @(@(6, 'F'), @(7, 'I'), @(8, 'L'))) {
       $row = $pair[0]; $col = $pair[1]
       foreach ($k in 2..5) { $ws.Cells.Item($row, $k).Formula = "=COUNTIF(`$$($col)12:`$$($col)998,$([char](64 + $k))5)" }
     }
@@ -66,14 +101,15 @@ try {
     $rng.VerticalAlignment = -4160
     $rng.Font.Italic = $false
     $rng.Font.ColorIndex = 1
-    $ws.Range("G12:G$(11 + $n)").NumberFormat = 'dd/mm/yyyy'
+    foreach ($dcol in 'G', 'J', 'M') { $ws.Range("$($dcol)12:$($dcol)$(11 + $n)").NumberFormat = 'dd/mm/yyyy' }
     foreach ($col in 'H', 'K', 'N') { $ws.Columns($col).ColumnWidth = 17 }
     $rng.EntireRow.AutoFit() | Out-Null
     for ($r = 12; $r -le 11 + $n; $r++) { $ws.Rows($r).RowHeight = [Math]::Min(409, $ws.Rows($r).RowHeight + 8) }
-    $ws.Rows(3).RowHeight = 30
+    $ws.Rows(3).RowHeight = 34
   }
-  $wb.Worksheets.Item('Feature 1').Delete()
-  $wb.Worksheets.Item('Feature 2').Delete()
+  foreach ($drop in '__TPL__', 'Feature 1', 'Feature 2') {
+    try { $wb.Worksheets.Item($drop).Delete() } catch {}
+  }
 
   # ---------------------------------------------------------------- Test Cases list
   $tc = $wb.Worksheets.Item('Test Cases')
@@ -81,8 +117,8 @@ try {
   $tc.Range('D4').Formula = '=Cover!B5'
   SetV $tc.Range('D5') ("1. Server: Azure virtual machine running the Spring Boot microservices with Docker Compose (api.locker-drone.tech)`n2. Database: PostgreSQL 16 (one database per service), pgvector for the assistant`n3. Web browser: Google Chrome (latest) for the admin web admin.locker-drone.tech`n4. Mobile: Android 11+ phone with the Lock.R app; mobile web on Chrome`n5. Locker: cabinet CAB-TU01 with Raspberry Pi controller and kiosk touch screen`n6. Messaging: RabbitMQ, MQTT broker; SePay (VietQR) in test mode")
   $nm = $d.modules.Count
-  $tc.Range('B14:F21').Clear()
-  $tc.Rows(10).Copy($tc.Range("A9:A$(8 + $nm)").EntireRow) | Out-Null
+  $tc.Range('B10:F200').Clear() | Out-Null
+  $tc.Rows(9).Copy($tc.Range("A9:A$(8 + $nm)").EntireRow) | Out-Null
   for ($i = 0; $i -lt $nm; $i++) {
     $m = $d.modules[$i]; $r = 9 + $i
     SetV $tc.Cells.Item($r, 2) ([double]($i + 1))
@@ -106,31 +142,82 @@ try {
   SetV $st.Range('G4') ($p.reviewer)
   $st.Range('C5').Formula = '=C4&"_"&"Test Report"&"_"&"v' + $p.version + '"'
   SetV $st.Range('H5') ([double]$p.issue); $st.Range('H5').NumberFormat = 'dd/mm/yyyy'
-  SetV $st.Range('C6') ("Release 1 includes $nm modules of the mobile app, kiosk, admin web, backend services and locker controller.")
-  # make room: data rows 11..10+nm, sub total after them
-  $st.Range("A13:A$(10 + $nm)").EntireRow.Insert() | Out-Null
-  $st.Rows(11).Copy($st.Range("A12:A$(10 + $nm)").EntireRow) | Out-Null
+  SetV $st.Range('C6') ("Release 1 includes $nm modules across 3 execution rounds (Round 1: 28/09-08/11, Round 2: 11/11-07/12, Round 3: 08/12-13/12/2026). Per-module rows show Round 3 (final) results.")
+
+  # Locate existing Sub total row and adjust rows between 11 and Sub total cleanly
+  $subFound = $st.Columns(3).Find('Sub total')
+  $curSub = $subFound.Row
+  $needSub = 12 + $nm
+  $diff = $needSub - $curSub
+  if ($diff -gt 0) {
+    $st.Range("A$($curSub - 1):A$($curSub - 2 + $diff)").EntireRow.Insert() | Out-Null
+  } elseif ($diff -lt 0) {
+    $st.Range("A$($needSub - 1):A$($curSub - 2)").EntireRow.Delete() | Out-Null
+  }
+  $st.Rows(11).Copy($st.Range("A11:A$(10 + $nm)").EntireRow) | Out-Null
   for ($i = 0; $i -lt $nm; $i++) {
     $m = $d.modules[$i]; $r = 11 + $i; $s = "'" + $m.sheet + "'!"
     SetV $st.Cells.Item($r, 2) ([double]($i + 1))
     $st.Cells.Item($r, 3).Formula = "=$($s)B2"
-    $st.Cells.Item($r, 4).Formula = "=$($s)B6"
-    $st.Cells.Item($r, 5).Formula = "=$($s)C6"
-    $st.Cells.Item($r, 6).Formula = "=$($s)D6"
-    $st.Cells.Item($r, 7).Formula = "=$($s)E6"
+    # Per-module table shows Final Round 3 (row 8 of each sheet)
+    $st.Cells.Item($r, 4).Formula = "=$($s)B8"
+    $st.Cells.Item($r, 5).Formula = "=$($s)C8"
+    $st.Cells.Item($r, 6).Formula = "=$($s)D8"
+    $st.Cells.Item($r, 7).Formula = "=$($s)E8"
     $st.Cells.Item($r, 8).Formula = "=$($s)B4"
   }
-  $sub = 12 + $nm   # one blank row then Sub total
+  $sub = 12 + $nm
   foreach ($col in 'D', 'E', 'F', 'G', 'H') { $st.Range("$col$sub").Formula = "=SUM($($col)11:$col$($sub - 1))" }
   $st.Range("E$($sub + 2)").Formula = "=ROUND((D$sub+E$sub)*100/(H$sub-G$sub),2)"
   $st.Range("E$($sub + 3)").Formula = "=ROUND(D$sub*100/(H$sub-G$sub),2)"
   $st.Range("E$($sub + 2):E$($sub + 3)").NumberFormat = 'General'
-  $st.Columns('C').ColumnWidth = 34
+
+  # Add Round 1 / Round 2 / Round 3 Comparison Summary below Test successful coverage
+  $firstSheet = $d.modules[0].sheet
+  $lastSheet = $d.modules[$nm - 1].sheet
+  $rsHdr = $sub + 5
+  $st.Range("B$($rsHdr):H$($rsHdr + 10)").Clear() | Out-Null
+  $st.Rows(10).Copy($st.Rows($rsHdr)) | Out-Null
+  SetV $st.Cells.Item($rsHdr, 2) ('Round')
+  SetV $st.Cells.Item($rsHdr, 3) ('Execution Period')
+  SetV $st.Cells.Item($rsHdr, 4) ('Passed')
+  SetV $st.Cells.Item($rsHdr, 5) ('Failed')
+  SetV $st.Cells.Item($rsHdr, 6) ('Pending')
+  SetV $st.Cells.Item($rsHdr, 7) ('N/A')
+  SetV $st.Cells.Item($rsHdr, 8) ('Pass Rate (%)')
+
+  $roundDefs = @(
+    @(1, 'Round 1', '28/09/2026 - 08/11/2026', 6),
+    @(2, 'Round 2', '11/11/2026 - 07/12/2026', 7),
+    @(3, 'Round 3', '08/12/2026 - 13/12/2026', 8)
+  )
+  foreach ($rd in $roundDefs) {
+    $rr = $rsHdr + $rd[0]
+    $mRow = $rd[3]
+    $st.Rows(11).Copy($st.Rows($rr)) | Out-Null
+    SetV $st.Cells.Item($rr, 2) ($rd[1])
+    SetV $st.Cells.Item($rr, 3) ($rd[2])
+    $st.Cells.Item($rr, 4).Formula = "=SUM('$firstSheet`:$lastSheet'!B$mRow)"
+    $st.Cells.Item($rr, 5).Formula = "=SUM('$firstSheet`:$lastSheet'!C$mRow)"
+    $st.Cells.Item($rr, 6).Formula = "=SUM('$firstSheet`:$lastSheet'!D$mRow)"
+    $st.Cells.Item($rr, 7).Formula = "=SUM('$firstSheet`:$lastSheet'!E$mRow)"
+    $st.Cells.Item($rr, 8).Formula = "=ROUND(D$rr*100/(SUM('$firstSheet`:$lastSheet'!B4)-G$rr),2)"
+    $st.Cells.Item($rr, 8).NumberFormat = 'General'
+  }
+  $st.Range("H$($rsHdr + 1):H$($rsHdr + 3)").NumberFormat = 'General'
+  $st.Range("C6:H6").WrapText = $true
+  $st.Rows(6).RowHeight = 32
+  $st.Columns('C').ColumnWidth = 46
 
   $xl.Calculation = -4105
+  $xl.CalculateFull()
   $wb.Worksheets.Item('Cover').Activate()
   $wb.Save()
-  "Test Statistics: passed=$($st.Range("D$sub").Value2) failed=$($st.Range("E$sub").Value2) pending=$($st.Range("F$sub").Value2) total=$($st.Range("H$sub").Value2) coverage=$($st.Range("E$($sub+2)").Value2) success=$($st.Range("E$($sub+3)").Value2)"
+  "Test Statistics (Round 3): passed=$($st.Range("D$sub").Value2) failed=$($st.Range("E$sub").Value2) pending=$($st.Range("F$sub").Value2) total=$($st.Range("H$sub").Value2) coverage=$($st.Range("E$($sub+2)").Value2) success=$($st.Range("E$($sub+3)").Value2)"
+  foreach ($idx in 1..3) {
+    $rr = $rsHdr + $idx
+    "Round $($idx): P=$($st.Cells.Item($rr,4).Value2) F=$($st.Cells.Item($rr,5).Value2) W=$($st.Cells.Item($rr,6).Value2) NA=$($st.Cells.Item($rr,7).Value2) PassRate=$($st.Cells.Item($rr,8).Value2)%"
+  }
 } finally {
   $wb.Close($true); $xl.Quit()
   [System.Runtime.InteropServices.Marshal]::ReleaseComObject($xl) | Out-Null
