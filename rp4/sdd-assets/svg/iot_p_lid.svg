@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1240" height="700" fill="#ffffff"/>
+<text x="40" y="36" font-size="15" text-anchor="start" font-weight="700" fill="#1f2937">Pulses on PUL (one pulse = one step = 1/200 revolution)</text>
+<text x="40" y="104" font-size="14" text-anchor="start" font-weight="600" fill="#374151">PUL</text>
+<polyline points="110,110 110,76 137.0,76 137.0,110 164,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="164,110 164,76 191.0,76 191.0,110 218,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="218,110 218,76 245.0,76 245.0,110 272,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="272,110 272,76 299.0,76 299.0,110 326,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="326,110 326,76 353.0,76 353.0,110 380,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="380,110 380,76 407.0,76 407.0,110 434,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="110" y1="132" x2="430" y2="132" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round"/>
+<text x="272.0" y="154" font-size="14" text-anchor="middle" font-weight="600" fill="#1f2937">100 steps × 10.8 ms</text>
+<text x="272.0" y="173" font-size="13" text-anchor="middle" font-weight="400" fill="#6b7280">0.46 rev/s</text>
+<polyline points="452,110 452,76 466.0,76 466.0,110 480,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="480,110 480,76 494.0,76 494.0,110 508,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="508,110 508,76 522.0,76 522.0,110 536,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="536,110 536,76 550.0,76 550.0,110 564,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="564,110 564,76 578.0,76 578.0,110 592,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="592,110 592,76 606.0,76 606.0,110 620,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="620,110 620,76 634.0,76 634.0,110 648,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="648,110 648,76 662.0,76 662.0,110 676,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="452" y1="132" x2="672" y2="132" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round"/>
+<text x="564.0" y="154" font-size="14" text-anchor="middle" font-weight="600" fill="#1f2937">100 steps × 4.8 ms</text>
+<text x="564.0" y="173" font-size="13" text-anchor="middle" font-weight="400" fill="#6b7280">1.04 rev/s</text>
+<polyline points="694,110 694,76 702.0,76 702.0,110 710,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="710,110 710,76 718.0,76 718.0,110 726,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="726,110 726,76 734.0,76 734.0,110 742,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="742,110 742,76 750.0,76 750.0,110 758,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="758,110 758,76 766.0,76 766.0,110 774,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="774,110 774,76 782.0,76 782.0,110 790,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="790,110 790,76 798.0,76 798.0,110 806,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="806,110 806,76 814.0,76 814.0,110 822,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="822,110 822,76 830.0,76 830.0,110 838,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="838,110 838,76 846.0,76 846.0,110 854,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="854,110 854,76 862.0,76 862.0,110 870,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="870,110 870,76 878.0,76 878.0,110 886,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="886,110 886,76 894.0,76 894.0,110 902,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="902,110 902,76 910.0,76 910.0,110 918,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="918,110 918,76 926.0,76 926.0,110 934,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="934,110 934,76 942.0,76 942.0,110 950,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="950,110 950,76 958.0,76 958.0,110 966,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="966,110 966,76 974.0,76 974.0,110 982,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="982,110 982,76 990.0,76 990.0,110 998,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="998,110 998,76 1006.0,76 1006.0,110 1014,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1014,110 1014,76 1022.0,76 1022.0,110 1030,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1030,110 1030,76 1038.0,76 1038.0,110 1046,110" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="694" y1="132" x2="1042" y2="132" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round"/>
+<text x="870.0" y="154" font-size="14" text-anchor="middle" font-weight="600" fill="#1f2937">7 000 steps × 2.8 ms</text>
+<text x="870.0" y="173" font-size="13" text-anchor="middle" font-weight="400" fill="#6b7280">1.79 rev/s (cruise)</text>
+<text x="1070" y="100" font-size="22" text-anchor="start" font-weight="400" fill="#374151">…</text>
+<text x="40" y="228" font-size="14" text-anchor="start" font-weight="600" fill="#374151">DIR</text>
+<polyline points="110,232 110,200 1150,200" fill="none" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="130" y="252" font-size="13" text-anchor="start" font-weight="400" fill="#6b7280">held for the whole move: high opens lid 1, low opens lid 2 (each axis is wired the other way round)</text>
+<rect x="30" y="290" width="1180" height="390" rx="8" fill="#fafafa" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="50" y="318" font-size="15" text-anchor="start" font-weight="700" fill="#1f2937">Speed of the lid motor during one full move</text>
+<line x1="110" y1="624.0" x2="1160" y2="624.0" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<text x="100" y="629.0" font-size="12" text-anchor="end" font-weight="400" fill="#6b7280">0.0</text>
+<line x1="110" y1="558.5" x2="1160" y2="558.5" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<text x="100" y="563.5" font-size="12" text-anchor="end" font-weight="400" fill="#6b7280">0.5</text>
+<line x1="110" y1="493.0" x2="1160" y2="493.0" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<text x="100" y="498.0" font-size="12" text-anchor="end" font-weight="400" fill="#6b7280">1.0</text>
+<line x1="110" y1="427.5" x2="1160" y2="427.5" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<text x="100" y="432.5" font-size="12" text-anchor="end" font-weight="400" fill="#6b7280">1.5</text>
+<line x1="110" y1="362.0" x2="1160" y2="362.0" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<text x="100" y="367.0" font-size="12" text-anchor="end" font-weight="400" fill="#6b7280">2.0</text>
+<text x="110.0" y="646" font-size="12" text-anchor="middle" font-weight="400" fill="#6b7280">0</text>
+<text x="205.45454545454544" y="646" font-size="12" text-anchor="middle" font-weight="400" fill="#6b7280">2</text>
+<text x="300.9090909090909" y="646" font-size="12" text-anchor="middle" font-weight="400" fill="#6b7280">4</text>
+<text x="396.3636363636364" y="646" font-size="12" text-anchor="middle" font-weight="400" fill="#6b7280">6</text>
+<text x="491.8181818181818" y="646" font-size="12" text-anchor="middle" font-weight="400" fill="#6b7280">8</text>
+<text x="587.2727272727273" y="646" font-size="12" text-anchor="middle" font-weight="400" fill="#6b7280">10</text>
+<text x="682.7272727272727" y="646" font-size="12" text-anchor="middle" font-weight="400" fill="#6b7280">12</text>
+<text x="778.1818181818181" y="646" font-size="12" text-anchor="middle" font-weight="400" fill="#6b7280">14</text>
+<text x="873.6363636363636" y="646" font-size="12" text-anchor="middle" font-weight="400" fill="#6b7280">16</text>
+<text x="969.0909090909091" y="646" font-size="12" text-anchor="middle" font-weight="400" fill="#6b7280">18</text>
+<text x="1064.5454545454545" y="646" font-size="12" text-anchor="middle" font-weight="400" fill="#6b7280">20</text>
+<text x="1160.0" y="646" font-size="12" text-anchor="middle" font-weight="400" fill="#6b7280">22</text>
+<text x="635.0" y="670" font-size="13" text-anchor="middle" font-weight="400" fill="#6b7280">time (s)</text>
+<text x="60" y="354" font-size="12" text-anchor="start" font-weight="400" fill="#6b7280">rev/s</text>
+<polyline points="110.0,624.0 110.0,563.347 161.54545454545456,563.347 161.54545454545456,487.498 184.45454545454544,487.498 184.45454545454544,389.51 1117.0454545454545,389.51 1117.0454545454545,624.0" fill="none" stroke="#374151" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="215.0" y="525.75" font-size="13" text-anchor="start" font-weight="400" fill="#1f2937">start slowly: a stepper motor cannot jump</text>
+<text x="215.0" y="543.75" font-size="13" text-anchor="start" font-weight="400" fill="#1f2937">to full speed with a load on the shaft</text>
+<text x="635.0" y="377.51" font-size="14" text-anchor="middle" font-weight="600" fill="#1f2937">36 revolutions = 7 200 steps</text>
+<text x="1111.0454545454545" y="584.7" font-size="14" text-anchor="end" font-weight="700" fill="#374151">≈ 21 s</text>
+<text x="635.0" y="466.8" font-size="13" text-anchor="middle" font-weight="400" fill="#6b7280">position = steps counted by the Pi, saved after every move (no limit switch yet)</text>
+</svg>

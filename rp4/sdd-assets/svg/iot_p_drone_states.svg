@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="540" viewBox="0 0 1240 540" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1240" height="540" fill="#ffffff"/>
+<rect x="30" y="40" width="205" height="62" rx="31" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="132.5" y="78" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2937">NO_TARGET</text>
+<text x="132.5" y="124" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">no mission: send nothing</text>
+<rect x="268" y="40" width="205" height="62" rx="31" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="370.5" y="78" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2937">SCANNING</text>
+<text x="370.5" y="124" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">look for the marker ID</text>
+<text x="370.5" y="141" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">of the target box</text>
+<rect x="506" y="40" width="205" height="62" rx="31" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="608.5" y="78" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2937">STABILIZING</text>
+<text x="608.5" y="124" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">same ID in ≥ 5 frames</text>
+<text x="608.5" y="141" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">and ≥ 0.6 s</text>
+<rect x="744" y="40" width="205" height="62" rx="31" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="846.5" y="78" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2937">REQUEST_SENT</text>
+<text x="846.5" y="124" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">MARKER_DETECTED sent</text>
+<text x="846.5" y="141" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">(max 3 tries, 15 s apart)</text>
+<rect x="982" y="40" width="205" height="62" rx="31" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="1084.5" y="78" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2937">VALIDATED</text>
+<text x="1084.5" y="124" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">backend checked drone,</text>
+<text x="1084.5" y="141" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">mission, stage, box</text>
+<rect x="982" y="230" width="205" height="62" rx="31" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="1084.5" y="268" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2937">LID_OPENING</text>
+<text x="1084.5" y="314" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">cabinet accepted</text>
+<text x="1084.5" y="331" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">the lid command</text>
+<rect x="744" y="230" width="205" height="62" rx="31" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="846.5" y="268" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2937">RELEASING</text>
+<text x="846.5" y="314" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">LID_OPENED received:</text>
+<text x="846.5" y="331" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">servo 180°, hold 5 s, 0°</text>
+<rect x="506" y="230" width="205" height="62" rx="31" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="608.5" y="268" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2937">DROP_REPORTED</text>
+<text x="608.5" y="314" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">DROP_PHASE_COMPLETED</text>
+<text x="608.5" y="331" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">sent</text>
+<rect x="268" y="230" width="205" height="62" rx="31" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="370.5" y="268" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2937">LID_CLOSING</text>
+<text x="370.5" y="314" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">cabinet is closing</text>
+<text x="370.5" y="331" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">the lid</text>
+<rect x="30" y="230" width="205" height="62" rx="31" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+<text x="132.5" y="268" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2937">COMPLETED</text>
+<text x="132.5" y="314" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">DELIVERY_READY:</text>
+<text x="132.5" y="331" font-size="12.5" text-anchor="middle" font-weight="400" fill="#1f2937">parcel can be picked up</text>
+<polyline points="235,71.0 268,71.0" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polyline points="473,71.0 506,71.0" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polyline points="711,71.0 744,71.0" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polyline points="949,71.0 982,71.0" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polyline points="1187,71.0 1203,71.0 1203,261.0 1187,261.0" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polyline points="982,261.0 949,261.0" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polyline points="744,261.0 711,261.0" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polyline points="506,261.0 473,261.0" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polyline points="268,261.0 235,261.0" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="30" y="420" width="560" height="100" rx="8" fill="#f3f4f6" stroke="#111111" stroke-width="1.8"/>
+<text x="46" y="446" font-size="14" text-anchor="start" font-weight="700" fill="#111111">FAILED → scan again after 5 s</text>
+<text x="46" y="470" font-size="13" text-anchor="start" font-weight="400" fill="#1f2937">marker rejected, lid could not open, safety abort,</text>
+<text x="46" y="488" font-size="13" text-anchor="start" font-weight="400" fill="#1f2937">or no answer within 120 s</text>
+<rect x="620" y="420" width="590" height="100" rx="8" fill="#f3f4f6" stroke="#111111" stroke-width="1.8"/>
+<text x="636" y="446" font-size="14" text-anchor="start" font-weight="700" fill="#111111">RELEASE_FAILED → stop, no automatic retry</text>
+<text x="636" y="470" font-size="13" text-anchor="start" font-weight="400" fill="#1f2937">servo failed twice: PARCEL_RELEASE_FAILED; backend still closes the</text>
+<text x="636" y="488" font-size="13" text-anchor="start" font-weight="400" fill="#1f2937">lid; parcel is on the drone, a drone technician takes over</text>
+</svg>

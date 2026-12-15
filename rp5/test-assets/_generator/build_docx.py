@@ -196,12 +196,24 @@ ci_mods = len({r["svc"] for r in UT_ALL})
 
 n_mods = len(D["modules"])
 st_total = sum(len(m["cases"]) for m in D["modules"])
-st_passed = sum(1 for m in D["modules"] for c in m["cases"] if c["res"] == "Passed")
-st_failed = sum(1 for m in D["modules"] for c in m["cases"] if c["res"] == "Failed")
-st_pending = sum(1 for m in D["modules"] for c in m["cases"] if c["res"] == "Pending")
-st_na = sum(1 for m in D["modules"] for c in m["cases"] if c["res"] == "N/A")
-st_cov = (st_passed + st_failed) * 100 / (st_total - st_na)
-st_succ = st_passed * 100 / (st_total - st_na)
+
+def round_stats(rk):
+    tot = sum(len(m["cases"]) for m in D["modules"])
+    ps = sum(1 for m in D["modules"] for c in m["cases"] if c[rk]["res"] == "Passed")
+    fl = sum(1 for m in D["modules"] for c in m["cases"] if c[rk]["res"] == "Failed")
+    pd = sum(1 for m in D["modules"] for c in m["cases"] if c[rk]["res"] == "Pending")
+    na = sum(1 for m in D["modules"] for c in m["cases"] if c[rk]["res"] == "N/A")
+    act = tot - na
+    cov = (ps + fl) * 100 / act if act else 0.0
+    suc = ps * 100 / act if act else 0.0
+    mods = sum(1 for m in D["modules"] if any(c[rk]["res"] != "N/A" for c in m["cases"]))
+    return dict(mods=mods, tot=tot, act=act, ps=ps, fl=fl, pd=pd, na=na, cov=cov, suc=suc)
+
+R1_S = round_stats("r1")
+R2_S = round_stats("r2")
+R3_S = round_stats("r3")
+st_passed, st_failed, st_pending, st_na = R3_S["ps"], R3_S["fl"], R3_S["pd"], R3_S["na"]
+st_cov, st_succ = R3_S["cov"], R3_S["suc"]
 
 failed_cases = [[c["id"], m["name"], c["desc"], c["note"] or "Defect logged for follow-up."]
                 for m in D["modules"] for c in m["cases"] if c["res"] == "Failed"]
@@ -264,17 +276,22 @@ SCOPE = [
     ("Administration", "Process Refunds", "Admin", "Ensure the admin approves with a transfer receipt or rejects with a reason."),
     ("Administration", "Manage Promotions and Loyalty Rules", "Admin", "Ensure the admin can create promotions with period, usage limit, locker scope and point price."),
     ("Administration", "Configure Business Settings and Jobs", "Admin", "Ensure business rules can be changed without restart, are audited, and scheduled jobs can be run on demand."),
-    ("Notification", "Receive Notifications", "All Roles", "Ensure push and in-app notifications are delivered in Vietnamese and only the owner can read or delete them."),
-    ("AI Assistant", "Ask AI Assistant", "All Roles", "Ensure answers cite only documents the role may read and the asker's own orders, and off-topic questions are refused."),
+    ("Notification", "Receive Notifications", "All Roles", "Ensure push, email, SMS and in-app notifications are delivered in Vietnamese or English (matching the account language) and only the owner can read or delete them."),
+    ("AI Assistant", "Ask AI Assistant", "All Roles", "Ensure answers cite only documents the role may read, the asker's own orders and live business settings, and off-topic questions are refused."),
     ("AI Assistant", "Manage Knowledge Base", "Admin", "Ensure uploaded documents are indexed with their allowed roles and the retrieval evaluation can be run."),
     ("IoT Locker", "Open Box via Bluetooth", "Customer", "Ensure only granted accounts get a one-time signed token valid for 120 s to open a box over Bluetooth."),
     ("IoT Locker", "Execute Cabinet Command", "Locker Controller", "Ensure the Pi executes open / lid / restart commands over MQTT and reports heartbeats, door states and results."),
     ("Locker Installation", "Manage Locker Installation", "Admin", "Ensure the admin can create the installation record only for a locker without held boxes and without another open record, and that approving makes the locker ACTIVE while returning or cancelling keeps it hidden from customers."),
     ("Locker Installation", "Install and Commission Locker", "Locker Technician", "Ensure only the assigned technician can work on the record, the controller is paired by the kiosk QR, automatic steps are confirmed from cabinet data, manual steps need photos and submitting needs every step and 2 site photos."),
     ("Maintenance", "Door Left Open Alert and Ticket", "Customer, Locker Technician, Admin", "Ensure the kiosk reminds the customer to close the door, a door left open past the configured time opens one DOOR_LEFT_OPEN ticket for the locker technician, an empty box is held and the ticket is completed only with the door closed."),
-    ("Drone Operation", "Confirm Drone Return to Station", "Drone Technician, Admin", "Ensure the drone stays RETURNING after the parcel is in the box until the launching technician (with the battery level) or the admin confirms the return, and a drone not back in time becomes FAULT."),
+    ("Drone Operation", "Confirm Drone Return to Station", "Drone Technician, Admin", "Ensure the drone stays RETURNING after the parcel is in the box until the launching technician (pre-filled Pixhawk battery) or the admin confirms the return, and a drone not back in time becomes FAULT."),
     ("Locker Send", "Protect the Pickup Code of a Send Order", "Customer, Receiver", "Ensure a send order to the sender's own account is refused and, after drop-off, only the receiver gets the pickup code and can open the box."),
     ("Administration", "View Process Guides", "All Roles", "Ensure each role sees the step-by-step process diagrams of its role and can open the screens and guides from a step."),
+    ("Locker Send", "Kiosk Send Order and XL Suitcase Box", "Customer", "Ensure walk-in customers create send orders at the kiosk (pickup code hidden from sender) and mobile customers send parcels in XL suitcase boxes with separate XL send and overtime fees."),
+    ("Locker Rental", "Overdue Parcel Storage and Counter Handover", "Locker Technician, Admin", "Ensure technicians retrieve expired parcels by OTP into storage, counter staff confirm receipt and hand over items with 4-digit phone check and photo, and returned dropped parcels appear in Storage."),
+    ("Drone Delivery", "Home Pickup Checklist, Weighing and Camera", "Drone Technician, Customer, Admin", "Ensure home pickup records weight, scale photo and sender signature, station weight variance > 50 g blocks launch until admin approval, live camera uses signed Cloudflare Tunnel links and own booked boxes are not falsely flagged."),
+    ("IoT Locker", "Cabinet Wi-Fi, Remote Kiosk and Realtime Sync", "Admin, Customer", "Ensure admin configures RSA-encrypted cabinet Wi-Fi with fallback, controls kiosk modes, views read-only remote kiosk screen and clients resync missed events on reconnect."),
+    ("Maintenance", "Drone Maintenance Lifecycle and Audit", "Drone Technician, Locker Technician, Admin", "Ensure drone periodic schedules set MAINTENANCE only on inspection start and return to IDLE only on admin PASS acknowledgement, lockers require a technician, Simulation & Demo flags toggle cleanly and actions are audited."),
 ]
 
 STAGES = [
@@ -287,11 +304,11 @@ STAGES = [
      "Cross-service REST calls, PostgreSQL persistence, RabbitMQ events, MQTT commands and SePay webhook idempotency.",
      "- Integrated workflows exchange valid payloads and persist consistent state.\n- Duplicate webhooks and unauthorized calls are rejected safely."),
     ("System Testing", "All team members (led by Test Leader)",
-     "Round 1 (03/11–09/11/2026), F3-G12 (11/11–30/11/2026), Production Regression (06–07/12/2026).",
+     "Round 1 (28/09–08/11/2026), Round 2 (11/11–07/12/2026: F3-G12, WF-04 28/11, Regression 06–07/12), Round 3 (08/12–13/12/2026: F3-G21 fixes & Meeting 16 flows).",
      "End-to-end business workflows WF-01 to WF-04 across Mobile App, Kiosk, Admin Web, Back-end and Cabinet CAB-TU01.",
      "- All planned modules are executed (>= 95% coverage).\n- Core business flows pass without blocking defects; remaining findings are documented."),
     ("Acceptance Testing (UAT)", "Team & Supervisor review",
-     "Final pre-release verification (06–07/12/2026) on production with demo accounts.",
+     "Final pre-release verification in Round 3 (08/12–13/12/2026) on production with demo accounts and CAB-TU01.",
      "Complete real-world user journeys (home pickup drone delivery, box rental/send, incident resolution, periodic & installation maintenance).",
      "- All four main workflows demonstrate end-to-end readiness.\n- Known limitations and hardware/external constraints are clearly reported."),
 ]
@@ -311,8 +328,8 @@ TYPES = [
      "- Data remains consistent across services and idempotent on webhook / MQTT retries."),
     ("System / End-to-End Testing",
      "Validate complete business workflows WF-01 to WF-04 across Mobile App, Kiosk, Admin Web, Back-end and Cabinet.",
-     "Black-box scenario testing (Equivalence Partitioning, Boundary Value Analysis, Error Guessing) on production.",
-     "- All 57 modules planned; production modules executed; >= 90% pass rate with open findings logged and tracked."),
+     "Black-box scenario testing (Equivalence Partitioning, Boundary Value Analysis, Error Guessing) on production across 3 rounds.",
+     "- All 62 modules (408 TCs) executed by Round 3; >= 90% pass rate with open findings logged and tracked."),
     ("UI & Usability Testing",
      "Verify screen layout, navigation, Vietnamese/English validation messages and responsive rendering across phone, 1024x600 kiosk and desktop/mobile admin web.",
      "Manual UI checklist inspection and cross-screen verification on Android devices, Chromium kiosk and Chrome.",
@@ -322,9 +339,9 @@ TYPES = [
      "Negative access attempts across roles, expired OTP / token tests and brute-force lockout checks.",
      "- Unauthorized requests are blocked (401/403); sensitive actions require valid ownership and 2FA/OTP."),
     ("Regression Testing",
-     "Ensure bug fixes and recent feature updates (OTP kiosk login, direct PIN sharing, F3-G12, WF-03/WF-04 updates) do not break existing flows.",
-     "Re-execution of core end-to-end workflows with demo accounts on production (06–07/12/2026).",
-     "- All 7 regression modules executed; any newly exposed UI/timezone defects logged."),
+     "Ensure bug fixes and recent feature updates (OTP kiosk login, direct PIN sharing, F3-G12, WF-03/WF-04, F3-G21, Meeting 16 updates) do not break existing flows.",
+     "Re-execution of core end-to-end workflows in Round 2 (11/11–07/12/2026) and Round 3 (08/12–13/12/2026) on production.",
+     "- All regression modules re-executed across Rounds 2–3; F3-G21 defects verified fixed and remaining gaps documented."),
     ("Hardware Testing",
      "Verify that the Raspberry Pi 5 controller drives lock relays, reads door sensors and operates the roof sliding lid on cabinet CAB-TU01.",
      "Bench and live hardware verification using `debug_gpio.py` and the controller `/service` panel over MQTT.",
@@ -372,12 +389,11 @@ ENV = [
 
 MILESTONES = [
     ("Test Plan & Strategy Definition", "28/09/2026", "02/10/2026"),
-    ("Backend Unit Test Development & CI Runs", "13/09/2026", fmt(D["run_date"])),
-    ("Integration & System Test Design & Iterations 1–3", fmt(dates[0]), "02/11/2026"),
-    ("Full System & Hardware Execution (Round 1)", "03/11/2026", "09/11/2026"),
-    ("Locker Installation & Commissioning (F3-G12) Testing", "11/11/2026", "30/11/2026"),
-    ("New Flows of 09–10/12/2026 (door left open, drone return, code protection, process guides) Testing", "09/12/2026", "10/12/2026"),
-    ("Production Regression Round & Final Test Report", "06/12/2026", fmt(D["run_date"])),
+    ("Backend Unit Test Development & CI Runs", "13/09/2026", "14/12/2026"),
+    ("System & Hardware Execution — Round 1 (Modules 1–46)", "28/09/2026", "08/11/2026"),
+    ("Post-Review 2, F3-G12 (11/11), WF-04 (28/11) & Regression — Round 2 (Modules 1–53)", "11/11/2026", "07/12/2026"),
+    ("Fix Verification (F3-G21, F2-G15) & Meeting 16 Flows — Round 3 (Modules 1–62)", "08/12/2026", "13/12/2026"),
+    ("Final Test Report & Documentation Compilation", "13/12/2026", "14/12/2026"),
 ]
 
 # ====================================================================== body
@@ -389,36 +405,7 @@ para(run("List of Tables"), "TOCHeading", extra="<w:pageBreakBefore/>")
 toc('TOC \\h \\z \\f T \\t "TableCaption,3"', "List of tables.")
 
 H(1, "I. Record of Changes", page_break_before=True)
-roc = [
-    ["28/09/2026", "A", "Nguyễn Quốc Bảo Huy",
-     "Initial test plan: defined scope of testing, test strategy, resources, environment and milestones."],
-    ["14/10/2026", "A", "Trương Nguyễn Thái Bình",
-     "Added integration and system test cases for auth, profile, locker send/rental, payment and orders."],
-    ["21/10/2026", "A", "Lê Thị Yến Vi",
-     "Added unit and system test cases for drone delivery, home pickup, dispatch and fleet operations."],
-    ["26/10/2026", "A", "Trần Kim Nhã",
-     "Added system and hardware test cases for technician maintenance, kiosk, IoT controller and BLE."],
-    ["02/11/2026", "M", "Lê Thị Yến Vi",
-     "Added system test cases for administration, notifications and AI assistant; reviewed coverage."],
-    ["07/11/2026", "M", "Trần Kim Nhã",
-     "Updated Round 1 system and hardware test results on production and cabinet CAB-TU01."],
-    ["09/11/2026", "M", "Trương Nguyễn Thái Bình",
-     "Finalised initial test documentation aligned with Reports 3–4 (38 UT functions, 45 ST modules)."],
-    ["30/11/2026", "A", "Trần Kim Nhã",
-     "Added Locker Installation (F3-G12): module 46 (12 TCs) and unit tests F039–F040 (29 UTCs)."],
-    ["07/12/2026", "M", "Nguyễn Quốc Bảo Huy",
-     "Re-ran backend unit tests and production regression (modules 47–53, kiosk OTP, Change PIN)."],
-    ["07/12/2026", "M", "Trương Nguyễn Thái Bình",
-     "Aligned report structure with template: added Out of Scope, stages, defect analysis and charts."],
-    ["08/12/2026", "M", "Lê Thị Yến Vi",
-     "Updated module 15 (TC15-03, TC15-04) for the 15-minute kiosk PIN lockout after 5 wrong tries."],
-    ["09/12/2026", "M", "Nguyễn Quốc Bảo Huy",
-     "Updated module 15 (TC15-04) for F2-G15 slowed kiosk PIN verification (20 s cooldown)."],
-    ["09/12/2026", "A", "Trần Kim Nhã",
-     "Added modules 54–57 (door-left-open, drone return, code protection, process guides) and F041–F046."],
-    ["10/12/2026", "M", "Trần Kim Nhã",
-     "Ran all Testcontainers suites (F038 14/14 passed, 517/517 UTCs = 100%) and verified TC56-02, TC57-03."],
-]
+roc = [["", "", "", ""] for _ in range(4)]
 table(["Date", "A*\nM, D", "In charge", "Change Description"], roc, [1115, 735, 1270, 5930], center_cols=(0, 1), roc_style=True)
 para(run("*A - Added M - Modified D - Deleted", sz=18), jc="both")
 
@@ -520,7 +507,7 @@ H(2, "4. Test Cases", tc_t=True)
 P("Detailed test specifications and execution logs are maintained in two Microsoft Excel workbooks accompanying this "
   "report:")
 bullet(f"**Unit Test Cases** (Report5_Unit Test_LockR.xls): Documents **{n_funcs} representative backend functions** "
-       f"(F001–F046) totaling **{ut_total} unit test cases** structured with Precondition, Input, Return, Exception and "
+       f"(F001–F{n_funcs:03d}) totaling **{ut_total} unit test cases** structured with Precondition, Input, Return, Exception and "
        "Log Message matrices, classified into Normal (N), Abnormal (A) and Boundary (B) cases. Execution results are "
        f"collected directly from Surefire XML reports of the full backend `mvn -B test` run ({ci_total:,} tests across "
        f"{ci_mods} backend modules).")
@@ -531,27 +518,27 @@ bullet(f"**Integration, System & Acceptance Test Cases** (Report5_Test Report_Lo
 
 WORKBOOK_SUMMARY = [
     ("Unit Test Workbook", "Report5_Unit Test_LockR.xls",
-     "Cover, Functions, Statistics, F001–F046",
+     f"Cover, Functions, Statistics, F001–F{n_funcs:03d}",
      f"{n_funcs} functions / {ut_total} UTCs (backed by {ci_total:,} CI JUnit tests)",
-     "Auth, User, Store, Order, Payment, Loyalty, Notification, Locker, IoT, Assistant & Commissioning"),
+     "Auth, User, Store, Order, Payment, Loyalty, Notification, Locker, IoT, Assistant, Commissioning, Wi-Fi & Live Data"),
     ("System & Integration Test Workbook", "Report5_Test Report_LockR.xlsx",
-     "Cover, Test Cases, Test Statistics, 57 Module Sheets",
-     f"{n_mods} modules / {st_total} TCs",
-     "Authentication, Locker Send/Rental, VietQR Payment, Drone Delivery & Fleet, Maintenance, Admin Web, AI Assistant, BLE/IoT, Installation & Regression"),
+     "Cover, Test Cases, Test Statistics, 62 Module Sheets (Rounds 1–3)",
+     f"{n_mods} modules / {st_total} TCs (3 rounds)",
+     "Authentication, Locker Send/Rental & XL Box, Storage Handover, VietQR, Drone Delivery/Checklist/Camera, Maintenance & Audit, Admin Web, AI Assistant, BLE/IoT/Wi-Fi, Installation & Regression"),
 ]
 table(["Workbook", "File Name", "Sheets Included", "Total Scope", "Covered Areas"],
       WORKBOOK_SUMMARY, [1550, 1950, 1750, 1650, 2150], "Table 4.1: Summary of Test Case Workbooks")
 
 # ---------------------------------------------------------------------- II.5
 H(2, "5. Test Reports", tc_f=True, tc_t=True)
-P("This section summarizes the latest test execution results as of **10/12/2026**, extracted from Report5_Unit Test_LockR.xls "
-  "and Report5_Test Report_LockR.xlsx.")
+P("This section summarizes the latest test execution results as of **14/12/2026** (aligned with team meeting minutes 01–16 "
+  "in Bien_ban_hop_nhom_LockR_v2.docx), extracted from Report5_Unit Test_LockR.xls and Report5_Test Report_LockR.xlsx.")
 
 H(3, "5.1 Unit Test Report")
-P(f"In the latest backend JUnit 5 run including all PostgreSQL Testcontainers suites on Docker Desktop 28.5.1 with JDK 21 (10/12/2026), "
-  f"**{ci_total:,} automated tests** were collected across {ci_mods} backend modules ({ci_passed:,} passed, {ci_failed} failed, "
-  f"{ci_skipped} intentionally disabled manual QA audit tests; 0 skipped due to missing Docker). "
-  f"Across all **{n_funcs} documented matrix functions** (F001–F{n_funcs:03d}, **{ut_total} UTCs**): "
+P(f"In the latest backend `mvn -B test` run on branch `main` (commit `b9e73194`, 14/12/2026), "
+  f"**{ci_total:,} automated tests** were collected across {ci_mods} backend modules (**{ci_passed:,} passed**, **{ci_failed} failed**, "
+  f"**{ci_skipped} skipped**: 78 PostgreSQL Testcontainers suites skipped because Docker was unavailable in this run, plus 6 intentionally disabled QA audit tests). "
+  f"Across all **{n_funcs} documented matrix functions** (F001–F{n_funcs:03d}, **{ut_total} UTCs**, including F3-G31, F3-G30, F2-G18, F1-G24/26/27, F4-G13, F3-G32): "
   f"**{ut_passed} Passed**, **{ut_failed} Failed** and **{ut_untested} Untested**, achieving **{ut_cov:.2f}% test coverage** "
   f"and **{ut_succ:.2f}% test successful coverage**.")
 UT_SUMMARY = [
@@ -565,23 +552,40 @@ UT_SUMMARY = [
 table(["Metric / Case Type", "Count", "Ratio / Rate"], UT_SUMMARY, [3850, 2600, 2600],
       "Table 5.1: Unit Test Summary", center_cols=(1, 2))
 figure("unit_test_statistics.png", "Figure 5.1: Unit Test Statistics (from Report5_Unit Test_LockR.xls)")
-para(rich("Note: All 14 test cases of F038 (`DroneOrderBookingService` / `DroneHomePickupFlowPostgresTest`) were executed "
-          "against an ephemeral PostgreSQL 16 instance via Testcontainers (Docker Desktop 28.5.1, JDK 21) and passed (14/14). "
-          "Across all 46 documented functions (517 UTCs), zero unit test failures and zero untested cases remain (100.00% coverage and 100.00% success)."),
+para(rich(f"Note: All {ut_passed} non-Docker unit test cases across the {n_funcs} documented functions passed with zero failures on 14/12/2026. "
+          f"The {ut_untested} Untested cases belong to F038 (`DroneOrderBookingService` / `DroneHomePickupFlowPostgresTest`), which requires a running Docker daemon for Testcontainers (previously verified 14/14 Passed on 10/12/2026 against Docker Desktop 28.5.1)."),
      jc="both", extra='<w:spacing w:before="40" w:after="80" w:line="260" w:lineRule="auto"/>')
 
 H(3, "5.2 Integration, System and Acceptance Test Report")
-P(f"Across the **{n_mods} functional and regression modules** in Report5_Test Report_LockR.xlsx (**{st_total} test cases**), "
-  f"**{st_passed} Passed**, **{st_failed} Failed**, **{st_pending} Pending** and **{st_na} N/A**, resulting in "
-  f"**{st_cov:.2f}% test coverage** and **{st_succ:.2f}% test successful coverage**. This includes the production regression "
-  "rounds conducted on 06–10/12/2026 across workflows WF-01 to WF-04 and the new flows of Modules 54–57 with demo accounts.")
+P(f"System, integration and acceptance testing in Report5_Test Report_LockR.xlsx spans **{n_mods} functional and regression "
+  f"modules** (**{st_total} test cases**) executed across **three formal testing rounds** aligned with the weekly meeting minutes:")
+bullet(f"**Round 1 (28/09/2026 – 08/11/2026, Meetings 06–11, pre-Review 2):** {R1_S['mods']} active modules ({R1_S['act']} active TCs; "
+       f"{R1_S['na']} later modules N/A) — **{R1_S['ps']} Passed**, **{R1_S['fl']} Failed**, **{R1_S['pd']} Pending** "
+       f"(**{R1_S['cov']:.2f}% coverage**, **{R1_S['suc']:.2f}% pass rate**).")
+bullet(f"**Round 2 (11/11/2026 – 07/12/2026, Meetings 12–15, post-Review 2 & Production Regression):** {R2_S['mods']} active modules "
+       f"({R2_S['act']} active TCs; {R2_S['na']} December-final modules N/A) — **{R2_S['ps']} Passed**, **{R2_S['fl']} Failed**, "
+       f"**{R2_S['pd']} Pending** (**{R2_S['cov']:.2f}% coverage**, **{R2_S['suc']:.2f}% pass rate**). Includes F3-G12 E2E (11/11), "
+       "WF-04 real-device test (28/11), SEC-10/11 verification (30/11) and Production Regression (06–07/12, exposing 3 F3-G21 defects).")
+bullet(f"**Round 3 (08/12/2026 – 13/12/2026, Meeting 16, Final Verification):** All **{R3_S['mods']} modules** (**{R3_S['act']} active TCs**, "
+       f"0 N/A) — **{R3_S['ps']} Passed**, **{R3_S['fl']} Failed**, **{R3_S['pd']} Pending** (**{R3_S['cov']:.2f}% coverage**, "
+       f"**{R3_S['suc']:.2f}% pass rate**). Verified all F3-G21 fixes (TC51-13, TC51-15, TC52-08 -> Passed), F2-G15 slowed PIN check, "
+       "virtual kiosk rig (TC54-06), admin drone return & timeout (TC55-04/05), and Meeting 15–16 modules (M58–M62).")
+
+ROUND_PROGRESSION = [
+    ("Round 1 (28/09–08/11)", str(R1_S["mods"]), str(R1_S["act"]), str(R1_S["ps"]), str(R1_S["fl"]), str(R1_S["pd"]), str(R1_S["na"]), f"{R1_S['suc']:.2f}%"),
+    ("Round 2 (11/11–07/12)", str(R2_S["mods"]), str(R2_S["act"]), str(R2_S["ps"]), str(R2_S["fl"]), str(R2_S["pd"]), str(R2_S["na"]), f"{R2_S['suc']:.2f}%"),
+    ("Round 3 (08/12–13/12)", str(R3_S["mods"]), str(R3_S["act"]), str(R3_S["ps"]), str(R3_S["fl"]), str(R3_S["pd"]), str(R3_S["na"]), f"{R3_S['suc']:.2f}%"),
+]
+table(["Testing Round", "Active Mods", "Active TCs", "Passed", "Failed", "Pending", "N/A", "Pass Rate"],
+      ROUND_PROGRESSION, [2250, 950, 950, 900, 850, 900, 850, 1400],
+      "Table 5.2: Integration and System Test Progression (Rounds 1–3)", center_cols=(1, 2, 3, 4, 5, 6, 7))
 
 def grp_row(label, lo, hi):
     ms = [m for m in D["modules"] if lo <= m["no"] <= hi]
     tot = sum(len(m["cases"]) for m in ms)
-    ps = sum(1 for m in ms for c in m["cases"] if c["res"] == "Passed")
-    fl = sum(1 for m in ms for c in m["cases"] if c["res"] == "Failed")
-    pd = sum(1 for m in ms for c in m["cases"] if c["res"] == "Pending")
+    ps = sum(1 for m in ms for c in m["cases"] if c["r3"]["res"] == "Passed")
+    fl = sum(1 for m in ms for c in m["cases"] if c["r3"]["res"] == "Failed")
+    pd = sum(1 for m in ms for c in m["cases"] if c["r3"]["res"] == "Pending")
     return (label, str(len(ms)), str(tot), str(ps), str(fl), str(pd))
 
 ST_SUMMARY = [
@@ -589,22 +593,25 @@ ST_SUMMARY = [
     grp_row("Module 46 (Locker Installation & Commissioning – F3-G12)", 46, 46),
     grp_row("Modules 47–53 (Production Regression WF-01 to WF-04)", 47, 53),
     grp_row("Modules 54–57 (Flows of 09–10/12/2026)", 54, 57),
-    ("Total", str(n_mods), str(st_total), str(st_passed), str(st_failed), str(st_pending)),
+    grp_row("Modules 58–62 (Meeting 15–16 Flows: Kiosk Send, XL, Storage, Wi-Fi, Audit)", 58, 62),
+    ("Total (Round 3 Final)", str(n_mods), str(st_total), str(st_passed), str(st_failed), str(st_pending)),
 ]
 table(["Scope Group", "Modules", "Total TCs", "Passed", "Failed", "Pending"], ST_SUMMARY,
-      [4050, 1000, 1000, 1000, 1000, 1000], "Table 5.2: Integration and System Test Summary",
+      [4050, 1000, 1000, 1000, 1000, 1000], "Table 5.3: Round 3 System Test Summary by Scope Group",
       center_cols=(1, 2, 3, 4, 5))
 figure("test_statistics.png", "Figure 5.2: Integration and System Test Statistics (from Report5_Test Report_LockR.xlsx)")
 
 H(3, "5.3 Test Result and Defect Analysis")
 P("During the project lifecycle, 25 implementation defects were logged in Report3_Project Tracking_LockR.xlsx (Defects "
   "sheet), of which **23 are Closed** via reviewed pull requests and **2 remain Pending** (active pickup PIN unique index "
-  "F2-G10 and physical door sensor wiring on CAB-TU01). In the latest system and regression rounds, the following "
-  f"**{len(failed_cases)} Failed** test cases and **{len(pending_cases)} Pending** test cases remain open for follow-up:")
+  "F2-G10 and physical door sensor wiring on CAB-TU01). Across Rounds 2–3, the 3 UI/timezone defects exposed in Round 2 "
+  "(TC51-13 rating stars, TC51-15 rejected ticket badge, TC52-08 IoT log UTC offset) were resolved by F3-G21 and verified "
+  "**Passed** in Round 3 (10/12/2026). In Round 3 (final), the following "
+  f"**{len(failed_cases)} Failed** test cases and **{len(pending_cases)} Pending** test cases remain open:")
 table(["TC ID", "Module", "Test Case", "Observed Finding / Root Cause"], failed_cases,
-      [1100, 1900, 2250, 3800], "Table 5.3: Open Failed Test Cases and Findings", center_cols=(0,))
+      [1100, 1900, 2250, 3800], "Table 5.4: Open Failed Test Cases and Findings (Round 3)", center_cols=(0,))
 table(["TC ID", "Module", "Test Case", "Reason Pending / Environmental Constraint"], pending_cases,
-      [1100, 1900, 2250, 3800], "Table 5.4: Pending Test Cases and Constraints", center_cols=(0,))
+      [1100, 1900, 2250, 3800], "Table 5.5: Pending Test Cases and Constraints (Round 3)", center_cols=(0,))
 
 # ====================================================================== package
 zin = zipfile.ZipFile(TEMPLATE)

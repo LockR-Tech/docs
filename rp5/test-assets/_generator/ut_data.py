@@ -417,6 +417,10 @@ droneScheduleFailureLinksPendingReportKeepsDueDateAndBlocksReinspection|N|Drone 
 legacyClientsStillSendAStatus|B||Status PASSED / MAYBE|PASSED accepted|INSPECTION_STATUS_INVALID
 checklistIsSplitByLinesOrSemicolons|N||Checklist text|Items split by line / ';'
 dueSchedulesAreRemindedOncePerPeriod|B|Schedule due|Run reminder twice|One reminder
+startingDroneInspectionHoldsDroneInMaintenanceUntilAdminAcceptsPass|N|Drone IDLE, schedule due|Start inspection;Tech PASS;Tech IDLE;Admin PASS|Drone MAINTENANCE until Admin PASS -> IDLE|DRONE_INSPECTION_AWAITING_REVIEW
+failedDroneInspectionStaysOutOfServiceUntilAdminAcceptsAfterRepair|N|Drone IDLE, schedule due|Start inspection;Tech FAIL;Resolve ticket;Admin PASS|Drone FAULT -> MAINTENANCE -> IDLE
+droneInspectionCannotStartBeforeDueOrByAnotherTechnician|A|Drone schedule not due / other tech|Start inspection||SCHEDULE_NOT_DUE;SCHEDULE_NOT_ASSIGNED
+droneInspectionCannotStartWhileDroneIsFlying|A|Drone IN_FLIGHT|Start inspection||DRONE_ACTIVE_MISSION
 """),
 dict(cls="LockerServiceBoxBatchTest", req="Manage Lockers and Boxes", target="LockerService", method="createBox() / createBoxesBatch() / deleteBox()",
      desc="Admin creates and deletes boxes one by one or in batch.", pre="Locker exists",
@@ -589,7 +593,7 @@ dict(cls="LockerInstallationServiceTest", req="Locker Installation", target="Loc
 createPlansLockerAssignsTechnicianAndSeedsEveryCheck|N|Locker without open record|Create record for a technician|Record SCHEDULED, locker PLANNED;8 PENDING checks, installer assigned
 createRejectsWhenAnotherDossierIsOpen|A|Locker has an open record|Create record||INSTALLATION_ALREADY_OPEN
 createRejectsLockerStillHoldingOrders|A|Locker has an OCCUPIED box|Create record||INSTALLATION_LOCKER_IN_USE
-technicianCannotTickStepsTheSystemVerifies|A|Record IN_PROGRESS|Confirm an automatic step||INSTALLATION_CHECK_AUTO
+technicianCanVerifyAutoStepsManuallyAndSubmitWithoutIotHardware|N|Record IN_PROGRESS;IoT offline|Tech verifies auto + manual steps + 2 site photos|Steps PASSED by TECHNICIAN;Submitted
 photoRequiredStepNeedsAPhotoBeforePassing|A|Record IN_PROGRESS|Confirm MOUNTING without photo;Add photo, confirm again|Step PASSED by TECHNICIAN|INSTALLATION_PHOTO_REQUIRED
 lidCanBeMarkedNotApplicableWithReasonAndSurvivesRefresh|B|Record IN_PROGRESS|LID not applicable, blank then with reason;MOUNTING not applicable|LID NOT_APPLICABLE after refresh|INSTALLATION_CHECK_NOTE_REQUIRED;INSTALLATION_CHECK_NA_NOT_ALLOWED
 technicianActionsReturnControllerSoAppKeepsBoxTestEnabled|N|Record IN_PROGRESS;Controller online, layout COMPLETED|LID not applicable, blank then with reason|Response keeps controller MAC
@@ -642,7 +646,11 @@ notOverdueBeforeTimeoutAndNeverWhenTimeoutDisabled|B|Before deadline / timeout 0
 lateConfirmationAfterOverdueKeepsDroneFaulted|B|Mission OVERDUE|Technician confirms|RETURNED;Drone stays FAULT
 sweepClosesReturnWhenDroneWasMovedElsewhere|N|Drone changed to MAINTENANCE|Sweep|CLOSED
 sweepRetriesMissedSwitchToReturning|N|Drone still IN_FLIGHT|Sweep|Drone RETURNING
-demoOrderWithoutPiReturnsBySimulatorAfterThreeStages|N|DEMO order without telemetry|Sweep after 3 stage delays|RETURNED by SIMULATOR
+demoOrderWaitsForTechnicianLikeRealOrder|N|DEMO order without telemetry|Sweep after 10 min|Still RETURNING;Waits for technician
+demoOrderOverdueFaultsDroneWithIncident|N|DEMO order RETURNING past 30 min|Sweep|OVERDUE;Drone FAULT with ticket
+missingBatteryUsesLiveTelemetryFromThePi|N|Mission RETURNING;Pixhawk battery 18 %|Tech confirms without battery|Battery 18 % from telemetry;Drone CHARGING
+enteredBatteryWinsOverTelemetry|B|Mission RETURNING;Pixhawk 18 %|Tech confirms with 70 %|Battery 70 % saved
+stationLockerTechnicianConfirmsAndLaunchingTechnicianIsNotified|N|Mission RETURNING|Station locker tech confirms with 70 %|RETURNED by STATION_TECHNICIAN;Launching tech notified
 telemetryLandingAtStationConfirmsReturn|N|Mission RETURNING|Landed telemetry inside the station radius|RETURNED by TELEMETRY
 telemetryLandingFarFromStationIsIgnored|B|Mission RETURNING|Landed telemetry far from the station|Still RETURNING
 """),
@@ -701,9 +709,9 @@ rightCodeDoesNotResetTheCount|B|4 wrong codes|Right code then wrong code|Locked
 callWithoutAddressIsNotLimited|B|No caller address|Many codes|Not limited
 parallelAttemptsCannotExceedTheAllowedCount|B|Parallel calls|Wrong codes in parallel|Count not exceeded
 """),
-dict(cls="OrderServiceSendStorageTest", req="Send Order Code Protection", target="OrderService",
-     method="createSend() / status() / completeAfterLockerPickup()",
-     desc="A send order cannot target the sender; after drop-off only the receiver gets the pickup code.",
+dict(cls="OrderServiceSendStorageTest", req="Send Order Code Protection & XL Box", target="OrderService",
+     method="createSend() / extendSend() / completeAfterLockerPickup()",
+     desc="A send order cannot target the sender, enforces XL suitcase rates/guards, and hides pickup code from sender.",
      pre="Customer account",
      tests="""
 sendingToYourOwnAccountIsRejectedBeforeAnythingIsReserved|A|Receiver email = own email|Create send order|No box reserved|SEND_TO_SELF
@@ -713,5 +721,63 @@ senderNoLongerSeesThePickupCodeAfterDropOff|N|Send order STORING|Sender reads th
 senderCannotCompleteAParcelHandedOverToTheReceiver|A|Send order STORING|Sender marks picked up||BusinessException
 parcelPickedUpAtTheLockerWithTheCodeClosesTheOrderEvenWithoutAReceiverAccount|N|Receiver without account|Picked up at the locker|Order COMPLETED
 reopeningARentalAtTheLockerDoesNotEndTheRental|B|Rental STORING|Box reopened with the code|Rental still STORING
+sendingIntoALuggageCellChargesExtraHoursAtTheLuggageRate|N|XL suitcase box|Create send (48 h / 72 h)|30,000 VND base;XL overtime + cap
+extendingALuggageSendChargesTheLuggageRate|N|XL send order STORING|Extend +24 h|XL daily cap 80,000 VND
+lockerWithoutTechnicianRejectsNewSendOrder|A|Locker has no assigned technician|Create send order||LOCKER_NO_TECHNICIAN
+hiddenDemoLockerRejectsNewSendOrder|A|Demo locker hidden|Create send order||LOCKER_NOT_AVAILABLE
+"""),
+dict(cls="CabinetNetworkServiceTest", req="Cabinet Wi-Fi & Kiosk Remote Control", target="CabinetNetworkService",
+     method="network() / wifi() / kiosk()",
+     desc="Admin manages cabinet Wi-Fi with RSA-OAEP encrypted passwords and controls kiosk screen modes over MQTT.",
+     pre="Locker controller configured",
+     tests="""
+technicianSeesLiveAndLastReportWithoutPublicKey|N|Caller LOCKER_TECHNICIAN|Read network status|Current SSID + signal;No publicKey exposed
+onlyAdminChangesWifiOrKiosk|A|Caller LOCKER_TECHNICIAN|Switch Wi-Fi / change kiosk||CABINET_ADMIN_ONLY
+switchSendsNameAndIsLogged|N|Caller ADMIN|Switch Wi-Fi network|MQTT switch sent;Audit logged
+addEncryptsPasswordWithCabinetKeyAndNeverLogsIt|N|Caller ADMIN;Pi public key|Save Wi-Fi SSID + password|passwordEnc RSA-OAEP;Plain password omitted from log
+addRefusesWhenCabinetHasNoKey|A|Caller ADMIN;No Pi public key|Save Wi-Fi||WIFI_KEY_MISSING
+invalidWifiInputIsRejectedBeforeSending|A|Caller ADMIN|Invalid action / SSID / password / priority||WIFI_ACTION_INVALID;WIFI_NAME_REQUIRED;WIFI_SSID_INVALID;WIFI_PASSWORD_INVALID;WIFI_PRIORITY_INVALID;WIFI_AUTO_INVALID
+autoSendsOnlyKnownSettings|N|Caller ADMIN|Set Wi-Fi auto-switch|Only enabled + marginPercent sent
+kioskModeAndActionsAreValidatedSentAndLogged|N|Caller ADMIN|Set kiosk mode / lang;Invalid inputs|MQTT kiosk sent;Invalid rejected|BusinessException
+"""),
+dict(cls="AdminOrderQueryServiceTest", req="Storage & Dropped Parcel Queries", target="AdminOrderQueryService",
+     method="search() / detail()",
+     desc="Admin searches orders, enriches expired storage metadata and links returned dropped parcels in Storage.",
+     pre="Order, mission and incident repositories mocked",
+     tests="""
+searchEnrichesWholePageWithOneBatchCallPerSource|N|Multiple orders|Search page|Enriched in one batch per source
+searchStillReturnsOrdersWhenLookupsAreUnavailable|A|External lookups fail|Search page|Orders returned without failing
+searchUsesCreatedAtDescendingByDefaultAndValidatesPaging|B|Page size 101 / bad sort|Search page|Default sort createdAt DESC|INVALID_PAGE_SIZE;INVALID_SORT
+detailIncludesTimelineWithActorNamesAndDroneMission|N|Drone order with mission|Get order detail|Timeline actor names + drone mission
+searchAddsStorageInfoForExpiredOrdersWithOneHistoryQuery|N|EXPIRED orders|Search storage|Storage info from history
+detailEnrichesStaffSourceBoxDelegatePolicyRatingComplaintsAndParcelReturn|N|Order with rating, complaints, return|Get order detail|Full enrichment returned
+dropParcelAtHubCarriesIncidentLinkForStoragePage|N|Dropped parcel RETURNED_TO_HUB|Filter storageReason DRONE_DROP|atHub true while unresolved, false when RESOLVED
+unknownStorageReasonIsRejected|A||Filter storageReason LOST||INVALID_STORAGE_REASON
+"""),
+dict(cls="LiveDataServiceTest", req="Role-Scoped Assistant Live Tools", target="LiveDataService",
+     method="forAsker() / call()",
+     desc="AI assistant exposes read-only tools scoped strictly by caller role and validates paths and settings scopes.",
+     pre="DataToolCatalog and BusinessSettings loaded",
+     tests="""
+everyToolStaysInsideItsRolesApiPrefixes|N|All 4 roles|Validate DataToolCatalog prefixes|Every tool matches role API prefixes
+pathTextCannotEscapeToAnotherApi|A|CUSTOMER / ADMIN|Path traversal / query in param|Blocked before service call
+toolNamesAreUniqueAndValid|N||Check tool names|Unique lowercase <= 64 chars
+unknownRoleHasNoTools|A|Role null / STAFF|forAsker()|Empty tool list
+sendsOnlyTheActiveRoleAndTheAskersId|N|Caller LOCKER_TECHNICIAN|Call ktv_reports|Headers carry only caller id and active role
+fillsPathParametersFixedQueryAndPageSize|N|Caller DRONE_TECHNICIAN|Call drone_flights / drone_schedules|Path filled;size capped at 50
+customerSeesOnlyTheirOwnMoneyVouchersAndNotifications|N|Caller CUSTOMER|Call customer tools;Bad period|Own headers sent;Bad period rejected
+settingsToolsCallTheServiceThatOwnsTheScope|N|ADMIN / CUSTOMER / KTV|Call settings tools;Bad scope|Routed to owning service;Bad scope rejected
+invalidParametersNeverReachTheService|A|Caller ADMIN|Missing / invalid params|Error returned without HTTP call
+defaultPageSizeIsSentForPagedSearches|B|Caller ADMIN|Search without size|Default size 20 sent
+serviceErrorsBecomeToolErrors|A|Downstream 403 / 404 / failure|Call tool|Human-readable tool error
+customerCanReadLivePublicRefundAndOrderPolicyRules|N|Caller CUSTOMER|Read public refund/order rules|Policy summary returned
+"""),
+dict(cls="PublicLockerEventStreamServiceTest", req="Public Kiosk SSE Realtime Sync", target="PublicLockerEventStreamService",
+     method="subscribe() / publishLockerUpdate()",
+     desc="Public SSE stream tracks active locker subscribers and broadcasts availability/status updates safely.",
+     pre="PublicLockerEventStreamService initialized",
+     tests="""
+subscribeAndPublishTrackSubscribersSafely|N|Valid lockerId|Subscribe;Publish update;Complete emitter|Subscriber counted then cleaned on complete
+rejectNonPositiveLockerIds|A||Subscribe lockerId 0 / -1||IllegalArgumentException
 """),
 ]

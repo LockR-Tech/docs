@@ -560,5 +560,53 @@
     2
    ]
   ]
+ },
+ "CabinetNetworkServiceTest": {
+  "file": "iot-service/src/test/java/com/huynqb/laundrylocker/iot/service/CabinetNetworkServiceTest.java",
+  "authors": [
+   [
+    "nhatkse182290",
+    1
+   ]
+  ]
+ },
+ "AdminOrderQueryServiceTest": {
+  "file": "order-service/src/test/java/com/huynqb/laundrylocker/order/service/AdminOrderQueryServiceTest.java",
+  "authors": [
+   [
+    "viltyse182544",
+    3
+   ],
+   [
+    "binhtntse182370",
+    4
+   ],
+   [
+    "huynqbse180211",
+    1
+   ]
+  ]
+ },
+ "LiveDataServiceTest": {
+  "file": "assistant-service/src/test/java/com/huynqb/laundrylocker/assistant/data/LiveDataServiceTest.java",
+  "authors": [
+   [
+    "huynqbse180211",
+    2
+   ],
+   [
+    "binhtntse182370",
+    1
+   ]
+  ]
+ },
+ "PublicLockerEventStreamServiceTest": {
+  "file": "notification-service/src/test/java/com/huynqb/laundrylocker/notification/service/PublicLockerEventStreamServiceTest.java",
+  "authors": [
+   [
+    "binhtntse182370",
+    1
+   ]
+  ]
  }
 }

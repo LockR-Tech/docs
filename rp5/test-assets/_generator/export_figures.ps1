@@ -46,7 +46,8 @@ $wb.Close($false)
 
 $wb = $xl.Workbooks.Open($reportXlsx, 0, $true)
 $ws = $wb.Worksheets.Item('Test Statistics')
-$r = LastRow $ws 3 'Test successful coverage'
+$r3 = $ws.Columns(2).Find('Round 3')
+if ($r3) { $r = $r3.Row } else { $r = LastRow $ws 3 'Test successful coverage' }
 Snap $ws "B1:H$r" (Join-Path $outDir 'test_statistics.png')
 $wb.Close($false)
 $xl.Quit()
