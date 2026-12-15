@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-15
+
+- flow-1 F1-G29 (mới), drone-telemetry-contract § 5 + § 7 (mới), architecture (HTTP hộp đen + gateway), STATUS § 3: hộp đen chuyến bay — Pi ghi `.tlog` + sự kiện + đường bay mỗi chuyến xuống thẻ nhớ, đáp xong `POST /api/drone-flight-logs` (ký HMAC, kiểm băm, idempotent theo phiên), lưu ổ VM (volume `drone_flight_logs`, bảng V48), admin xem / phát lại / tải file ở *Drone › Hộp đen chuyến bay*. Chưa push.
+
 ## 2026-12-14
 
 - rp5 (Test Report xlsx, Unit Test xls, Test Documentation docx/pdf, generator): bổ sung Round 2 (11/11–07/12/2026) và Round 3 (08/12–13/12/2026) từ `Bien_ban_hop_nhom_LockR_v2.docx` (62 module / 408 TCs: Round 1 96,49%, Round 2 94,99%, Round 3 95,83%); chạy lại `mvn -B test` trên backend `b9e73194` (2.012 JUnit tests: 1.928 passed, 0 failed, 84 skipped không Docker) và cập nhật Unit Test lên 50 hàm / 559 UTCs (bổ sung `F3-G31`, `F3-G30`, `F2-G18`, `F1-G24/26/27`, `F4-G13`, `F3-G32`); xuất lại 2 biểu đồ thống kê.

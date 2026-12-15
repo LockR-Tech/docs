@@ -102,6 +102,7 @@ F1-G25 — mọi bản tin (cả khi drone đứng yên ở trạm, không có c
 | `DRONE_TELEMETRY_SECRET` | khoá gốc ký bản tin (**secret**) | trống |
 | `DRONE_MQTT_BROKER_URL` | broker | `MQTT_BROKER_URL` của iot-service, rồi HiveMQ công khai |
 | `DRONE_MQTT_USERNAME`, `DRONE_MQTT_PASSWORD` | tài khoản khi dùng broker riêng (**secret**) | trống |
+| `DRONE_FLIGHT_LOG_DIR` | thư mục lưu hộp đen chuyến bay (§ 7) | `/data/drone-flight-logs` (volume `drone_flight_logs`) |
 
 **Pi** (`~/lockr-drone/.env`): `DRONE_ID`, `MAVLINK_PORT` (đường dẫn `/dev/serial/by-id/…`), `MAVLINK_BAUD`, `MQTT_HOST`, `MQTT_PORT`, `MQTT_TLS`, `DEVICE_KEY` (**secret**); tuỳ chọn `MQTT_TRANSPORT`, `MQTT_WS_PATH`, `MQTT_USERNAME`, `MQTT_PASSWORD`. Mẫu: `iot/drone-iot/.env.example`.
 
@@ -112,3 +113,67 @@ Cấp khoá cho một drone mới: tính `deviceKey` từ khoá gốc theo công
 - Broker riêng chưa cấp tài khoản/ACL cho topic `lockr/drones/…` (`infra/mosquitto` mới chỉ có tủ) — khi bật broker riêng phải bổ sung trước khi chuyển drone sang.
 - Chưa có lệnh từ backend xuống drone, chưa có topic `events`.
 - Hạ cánh sai chỗ, mất tín hiệu giữa chuyến, quay về trạm: backend chưa có trạng thái FAILED/DELAYED (F1-G04) nên chỉ dừng đẩy chặng.
+
+## 7. Hộp đen chuyến bay (F1-G29)
+
+Telemetry § 2 chỉ là ảnh chụp 1 lần/giây và mất khi rớt mạng. Hộp đen ghi **mọi bản tin MAVLink** của một chuyến xuống thẻ nhớ Pi, không cần mạng, rồi tải lên sau khi đáp. Test hai phía: `drone-iot/tests/test_blackbox.py` · `order-service/…/order/it/DroneFlightLogPostgresTest.java`, `…/order/service/DroneFlightLogSignatureTest.java` (vector chữ ký chung).
+
+### 7.1 Ghi trên Pi (`lockr_drone/blackbox.py`)
+
+- **Phiên** = arm → disarm, kèm `BLACKBOX_PRE_ROLL_S` (30 s) trước lúc arm và `BLACKBOX_POST_ROLL_S` (10 s) sau disarm. Đóng phiên khi: disarm + hết post-roll (`DISARMED`) · mất heartbeat autopilot quá 120 s (`AUTOPILOT_LOST`) · Pi khởi động lại giữa phiên ⇒ lần chạy sau đóng phiên dở (`INTERRUPTED`, tóm tắt dựng lại từ chính `.tlog`).
+- Pi **chỉ đọc** autopilot; để hộp đen đủ dày, Pi xin thêm tần suất bằng `MAV_CMD_SET_MESSAGE_INTERVAL`: `ATTITUDE`, `GLOBAL_POSITION_INT`, `VFR_HUD` ở `BLACKBOX_RATE_HZ` (5 Hz); `EKF_STATUS_REPORT`, `VIBRATION`, `BATTERY_STATUS`, `MISSION_CURRENT` 1 Hz; `SERVO_OUTPUT_RAW`, `RC_CHANNELS`, `NAV_CONTROLLER_OUTPUT` 2 Hz.
+- Mỗi phiên 3 file (ghi từng nhịp, `fsync` mỗi 5 s — mất điện chỉ mất vài giây cuối):
+
+| File | Nội dung |
+|---|---|
+| `flight.tlog` | định dạng tlog của Mission Planner: mỗi bản ghi = 8 byte thời điểm UNIX µs (big-endian) + gói MAVLink gốc. Mở thẳng bằng Mission Planner / QGroundControl / UAV Log Viewer |
+| `events.jsonl` | một dòng một sự kiện `{t, type, severity, message, data}`; `severity` ∈ `INFO` / `WARNING` / `CRITICAL` |
+| `track.jsonl` | đường bay 1 điểm/giây `{t, lat, lng, altM, headingDeg, speedMs, battery, mode, landed, armed}` |
+
+- Sự kiện: `ARMED`, `DISARMED`, `MODE_CHANGED`, `LANDED_STATE`, `SYSTEM_STATUS` (CRITICAL / EMERGENCY / FLIGHT_TERMINATION), `GPS_LOST` / `GPS_RESTORED`, `BATTERY_LOW` (ngưỡng 30 / 20 / 10 %, trễ 5 %), `AUTOPILOT_MESSAGE` (STATUSTEXT mức ≤ INFO), `ATTITUDE_EXTREME` (nghiêng > 60° khi arm), `AUTOPILOT_LOST` / `AUTOPILOT_RESTORED`, `MISSION_ASSIGNED` / `MISSION_CLEARED`, `DELIVERY_STATE`, `PARCEL_RELEASE`, `MQTT_CONNECTED` / `MQTT_DISCONNECTED`.
+- Đóng phiên: gzip 3 file, băm SHA-256, ghi `manifest.json` rồi chuyển nguyên thư mục `active/<phiên>` → `outbox/<phiên>` (nguyên tử qua thư mục `.tmp`).
+
+### 7.2 Tải lên (`lockr_drone/flight_log_uploader.py`)
+
+`POST https://api.locker-drone.tech/api/drone-flight-logs` (gateway: public, chỉ POST), multipart:
+
+| Phần | Nội dung |
+|---|---|
+| `manifest` | JSON ASCII (`ensure_ascii`, không khoảng trắng): `schemaVersion`, `recorderVersion`, `droneId`, `sessionId`, `startedAt`, `armedAt`, `disarmedAt`, `endedAt`, `endReason`, `missionId`, `orderId`, `summary{…}`, `files{tlog,events,track: {name, sha256, bytes, rawBytes}}`, `signedAt` |
+| `tlog`, `events`, `track` | 3 file `.gz` |
+
+Header `X-Drone-Id: <droneId>` và `X-Drone-Signature = hex(HMAC-SHA256(deviceKey, "lockr/drones/{droneId}/flight-log" + "\n" + manifest))` — cùng `deviceKey` và công thức § 3, "topic" là chuỗi cố định trên.
+
+- Chỉ tải khi không có phiên đang ghi (drone đã đáp). 2xx ⇒ `uploaded/` · 400 / 413 / 415 / 422 ⇒ `rejected/` (không thử lại) · lỗi khác / mất mạng ⇒ thử lại sau 60 → 120 → 300 → 600 → 1800 s.
+- Dọn thẻ nhớ: bản `uploaded/` quá `BLACKBOX_KEEP_DAYS` (30 ngày) bị xoá; `uploaded/` + `rejected/` vượt `BLACKBOX_MAX_DISK_MB` (2048) thì xoá bản cũ nhất. `outbox/` (chưa gửi được) **không bao giờ** bị xoá.
+
+### 7.3 Máy chủ nhận (order-service)
+
+1. Không có `DRONE_TELEMETRY_SECRET` ⇒ 503 `FLIGHT_LOG_DISABLED`. Sai chữ ký (kể cả ký bằng khoá drone khác) ⇒ 401. `droneId` / `sessionId` trong manifest khác header hoặc sai dạng ⇒ 422. `signedAt` lệch quá `max-clock-skew-seconds` (600 s) ⇒ 401 (chặn gửi lại bản cũ).
+2. Phiên đã có (`UNIQUE (drone_code, session_id)`) ⇒ **200** trả bản đã lưu, `duplicate = true` — Pi gửi lại khi mất phản hồi không tạo bản thứ hai.
+3. Lưu từng file vào thư mục tạm, băm lại; khác `sha256` trong manifest hoặc không giải nén được ⇒ 422, không để lại file nào. Mỗi file ≤ 25 MB (`max-file-bytes`).
+4. Đếm sự kiện **từ file** (bỏ dòng hỏng, tối đa 5000 dòng), không tin số trong manifest.
+5. Gắn với đơn: `missionId` Pi báo mà mission đó đúng drone này ⇒ `REPORTED`; không thì tìm mission của cùng drone phóng trong 15 phút trước lúc arm và chưa kết thúc trước lúc arm ⇒ `MATCHED`; không có ⇒ `NONE` (bay thử, bay tay).
+6. Chuyển thư mục sang `{DRONE_FLIGHT_LOG_DIR}/{droneId}/{sessionId}/` (ATOMIC_MOVE), lưu `order_schema.drone_flight_logs` + `drone_flight_log_events` (Flyway V48) ⇒ **201**.
+
+File nằm trên ổ VM (Docker volume `drone_flight_logs`, gắn vào `/data/drone-flight-logs`) — sao lưu VM là sao lưu hộp đen. Chưa tự xoá bản cũ trên máy chủ.
+
+### 7.4 Admin xem (`/api/admin/drone-flight-logs`, ADMIN)
+
+| API | Dùng cho |
+|---|---|
+| `GET /` (`droneCode`, `orderId`, `severity` = WARNING / CRITICAL, `link` = LINKED / UNLINKED, `endReason`, `from`, `to`, `page`, `size`) | danh sách chuyến bay |
+| `GET /stats` (cùng bộ lọc trừ `severity`, `link`) | thẻ tổng quan — bấm thẻ ra đúng danh sách được đếm |
+| `GET /orders/{orderId}` | khối "Hộp đen chuyến bay" ở chi tiết đơn drone |
+| `GET /{id}` | thông số + dòng thời gian sự kiện |
+| `GET /{id}/track` | đường bay để phát lại (rút còn ≤ 20 000 điểm) |
+| `GET /{id}/files/{tlog\|events\|track}` | tải file gốc đã giải nén (`{droneId}_{sessionId}.tlog` …) |
+
+Web admin: *Drone › Hộp đen chuyến bay* (`/admin/flight-logs`, chi tiết `/admin/flight-logs/{id}`).
+
+### 7.5 Biến môi trường
+
+- **order-service**: `DRONE_FLIGHT_LOG_DIR` (mặc định `/data/drone-flight-logs`); dùng chung `DRONE_TELEMETRY_SECRET` § 5. Tham số `app.drone.flight-log.max-clock-skew-seconds` (600), `app.drone.flight-log.max-file-bytes` (25 MB); multipart tối đa 25 MB/file, 40 MB/request.
+- **Pi**: `BLACKBOX_ENABLED` (true), `BLACKBOX_DIR` (trống ⇒ `~/lockr-drone/blackbox`), `BLACKBOX_RATE_HZ` (5, 1–50), `BLACKBOX_UPLOAD_URL` (https; http chỉ cho localhost), `BLACKBOX_KEEP_DAYS` (30), `BLACKBOX_MAX_DISK_MB` (2048), `BLACKBOX_PRE_ROLL_S` (30), `BLACKBOX_POST_ROLL_S` (10). Không có `DEVICE_KEY` ⇒ vẫn ghi, không tải lên.
+
+Chưa có: tự kéo log `.bin` (dataflash) từ Pixhawk — để sau.
