@@ -4,7 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-16
 
-- flow-2 F2-G19 (mới) + bước 8 luồng SEND, receiver-pickup-code § 7 (thư #5 + endpoint trả phí), STATUS § 3: đơn gửi hàng quá hạn lấy — người nhận trả phí quá hạn ở *Chi tiết đơn nhận* rồi mở ô (`POST /api/orders/incoming/{id}/assess-overtime`, chi tiết đơn nhận thêm `overtimeFee` / `amountDue` / `accessBlockReason`), người gửi trả thay (chỉ trả, không mở ô; người nhận được báo), câu kiosk "Người nhận hoặc người gửi thanh toán phụ phí quá hạn trên ứng dụng Lock.R để mở ô". Chưa push.
+- flow-2 F2-G19 (mới) + bước 8 luồng SEND, receiver-pickup-code § 7 (thư #5 + endpoint trả phí), STATUS § 3: đơn gửi hàng quá hạn lấy — người nhận trả phí quá hạn ở *Chi tiết đơn nhận* rồi mở ô (`POST /api/orders/incoming/{id}/assess-overtime`, chi tiết đơn nhận thêm `overtimeFee` / `amountDue` / `accessBlockReason`), người gửi trả thay (chỉ trả, không mở ô; người nhận được báo), người cầm mã trả ngay tại kiosk bằng VietQR không cần đăng nhập (`POST /api/iot/overdue-fee/{checkout,status,simulate}` công khai, `POST /internal/orders/{id}/kiosk-overtime`; architecture: đường công khai kiosk), câu từ chối "Trả phụ phí quá hạn tại kiosk của tủ hoặc trên ứng dụng Lock.R…". Chưa push.
 - chay-he-thong-cuc-bo (§ Kiosk › Bảng thử kiosk ảo), STATUS § 5: bảng thử kiosk ảo chỉ hiện hướng dẫn (F3-G27, [iot #78](https://github.com/LockR-Tech/iot/pull/78)) — bấm tình huống chỉ hiện chuẩn bị / bước / kết quả cần thấy, cửa ô không tự đóng (người thử bấm Đóng cửa ô #N), thẻ Trạng thái ô thay tự chấm; ghi rủi ro cửa tủ demo đứng mở sau khi cài lại trạm thử.
 
 ## 2026-12-14
