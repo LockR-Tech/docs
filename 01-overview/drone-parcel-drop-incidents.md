@@ -18,12 +18,20 @@ Không dùng `order_complaints` vì bảng đó không biểu diễn được st
 6. Admin tạo proposal phiên bản mới. Khách accept hoặc request review; lịch sử proposal cũ không bị ghi đè.
 7. Lệnh RTL chỉ được đánh dấu thành công khi adapter thật xác nhận. Bồi thường: khách đồng ý (và admin duyệt khi `incident-approval-required`) ⇒ payment-service tạo phiếu chi `RF-CMP-<mã sự cố>-…` (`PROCESSING`); admin duyệt / từ chối phiếu ở trang Hoàn tiền ⇒ payment-service gọi callback `PAID` / `PAYMENT_FAILED`. Sự cố tự `RESOLVED` khi không còn phần giao lại hay chi trả nào dở (cả thỏa thuận riêng không có việc qua hệ thống); đơn giao lại hoàn tất ⇒ phần giao lại tự `COMPLETED` (cập nhật 2026-10-29, [handoff](../handoff/2026-10-29-test-mobile-luong-drone-unhappy-case.md) § 8).
 
+### 2.1 Drone dừng bất thường — hệ thống tự mở sự cố (F1-G30)
+
+- `DroneStallDetector` (order-service) quét mỗi 30 giây đường bay thật (`drone_flight_track_points`, nguồn `DRONE`). Chặng đi giao `DEPARTED`/`EN_ROUTE`/`APPROACHING`: điểm mới nhất cũ hơn ngưỡng ⇒ **mất tín hiệu** (`SIGNAL_LOST`, vị trí cuối, `gpsSource = LAST_TELEMETRY`); mọi điểm trong ngưỡng nằm trong 25 m ⇒ **đứng yên** (`STATIONARY`). Bỏ qua trong 50 m quanh tủ gửi/tủ nhận (đang đáp/nạp) và đơn DEMO. Ngưỡng `app.order.drone-stall-minutes` (mặc định 10, 0 = tắt).
+- Chặng đi giao ⇒ sự cố `incidentKind = DRONE_STALLED`, `autoDetected = true`, người báo id 0, idempotency `auto-stall-order-{id}`; các bước 2–7 ở trên giữ nguyên (nhãn "drone dừng bất thường" thay "rơi kiện"; phiếu kiểm tra ghi "Vị trí drone dừng"). Dòng thời gian `DRONE_STALL_DETECTED`.
+- Chặng bay về trạm (`returnStatus = RETURNING`) ⇒ không mở sự cố, không đụng đơn/khách: drone `FAULT` + phiếu kiểm tra drone ngay (`DroneReturnFlightService.markStalled`, audit `DRONE_RETURN_STALLED`), không chờ hết hạn bay về.
+- **Báo việc theo vùng (cả sự cố tự mở lẫn báo rơi kiện):** locker-service trả KTV đang trực có toạ độ trong bán kính (`GET /internal/drone-incidents/recovery-candidates?latitude&longitude&radiusMeters`); thử 5 km (`app.order.drone-recovery-offer-radius-km`), không ai thì 10 km (`…-max-radius-km`). Có người ⇒ recovery `OFFERED`, mỗi người một dòng `drone_recovery_offers` (`OFFERED`), thông báo `DRONE_PARCEL_RECOVERY_OFFERED`, timeline `RECOVERY_OFFERED`. Không ai ⇒ `AWAITING_ASSIGNMENT` + `RECOVERY_NO_CANDIDATES`, admin giao trên bản đồ. Gọi locker-service lỗi ⇒ giữ cách cũ (giao KTV tủ phụ trách kiosk gần nhất).
+- KTV bấm **Nhận việc** (`POST /api/locker-technician/drone-recoveries/{id}/claim`, KTV tủ và KTV drone) ⇒ `ACCEPTED`, lời báo `CLAIMED`, lời báo của người khác `WITHDRAWN` + thông báo `DRONE_PARCEL_RECOVERY_OFFER_WITHDRAWN`; admin nhận `DRONE_PARCEL_RECOVERY_CLAIMED`. Người đến sau ⇒ 409 `RECOVERY_ALREADY_CLAIMED`; không được báo ⇒ 403 `RECOVERY_OFFER_NOT_FOUND`. Admin vẫn `recovery/assign` được khi `OFFERED` (lời báo bị rút).
+
 ## 3. State transitions
 
 | Máy trạng thái | Chuyển hợp lệ chính | Actor / điều kiện |
 |---|---|---|
 | Incident | `REPORTED → INVESTIGATING → RECOVERY_IN_PROGRESS → AWAITING_ADMIN_REVIEW → AWAITING_CUSTOMER_RESPONSE → RESOLUTION_IN_PROGRESS/DISPUTED → RESOLVED → CLOSED` | Reporter/Admin; recovery assignee; Admin; customer |
-| Recovery | `OPEN/AWAITING_ASSIGNMENT → ASSIGNED → ACCEPTED → SEARCHING → SUBMITTED → VERIFIED → CLOSED` | Admin assign; đúng KTV tủ; Admin verify; found parcel về Hub |
+| Recovery | `OPEN/AWAITING_ASSIGNMENT → ASSIGNED → ACCEPTED → SEARCHING → SUBMITTED → VERIFIED → CLOSED`; báo việc theo vùng: `OFFERED → ACCEPTED` (KTV đầu tiên nhận việc) hoặc `OFFERED → ASSIGNED` (admin giao thẳng) | Admin assign; đúng KTV tủ; KTV được báo việc (F1-G30); Admin verify; found parcel về Hub |
 | Return flight | `RETURN_REQUESTED → COMMAND_ACCEPTED → RETURNING → COMPLETED`; mọi chặng có thể sang `FAILED/MANUAL_INTERVENTION_REQUIRED`; `FAILED/MANUAL_INTERVENTION_REQUIRED → COMPLETED` khi admin xác nhận drone đã về | Callback adapter/phần cứng; admin xác nhận tay khi không điều khiển được từ xa |
 | Parcel | `DROP_REPORTED → RECOVERY_PENDING → FOUND/DAMAGED/LOST → RETURNED_TO_HUB → REDELIVERY_PENDING/COMPENSATED` | Evidence + verify + phương án đã chấp nhận |
 | Resolution | Proposal `AWAITING_CUSTOMER_ACCEPTANCE → ACCEPTED/DISPUTED`; dispute tạo proposal version mới | Khách của order; policy cho phép dispute |
@@ -58,6 +66,7 @@ Sơ đồ: [drone-parcel-incident.mmd](../diagrams/src/drone-parcel-incident.mmd
 - `GET /api/locker-technician/drone-recoveries`
 - `GET /api/locker-technician/drone-recoveries/{id}`
 - `POST /api/locker-technician/drone-recoveries/{id}/actions` với `ACCEPT` hoặc `START_SEARCHING`.
+- `POST /api/locker-technician/drone-recoveries/{id}/claim` — KTV (tủ hoặc drone) được báo việc nhận sự cố `OFFERED` (F1-G30). Danh sách / chi tiết của KTV có cả sự cố mình đang được báo; response thêm `incidentKind`, `stallReason`, `stalledSince`, `autoDetected`, `recoveryOfferRadiusM`, `recoveryOfferedAt`, `recoveryOffers[]`. Bản trả cho khách (`GET /api/orders/drone-incidents`, phản hồi phương án) luôn để `recoveryOffers` rỗng; app khách đọc `incidentKind` để ghi "drone dừng bất thường" thay cho "rơi kiện".
 - `POST /api/locker-technician/drone-recoveries/{id}/submit` với outcome `FOUND/NOT_FOUND/UNSAFE`, condition và ít nhất một evidence.
 - `POST /api/locker-technician/drone-recoveries/{id}/hub-handover`.
 
