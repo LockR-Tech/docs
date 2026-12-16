@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-16
+
+- chay-he-thong-cuc-bo (§ Kiosk › Bảng thử kiosk ảo), STATUS § 5: bảng thử kiosk ảo chỉ hiện hướng dẫn (F3-G27, [iot #78](https://github.com/LockR-Tech/iot/pull/78)) — bấm tình huống chỉ hiện chuẩn bị / bước / kết quả cần thấy, cửa ô không tự đóng (người thử bấm Đóng cửa ô #N), thẻ Trạng thái ô thay tự chấm; ghi rủi ro cửa tủ demo đứng mở sau khi cài lại trạm thử.
+
 ## 2026-12-14
 
 - rp5 (Test Report xlsx, Unit Test xls, Test Documentation docx/pdf, generator): bổ sung Round 2 (11/11–07/12/2026) và Round 3 (08/12–13/12/2026) từ `Bien_ban_hop_nhom_LockR_v2.docx` (62 module / 408 TCs: Round 1 96,49%, Round 2 94,99%, Round 3 95,83%); chạy lại `mvn -B test` trên backend `b9e73194` (2.012 JUnit tests: 1.928 passed, 0 failed, 84 skipped không Docker) và cập nhật Unit Test lên 50 hàm / 559 UTCs (bổ sung `F3-G31`, `F3-G30`, `F2-G18`, `F1-G24/26/27`, `F4-G13`, `F3-G32`); xuất lại 2 biểu đồ thống kê.

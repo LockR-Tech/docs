@@ -65,27 +65,22 @@ npm run dev
 
 Muốn thử kiosk theo **tình huống** mà không cần tủ thật: mở **https://api.locker-drone.tech/thu-kiosk/** (bấm đúp `iot/tests/kiosk-thu/Chay-thu-kiosk.cmd` cũng chỉ mở link này). Không cài gì, không đăng nhập; link công khai, không mật khẩu.
 
-**Trạm thử trên VM** chạy sẵn mọi tủ ảo, ngày đêm (container `lockr-thu-kiosk`); bảng thử và kiosk ảo nằm chung một trang. Mỗi người chọn một tủ; hai người chọn cùng tủ thì thấy chung một lượt (lượt của người khác có dòng báo, chạy tình huống mới phải xác nhận). Trang nhớ tủ đã chọn (`?tu=<id>` trên địa chỉ).
+**Trạm thử trên VM** chạy sẵn mọi tủ ảo, ngày đêm (container `lockr-thu-kiosk`); bảng thử và kiosk ảo nằm chung một trang. Mỗi người chọn một tủ; hai người chọn cùng tủ thì thấy chung cửa ô (ai cũng đóng được), tình huống đang xem là riêng từng trình duyệt. Trang nhớ tủ đã chọn (`?tu=<id>` trên địa chỉ).
 
 Chạy trên chính máy mình (sửa công cụ, hoặc khi trạm thử chưa cài): `Chay-thu-kiosk.cmd cuc-bo` hoặc `./tests/kiosk-thu/chay-thu-kiosk.sh cuc-bo` trong thư mục `iot`. Cần Node.js và uv (hoặc Python 3.10+; không cần PostgreSQL); kiosk ở 3002, bảng điều khiển ở http://127.0.0.1:3010, một tủ ảo chạy trên máy đó (tủ nào trạm thử đang chạy thì báo "Tủ đang bận").
 
 **Bảng thử chỉ là phần cứng của tủ.** Mỗi tủ ảo chạy đúng bộ điều khiển của Pi (`main.py`), chỉ khoá và cảm biến cửa là giả. Công cụ không đăng nhập, không tạo đơn, không lưu mật khẩu: người thử đặt đơn trên app bằng **tài khoản đang có trên production** rồi gõ mã trên kiosk ảo như khách. Lệnh mở ô, heartbeat, đơn, mã, phiếu, thông báo và email đi qua production và tới đúng người.
 
-Cách thử:
+Cách thử (từ 16/12/2026 bảng thử **chỉ hướng dẫn**, F3-G27: không chạy, không giữ / đóng cửa, không chấm):
 
 1. Chọn **tủ** ở thanh trên cùng, chờ chip "Tủ ảo Hoạt động" (ô chọn tủ ghi kèm tủ nào chưa gán, đang bận, có người đang thử).
-2. Chọn một trong 10 **tình huống** (lấy hàng / gửi hàng / thuê ô / mã sai; đóng cửa ngay hay quên đóng — F3-G26, F3-G27; tạo đơn gửi ngay tại kiosk — F2-G16).
-3. Làm phần **Chuẩn bị** trên app / kiosk nếu có (VD gửi một đơn vào tủ để có đơn lấy hàng). Lúc này cửa tự đóng như thường.
-4. Bấm **Bắt đầu**. Tình huống không có phần chuẩn bị thì bắt đầu ngay khi chọn.
-   - Tình huống **đóng cửa ngay**: ô mở **đầu tiên** sau đó là ô của tình huống, phần cứng giả đóng cửa sau ~6 giây.
-   - Tình huống **quên đóng**: chỉ giữ cửa của đúng loại lần mở. Bảng thử nhận ra lần mở đó theo trạng thái ô trên máy chủ trước lúc mở (lấy hàng / mở lại ô thuê = ô *Đang dùng*, bỏ hàng = ô *Đã giữ chỗ*; trường `giu_o` trong `kich_ban.py`). Cửa được giữ mở tới khi người thử bấm *Đóng cửa*, hoặc giữ 45 giây rồi đóng. Mở ô vì việc khác (VD bỏ hàng lúc chuẩn bị) thì cửa tự đóng như khách bình thường.
-   - Quên bấm Bắt đầu mà đã làm lần mở đó: tình huống tự bắt đầu.
-   - Cửa đã đóng mà làm lại lần mở đó: **vòng mới**, chấm lại từ đầu trên ô mới.
-   - Cửa giữ mở hơn 15 giây mà máy chủ vẫn ghi "đóng": bảng thử báo có nguồn khác gửi tin cửa cho tủ (kiosk sẽ báo đã đóng và không có phiếu).
-   - Tình huống quên đóng mà ô được giữ là **ô drone** ⇒ bảng thử báo ngay lượt này sẽ không có phiếu (máy chủ không mở phiếu cửa quên đóng cho ô drone, F3-G27) — đổi sang đơn ở ô thường rồi chạy lại.
-5. Kết quả mong đợi: mục **tự kiểm** công cụ chấm theo cửa ô và trạng thái ô (sơ đồ công khai của tủ; ô từng "Chờ KTV kiểm tra" = có phiếu cửa quên đóng); mục **tự xem** (đơn, phiếu, thông báo, chữ trên kiosk) người thử xem trên app / web admin rồi bấm Đúng / Sai, có gợi ý xem ở đâu.
+2. Bấm một trong 10 **tình huống** (lấy hàng / gửi hàng / thuê ô / mã sai; đóng cửa ngay hay quên đóng — F3-G26, F3-G27; tạo đơn gửi ngay tại kiosk — F2-G16): cột phải hiện **hướng dẫn** của tình huống đó — Chuẩn bị, Các bước, Kết quả cần thấy — đã điền tên tủ, KTV phụ trách, mốc "Báo cửa ô quên đóng sau"; **N** = số ô kiosk báo mở. Trình duyệt nhớ tình huống đang xem.
+3. Người thử tự làm từ đầu tới cuối trên app / kiosk. **Cửa ô không tự đóng**: thẻ *Cửa ô* liệt kê mọi ô đang mở, mỗi ô có đồng hồ "mở được" (canh mốc quên đóng) và nút *Đóng cửa ô #N* — đóng ngay, để quên qua mốc, hay để mở ~45 giây rồi đóng là do người thử bấm.
+4. Tự đối chiếu *Kết quả cần thấy*: mục ghi "Xem trạng thái ô" đọc ở thẻ *Trạng thái ô trên hệ thống* (sơ đồ công khai của tủ, 3 giây một lần; ô "Chờ KTV kiểm tra" = có phiếu cửa quên đóng); mục khác (đơn, phiếu, thông báo, chữ trên kiosk) xem trên app / web admin theo gợi ý dưới mục. Ô drone không có phiếu cửa quên đóng (máy chủ bỏ qua) — thử quên đóng ở ô thường.
 
-Không chọn tình huống vẫn dùng như tủ thật: cửa tự đóng sau vài giây, nút *Giữ mở lần mở tới* để thử khách quên đóng.
+API chạy tình huống cũ (`api/chay`, `api/bat-dau`, `api/danh-dau`: giữ đúng lần mở theo trạng thái ô, tự chấm) vẫn còn trong `phien_thu.py` nhưng giao diện không gọi nữa.
+
+Không chọn tình huống cũng dùng như tủ thật: ô mở thì đứng mở tới khi bấm *Đóng cửa ô #N*. **Lưu ý:** trạm thử chạy cả các tủ demo — ai mở ô tủ demo từ app mà không ai bấm đóng thì cửa đứng mở và quá mốc sẽ có phiếu "Cửa ô quên đóng".
 
 Dùng được **mọi tủ ảo**, tức mọi tủ trừ tủ thật CAB-TU01; công cụ (và cả bộ điều khiển ảo) từ chối tủ thật theo cả id lẫn mã tủ. Bộ điều khiển của tủ:
 
