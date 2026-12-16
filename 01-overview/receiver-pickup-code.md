@@ -125,9 +125,13 @@ nhận tối đa **4 thư tự động** + thư người gửi bấm gửi lại
 | 2 | Người gửi bỏ hàng (`INITIALIZED → STORING`) | *Mã mở tủ Lock.R cho đơn {mã}* | Có + hạn lấy | `notifyParcelReadyForReceiver` (§ 7) |
 | 3 | Người gửi **đổi PIN** khi hàng đang trong tủ (`STORING`/`RETURNED`, chưa ủy quyền) | *Mã mở tủ mới cho đơn {mã}* | Có (mã mới) | `OrderService.resetPin` |
 | 4 | Đơn **đã thanh toán** mà huỷ trước khi bỏ hàng (khách huỷ, tự huỷ vì không bỏ hàng, báo lỗi ô, admin huỷ). Đơn chưa trả tiền huỷ im lặng — người nhận chưa từng được báo | *Đơn {mã} gửi cho bạn đã bị hủy* | Không | `OrderService.transition` → `receiverOrderCanceledEmailBody` |
+| 5 | Phí quá hạn của đơn đang chờ lấy (`STORING`) vừa được trả đủ bởi người **không phải** người nhận — người gửi trả thay, hoặc ai đó trả tại kiosk (giao dịch ở kiosk đứng tên người gửi) (F2-G19) | *Phí quá hạn đã được thanh toán — đơn {mã}* (kèm thông báo app `ORDER_PARCEL_READY` tới tài khoản người nhận) | Không (dùng mã đã nhận) | `OrderService.notifyPickupFeePaid` |
 | — | Người gửi bấm **"Gửi lại thông tin cho người nhận"** ở chi tiết đơn (sửa được email; nút ẩn khi đơn chưa trả tiền) | như #1 nếu chưa bỏ hàng, như #2 nếu đã vào tủ; chưa trả tiền ⇒ chỉ lưu email (`RECEIVER_EMAIL_SAVED`) | theo trạng thái | `POST /api/orders/{id}/receiver-email`, giới hạn 1 lần/60 s/đơn |
 
 Không gửi email khi đơn hoàn tất (người nhận tự lấy) và khi quá hạn (nhắc quá hạn hiện chỉ trong app).
+Người nhận có tài khoản trả phí quá hạn ngay ở *Chi tiết đơn nhận*: `POST /api/orders/incoming/{id}/assess-overtime`
+chốt phí (cùng quyền với chi tiết đơn nhận), rồi trả qua `/api/payments/checkout`; `GET /api/orders/incoming/{id}`
+trả thêm `overtimeFee`, `amountDue`, `accessBlockReason` (F2-G19).
 Người nhận / người lấy hộ có tài khoản tự gửi lại cho mình qua
 `POST /api/orders/incoming/{id}/email` (`ReceiverOrderMailService`).
 
