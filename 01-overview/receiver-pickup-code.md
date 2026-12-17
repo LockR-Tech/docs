@@ -132,6 +132,10 @@ Không gửi email khi đơn hoàn tất (người nhận tự lấy) và khi qu
 Người nhận có tài khoản trả phí quá hạn ngay ở *Chi tiết đơn nhận*: `POST /api/orders/incoming/{id}/assess-overtime`
 chốt phí (cùng quyền với chi tiết đơn nhận), rồi trả qua `/api/payments/checkout`; `GET /api/orders/incoming/{id}`
 trả thêm `overtimeFee`, `amountDue`, `accessBlockReason` (F2-G19).
+Đơn đã chuyển về quầy (`EXPIRED`): danh sách và chi tiết đơn nhận trả `storageStage` (`AWAITING_RETRIEVAL` /
+`IN_TRANSIT` / `DELIVERED` / `IN_STORAGE`), chi tiết thêm `storagePlace` (quầy). Người nhận trả phí lưu kho qua
+`/api/payments/checkout` như trên; trả đủ ⇒ `OrderService.notifyStorageFeePaid` báo bên còn lại (`ORDER_STORAGE_PAID`;
+người nhận chưa có tài khoản ⇒ thư tới email trên đơn) (F2-G20).
 Người nhận / người lấy hộ có tài khoản tự gửi lại cho mình qua
 `POST /api/orders/incoming/{id}/email` (`ReceiverOrderMailService`).
 
