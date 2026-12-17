@@ -4,7 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-17
 
-- flow-2 F2-G20 (mới) + bước 8 luồng SEND, receiver-pickup-code § 7, STATUS § 3: người nhận — đơn gửi quá hạn đã chuyển về quầy (`EXPIRED`) không còn hiện "Đã nhận hàng" xanh lá; thẻ hổ phách theo giai đoạn về quầy + "Chưa nhận hàng", bộ lọc Chờ lấy tính cả đơn này; chi tiết đơn nhận có mục Nhận đồ tại quầy, người nhận tự trả phí lưu kho (VietQR) không chờ người gửi, bên còn lại được báo (`ORDER_STORAGE_PAID`); API đơn nhận thêm `storageStage`, `storagePlace`. Chưa push.
+- flow-2 F2-G20 (mới) + bước 8 luồng SEND, receiver-pickup-code § 7, STATUS § 3: người nhận — đơn gửi quá hạn đã chuyển về quầy (`EXPIRED`) không còn hiện "Đã nhận hàng" xanh lá; thẻ hổ phách theo giai đoạn về quầy + "Chưa nhận hàng", bộ lọc Chờ lấy tính cả đơn này; chi tiết đơn nhận có mục Nhận đồ tại quầy, người nhận tự trả phí lưu kho (VietQR) không chờ người gửi, bên còn lại được báo (`ORDER_STORAGE_PAID`); API đơn nhận thêm `storageStage`, `storagePlace`. Đã lên production (backend#219, mobile#198, frontend#185).
 
 ## 2026-12-16
 
