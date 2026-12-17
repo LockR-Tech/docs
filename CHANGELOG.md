@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-17
+
+- flow-2 F2-G20 (mới) + bước 8 luồng SEND, receiver-pickup-code § 7, STATUS § 3: người nhận — đơn gửi quá hạn đã chuyển về quầy (`EXPIRED`) không còn hiện "Đã nhận hàng" xanh lá; thẻ hổ phách theo giai đoạn về quầy + "Chưa nhận hàng", bộ lọc Chờ lấy tính cả đơn này; chi tiết đơn nhận có mục Nhận đồ tại quầy, người nhận tự trả phí lưu kho (VietQR) không chờ người gửi, bên còn lại được báo (`ORDER_STORAGE_PAID`); API đơn nhận thêm `storageStage`, `storagePlace`. Chưa push.
+
 ## 2026-12-16
 
 - flow-1 F1-G30 (mới), drone-parcel-drop-incidents § 2.1 + § 3 + § 4 KTV tủ, STATUS § 3: drone dừng bất thường giữa chuyến (đứng yên / mất tín hiệu quá `app.order.drone-stall-minutes`, mặc định 10 phút) ⇒ hệ thống tự mở sự cố `DRONE_STALLED` theo quy trình rơi kiện, báo mọi KTV đang trực trong 5 km → 10 km (`OFFERED`, `POST /api/locker-technician/drone-recoveries/{id}/claim`), chặng bay về ⇒ drone lỗi + phiếu kiểm tra ngay; bản đồ admin quét radar, avatar + tên KTV. Chưa push.
