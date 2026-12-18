@@ -42,7 +42,10 @@ Telemetry không gửi bù: Pi mất kết nối broker lúc nào thì bản tin
   "velocity": { "groundSpeedMs": 6.23, "climbMs": -0.5, "ageMs": 109, "stale": false },
   "flight":   { "mode": "AUTO", "armed": true, "systemStatus": "ACTIVE", "ageMs": 642, "stale": false },
   "landed":   { "landedState": "IN_AIR", "ageMs": 109, "stale": false },
-  "warnings": [ { "severity": "WARNING", "text": "PreArm: …", "at": 1791102683594 } ]
+  "warnings": [ { "severity": "WARNING", "text": "PreArm: …", "at": 1791102683594 } ],
+  "aruco":    { "visible": true, "markerId": 23, "targetMarkerId": 23, "isTarget": true, "heightM": 0.43,
+                "offsetXM": 0.01, "offsetYM": -0.02, "ageMs": 40, "markerSizeM": 0.08, "releaseMaxHeightM": 0.5,
+                "heightOk": true, "releaseHeightM": null, "deliveryState": "DESCENDING" }
 }
 ```
 
@@ -54,6 +57,8 @@ Telemetry không gửi bù: Pi mất kết nối broker lúc nào thì bản tin
 - `gps.fixType` theo MAVLink `GPS_FIX_TYPE`; backend chỉ dùng toạ độ khi ≥ 3.
 - `battery.voltageV` < 1 V (drone cấp điện qua USB, chưa cắm pin) ⇒ backend bỏ qua `percent`.
 - `battery.percentSource` (F1-G25, thêm field — vẫn schemaVersion 1, backend bỏ qua field lạ): `AUTOPILOT` = Pixhawk tự báo (cần `BATT_MONITOR` + `BATT_CAPACITY`; ArduPilot coi pin đầy lúc khởi động) · `VOLTAGE_ESTIMATE` = Pixhawk không báo % nên Pi ước tính theo điện áp, mỗi cell 4,2 V đầy → 3,5 V cạn (`BATTERY_CELLS` trong `.env`, mặc định 4 ⇒ 16,8 V → 14,0 V; điện áp vô lý với số cell ⇒ `null`) · `null` = không biết. Lúc bay điện áp tụt nên số ước tính thấp hơn thực tế. Từ F1-G26 hộp "Drone đã về trạm" của app hiện sẵn số pin này (bản tin nhận trong 60 giây gần nhất, `batteryPercent()` dùng được) và máy chủ dùng nó khi KTV không nhập pin.
+
+- `aruco` (thêm field — vẫn schemaVersion 1; Pi tắt camera thì không có nhóm này): độ cao camera → mã ArUco camera đang thấy, ưu tiên mã ô đích (`heightM` = thành phần z của pose `solvePnP`, camera nhìn thẳng xuống; mã in cạnh `ARUCO_MARKER_SIZE_M` = 0,08 m). Không thấy mã quá 1 giây ⇒ `visible = false`, `heightM = null`. `releaseMaxHeightM` = ngưỡng nhả hàng Pi đang áp dụng, `heightOk` = đang thấy mã ô đích dưới ngưỡng, `releaseHeightM` = độ cao lúc bắt đầu nhả, `deliveryState` = trạng thái giao của Pi (`DESCENDING` = nắp đã mở, chờ hạ độ cao). Backend (`DroneParcelIncidentService.putArucoHeight`) trả kèm mọi API camera (`arucoVisible`, `arucoHeightM`, `arucoMarkerId`, `arucoIsTarget`, `arucoHeightOk`, `releaseMaxHeightM` lấy từ cấu hình admin…) khi Pi còn gửi trong 10 giây; web admin (hành trình drone, chi tiết drone) và app (KTV drone, khách) hiện "Độ cao tới mã ArUco".
 
 ### 2.2 Status
 
@@ -103,7 +108,7 @@ F1-G25 — mọi bản tin (cả khi drone đứng yên ở trạm, không có c
 | `DRONE_MQTT_BROKER_URL` | broker | `MQTT_BROKER_URL` của iot-service, rồi HiveMQ công khai |
 | `DRONE_MQTT_USERNAME`, `DRONE_MQTT_PASSWORD` | tài khoản khi dùng broker riêng (**secret**) | trống |
 
-**Pi** (`~/lockr-drone/.env`): `DRONE_ID`, `MAVLINK_PORT` (đường dẫn `/dev/serial/by-id/…`), `MAVLINK_BAUD`, `MQTT_HOST`, `MQTT_PORT`, `MQTT_TLS`, `DEVICE_KEY` (**secret**); tuỳ chọn `MQTT_TRANSPORT`, `MQTT_WS_PATH`, `MQTT_USERNAME`, `MQTT_PASSWORD`. Mẫu: `iot/drone-iot/.env.example`.
+**Pi** (`~/lockr-drone/.env`): `DRONE_ID`, `MAVLINK_PORT` (đường dẫn `/dev/serial/by-id/…`), `MAVLINK_BAUD`, `MQTT_HOST`, `MQTT_PORT`, `MQTT_TLS`, `DEVICE_KEY` (**secret**); tuỳ chọn `MQTT_TRANSPORT`, `MQTT_WS_PATH`, `MQTT_USERNAME`, `MQTT_PASSWORD`; điều kiện độ cao nhả hàng `RELEASE_MAX_HEIGHT_M` (mặc định 0,5 — chỉ dùng khi backend không gửi ngưỡng; backend gửi `releaseMaxHeightM` từ cấu hình admin kèm `DELIVERY_TARGET` / `LID_OPENED`), `RELEASE_HEIGHT_FRAMES` (3), `RELEASE_HEIGHT_TIMEOUT_S` (180, 0 = chờ mãi — chỉ là số mặc định; backend gửi `releaseHeightTimeoutS` từ cấu hình admin `app.drone.delivery.release-height-timeout-seconds`). Mẫu: `iot/drone-iot/.env.example`.
 
 Cấp khoá cho một drone mới: tính `deviceKey` từ khoá gốc theo công thức § 3 (`lockr_drone.signing.device_key`) rồi ghi vào `.env` của Pi đó.
 
