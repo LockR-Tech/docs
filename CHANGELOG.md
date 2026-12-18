@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-18
+
+- flow-1 F1-G31 (mới), drone-parcel-drop-incidents § 4 Khách hàng, STATUS § 3: phiếu sự cố drone `INC-…` trên app khách như phiếu sự cố tủ — dải phiếu trên đơn gặp sự cố và đơn giao lại, hồ sơ phiếu (đơn liên quan, tiến trình 5 bước, phương án, nhật ký), chung danh sách "Báo cáo sự cố" với bộ lọc Drone, câu tình trạng "Đơn của bạn đang được giao lại ORD-…" → "đã được giao lại xong", mất kiện → bồi thường; bỏ phiếu giả RPT-0 trên đơn drone; API khách ẩn `recoveryBoxPin`, vết GPS KTV, `recoveryOffers`, thêm `redeliveryOrderCode/Status/DeliveryStage`, `resolvedAt`. Chưa push.
+
 ## 2026-12-17
 
 - flow-2 F2-G20 (mới) + bước 8 luồng SEND, receiver-pickup-code § 7, STATUS § 3: người nhận — đơn gửi quá hạn đã chuyển về quầy (`EXPIRED`) không còn hiện "Đã nhận hàng" xanh lá; thẻ hổ phách theo giai đoạn về quầy + "Chưa nhận hàng", bộ lọc Chờ lấy tính cả đơn này; chi tiết đơn nhận có mục Nhận đồ tại quầy, người nhận tự trả phí lưu kho (VietQR) không chờ người gửi, bên còn lại được báo (`ORDER_STORAGE_PAID`); API đơn nhận thêm `storageStage`, `storagePlace`. Đã lên production (backend#219, mobile#198, frontend#185).
