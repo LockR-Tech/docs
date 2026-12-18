@@ -18,7 +18,7 @@
 
 | Merge vào `main` của | Điều kiện đường dẫn | Kết quả | Thời gian |
 |---|---|---|---|
-| backend | mọi file trừ `**.md`, `docs/**`, `.gitignore`, `LICENSE` | `mvn verify` → đóng gói → scp → **thay toàn bộ stack** trên VM → chờ health + 10 service đăng ký Eureka → smoke test | ~20 phút, có gián đoạn ngắn |
+| backend | mọi file trừ `**.md`, `docs/**`, `.gitignore`, `LICENSE` | `mvn verify` → đóng gói → scp → **thay toàn bộ stack** trên VM (jar build tái lập được — F3-G33 — nên `docker compose up -d --build` chỉ khởi động lại service có mã đổi; service khác giữ nguyên container) → chờ health + 10 service đăng ký Eureka → smoke test | ~20 phút; service được khởi động lại gián đoạn 1–3 phút |
 | frontend | `fe/**`, `landingPage/**`, `.github/workflows/deploy.yml` | build + `wrangler deploy` 2 Worker | ~2 phút, không gián đoạn |
 | mobile | mọi file trừ `**.md`, `docs/**`, `DEPLOY-LOG.md` | `flutter test` (fail = không deploy) → build web → `wrangler deploy` | ~5 phút |
 | iot, legal, docs | — | Không deploy tự động (legal: Pages tự build lại) | — |
