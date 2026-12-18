@@ -108,7 +108,7 @@ F1-G25 — mọi bản tin (cả khi drone đứng yên ở trạm, không có c
 | `DRONE_MQTT_BROKER_URL` | broker | `MQTT_BROKER_URL` của iot-service, rồi HiveMQ công khai |
 | `DRONE_MQTT_USERNAME`, `DRONE_MQTT_PASSWORD` | tài khoản khi dùng broker riêng (**secret**) | trống |
 
-**Pi** (`~/lockr-drone/.env`): `DRONE_ID`, `MAVLINK_PORT` (đường dẫn `/dev/serial/by-id/…`), `MAVLINK_BAUD`, `MQTT_HOST`, `MQTT_PORT`, `MQTT_TLS`, `DEVICE_KEY` (**secret**); tuỳ chọn `MQTT_TRANSPORT`, `MQTT_WS_PATH`, `MQTT_USERNAME`, `MQTT_PASSWORD`; điều kiện độ cao nhả hàng `RELEASE_MAX_HEIGHT_M` (mặc định 0,5 — chỉ dùng khi backend không gửi ngưỡng; backend gửi `releaseMaxHeightM` từ cấu hình admin kèm `DELIVERY_TARGET` / `LID_OPENED`), `RELEASE_HEIGHT_FRAMES` (3), `RELEASE_HEIGHT_TIMEOUT_S` (180, 0 = chờ mãi). Mẫu: `iot/drone-iot/.env.example`.
+**Pi** (`~/lockr-drone/.env`): `DRONE_ID`, `MAVLINK_PORT` (đường dẫn `/dev/serial/by-id/…`), `MAVLINK_BAUD`, `MQTT_HOST`, `MQTT_PORT`, `MQTT_TLS`, `DEVICE_KEY` (**secret**); tuỳ chọn `MQTT_TRANSPORT`, `MQTT_WS_PATH`, `MQTT_USERNAME`, `MQTT_PASSWORD`; điều kiện độ cao nhả hàng `RELEASE_MAX_HEIGHT_M` (mặc định 0,5 — chỉ dùng khi backend không gửi ngưỡng; backend gửi `releaseMaxHeightM` từ cấu hình admin kèm `DELIVERY_TARGET` / `LID_OPENED`), `RELEASE_HEIGHT_FRAMES` (3), `RELEASE_HEIGHT_TIMEOUT_S` (180, 0 = chờ mãi — chỉ là số mặc định; backend gửi `releaseHeightTimeoutS` từ cấu hình admin `app.drone.delivery.release-height-timeout-seconds`). Mẫu: `iot/drone-iot/.env.example`.
 
 Cấp khoá cho một drone mới: tính `deviceKey` từ khoá gốc theo công thức § 3 (`lockr_drone.signing.device_key`) rồi ghi vào `.env` của Pi đó.
 
