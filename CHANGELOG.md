@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-18
+
+- flow-1 F1.06 + bước 14.3, drone-telemetry-contract § 2.1 (nhóm `aruco`) + § 5, architecture (sự kiện `RELEASE_HEIGHT_*`), STATUS § 3: nắp ô mở rồi drone **chưa nhả ngay** — chỉ nhả khi camera đo độ cao tới mã ArUco ô đích (mã 8 cm) ≤ ngưỡng (cấu hình admin `app.drone.delivery.release-max-height-cm`, mặc định 50 cm), hạ không tới trong 180 giây ⇒ `PARCEL_RELEASE_FAILED` `RELEASE_HEIGHT_NOT_REACHED` + đóng nắp; nhật ký giao tiếp + hộp đen ghi từng mốc; khung camera ở hành trình drone, chi tiết drone (web) và app KTV drone / khách hiện độ cao tới mã ArUco. Nhánh `feat/nha-hang-duoi-50cm-aruco` (iot, backend, frontend, mobile, docs).
+
 ## 2026-12-17
 
 - flow-2 F2-G20 (mới) + bước 8 luồng SEND, receiver-pickup-code § 7, STATUS § 3: người nhận — đơn gửi quá hạn đã chuyển về quầy (`EXPIRED`) không còn hiện "Đã nhận hàng" xanh lá; thẻ hổ phách theo giai đoạn về quầy + "Chưa nhận hàng", bộ lọc Chờ lấy tính cả đơn này; chi tiết đơn nhận có mục Nhận đồ tại quầy, người nhận tự trả phí lưu kho (VietQR) không chờ người gửi, bên còn lại được báo (`ORDER_STORAGE_PAID`); API đơn nhận thêm `storageStage`, `storagePlace`. Đã lên production (backend#219, mobile#198, frontend#185).
