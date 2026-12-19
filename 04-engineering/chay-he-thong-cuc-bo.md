@@ -76,7 +76,7 @@ Cách thử (từ 16/12/2026 bảng thử **chỉ hướng dẫn**, F3-G27: khô
 1. Chọn **tủ** ở thanh trên cùng, chờ chip "Tủ ảo Hoạt động" (ô chọn tủ ghi kèm tủ nào chưa gán, đang bận, có người đang thử).
 2. Bấm một trong 10 **tình huống** (lấy hàng / gửi hàng / thuê ô / mã sai; đóng cửa ngay hay quên đóng — F3-G26, F3-G27; tạo đơn gửi ngay tại kiosk — F2-G16): cột phải hiện **hướng dẫn** của tình huống đó — Chuẩn bị, Các bước, Kết quả cần thấy — đã điền tên tủ, KTV phụ trách, mốc "Báo cửa ô quên đóng sau"; **N** = số ô kiosk báo mở. Trình duyệt nhớ tình huống đang xem.
 3. Người thử tự làm từ đầu tới cuối trên app / kiosk. **Cửa ô không tự đóng**: thẻ *Cửa ô* liệt kê mọi ô đang mở, mỗi ô có đồng hồ "mở được" (canh mốc quên đóng) và nút *Đóng cửa ô #N* — đóng ngay, để quên qua mốc, hay để mở ~45 giây rồi đóng là do người thử bấm.
-4. Tự đối chiếu *Kết quả cần thấy*: mục ghi "Xem trạng thái ô" đọc ở thẻ *Trạng thái ô trên hệ thống* (sơ đồ công khai của tủ, 3 giây một lần; ô "Chờ KTV kiểm tra" = có phiếu cửa quên đóng); mục khác (đơn, phiếu, thông báo, chữ trên kiosk) xem trên app / web admin theo gợi ý dưới mục. Ô drone không có phiếu cửa quên đóng (máy chủ bỏ qua) — thử quên đóng ở ô thường.
+4. Tự đối chiếu *Kết quả cần thấy*: mục ghi "Xem trạng thái ô" đọc ở thẻ *Trạng thái ô trên hệ thống* (sơ đồ công khai của tủ, 3 giây một lần; ô "Chờ KTV kiểm tra" = có phiếu cửa quên đóng); mục khác (đơn, phiếu, thông báo, chữ trên kiosk) xem trên app / web admin theo gợi ý dưới mục. Ô drone cũng có phiếu cửa quên đóng như ô thường (F3-G34): lấy hàng drone bằng mã rồi để cửa mở quá mốc.
 
 API chạy tình huống cũ (`api/chay`, `api/bat-dau`, `api/danh-dau`: giữ đúng lần mở theo trạng thái ô, tự chấm) vẫn còn trong `phien_thu.py` nhưng giao diện không gọi nữa.
 

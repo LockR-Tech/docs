@@ -163,7 +163,8 @@ Lệnh mở xếp hàng trên Pi: mỗi lúc chỉ một khoá có điện, lệ
 { "slotIndex": 3, "boxId": 12, "hwState": "OPEN", "doorOpen": true, "macAddress": "2C:CF:67:DB:C5:C3", "timestamp": "…" }
 ```
 
-- `hwState` ∈ `OPEN | CLOSED`. locker-service coi `OPEN` kéo dài là "cửa quên đóng".
+- `hwState` ∈ `OPEN | CLOSED`, theo cảm biến **cửa trước** của ô. `OPEN` kéo dài quá mốc admin là "cửa quên đóng", tính cho mọi loại ô kể cả ô drone (F3-G34).
+- Nắp trượt của ô drone **không** gửi topic này: trạng thái nắp chỉ đi theo kết quả lệnh `open` / `close` có `lid: true`. iot-service ghi nắp mở là `OPEN` nhưng không đặt `open_since`, nên nắp mở lúc drone thả hàng không thành "cửa quên đóng"; cửa trước đang mở thì kết quả lệnh nắp không đổi trạng thái của ô.
 - Pi chỉ gửi `boxId` khi biết (từ sơ đồ setup, hoặc từ lệnh gần nhất cho ô đó). Backend dùng `boxId` nếu có, nếu không thì tra ô có `boxNumber = slotIndex + 1` trong tủ `lockerId`.
 
 **Nhịp tim** — `cabinet/{lockerId}/heartbeat` (QoS 0, mỗi 60 giây)
