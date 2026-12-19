@@ -72,9 +72,13 @@ Sơ đồ: [drone-parcel-incident.mmd](../diagrams/src/drone-parcel-incident.mmd
 
 ### Khách hàng và callback nội bộ
 
-- `GET /api/orders/drone-incidents`
-- `GET /api/orders/drone-incidents/{id}`
+- `GET /api/orders/drone-incidents` — sự cố của các đơn mình gửi hoặc nhận. Luôn là bản cho khách, kể cả tài khoản có thêm vai trò KTV (trước đây tài khoản CUSTOMER + LOCKER_TECHNICIAN nhận nhầm hàng việc thu hồi của KTV).
+- `GET /api/orders/drone-incidents/{id}` — chỉ người gửi / người nhận của đơn xem được, người khác ⇒ `INCIDENT_FORBIDDEN`.
 - `POST /api/orders/drone-incidents/{id}/response` với `ACCEPT/REQUEST_REVIEW`.
+- Bản cho khách ẩn: `recoveryBoxPin` (PIN ô cất kiện ở trạm — chỉ admin/KTV), `trackPoints` (vết GPS của KTV), `recoveryOffers`. Thêm `redeliveryOrderCode`, `redeliveryOrderStatus`, `redeliveryDeliveryStage` (đơn giao lại) và `resolvedAt`.
+- App khách: phiếu `INC-…` hiện như phiếu sự cố tủ — dải cảnh báo trên thẻ đơn và đầu chi tiết đơn (cả đơn gặp sự cố lẫn đơn giao lại, cùng mở một phiếu), chung danh sách "Báo cáo sự cố" với phiếu `RPT-…` (thẻ Drone, bộ lọc Drone), hồ sơ phiếu có đơn liên quan (Xem đơn / Theo dõi), tiến trình 5 bước, phương án và nhật ký; không có hồ sơ điều chuyển ô. Câu tình trạng: có đơn giao lại ⇒ "Đơn của bạn đang được giao lại ORD-…", tới tủ ⇒ "Đơn giao lại ORD-… đã tới tủ", giao xong ⇒ "Đơn của bạn đã được giao lại xong ORD-…"; mất kiện ⇒ "Chưa tìm thấy kiện" rồi "Đang chi trả / Đã bồi thường …"; KTV tìm thấy ⇒ "Đã tìm thấy kiện của bạn". Người nhận thấy cùng phiếu ở "Hàng chờ nhận" (thẻ đơn + chi tiết đơn nhận), chỉ người gửi chọn phương án.
+- Thông báo cho khách (người gửi + người nhận, tham chiếu `DRONE_ORDER`, mở theo dõi đơn): `DRONE_PARCEL_DROP_REPORTED`, `DRONE_INCIDENT_TECHNICIAN_ASSIGNED` (KTV nhận việc lần đầu), `DRONE_PARCEL_RECOVERY_VERIFIED`, `DRONE_INCIDENT_RESOLUTION_PROPOSED`, `DRONE_INCIDENT_REDELIVERY_CREATED` (mở đơn giao lại), `DRONE_INCIDENT_COMPENSATION_PAID` (chỉ người gửi, phiếu chưa khép), `DRONE_INCIDENT_RESOLVED`.
+- Ghi chú nạp kiện drone ("Đã nạp kiện … g, niêm phong NP-…") không còn bị app coi là bước xử lý sự cố ô (trước đây đơn drone hiện "Hồ sơ can thiệp" kèm phiếu giả `RPT-0`).
 - `POST /internal/drone-incidents/{incidentCode}/return-flight` dành cho adapter backend/IoT; transition được validate.
 - `POST /internal/drone-incidents/{incidentCode}/compensation` — payment-service gọi khi admin duyệt (`PAID`) / từ chối (`PAYMENT_FAILED`) phiếu `RF-CMP-…`; chỉ nhận sau trạng thái `PROCESSING`.
 

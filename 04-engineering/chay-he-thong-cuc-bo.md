@@ -86,7 +86,7 @@ Dùng được **mọi tủ ảo**, tức mọi tủ trừ tủ thật CAB-TU01;
 
 - **tủ ảo**: `main.py` thật chạy trong tiến trình con (`tests/kiosk-thu/tu_ao.py`) với phần cứng giả và MAC cố định: MAC ảo `02:4C:4B` + 3 byte id tủ, riêng tủ demo 800001–800013 dùng đúng MAC demo đã gán sẵn;
 - **gán một lần**: tủ dùng MAC ảo chỉ "Hoạt động" (app cho đặt đơn) khi admin đã gán MAC đó vào tủ ở web admin › Thiết bị (bỏ chọn thử mở từng ô). Chưa gán thì bảng thử báo kèm đúng MAC;
-- **tủ đang bận** — tủ có bộ điều khiển khác đang trả lời (bảng thử cục bộ của ai đó, hay bộ điều khiển cũ vừa tắt — máy chủ còn ghi "Hoạt động" tới 150 giây) ⇒ không chạy bộ điều khiển thứ hai; trạm thử tự nhận lại tủ mỗi phút.
+- **tủ đang bận** — tủ có bộ điều khiển khác đang trả lời (bảng thử cục bộ của ai đó, hay bộ điều khiển cũ vừa tắt — máy chủ còn ghi "Hoạt động" tới 150 giây) ⇒ không chạy bộ điều khiển thứ hai; trạm thử tự nhận lại tủ mỗi phút. Tủ demo "Hoạt động" chỉ nhờ backend tự giả lập (heartbeat `source: iot-demo-sync` khi tủ không có bộ điều khiển nào trả lời) không tính là bận: trạm thử nghe đủ 150 giây mà chỉ thấy heartbeat đó thì chạy tủ ảo (sau khi cài lại trạm thử: khoảng 3 phút). Trạm thử **không** tự cập nhật khi merge `iot` (chỉ Pi tủ thật tự cập nhật) — đổi `iot/ui` hay `tests/kiosk-thu` thì chạy lại script cài trạm thử.
 
 Trạm thử thay container máy giả lập demo cũ `lockr-demo-sim`: các tủ demo giờ chạy bằng `main.py` thật như mọi tủ ảo khác. Cài / cập nhật / gỡ bằng `iot/tests/kiosk-thu/vm/cai-tren-vm.sh` (kiểm RAM — mỗi tủ ảo khoảng 50–60 MB —, build image, Nginx `/thu-kiosk/` → `127.0.0.1:3011`; lỗi thì tự gỡ và bật lại máy giả lập cũ); trạm thử không tự cập nhật theo `main`, sửa công cụ xong thì cài lại. Chi tiết ở README của công cụ.
 
