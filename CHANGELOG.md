@@ -2,6 +2,10 @@
 
 Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (mới nhất ở trên). Ghi mã gap/SEC/ADR nếu có.
 
+## 2026-12-19
+
+- chay-he-thong-cuc-bo § Bảng thử kiosk ảo, STATUS § 5: F3-G27 tủ demo có bộ điều khiển đã gán còn heartbeat trong 150 giây thì backend không tự trả lời lệnh thay (backend#225); trạm thử kiosk ảo không coi tủ chỉ "Hoạt động" nhờ heartbeat `iot-demo-sync` là "bận" (iot#81); ghi chú trạm thử không tự cập nhật khi merge `iot`.
+
 ## 2026-12-18
 
 - flow-1 F1-G31 (mới), drone-parcel-drop-incidents § 4 Khách hàng, STATUS § 3: phiếu sự cố drone `INC-…` trên app khách như phiếu sự cố tủ — dải phiếu trên đơn gặp sự cố và đơn giao lại, hồ sơ phiếu (đơn liên quan, tiến trình 5 bước, phương án, nhật ký), chung danh sách "Báo cáo sự cố" với bộ lọc Drone, câu tình trạng "Đơn của bạn đang được giao lại ORD-…" → "đã được giao lại xong", mất kiện → bồi thường; bỏ phiếu giả RPT-0 trên đơn drone; API khách ẩn `recoveryBoxPin`, vết GPS KTV, `recoveryOffers`, thêm `redeliveryOrderCode/Status/DeliveryStage`, `resolvedAt`; người nhận thấy phiếu ở "Hàng chờ nhận"; thông báo khách KTV nhận việc / đơn giao lại được tạo / đã bồi thường / phiếu khép. Chưa push.
