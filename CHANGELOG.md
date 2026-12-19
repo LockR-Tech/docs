@@ -4,6 +4,7 @@ Mỗi thay đổi ở repo docs thêm **một dòng** vào ngày tương ứng (
 
 ## 2026-12-19
 
+- flow-3 F3-G34 (mới), F3-G26, F3-G27, mqtt-contract § 2.2, chay-he-thong-cuc-bo § Bảng thử kiosk ảo, STATUS § 3: cửa ô quên đóng áp dụng cho cả ô drone — khách lấy hàng drone rồi quên đóng cửa trước thì cũng có phiếu cho KTV tủ, báo admin, ô chờ kiểm tra, không giao đơn drone mới vào ô đang mở; kết quả lệnh nắp trượt không còn tính là cửa trước mở / đóng. Nhánh `feat/f3-g34-cua-quen-dong-o-drone` (backend, mobile, iot, docs), chưa merge.
 - chay-he-thong-cuc-bo § Bảng thử kiosk ảo, STATUS § 5: F3-G27 tủ demo có bộ điều khiển đã gán còn heartbeat trong 150 giây thì backend không tự trả lời lệnh thay (backend#225); trạm thử kiosk ảo không coi tủ chỉ "Hoạt động" nhờ heartbeat `iot-demo-sync` là "bận" (iot#81); ghi chú trạm thử không tự cập nhật khi merge `iot`.
 
 ## 2026-12-18
